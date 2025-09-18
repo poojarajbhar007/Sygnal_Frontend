@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>{{'Shared.FormButtons.UploadFile' | translate }}</h2>
+<div [formGroup]="fileUloadHeader">
+    <mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+        <div fxFlex="50" fxLayout="row column">
+            <label for="">{{'App.Dashboard.AgedCare.Period' | translate }}</label>
+            <kendo-datepicker bottomView="year" topView="decade" format="MMMM yyyy"
+                formControlName="periodFinance"></kendo-datepicker>
+                <mat-error *ngIf="(fileUloadHeader.get('periodFinance').touched && fileUloadHeader.get('periodFinance').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+        </div>
+        <div fxFlex="100" class="profile-image m-b-30 m-t-15" fxLayout="row wrap" fxLayoutAlign="left center">
+            <div fxLayout="column">
+                <div fxLayout="row wrap" fxLayoutAlign="flex-start center" class="m-b-15">
+                <button class="bgcolor-blue fntcolor-white m-l-0" mat-flat-button name="account-info-add"
+                    (click)="fileInput.click()" type="button">
+                    <i class="fa fa-upload m-r-10" aria-hidden="true"></i>
+                    {{'App.Dashboard.AgedCare.UploadCSVFile' | translate }}
+                    <input #fileInput type="file" (change)="uploadTemplateFile($event)"
+                        accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                        style="display:none;" />
+                </button>
+                <label class="m-l-15">{{files ? files[0].name : ''}}</label>
+            </div>
+                <mat-error *ngIf="(fileUloadHeader.get('periodFinance').touched && !files)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+                <span class="small-txt">{{'App.Dashboard.AgedCare.OnlyCSVAllowed' | translate }}</span>
+                <span class="small-txt">{{'App.Dashboard.AgedCare.MaxFileAllowed' | translate }}</span>
+            </div>
+        </div>
+    </mat-dialog-content>
+</div>
+<mat-dialog-actions align="end">
+    <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-l-15" mat-dialog-close [mat-dialog-close]="true"
+        cdkFocusInitial>
+        <mat-icon class="m-r-10">close</mat-icon>{{'Shared.FormButtons.Close' | translate}}
+    </button>
+    <button class="submit-btn bgcolor-blue fntcolor-white"
+    (click)="submit()" mat-flat-button type="button">
+    <mat-icon class="m-r-10">save</mat-icon>{{'Shared.FormButtons.Submit' | translate }}
+</button>
+</mat-dialog-actions>

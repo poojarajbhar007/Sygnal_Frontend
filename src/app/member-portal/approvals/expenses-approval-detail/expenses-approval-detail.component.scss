@@ -1,0 +1,209 @@
+mat-card {
+    padding: 0px !important;
+}
+
+.card-block {
+    text-align: center;
+
+    label {
+        color: #838383;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 0px;
+    }
+
+    p {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2F2E41;
+        margin-top: 0px;
+        margin-bottom: 0px;
+        line-height: 20px;
+    }
+}
+
+.grey-block {
+    background-color: #F8F8F8;
+    border-top: 1px dashed #BEBEBE;
+    padding: 10px 0px;
+}
+
+.white-block {
+    padding: 10px 0px;
+
+    .card-block {
+
+        &:nth-child(1),
+        &:nth-child(2),
+        &:nth-child(3),
+        &:nth-child(4) {
+            border-right: 1px solid #ddd;
+        }
+    }
+}
+
+.payment-infor {
+    padding: 20px;
+
+    label {
+        color: #838383;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 0px;
+    }
+
+    p {
+        margin: 0px;
+        font-weight: 600;
+        color: #2F2E41;
+        font-size: 16px;
+        line-height: 20px;
+
+        &.result-text {
+            display: flex;
+            
+            span {
+                width: 30%;
+                margin-right: 5px;
+            }
+            
+            .payee-para {
+                max-width: 70%;
+                width: auto!important;
+            }
+        }
+    }
+
+    .header-title {
+        color: #302f53;
+    }
+
+    h4 {
+        margin-top: 0px;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+
+    .view-more-btn {
+        text-decoration: underline;
+        color: #1c489f;
+        font-weight: 400;
+    }
+}
+
+.product-items {
+    padding: 20px;
+
+    h4 {
+        margin-top: 0px;
+        margin-bottom: 15px;
+        font-size: 16px;
+        color: #302f53;
+    }
+}
+
+.invoice-total {
+    border-top: 5px double #B4B4B4;
+    margin: 0px 20px;
+    border-bottom: 5px double #B4B4B4;
+
+    p {
+        padding: 0px;
+    }
+}
+
+.inovices {
+    padding: 0px 20px;
+
+    .mat-card {
+        cursor: pointer;
+        border: 1px solid rgb(232, 232, 232);
+        padding: 10px 10px !important;
+
+        p {
+            margin: 0px;
+            font-size: 14px;
+        }
+    }
+}
+
+.status{
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-preview{
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #fff;
+    border: 2px dashed #ddd;
+    display: flex;
+    justify-content: center !important;
+    align-items: center !important;
+    .image-view{
+        display: flex;
+        justify-content: center !important;
+        align-items: center !important;
+        img{
+            height: auto;
+            width: 100%;
+            object-fit: contain;
+        }
+    }
+}
+
+.invoice-details{
+    width: 32.2%;
+   
+    mat-card{
+        width: 100%;
+    }
+}
+
+.invoice-details{
+    mat-card{
+        div {
+            align-items: center;
+        }
+    }
+}
+
+.placeholder-hide.placeholder-show{
+    display: none;
+}
+
+.placeholder-show{
+    display: block;
+    text-align: center;
+}
+
+.img-preview{
+    h3{
+        width: 300px;
+        word-break: break-word;
+        word-wrap: break-word;
+        white-space: break-spaces;
+    }
+}
+
+.invoice-details{
+    &:nth-child(3n + 1), &:nth-child(3n + 2){
+        margin-right: 15px;
+    }
+    margin-bottom: 10px;
+}
+
+.mat-standard-chip {
+        font-family: "Mulish", sans-serif !important;
+        border-radius: 4px !important;
+}
+
+mat-chip
+{
+    height: 24px !important;
+    border-radius: 14px !important;
+}

@@ -1,0 +1,25 @@
+﻿
+<div fxFlex="100" class="new-component" [formGroup]="component" fxLayout="row wrap" [ngClass]="isClientForm ? 'date-form-field-custom' : ''">
+    <h3 class="component-title" *ngIf="isComponentTitleVisible && !isClientForm" fxFlex="100">{{component.value.displayOrder + " . " + component.value.displayName}}</h3>
+    <mat-label *ngIf="isComponentTitleVisible && isClientForm" fxFlex="100">{{component.value.displayName}}</mat-label>
+    <kendo-upload #fileUploadItemDocument="kendoUpload" [autoUpload]="false" [restrictions]="uploadRestrictions"
+                  (select)="valueChange($event)"
+                  [multiple]="true"
+                  [formControlName]="component.value.formHeaderSectionComponentId" fxFlex="100">
+        <ng-template kendoUploadFileTemplate let-files let-state="state">
+            <div *ngIf="!(files[0].validationErrors && files[0].validationErrors.length > 0)" class="p-y-5 p-r-5" fxLayout="row" fxLayoutAlign="space-between center">
+                <div class="m-r-15">{{ files[0].name }}</div>
+                <button class="bgcolor-green fntcolor-white k-button m-r-15 b-r-5" mat-icon-button
+                        *ngIf="files[0].id" (click)="viewEventHandler(files)" [matTooltip]="'App.Dashboard.DynamicFormBuilder.Components.Attachments.ViewAttachment' | translate">
+                    <mat-icon>visibility</mat-icon>
+                </button>
+                <button class="bgcolor-red fntcolor-white k-button m-r-15 b-r-5" mat-icon-button
+                        (click)="removeEventHandler(files)"
+                        [matTooltip]="'App.Dashboard.DynamicFormBuilder.Components.Attachments.RemoveAttachment' | translate">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </ng-template>
+    </kendo-upload>
+    <mat-error *ngIf="component.get([component.value.formHeaderSectionComponentId]).touched && component.get([component.value.formHeaderSectionComponentId]).hasError('required')">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+</div>

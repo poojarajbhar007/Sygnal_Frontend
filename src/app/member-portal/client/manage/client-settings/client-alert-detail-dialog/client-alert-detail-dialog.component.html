@@ -1,0 +1,47 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.ClientManage.Settings.ViewClientAlert' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content>
+    <div class="hcc-form" fxflex="100" fxLayout="column">
+        <div fxFlex="100">
+            <p class="m-b-0 value-text">{{clientAlerData.createdBy}}</p>
+            <span class="type-label">{{'App.Dashboard.ClientAlert.CreatedBy' | translate}}</span>
+        </div>
+        <div fxFlex="100" fxLayout="row wrap">
+            <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                <p class="m-b-0 value-text">{{alertCreatedDate}}</p>
+                <span class="type-label">{{'App.Dashboard.ClientAlert.AddedDate' | translate}}</span>
+            </div>
+            <div fxFlex="calc(50% - 0px)" fxLayout="column">
+                <p class="m-b-0 value-text">{{alertTime}}</p>
+                <span class="type-label">{{'App.Dashboard.ClientAlert.AddedTime' | translate}}</span>
+            </div>
+        </div>
+        <div>
+            <h3 class="p-b-0 m-b-0">{{'App.Dashboard.ClientAlert.Title' | translate}}</h3>
+            <p class="p-t-0 m-t-0">{{clientAlerData.title}}</p>
+        </div>
+        <div>
+            <h3 class="p-b-0 m-b-0">{{'App.Dashboard.ClientAlert.Description' | translate}}</h3>
+            <p class="p-t-0 m-t-0 alert-description">{{clientAlerData.description}}</p>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div fxFlex="100" fxLayoutAlign="space-between center" fxLayout="row wrap">
+        <div>
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' |
+                translate}}
+            </button>
+        </div>
+        <div *ngxPermissionsOnly="['ManageClientAlerts']">
+            <button mat-flat-button (click)="retireClientAlert()"
+                class="bgcolor-red fntcolor-white m-r-10">{{'App.Dashboard.ClientManage.Settings.Retire' |
+                translate}}
+            </button>
+        </div>
+    </div>
+</mat-dialog-actions>

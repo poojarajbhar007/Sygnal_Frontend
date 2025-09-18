@@ -1,0 +1,49 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="flex-end center" class="search-panel-sec m-b-20">
+        <div *ngIf="employeeRfiFormIssueAllowed">
+            <button *ngxPermissionsOnly="['EmployeeRfiFormIssue']" class="bgcolor-blue btn-new-theme fntcolor-white" (click)="openRRIFormsDialog()" mat-flat-button type="button">
+                {{'App.Dashboard.Employee.IssueForm' | translate}}</button>
+        </div>
+    </div>
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip"
+        [sort]="state.sort" [filter]="state.filter" [resizable]="true" [sortable]="true" [columnMenu]="true" 
+        (dataStateChange)="dataStateChange($event)"  (cellClick)="openRRIFormsManage($event.dataItem.id)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="formHeader.nameWithVersion"
+                               title="{{'App.Dashboard.Employee.FormName' | translate}}" width="200">
+                               <ng-template kendoGridCellTemplate let-dataItem>
+                                <span [matTooltip]="dataItem.formHeader.nameWithVersion">{{dataItem.formHeader.nameWithVersion}}</span>
+                            </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="issuedBy" title="{{'App.Dashboard.Employee.IssuedBy' | translate}}" width="200">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [matTooltip]="dataItem.issuedBy">{{dataItem.issuedBy}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="issuedDate" title="{{'App.Dashboard.Employee.IssuedDate' | translate}}"
+                               filter="date" width="200" format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.issuedDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="completedDate" title="{{'App.Dashboard.Employee.CompletedDate' | translate}}"
+                               filter="date" width="200" format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.completedDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="employeeRfiFormHeaderStatus.name"
+                               title="{{'App.Dashboard.Employee.Status' | translate}}" width="200">
+                <ng-template kendoGridCellTemplate let-dataItem>
+              
+                        <span [ngClass]="{'textcolor-red': dataItem.employeeRfiFormHeaderStatusId == 1, 'textcolor-green': dataItem.employeeRfiFormHeaderStatusId == 2 }">
+                            {{(dataItem.employeeRfiFormHeaderStatus.name)}}
+                        </span>
+                 
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+</div>

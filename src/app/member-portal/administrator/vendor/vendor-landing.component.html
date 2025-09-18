@@ -1,0 +1,88 @@
+<div class="landing-page-new-theme landing-page" fxLayout="row wrap">
+    <h2 fxFlex="100" class="m-b-0">{{'App.Dashboard.Settings.Vendor.Landing.Title' | translate}}</h2>
+
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-t-15 m-b-20">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right"
+                (input)="searchFilter($event.target.value)">
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter"
+                    aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+            <button *ngxPermissionsOnly="['BusinessPartnerManage']"
+                class="bgcolor-blue fntcolor-white  dialog-btn btn-bdr-radius new-theme-btn"
+                (click)="openDialogCreateVendor(0)" mat-flat-button name="account-info-add"
+                type="button">{{'Shared.FormButtons.Create' | translate
+                }}</button>
+    
+        </div>
+        <div class="modal-container" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup">
+                <div class="close-btn m-b-10" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                
+                <div class="date-form-field-custom multiselect" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Settings.Vendor.Grid.Name' | translate}}</mat-label>
+                    <kendo-multiselect class="w-100pcnt h-50" [data]="tempVendorList" [placeholder]="'Vendor Name'"
+                        formControlName="name" [virtual]="{itemHeight: 40}">
+                    </kendo-multiselect>
+                </div>
+                
+                <mat-form-field appearance="outline">
+                    <mat-label>{{'App.Dashboard.Settings.Vendor.Grid.ContactPerson' | translate}}</mat-label>
+                    <input matInput type="text"
+                        placeholder="{{'App.Dashboard.Settings.Vendor.Grid.ContactPerson' | translate}}"
+                        formControlName="contactPerson">
+                </mat-form-field>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="resetFilters()"
+                        class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="applyFilters()"
+                        class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn ">{{'Shared.FormButtons.Apply'
+                        |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100">
+        <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" [resizable]="true"
+            (dataStateChange)="dataStateChange($event)" (cellClick)="viewVendor($event.dataItem)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                info: paginationConfig.info,
+                previousNext : paginationConfig.previousNext,
+                type: paginationConfig.type,
+                pageSizes: paginationConfig.pageSizes}">
+
+            <kendo-grid-column field="id" title="{{'App.Dashboard.Settings.Vendor.Grid.Id' | translate}}" width="100">
+            </kendo-grid-column>
+            <kendo-grid-column field="name" title="{{'App.Dashboard.Settings.Vendor.Grid.Name' | translate}}"
+                width="220">
+            </kendo-grid-column>
+            <kendo-grid-column field="contactPerson"
+                title="{{'App.Dashboard.Settings.Vendor.Grid.ContactPerson' | translate}}" width="220">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.contactPerson ? dataItem.contactPerson : 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="phoneNumber"
+                title="{{'App.Dashboard.Settings.Vendor.Grid.PhoneNumber' | translate}}" width="120">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.phoneNumber ? dataItem.phoneNumber : 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="isActive" title="{{'App.Dashboard.Settings.Vendor.Grid.Status' | translate}}"
+                width="100">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span
+                        [ngClass]="{'textcolor-red': dataItem.isActive == false,'textcolor-green': dataItem.isActive == true }">
+                        {{ dataItem.isActive ? "Active": "Inactive"}}
+                    </span>
+
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

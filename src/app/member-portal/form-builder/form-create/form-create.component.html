@@ -1,0 +1,385 @@
+﻿<div class="landing-page-new-theme transactions-grid dynamic-forms-main" fxLayout="row">
+    <div fxFlex="auto">
+        <!-- <h2></h2> -->
+        <div class="header-area" fxLayout="row wrap" fxLayoutAlign="end center" fxLayoutGap="15px">
+            <span fxFlex></span>
+            <button class="bg-color-primary dialog-btn save-btn" (click)="save()" mat-flat-button type="button" >{{ (((id > 0) && !isCopy)? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate }}</button>
+            <button class="bgcolor-green fntcolor-white dialog-btn" (click)="publishConfirmation()" mat-flat-button type="button" *ngIf="!isFormPublished && (id > 0) && !isCopy">
+                {{'Shared.FormButtons.Publish' | translate }}</button>
+        </div>
+        <div class="hcc-form hcc-form-custom1" [formGroup]="formBuilderForm" fxLayout="row wrap">
+            <div fxFlex="100" *ngIf="isBranchingOptionSelected">
+                <mat-label class="hcc-title1 m-t-0 m-b-30" fxFlex="auto" appearance="outline">
+                    {{'App.Dashboard.DynamicFormBuilder.Create.BranchingTransitionalViewTitle' | translate}}
+                </mat-label>
+            </div>
+            <div fxFlex="100" fxLayout="row wrap">
+                <mat-label class="m-t-0 m-b-30 m-r-15" appearance="outline">
+                    {{'App.Dashboard.DynamicFormBuilder.Create.FormType' | translate}}  <span class="chip"> {{formCategoryName}} </span>
+                </mat-label>
+                <mat-label class="m-t-0 m-b-30">
+                    {{'App.Dashboard.DynamicFormBuilder.Create.FormStatus' | translate}} <span class="submit-badge"> {{formStatus}} </span>
+                </mat-label>
+                <mat-label class="m-t-0 m-b-30" appearance="outline" *ngIf="isCopy">
+                    <span class="chip"> {{'App.Dashboard.DynamicFormBuilder.Create.CopyStatus' | translate}}{{formName | translate}} </span>
+                </mat-label>
+            </div>
+            <div fxFlex="100">
+                <mat-form-field fxFlex="auto" appearance="outline" class="p-r-0">
+                    <mat-label>{{'App.Dashboard.DynamicFormBuilder.Create.Name' | translate}}</mat-label>
+                    <input matInput formControlName="name" required>
+                    <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+
+            <mat-tab-group mat-align-tabs="start" fxFlex="100" class="form-content-section">
+                <mat-tab>
+                    <ng-template mat-tab-label>
+                       
+                        Form Content
+                    </ng-template>
+                    <div fxFlex="100" fxLayout="column" formArrayName="formHeaderSection" *ngFor="let sectionForm of formBuilderForm['controls'].formHeaderSection['controls']; let i = index;first as isFirst;">
+                        <ng-container [formGroupName]="i">                          
+                           <mat-accordion>
+                                <mat-expansion-panel [expanded]="isFirst"  #expansionPanel>
+                                    <mat-expansion-panel-header (click)="expandPanel(expansionPanel, $event)">
+                                        <mat-icon class="maincomponent-section-error fntcolor-red m-l-0" *ngIf="!sectionForm.valid && sectionForm.touched && !sectionForm.disabled">error</mat-icon><span fxFlex></span>
+                                        <div fxFlex="69" fxLayout="row" fxLayoutAlign="start center">
+                                            <label>{{'App.Dashboard.DynamicFormBuilder.Create.SectionName' | translate}}: </label>
+                                            <input formControlName="name" required (keydown)="$event.stopPropagation()">
+                                            <span class="error" *ngIf="sectionForm.get('name').touched && sectionForm.get('name').hasError('required')" ng-show="name.$dirty && name.$invalid && name.$error.required">{{'Shared.CommonErrorMessage.Required' | translate }}</span>
+                                        </div>
+                                        <div fxFlex="30" fxLayout="row" fxLayoutAlign="end center">
+                                            <div *ngIf="isSectionsAvailble" fxFlex="100" fxLayout="row wrap" class="section-panel-options">
+                                                <div fxFlex="100" fxLayout="row" fxLayoutAlign="end center" class="btn-section-main m-r-10">
+                                                    <button class="section-remove bgcolor-grey fntcolor-grey3 dialog-btn m-r-5" *ngIf="(isSectionsAvailble && !(isBranchingOptionSelected || !isEditabled))" (click)="removeSectionConfirmation(i)" mat-icon-button matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.RemoveSection' | translate }}" matTooltipPosition="above"><mat-icon>delete</mat-icon></button>
+                                                    <button class="fntcolor-grey3 dialog-btn m-r-5" mat-icon-button *ngIf="(isSectionsAvailble && !(isBranchingOptionSelected || !isEditabled))" (click)="moveFormHeaderSections(i)" [disabled]="i == 0" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.MoveSectionUp' | translate }}" matTooltipPosition="above"><mat-icon>arrow_upward</mat-icon></button>
+                                                    <button class="fntcolor-grey3 dialog-btn m-r-15" mat-icon-button *ngIf="(isSectionsAvailble && !(isBranchingOptionSelected || !isEditabled))" (click)="moveFormHeaderSections(i,false)" [disabled]="i == formHeaderSectionArray().length - 1" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.MoveSectionDown' | translate }}" matTooltipPosition="above"><mat-icon>arrow_downward</mat-icon></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </mat-expansion-panel-header>
+                                    <div fxFlex="100" fxLayout="column" class="new-section">
+
+                                        <div class="m-b-15" *ngIf="isSectionsAvailble" fxFlex="100" fxLayout="row wrap">
+                                            <mat-label class="hcc-label-sm m-b-5 m-t-0" fxFlex="100">{{'App.Dashboard.DynamicFormBuilder.Create.AddSectionRoles' | translate }}</mat-label>
+                                            <!-- <kendo-multiselect [data]="formConfigRolesList"
+                                                               formControlName="formHeaderSectionRoles"
+                                                               [textField]="'roleName'"
+                                                               [valueField]="'roleId'"
+                                                               [filterable]="true"
+                                                               [autoClose]="false"
+                                                               [disabled]="!isEditabled"
+                                                               fxFlex="100">
+                                                <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                                                    <input type="checkbox" class="k-checkbox"
+                                                           [checked]="isHeaderRoleSelected(dataItem.roleId,sectionForm)">
+                                                    <label class="k-checkbox-label">{{ dataItem.roleName }}</label>
+                                                </ng-template>
+                                            </kendo-multiselect> -->
+                                            <custom-multi-select fxFlex="100" fxLayout="column" [parentFormControl]="sectionForm.get('formHeaderSectionRoles')" [textName]="'roleName'" [valueName]="'roleId'" [data]="formConfigRolesList"></custom-multi-select>
+                                            <span class="error" *ngIf="sectionForm.get('formHeaderSectionRoles').touched && sectionForm.get('formHeaderSectionRoles').hasError('required')" ng-show="formHeaderSectionRoles.$dirty && formHeaderSectionRoles.$invalid && formHeaderSectionRoles.$error.required">{{'Shared.CommonErrorMessage.Required' | translate }}</span>
+
+                                        </div>
+
+                                        <div fxFlex="100" fxLayout="row" formArrayName="formHeaderSectionComponent">
+                                            <div fxFlex="100" fxLayout="row wrap">
+                                                <div fxFlex="100" *ngFor="let component of sectionForm['controls'].formHeaderSectionComponent['controls']; let j=index">
+                                                    <div class="new-component" [formGroupName]="j" fxLayout="row wrap">
+                                                        <mat-icon class="section-error-form-create fntcolor-red m-l-0" *ngIf="!component.valid && component.touched && !component.disabled">error</mat-icon><span fxFlex></span>
+                                                        <div *ngIf="!(!isEditabled || isBranchingOptionSelected)" class="action-btns p-r-0 m-t-0" fxFlex="100" fxLayout="row" fxLayoutAlign="end center">
+                                                            <button class="bgcolor-white fntcolor-grey3 dialog-btn m-r-5" *ngIf="component.value.formComponentId == 13" mat-icon-button (click)="promptItemList(i, null, component)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.ChangeItem' | translate }}" matTooltipPosition="above"><mat-icon>add_box</mat-icon></button>
+                                                            <button class="bgcolor-white fntcolor-grey3 dialog-btn m-r-5" mat-icon-button (click)="getDynamicReferenceValues(component, i , j)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.AddReferencing' | translate }}" matTooltipPosition="above" *ngIf="component.value.formComponentId == 1 || component.value.formComponentId == 2 || component.value.formComponentId == 3 || component.value.formComponentId == 5 || component.value.formComponentId == 6 || component.value.formComponentId == 11" type="button"><mat-icon>insert_link</mat-icon></button>
+                                                            <button class="bgcolor-white fntcolor-grey3 dialog-btn m-r-5" *ngIf="component.value.isActive" mat-icon-button (click)="retireFormComponent(component)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.RetireQuestion' | translate }}" matTooltipPosition="above"><mat-icon>remove_circle</mat-icon></button>
+                                                            <button class="bgcolor-white fntcolor-grey3 dialog-btn m-r-5" *ngIf="!component.value.isActive" mat-icon-button (click)="restoreFormComponent(component)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.RestoreQuestion' | translate }}" matTooltipPosition="above"><mat-icon>restore</mat-icon></button>
+                                                            <button class="bgcolor-white fntcolor-grey3 dialog-btn m-r-5" *ngIf="component.value.formComponentId != 13" mat-icon-button (click)="copyFormComponents(i,j)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.Copy' | translate }}" matTooltipPosition="above"><mat-icon>content_copy</mat-icon></button>
+                                                            <button class="bgcolor-white fntcolor-grey3 dialog-btn m-r-5" mat-icon-button (click)="removeConfirmation(i,j)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.Remove' | translate }}" matTooltipPosition="above"><mat-icon>delete</mat-icon></button>
+                                                            <button class="bgcolor-white fntcolor-grey3 dialog-btn m-r-5" mat-icon-button (click)="moveFormComponent(i,j)" [disabled]="j == 0" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.Up' | translate }}" matTooltipPosition="above"><mat-icon>arrow_upward</mat-icon></button>
+                                                            <button class="bgcolor-white fntcolor-grey3 dialog-btn m-r-5" mat-icon-button (click)="moveFormComponent(i,j,false)" [disabled]="j == sectionForm['controls'].formHeaderSectionComponent.length - 1" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.Down' | translate }}" matTooltipPosition="above"><mat-icon>arrow_downward</mat-icon></button>
+                                                        </div>
+                                                        <div fxFlex="100" fxLayout="row" class="required-input">
+                                                            <mat-label>{{component.value.displayOrder + "."}}</mat-label>
+                                                            <mat-form-field *ngIf="component.value.formComponentId != 9" fxFlex="auto" appearance="outline">
+                                                                <input matInput type="text" placeholder="{{component.value.placeHolder}}" formControlName="controlName" />
+                                                                <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 1" fxFlex="100" fxLayout="row">
+                                                            <mat-form-field fxFlex="auto" appearance="outline">
+                                                                <input matInput type="text" placeholder="{{'App.Dashboard.DynamicFormBuilder.Create.Answer.Text' | translate}}" disabled />
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 2" fxFlex="100" fxLayout="row">
+                                                            <mat-form-field fxFlex="auto" appearance="outline" class="text-area-custom">
+                                                                <textarea matInput placeholder="{{'App.Dashboard.DynamicFormBuilder.Create.Answer.Text' | translate}}" disabled></textarea>
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 3" fxFlex="100" fxLayout="row">
+                                                            <mat-form-field fxFlex="auto" appearance="outline">
+                                                                <input matInput [matDatepicker]="picker" data-date-format='dd/MM/yyyy' placeholder="{{'App.Dashboard.DynamicFormBuilder.Create.Answer.DatePicker' | translate}}" disabled>
+                                                                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                                                <mat-datepicker #picker></mat-datepicker>
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 17" fxFlex="100" fxLayout="row">
+                                                            <mat-form-field fxFlex="auto" appearance="outline">
+                                                                <input matInput [matDatepicker]="picker" data-date-format='dd/MM/yyyy' placeholder="{{'App.Dashboard.DynamicFormBuilder.Create.Answer.DatePicker' | translate}}" disabled>
+                                                                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                                                <mat-datepicker #picker></mat-datepicker>
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 4" fxFlex="100" fxLayout="row">
+                                                            <div class="sign-pad"></div>
+                                                        </div>
+
+                                                        <div class="answer-component m-b-15" *ngIf="component.value.formComponentId == 11" fxFlex="100" fxLayout="row">
+                                                            <mat-form-field fxFlex="auto" appearance="outline">
+                                                                <input matInput type="text" placeholder="{{'App.Dashboard.DynamicFormBuilder.Create.Answer.AddressPostCode' | translate}}" disabled />
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="answer-component m-b-15" *ngIf="component.value.formComponentId == 11" fxFlex="100" fxLayout="row">
+                                                            <mat-form-field fxFlex="auto" appearance="outline">
+                                                                <input matInput type="text" placeholder="{{'App.Dashboard.DynamicFormBuilder.Create.Answer.AddressSuburb' | translate}}" disabled />
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 11" fxFlex="100" fxLayout="row">
+                                                            <mat-form-field fxFlex="auto" appearance="outline">
+                                                                <input matInput type="text" placeholder="{{'App.Dashboard.DynamicFormBuilder.Create.Answer.AddressState' | translate}}" disabled />
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <!-- For Component 5 & 6 -->
+
+                                                        <div class="answer-component branching-options" *ngIf="component.value.formComponentId == 5 || component.value.formComponentId == 6" fxFlex="100" fxLayout="row" formArrayName="formHeaderSectionComponentOption">
+                                                            <div fxFlex="100" fxLayout="row wrap">
+                                                                <div fxFlex="100" fxLayout="row wrap" *ngFor="let option of component['controls'].formHeaderSectionComponentOption['controls']; let k=index">
+                                                                    <ng-container [formGroupName]="k">
+                                                                        <div fxFlex="100" fxLayout="row" fxLayoutAlign="center center" class="m-b-15">
+                                                                            <mat-icon class="m-r-5">{{option.value.icon}}</mat-icon>
+                                                                            <mat-form-field fxFlex="auto" appearance="outline" class="m-r-15">
+                                                                                <input matInput type="text" placeholder="{{option.value.placeHolder}}" formControlName="name" />
+                                                                                <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                                                                                <!-- Branching Options -->
+                                                                                <mat-form-field *ngIf="component.value.formComponentId != 6 && (isBranchingOptionSelected && (component.controls.isOptionAvailable.value || component.controls.formHeaderSectionComponentOption.length > 0))" fxFlex="100" fxLayout="row">
+                                                                                    <mat-label>{{'App.Dashboard.DynamicFormBuilder.Create.BranchingOptionLabel' | translate}}</mat-label>
+                                                                                    <mat-select formControlName="referencedBranchingOption" name="title" id="title">
+                                                                                        <mat-option *ngFor="let branchingOption of component.value.branchingOptions" [value]="branchingOption">
+                                                                                            {{branchingOption.index ? branchingOption.index + '. ' + branchingOption.name : branchingOption.name}}
+                                                                                        </mat-option>
+                                                                                    </mat-select>
+                                                                                </mat-form-field>
+                                                                            </mat-form-field>
+                                                                            <button *ngIf="!(!isEditabled || isBranchingOptionSelected || (component.value.dynamicReferenceHeaderSectionComponentId || component.value.formStaticReferenceComponentsId))" class="bgcolor-white fntcolor-grey3 dialog-btn" mat-icon-button (click)="removeFormOption(i ,j , k)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.Remove' | translate }}   {{component.value.optionDisplayName}}"><mat-icon>delete</mat-icon> </button>
+                                                                        </div>
+                                                                    </ng-container>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- End -->
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 7" fxFlex="100" fxLayout="row">
+                                                            <div class="m-b-15">{{'App.Dashboard.DynamicFormBuilder.Create.Components.NDISPriceList' | translate}}</div>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 16" fxFlex="100" fxLayout="row">
+                                                            <div class="m-b-15">{{'App.Dashboard.DynamicFormBuilder.Create.Components.NDISOneOffPriceList' | translate}}</div>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 8" fxFlex="100" fxLayout="row">
+                                                            <div class="m-b-15">{{'App.Dashboard.DynamicFormBuilder.Create.Components.NDISGeneralList' | translate}}</div>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 14" fxFlex="100" fxLayout="row">
+                                                            <div class="m-b-15">{{'App.Dashboard.DynamicFormBuilder.Create.Components.NDISSummaryTable' | translate}}</div>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 15" fxFlex="100" fxLayout="row wap">
+                                                            <div class="m-t-10">{{'App.Dashboard.DynamicFormBuilder.Create.Components.Image' | translate}}</div>
+                                                            <div class="restrictions-line m-t-10 txt-center">
+                                                                {{'App.Dashboard.DynamicFormBuilder.Components.Attachments.AcceptanceCriteriaImage' | translate}}
+                                                            </div>
+                                                            <kendo-upload class="m-l-15" #fileUploadItemDocument="kendoUpload" [autoUpload]="false" [restrictions]="uploadRestrictions"
+                                                                          (select)="valueChange($event , component)"
+                                                                          [multiple]="false"
+                                                                          formControlName="formHeaderSectionComponentAttachment"
+                                                                          accept="image/*">
+                                                                <ng-template kendoUploadFileTemplate let-files let-state="state">
+                                                                    <div *ngIf="!(files[0].validationErrors && files[0].validationErrors.length > 0)" class="p-y-5 p-r-5" fxLayout="row" fxLayoutAlign="space-between center">
+
+                                                                        <div>
+                                                                            <div class="m-r-15">{{files[0].name}}</div>
+                                                                            <img *ngIf="files[0]?.image" style="height:36px ; width:36px;" src="{{files[0].image}}" />
+                                                                        </div>
+                                                                        <span aria-hidden="true" class="dynamic-form-attachment m-r-15 b-r-5" 
+                                                                            [matTooltip]="'App.Dashboard.DynamicFormBuilder.Components.Attachments.RemoveAttachment' | translate" (click)="removeEventHandler(files , component)"><img
+                                                                            src="../../../../../../assets/images/event-delete-icon.svg"
+                                                                            alt="">
+                                                                        </span>
+                                                                    </div>
+                                                                </ng-template>
+                                                            </kendo-upload>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 9" fxFlex="100" fxLayout="row">
+                                                            <mat-form-field fxFlex="auto" appearance="outline" class="text-area-custom">
+                                                                <textarea matInput formControlName="controlName" placeholder="Enter Statement"></textarea>
+                                                                <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 10" fxFlex="100" fxLayout="row" formArrayName="formHeaderSectionComponentOption">
+                                                            <div fxFlex="100" fxLayout="row wrap">
+                                                                <div fxFlex="100" fxLayout="row wrap" *ngFor="let option of component['controls'].formHeaderSectionComponentOption['controls']; let k=index">
+                                                                    <ng-container [formGroupName]="k">
+                                                                        <div fxFlex="100" fxLayout="row" fxLayoutAlign="center center" class="m-b-15">
+                                                                            <mat-icon class="m-r-5">{{option.value.icon}}</mat-icon>
+                                                                            <mat-form-field fxFlex="auto" appearance="outline">
+                                                                                <input matInput type="text" placeholder="{{option.value.placeHolder}}" formControlName="name" />
+                                                                                <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                                                                            </mat-form-field>
+                                                                            <button *ngIf="!(!isEditabled || isBranchingOptionSelected)" class="bgcolor-white fntcolor-grey3 dialog-btn m-l-15" mat-icon-button (click)="removeFormOption(i ,j , k)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.Remove' | translate }}  {{component.value.optionDisplayName}}"><mat-icon>delete</mat-icon> </button>
+                                                                        </div>
+                                                                    </ng-container>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 12" fxFlex="100" fxLayout="row">
+                                                            <mat-icon class="fntcolor-grey2 m-b-15" [matTooltip]="'App.Dashboard.DynamicFormBuilder.Create.Components.AttachmentToolTip' | translate">attachment</mat-icon>
+                                                        </div>
+
+                                                        <div class="answer-component" *ngIf="component.value.formComponentId == 13" fxFlex="100" fxLayout="row">
+                                                            <mat-icon class="fntcolor-grey2 m-b-15" [matTooltip]="'App.Dashboard.DynamicFormBuilder.Create.Components.AttachmentToolTip' | translate">cubes</mat-icon>
+                                                        </div>
+
+                                                        <div class="m-b-15 m-r-15" *ngIf="((isEditabled && !isBranchingOptionSelected)  && (component.value.isOptionAvailable == true || component.value.formHeaderSectionComponentOption.length > 0)) && !(component.value.dynamicReferenceHeaderSectionComponentId || component.value.formStaticReferenceComponentsId)" fxFlex="100" fxLayout="row" fxLayoutAlign="end start">
+                                                            <button class="add-option-btn btn-new-theme bg-color-blue-new-theme" mat-flat-button (click)="addFormOption(i , j )" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Buttons.Add' | translate }} {{component.value.optionDisplayName}}">{{'App.Dashboard.DynamicFormBuilder.Buttons.Add' | translate }}  {{component.value.optionDisplayName}}</button>
+                                                        </div>
+
+
+                                                        <div class="top-seperator" *ngIf="!isBranchingOptionSelected" fxFlex="100" fxLayout="row wrap">
+                                                            <div fxLayout="row" fxLayoutAlign="end start" fxFlex="100">
+                                                                <kendo-chip *ngIf="component.value.referencingDisplayName !=null"
+                                                                            class="m-t-15 m-r-15"
+                                                                            [removable]="isEditabled"
+                                                                            (remove)="onRemoveReferenceObj(component)"
+                                                                            label="{{component.value.referencingDisplayName}}">
+
+                                                                </kendo-chip>
+                                                                <mat-icon *ngIf="component.controls.referencedBranchingOption?.value?.value > 1 || (component.value.formComponentId == 5 ? checkIsBranchingAppliedForSingleChoice(component.controls.formHeaderSectionComponentOption?.controls) > 0 ? true: false : false)" class="m-t-15 m-r-15" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Create.HasBranching' | translate }}">call_split</mat-icon>
+                                                                <mat-slide-toggle *ngIf="component.value.isRequiredOptionAvailable" class="m-t-15 m-r-15" formControlName="isMandotory">{{'App.Dashboard.DynamicFormBuilder.Create.IsMandotory' | translate}}</mat-slide-toggle>
+                                                                <mat-form-field *ngIf="component.value.formComponentId != 9 && component.value.formComponentId != 15" appearance="outline" fxFlex="300px" class="require-options">
+                                                                    <mat-label fxFlex="250px">Options</mat-label>
+                                                                    <mat-select fxFlex="auto" name="title" id="title" (selectionChange)="optionOnChange($event, i)">
+                                                                        <mat-option *ngFor="let option of optionList" [value]="option.value * 1">
+                                                                            {{option.name}}
+                                                                        </mat-option>
+                                                                    </mat-select>
+                                                                </mat-form-field>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Branching Options -->
+                                                        <div class="top-seperator" *ngIf="component.controls.isActive.value && isBranchingOptionSelected && !((component.controls.isOptionAvailable.value || component.controls.formHeaderSectionComponentOption.length > 0 ) && component.value.formComponentId != 6  && component.value.formComponentId != 10)" fxFlex="100" fxLayout="row" fxLayoutAlign="start start">
+                                                            <mat-label>{{'App.Dashboard.DynamicFormBuilder.Create.BranchingOptionLabel' | translate}}</mat-label>
+                                                            <mat-form-field appearance="outline" fxFlex="300px">
+                                                                <mat-label>{{'Shared.CommonFormFields.OptionSelect' | translate}}</mat-label>
+                                                                <mat-select formControlName="referencedBranchingOption" name="title" id="title">
+                                                                    <mat-option *ngFor="let branchingOption of component.value.branchingOptions" [value]="branchingOption">
+                                                                        {{branchingOption.index ? branchingOption.index + '. ' + branchingOption.name : branchingOption.name}}
+                                                                    </mat-option>
+                                                                </mat-select>
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div *ngIf="!(!isEditabled || isBranchingOptionSelected)" fxFlex="100" fxLayout="row" fxLayoutAlign="start start">
+                                            <button id="btnAddComponent-{{i}}" *ngIf="!showComponent && isEditabled" class="bgcolor-blue fntcolor-white dialog-btn" mat-flat-button type="button"
+                                                    (click)="showComponents(i)" fxFlex="150px">
+                                                {{'Shared.FormButtons.Add' | translate }}
+                                            </button>
+                                            <button id="btnAddComponent-{{i}}" *ngIf="showComponent && currentFormGroup == i" class="bgcolor-grey2 fntcolor-white dialog-btn m-r-5" mat-flat-button type="button"
+                                                    (click)="cancel()" fxFlex="100px">
+                                                {{'Shared.FormButtons.Cancel' | translate }}
+                                            </button>
+                                            <div id="componentArea-{{i}}" class="new-components-area" *ngIf="showComponent && currentFormGroup == i" fxLayout="row wrap" fxLayoutGap="5px" fxFlex="auto">
+                                                <div *ngFor="let item of componentList">
+                                                    <button *ngIf="item.id == 13" class="bgcolor-white fntcolor-grey3 btn-large dialog-btn p-custom" mat-stroked-button (click)="promptItemList(i,item)"><mat-icon>{{item.icon}}</mat-icon> {{item.name}}</button>
+                                                    <button *ngIf="item.id != 13" class="bgcolor-white fntcolor-grey3 btn-large dialog-btn p-custom" mat-stroked-button (click)="addComponent(i,item)"><mat-icon>{{item.icon}}</mat-icon> {{item.name}}</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </mat-expansion-panel>
+                            </mat-accordion>
+                        </ng-container>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" class="m-t-15">
+                        <div *ngIf="isSectionsAvailble && !showComponent && isEditabled && !isBranchingOptionSelected">
+                            <button *ngIf="!showComponent && isEditabled" class="btn-new-theme bg-color-blue-new-theme" mat-flat-button type="button"
+                                    (click)="addSection()" fxFlex="170px">
+                                {{'App.Dashboard.DynamicFormBuilder.Buttons.AddSection' | translate }}
+                            </button>
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab label="Form Config" *ngIf="isParentFormAvailable">
+                    <ng-template mat-tab-label>                      
+                        {{'App.Dashboard.DynamicFormBuilder.Create.FormConfig.Title' | translate }}<mat-icon class="section-error fntcolor-red m-l-0" *ngIf="(formBuilderForm.get('parentFormCategroyId').touched && formBuilderForm.get('parentFormCategroyId').invalid)">error</mat-icon>
+                    </ng-template>
+                    <div fxFlex="100" fxLayout="row wrap">
+                        <div fxFlex="100" fxLayout="row wrap" *ngIf="isParentFormAvailable">
+                            <mat-label fxFlex="250px">{{'App.Dashboard.DynamicFormBuilder.Create.FormConfig.PrimaryForm' | translate }}</mat-label>
+                            <mat-form-field appearance="outline" fxFlex="calc(100% - 250px)" fxFlex.xs="100">
+                                <!-- <mat-label>Primary Form</mat-label> -->
+                                <mat-select formControlName="parentFormCategroyId" name="parentFormCategroyId" id="parentFormCategroyId">
+                                    <mat-option *ngFor="let option of parentFormHeaderList" [value]="option.value * 1">
+                                        {{option.name}}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                            </mat-form-field>
+
+                        </div>
+
+                        <div fxFlex="100" fxLayout="row wrap">
+
+                            <!--remove form config roles-->
+                            <!--<mat-label fxFlex="250px">Roles</mat-label>
+                            <kendo-multiselect #multiselectRole
+                                               [data]="filteredRoleList"
+                                               formControlName="assingedRoles"
+                                               [textField]="'name'"
+                                               [valueField]="'value'"
+                                               [filterable]="true"
+                                               [autoClose]="false"
+                                               fxFlex="calc(100% - 250px)" fxFlex.xs="100">
+                                <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                                    <input type="checkbox" class="k-checkbox"
+                                           [checked]="isItemSelected(dataItem.value)">
+                                    <label class="k-checkbox-label">{{ dataItem.name }}</label>
+                                </ng-template>
+                            </kendo-multiselect>-->
+
+                        </div>
+                    </div>
+
+                </mat-tab>
+            </mat-tab-group>
+
+
+        </div>
+    </div>
+</div>

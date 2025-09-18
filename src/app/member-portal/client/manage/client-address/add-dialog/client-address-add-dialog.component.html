@@ -1,0 +1,75 @@
+﻿<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header location-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{_data.dataItem ? ('App.Dashboard.ClientManage.ClientAddress.Dialog.UpdateTitle' | translate)  : ('App.Dashboard.ClientManage.ClientAddress.Dialog.Title' | translate)}}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div class="hcc-form create-client-forms" [formGroup]="addressSearchForm" fxLayout="row wrap">
+            <div fxFlex="100" formGroupName="addressDetails">
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <mat-icon matPrefix class="fntcolor-grey2">place</mat-icon>
+                    <input matInput maxlength="400" type="text"
+                        #addresstext placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.SearchAddress' | translate}}" formControlName="address">
+                        <mat-error *ngIf="(addressSearchForm.get('addressDetails').touched && addressSearchForm.get('addressDetails').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between baseline">
+                <div fxFlex="calc(70% - 15px)" class="m-r-15">
+                    <mat-form-field fxFlex="100" appearance="outline">
+                        <input matInput maxlength="100" type="text" placeholder="{{'App.Dashboard.ClientManage.ClientAddress.Dialog.LocationName' | translate}}" formControlName="locationName">
+                        <mat-error *ngIf="(addressSearchForm.get('locationName').touched && addressSearchForm.get('locationName').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                    </mat-form-field>
+                </div>
+                <div  fxFlex="30">
+                    <mat-label>
+                        {{'App.Dashboard.ClientManage.ClientAddress.Dialog.DefaultLocation' | translate }}
+                    </mat-label>
+                    <mat-checkbox class="m-t-0" formControlName="isFavourite" labelPosition="before">
+                    </mat-checkbox>
+                </div>
+            </div>
+
+            <div fxFlex="calc(20% - 15px)" class="m-r-15" formGroupName="addressDetails">
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <input matInput type="text" placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.Subpremise' | translate}}" formControlName="subpremise">
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(60% - 15px)" class="m-r-15" formGroupName="addressDetails">
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <input matInput type="text" placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.Street' | translate}}" formControlName="street">
+                </mat-form-field>
+            </div>
+            <div fxFlex="20" formGroupName="addressDetails">
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <input matInput type="text" placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.Nr' | translate}}" formControlName="nr">
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(80% - 15px)" class="m-r-15" formGroupName="addressDetails">
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <input matInput type="text" placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.PLZ' | translate}}" formControlName="plz">
+                </mat-form-field>
+            </div>
+            <div fxFlex="20" formGroupName="addressDetails">
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <input matInput type="text" placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.Locality' | translate}}" formControlName="locality">
+                </mat-form-field>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end" fxLayout="row" fxLayoutAlign="space-between center" class="p-x-24">
+        <!-- <button mat-flat-button (click)="clearFields()" class="btn-new-theme bg-color-white-new-theme m-b-10">
+            {{'Shared.FormButtons.Clear' | translate}}
+        </button> -->
+        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button
+        type="button" mat-dialog-close>
+        {{'Shared.FormButtons.Cancel' |
+        translate}}
+    </button>
+        <button mat-flat-button class="btn-new-theme btn-bdr-radius bg-color-blue-new-theme m-b-10"
+            (click)="save()">{{_data.dataItem ? ('Shared.FormButtons.Update' | translate)  : ('Shared.FormButtons.Save' | translate)}}</button>
+    </mat-dialog-actions>
+</div>

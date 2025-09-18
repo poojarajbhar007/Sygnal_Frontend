@@ -1,0 +1,55 @@
+﻿<div class="landing-page-new-theme">
+    <div fxLayout="column">
+    <div fxLayout="row wrap" fxFlex="100" fxLayoutAlign="space-between center">
+        <div>
+            <h2>{{'App.Dashboard.Incidents.Create.ViewIncidents' | translate}}</h2>
+        </div>
+        <div>
+            <mat-chip-set fxFlex.lt-md="100"
+                fxLayoutAlign.lt-md="end center">
+                <mat-chip [ngClass]="{'status-label submit': 'true'}" style="border: none !important;color:white !important">
+                  <span style="color:black">  {{isIncidentClosed ? 'Closed' : 'Open'}}</span>
+                </mat-chip>
+            </mat-chip-set>
+        </div>
+    </div>
+
+    <div class="hcc-form hcc-form-custom1" [formGroup]="incidentForm" fxLayout="row wrap">
+        <div fxFlex="60"  class="date-form-field-custom">
+            <mat-label class="m-t-0">
+                {{'App.Dashboard.Incidents.Create.Subsidiaries' | translate}}
+            </mat-label>
+            <custom-multi-select fxFlex="100" fxLayout="column" [parentFormControl]="incidentForm.get('incidentAssociatedSubsidiaries')"
+                        [textName]="'referenceName'" [valueName]="'referenceId'" [data] = "subsidiaryList"></custom-multi-select>
+            <mat-error *ngIf="(incidentForm.get('incidentAssociatedSubsidiaries').touched && incidentForm.get('incidentAssociatedSubsidiaries').invalid)">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+        <div fxFlex="100" fxLayout="row wrap">
+            <form-view-directive *ngIf="primaryFormId" [id]="primaryFormDetailId" [formHeaderId]="primaryFormId"
+                [inputParams]="{isViewMode: isViewMode}" [formGroup]="incidentPrimaryForm"
+                [isFormSubmitted]="isViewMode"></form-view-directive>
+        </div>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="flex-end center" class="m-t-15">
+        <div *ngxPermissionsOnly="['IncidentHeaderStatusChange']">
+            <button *ngIf="isViewMode && incidentId && changeStatusAllowed"
+                class="btn-new-theme bg-color-blue-new-theme" (click)="changeStatus()" mat-flat-button
+                type="button" fxFlex="nogrow">{{'App.Dashboard.Incidents.Create.ChangeStatus' | translate}}
+            </button>
+        </div>
+        <button *ngIf="!isIncidentClosed && isViewMode" class="btn-new-theme bg-color-blue-new-theme m-l-15"
+            (click)="isViewMode = false; changeFormEnableStatus()" mat-flat-button name="account-info-add"
+            id="account-info-add" type="button" fxFlex="nogrow">{{'Shared.FormButtons.Edit' | translate}}
+        </button>
+        <button *ngIf="!isViewMode && incidentId" class="bgcolor-grey2 fntcolor-white btn-new-theme m-r-15 m-l-15"
+            (click)="isViewMode = true; changeFormEnableStatus()" mat-flat-button type="button"
+            fxFlex="nogrow">{{'Shared.FormButtons.Cancel' | translate}}
+        </button>
+        <button *ngIf="!isViewMode" class="btn-new-theme bg-color-blue-new-theme"
+            (click)="saveIncidentDetails(false)" mat-flat-button name="account-info-add" id="account-info-add"
+            type="button" fxFlex="nogrow">{{'Shared.FormButtons.Save' | translate}}
+        </button>
+    </div>
+</div>
+</div>

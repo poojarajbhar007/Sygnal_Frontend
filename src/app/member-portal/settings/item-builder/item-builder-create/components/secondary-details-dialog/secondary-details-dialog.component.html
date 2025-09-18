@@ -1,0 +1,47 @@
+﻿<div fxFle="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{headerLabels + ' '}}{{'App.Dashboard.FormBuilder.SecondaryHeading' | translate}}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content fxLayout="column">
+        <div class="hcc-form hcc-form-custom1 create-client-forms" [formGroup]="secondaryDetailsForm" fxLayout="row wrap">
+            <div fxFlex="100">
+                <mat-form-field fxFlex="auto" appearance="outline">
+                    <mat-label fxFlex="160px">{{'App.Dashboard.FormBuilder.SecondaryName' | translate}}</mat-label>
+                    <input matInput formControlName="fieldName" maxlength="400" (keypress)="omit_special_char($event)">
+                    <mat-error *ngIf="(secondaryDetailsForm.get('fieldName').touched && secondaryDetailsForm.get('fieldName').invalid)">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="100" *ngIf="tertiaryList.length > 0">
+                <h3>{{'App.Dashboard.FormBuilder.Tertiaries' | translate}}</h3>
+            </div>
+            <div fxFlex="100" *ngFor="let tertiary of tertiaryList">
+                <div *ngIf="!tertiary.isDeleted" fxFlex="100">
+                    <mat-form-field fxFlex="auto" appearance="outline">
+                        <mat-label fxFlex="160px">{{'App.Dashboard.FormBuilder.TertiaryName' | translate}}</mat-label>
+                        <input matInput [formControlName]="'tertiary_'+tertiary.tertiaryId" maxlength="400" (keypress)="omit_special_char($event)">
+                        <mat-error *ngIf="(secondaryDetailsForm.get('tertiary_'+tertiary.tertiaryId).touched && secondaryDetailsForm.get('tertiary_'+tertiary.tertiaryId).invalid)">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <div fxFlex="56px" style="padding-left: 10px; margin-top: 20px;" *ngIf="tertiary.isNew ? true : isDeleteAllowed">
+                        <span fxlayoutalign="center center"  class="grid-icon" (click)="deleteTertiary(tertiary)" [matTooltip]="'App.Dashboard.FormBuilder.ToolTips.DeleteTertiary' | translate">
+                            <mat-icon>delete</mat-icon>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="m-b-30" fxFlex="100" fxLayout="row" fxLayoutAlign="end center">
+                <button class="bgcolor-grey5 fntcolor-grey3" (click)="addTertiaries()" mat-flat-button type="button">
+                    {{'App.Dashboard.FormBuilder.AddTertiary' | translate}}
+                </button>
+            </div>
+        </div>
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">    
+            <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial>
+                {{'Shared.FormButtons.Cancel' | translate}}
+            </button>
+            <button class="bgcolor-blue fntcolor-white" (click)="addSecondary()" mat-flat-button type="button">
+                {{headerLabels}}
+            </button>
+        </div>
+    </mat-dialog-content>
+</div>

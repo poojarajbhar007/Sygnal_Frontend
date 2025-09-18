@@ -1,0 +1,40 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Employee.UpdateEmployeeStatus' | translate }}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <div class="grid-area m-b-15 m-t-15" fxLayout="row wrap" fxFlex="100" [formGroup]="employeeDynamicStatusForm">
+        <div fxFlex="100" fxFlex.xs="100">
+            <mat-form-field appearance="outline" fxFlex="100">
+                <mat-label>{{'App.Dashboard.Employee.Status' | translate}}</mat-label>
+                <mat-select formControlName="statusId" name="title" id="title">
+                    <mat-option [value]="0">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let status of employeeDynamicStatusList" [value]="status.value * 1">
+                        {{status.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="employeeDynamicStatusForm.get('statusId').touched && employeeDynamicStatusForm.get('statusId').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="p-l-24" fxFlex="100">
+        <div>
+            <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn">
+                {{'Shared.FormButtons.Clear' | translate}}
+            </button>
+        </div>
+        <div>
+            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" (click)="updateEmployeeStatus()" mat-flat-button
+                name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                {{'Shared.FormButtons.Save' | translate}}
+            </button>
+        </div>
+    </div>
+</mat-dialog-actions>

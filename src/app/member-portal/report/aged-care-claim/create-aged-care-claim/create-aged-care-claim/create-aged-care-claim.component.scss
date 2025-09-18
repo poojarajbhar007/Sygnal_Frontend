@@ -1,0 +1,26 @@
+mat-label {
+    margin-bottom: -12px;
+    color: #0C46A9;
+    background-color: #fff;
+    z-index: 3;
+    font-size: 12px;
+    font-weight: 400;
+    padding: 0 10px;
+    width: fit-content;
+    margin-left: 15px;
+}
+
+
+kendo-datepicker, kendo-multiselect {
+    min-height: 51px !important;
+    height: auto !important;
+}
+
+.custom-container{
+    position: relative;
+}
+
+.custom-label{
+    position: absolute;
+    top: -12px;
+}

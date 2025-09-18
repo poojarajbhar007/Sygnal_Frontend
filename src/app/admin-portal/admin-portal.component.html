@@ -1,0 +1,70 @@
+<mat-toolbar class="mat-elevation-z2">
+    <button mat-icon-button class="example-icon icon-menu" aria-label="icon-button with menu icon"
+        (click)="toggleDrawer(drawer)">
+        <mat-icon>menu</mat-icon>
+    </button>
+    <!-- <div class="header__toggle">
+        <i class='bx bx-menu' id="header-toggle"></i>
+    </div> -->
+    <div class="hcc-logo" fxLayout="column" fxLayoutAlign="center start">
+        <img src="../../assets/images/logo-sygnal.svg" />
+    </div>
+    <div class="idle-msg mat-elevation-z5" *ngIf="isIdle">
+        <p class="m-t-0 m-b-0 txt-center">
+            {{ "App.Dashboard.Landing.TimeOutWarningSection1" | translate }}
+            {{ idleTime / 60 | number: "1.2-2" }}
+            {{ "App.Dashboard.Landing.TimeOutWarningSection2" | translate }} .
+        </p>
+        <p class="m-t-0 m-b-15 txt-center">
+            {{ idleState }} .
+            {{ "App.Dashboard.Landing.TimeOutWarningSection3" | translate }}
+        </p>
+        <div fxLayout="row" fxLayoutAlign="center center">
+            <button type="button" mat-flat-button class="bgcolor-blue fntcolor-white" fxFlex="200px" (click)="reset()">
+                {{ "App.Dashboard.Landing.Stay" | translate }}
+            </button>
+        </div>
+    </div>
+
+    <span fxFlex></span>
+
+    <div class="profile p-l-15" fxLayout="row" fxLayoutAlign="start center">
+        <img class="profile-mini" src="../../assets/images/user-profile.jpg" height="30px"
+            width="30px" /><span>{{userName}}</span>
+    </div>
+    <button mat-icon-button aria-label="icon-button with menu icon" (click)="signout()"
+        [matTooltip]='"App.Dashboard.Widgets.Landing.Logout" | translate'>
+        <img src="../../assets/images/logout-icon.svg" alt="">
+    </button>
+</mat-toolbar>
+<mat-sidenav-container id="dashboard" fullscreen>
+    <kendo-drawer-container>
+        <kendo-drawer #drawer [items]="navItems" (select)="onSelect($event)" [mini]="true" [width]="200"
+            [expanded]="expandedMenu" class="raised-panel" [autoCollapse]="false" [isItemExpanded]="isItemExpanded">
+            <ng-template kendoDrawerItemTemplate let-item>
+                <div [ngClass]="item.children ? 'k-drawer-w-items' : ''" class="k-drawer-link" [routerLink]="item.path"
+                    matTooltip="{{item.matTooltip}}" [matMenuTriggerFor]="item?.children ? submenu : null"
+                    matTooltipPosition="right" matTooltipClass="custom-tooltip-menu">
+                    <span class="k-icon item-icon flag {{ item.icon }}" [matTooltip]="!expandedMenu ? item.text : ''"
+                        matTooltipPosition="right" matTooltipClass="custom-tooltip-item"></span>
+                    <div class="item-descr-wrap">
+                        <div>{{ item.text }}</div>
+                    </div>
+                    <mat-menu #submenu="matMenu"
+                        class="{{!expandedMenu ? 'mini-menu-panel' : ''}} {{ item.id === 7 ? 'custom-mat-menu-2' : ''}} {{ item.id === 10 ? 'custom-mat-menu' : ''}}"
+                        (click)="disableSubMenuColor()">
+                        <div [ngClass]="child.path == clickedPath ? 'active-menu-item' : ''"
+                            *ngFor="let child of item.children" class="sub-menu-item">
+                            <button [routerLink]="child.path" mat-menu-item>{{child.text}}</button>
+                        </div>
+                    </mat-menu>
+                </div>
+            </ng-template>
+        </kendo-drawer>
+        <kendo-drawer-content>
+            <div id="page-content" class="dash" (click)="hideDropdown()">
+                <router-outlet></router-outlet>
+            </div>
+        </kendo-drawer-content>
+    </kendo-drawer-container>
+</mat-sidenav-container>

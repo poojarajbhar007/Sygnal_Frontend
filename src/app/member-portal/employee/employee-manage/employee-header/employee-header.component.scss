@@ -1,0 +1,591 @@
+@import "../../../../../styles/theme.scss";
+
+.client-header.team-member-details {
+    position: relative;
+    display: flex;
+    box-shadow: 0px 0px 5px #0000001A;
+    padding: 0.75rem;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Mulish", sans-serif !important;
+
+    .profile-basic-info {
+
+        .profile-img-common {
+            max-width: 100px;
+            max-height: 100px;
+
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50px;
+                aspect-ratio: 1;
+            }
+        }
+
+        .profile-name {
+            padding: 0 1.5rem 0 1rem;
+            width: 72%;
+
+            @media screen and (max-width: 1280px) {
+                width: 75%;
+            }
+
+            h3 {
+                margin: 0 !important;
+                font-size: 1.25rem;
+                font-weight: 700;
+                font-family: "Mulish", sans-serif !important;
+                word-break: break-word;
+            }
+
+            .fa {
+                margin-left: 10px;
+                color: $primary-color;
+                font-weight: 700;
+            }
+
+            .profile-mail {
+                margin-top: 1rem;
+                width: 240px;
+                text-overflow: ellipsis;
+                overflow: hidden;
+                white-space: nowrap;
+            }
+
+            .profile-age {
+                color: rgba(0, 0, 0, 0.54);
+            }
+
+
+            @media screen and (max-width: 1280px) {
+                h3 {
+                    font-size: 1rem !important;
+                }
+            }
+
+            @media screen and (max-width: 1080px) {
+                h3 {
+                    font-size: 0.9rem !important;
+                }
+
+                .profile-mail span {
+                    font-size: 0.6rem !important;
+                }
+            }
+        }
+
+        @media screen and (max-width: 1280px) {
+            .profile-name {
+                padding: 0 1rem !important;
+            }
+
+            .profile-img-common {
+                max-width: 80px !important;
+                max-height: 80px !important;
+            }
+        }
+
+        @media screen and (max-width: 1180px) {
+            .profile-name {
+                padding: 0 0.5rem !important;
+
+                .fa {
+                    margin-left: 5px !important;
+                    font-size: 0.8rem !important;
+                }
+            }
+
+            .profile-mail {
+                margin-top: 0.6rem !important;
+            }
+        }
+    }
+
+    @media screen and (max-width: 1280px) {
+        .profile-infor {
+            padding: 0 1rem !important;
+        }
+    }
+
+    .profile-infor {
+        padding: 0 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        min-height: 90px;
+        border-left: 2.5px solid #c2c2c2;
+      
+
+        .chip-wrapper {
+            span {
+                font-size: 0.85rem;
+                font-weight: 700;
+                color: #fff;
+                padding: 0.4rem 0.75rem;
+                background-color: #6F42C1;
+                font-family: "Mulish", sans-serif !important;
+                text-align: center;
+                letter-spacing: 0.3px;
+                border-radius: 20px
+            }
+        }
+
+        .client-type-box,
+        .billing-box {
+            // min-width: 140px;
+            font-family: "Mulish", sans-serif !important;
+            padding: 0 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100% !important;
+
+            .common-name {
+                font-size: 1rem;
+                font-weight: 800;
+            }
+
+            .type-label {
+                font-size: 14px;
+                font-weight: 500;
+                color: #6C757D;
+                margin-top: -10px;
+                margin-left: 4px;
+            }
+
+            .location-label {
+                font-size: 14px;
+                font-weight: 500;
+                color: #3d559d;
+                margin-top: -10px;
+                font-weight: 800;
+                line-height: 13px;
+            }
+
+            .remaindays-label {
+                font-size: 0.9rem;
+                font-weight: 500;
+                color: #f1604e;
+                margin-top: -10px;
+                font-weight: 800;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .member-type-label {
+                background: #679f76;
+                color: white;
+                font-weight: 400;
+                padding: 5px;
+                width: 100% !important;
+                height: 20px;
+                margin-bottom: 1px;
+                border-radius: 5px;
+                text-align: center;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+
+        .utilization-div {
+            text-align: center;
+            display: block !important;
+        }
+
+        .hour-box {
+            line-height: 20px !important;
+            flex: 1 1 100%;
+            box-sizing: border-box;
+            max-width: 25%;         
+            padding: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;    
+            flex-direction: column;  
+            text-align: center;  
+            line-height: 17px !important;
+           
+        }
+
+        .sleepover{
+            background: #ffd0fd;
+        }
+        .weekday{
+            background: #ffdcd1;
+        }
+        .weekend{
+            background: #fdfeb9;
+        }
+        .public-holiday{
+            background: #dbe4ff;
+        }
+
+
+        .common-name,
+        .chip-wrapper {
+            min-height: 35px;
+        }
+
+        .client-type-box {
+            min-width: 110px;
+        }
+
+        @media screen and (max-width: 1200px) {
+            .common-name {
+                font-size: 0.9rem !important;
+            }
+
+            .type-label {
+                font-size: 0.85rem !important;
+            }
+
+            .billing-box {
+                min-width: auto !important;
+                max-width: 50% !important;
+                flex: 1 1 50% !important;
+            }
+
+            .client-type-box {
+                min-width: 95px !important;
+
+                .chip-wrapper span {
+                    padding: 0.3rem 0.5rem !important;
+                }
+            }
+        }
+
+        @media screen and (max-width: 1180px) {
+            .common-name {
+                font-size: 0.85rem !important;
+            }
+
+            .type-label {
+                min-height: 48px;
+            }
+
+            .type-label {
+                font-size: 0.8rem !important;
+            }
+
+            .billing-box {
+                min-width: 100px !important;
+            }
+
+            .client-type-box {
+                min-width: 90px !important;
+            }
+
+            .chip-wrapper span {
+                font-size: 0.7rem !important;
+            }
+        }
+
+        @media screen and (max-width: 1080px) {
+            .billing-box {
+                min-width: 90px !important;
+            }
+
+            .client-type-box {
+                min-width: 80px !important;
+            }
+        }
+    }
+
+    .uti-box{
+        border-left: none;
+    }
+
+    @media screen and (max-width: 1280px) {
+        .fund-box {
+            padding-left: 10px !important;
+
+            .funds-btn {
+                min-width: 44% !important;
+
+                .amount {
+                    font-size: 1.35rem !important;
+                }
+
+                .funds-label {
+                    font-size: 0.9rem !important;
+                }
+            }
+        }
+    }
+
+    @media screen and (max-width: 1080px) {
+        .fund-box {
+
+            .slider-label {
+                font-size: 0.8rem !important;
+            }
+
+            .funds-btn {
+                padding: 12px;
+                min-height: 70px !important;
+                line-height: 15px;
+
+                .amount {
+                    font-size: 1.2rem !important;
+                }
+
+                .funds-label {
+                    font-size: 0.8rem !important;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 1000px) {
+    .slider {
+        flex-direction: column !important;
+    }
+}
+
+@media screen and (max-width: 1180px) {
+    .client-header.team-member-details {
+        padding: 0.5rem !important;
+    }
+}
+
+.flx-custom {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fa {
+    cursor: pointer;
+}
+
+.common-name {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    word-break: break-word;
+    line-height: 18px;
+}
+
+
+.blue-text {
+    color: #3d559d;
+}
+
+.black-text {
+    color: #3d559d;
+}
+
+.amount-main {
+    align-items: center;
+}
+
+.name {
+    display: flex;
+    align-items: center;
+}
+
+.responsive-fund-btn {
+    .funds-btn {
+        .amount-main {
+            @media screen and (max-width: 960px) {
+                .amount {
+                    font-size: 0.6rem !important;
+                }
+
+                .funds-label {
+                    font-size: 0.5rem !important;
+                }
+            }
+        }
+    }
+
+}
+
+.responsive-profile-info {
+    @media screen and (max-width: 992px) {
+        display: flex;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+
+        .responsive-profile-image {
+            max-width: 50px !important;
+            max-height: 50px !important;
+            margin-bottom: 10px !important;
+
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50px;
+                aspect-ratio: 1;
+            }
+        }
+
+        .profile-name {
+            padding-right: 0px !important;
+            .profile-mail {
+                span {
+                    font-size: 0.6rem !important;
+                }
+            }
+
+
+        }
+
+
+    }
+}
+
+.team-member-details{
+    .responsive-profile-info{
+      width: 30%;
+      display: flex;
+      @media only screen and (max-width: 1200px){
+        width: 40%;
+      }
+    }  
+  
+    .detailed-info{
+      width: 70%;
+      @media only screen and (max-width: 1200px){
+        width: 60%;
+      }
+    }
+  
+    .info{
+      width: 100%;
+    }
+  
+    .vendor-box{
+      width: 100%;
+      div.hour-count, div.billing-box{
+        @media only screen and (max-width: 1200px){
+            max-width: 50% !important;
+            flex: 1 1 50% !important;
+          }
+      }
+    }
+  }
+
+  
+  .m-l-10.profile-age{
+    @media only screen and (max-width: 1200px){
+        margin-left: 0px !important;
+    }
+}
+
+  .client-header.team-member-details .profile-infor .vendor-box.teammember-details{
+    .billing-box{
+        @media only screen and (max-width: 1200px){
+            max-width: 100% !important;
+            flex: 1 1 100% !important;
+          }
+    }
+  }
+
+  .desktop-header{
+    @media only screen and (max-width: 1200px){
+        display: none !important;
+      }
+  }
+
+  .mobile-header{
+    display: none !important;
+    @media only screen and (max-width: 1200px){
+        display: block !important;
+      }
+  }
+
+  .team-member-details .mobile-header.detailed-info {
+    width: 100%;
+    border-top: 1px dashed #ddd;
+    margin-top: 5px;
+    .profile-infor{
+        border-left: none;
+        padding-left: 0px !important;
+        .type-label {
+            min-height: auto !important;
+        }
+    }
+
+    .location-label{
+        @media only screen and (max-width: 991px){
+            width: 98%;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            display: flow-root;
+          }
+    }
+
+    .vendor-box{
+        width: 100%;
+        div.hour-count{
+          @media only screen and (max-width: 1200px){
+              max-width: 55% !important;
+              flex: 1 1 55% !important;
+              margin-top: 0px !important;
+            }
+        }
+        div.address-infor{
+            @media only screen and (max-width: 1200px){
+                max-width: 45% !important;
+                flex: 1 1 45% !important;
+                margin-top: 0px !important;
+              } 
+        }
+      }
+}
+
+.profile-basic-info.responsive-profile-info{
+    flex-direction: row !important;
+}
+
+.client-header.team-member-details .profile-infor .type-label{
+    @media only screen and (max-width: 1200px){
+        min-height: 34px !important;
+      } 
+}
+
+.employee-status{
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #6C757D;
+}
+
+.billing-box h4.common-name .name{
+    display: inline-block;
+    min-width: 49px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 166px;
+}
+
+.team-membername{
+    min-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 264px;
+}
+
+.sleepover-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #e8926d;
+}
+
+@media only screen and (max-width:1365px){  
+    .team-membername {
+        max-width: 130px;
+    }
+}

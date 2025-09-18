@@ -1,0 +1,40 @@
+﻿<h3 class="dialog-title m-t-0 m-b-15" *ngIf="isRecordsAssociated || isStatusAssociatedWithToBeDeletedStatus">{{'App.Dashboard.DynamicStatus.Landing.StatusDeletionNotice' | translate}}</h3>
+
+<mat-list-item>
+    <div *ngIf="isRecordsAssociated">
+        <i class="fa fa-circle" style="font-size:12px"></i>
+        {{'App.Dashboard.DynamicStatus.Landing.EmployeeRecordImpact' | translate}}
+    </div>
+    <div *ngIf="isStatusAssociatedWithToBeDeletedStatus">
+        <i class="fa fa-circle" style="font-size:12px"></i>
+        {{'App.Dashboard.DynamicStatus.Landing.StatusConfigImpact' | translate}}
+    </div>
+</mat-list-item>
+<div *ngIf="isRecordsAssociated || isStatusAssociatedWithToBeDeletedStatus" style="padding-top:10px; padding-bottom: 10px">{{'App.Dashboard.DynamicStatus.Landing.PoceedingMsg' | translate}}</div>
+<h4>{{'App.Dashboard.DynamicStatus.Landing.StatusSelectionTitle' | translate}}</h4>
+<mat-dialog-content>
+    <div class="hcc-form hcc-form-custom1" [formGroup]="statusDeleteForm" fxLayout="row wrap">
+        <div fxFlex="100" fxFlex.xs="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.DynamicStatus.Landing.StatusName' | translate}}</mat-label>
+                <mat-select formControlName="statusToBeReplacedBy">
+                    <mat-option [value]="0">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let status of statusList" [value]="status.employeeStatusId * 1">
+                        {{status.employeeStatus}}
+                    </mat-option>
+                </mat-select>
+                <mat-error *ngIf="statusDeleteForm.get('statusToBeReplacedBy').touched && statusDeleteForm.get('statusToBeReplacedBy').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button class="bgcolor-red fntcolor-white" mat-flat-button (click)="deleteStatus()" type="button">
+        <i class="fa fa-trash m-r-10" aria-hidden="true"></i>{{'App.Dashboard.DynamicStatus.Landing.Delete' | translate }}
+    </button>
+    <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-l-15" mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial><mat-icon class="m-r-10">lock_open</mat-icon>{{'Shared.FormButtons.Cancel' | translate}}</button>
+</mat-dialog-actions>

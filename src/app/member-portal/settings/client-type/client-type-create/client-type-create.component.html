@@ -1,0 +1,50 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{ formHeading }}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div class="hcc-page-wrapper create-client-forms modal-forms" fxFlex="100">
+            <div fxLayout="column" fxFlex="100">
+                <div class="hcc-form hcc-form-custom1" [formGroup]="clientTypeForm" fxLayout="row wrap">
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-form-field appearance="outline">
+                            <mat-label>{{'App.Dashboard.ClientType.TextFieldName' |
+                                translate}}</mat-label>
+                            <input (keypress)="omit_special_char($event)" matInput formControlName="name">
+                            <mat-error
+                                *ngIf="(clientTypeForm.get('name').touched && clientTypeForm.get('name').invalid)">{{'Shared.CommonErrorMessage.Required'
+                                | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 0px)" class="date-form-field-custom multiselect m-r-0">
+                        <mat-label>{{'App.Dashboard.ClientType.AgreementFormTypes' |
+                            translate}}</mat-label>
+                        <custom-multi-select fxFlex="100" fxLayout="column" [parentFormControl]="clientTypeForm.get('formTypes')" [textName]="'name'" [valueName]="'value'" [data]="agreementFormTypeList"></custom-multi-select>
+                        <mat-error
+                            *ngIf="(clientTypeForm.get('formTypes').touched && clientTypeForm.get('formTypes').invalid)">{{'Shared.CommonErrorMessage.Required'
+                            | translate }}</mat-error>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <div>
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                    mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' |
+                    translate}}
+                </button>
+            </div>
+            <div>
+                <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn"
+                    (click)="saveClientTypeDetails()" mat-flat-button type="button">
+                    {{ (clientTypeId > 0 ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate }}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</div>

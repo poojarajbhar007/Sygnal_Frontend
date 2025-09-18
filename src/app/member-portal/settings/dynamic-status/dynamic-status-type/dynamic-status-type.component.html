@@ -1,0 +1,50 @@
+﻿<div fxLayout="column">
+<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <h2 fxFlex="100" class="m-b-15">{{'App.Dashboard.DynamicStatus.StatusType.Title' | translate}}</h2>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+            <!-- <div fxLayoutAlign="flex-start center">
+                <button *ngxPermissionsOnly="['DynamicStatusCreate']" class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" (click)="openDialogCreatedynamicStatus()" mat-flat-button
+                    name="account-info-add" type="button">{{'Shared.FormButtons.Create' | translate }}</button>
+            </div> -->
+        </div>
+        <div class="modal-container" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup">
+                <div class="close-btn m-b-10" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                <mat-form-field appearance="outline">
+                    <mat-label class="m-t-0">{{'App.Dashboard.DynamicStatus.StatusType.StatusTypeName' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.DynamicStatus.StatusType.Name' | translate}}"
+                        formControlName="name">
+                </mat-form-field>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="resetFilterFormGroup()"
+                        class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="applyFilters()"
+                        class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn ">{{'Shared.FormButtons.Apply'
+                        |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100">
+        <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                    [columnMenu]="true" (dataStateChange)="dataStateChange($event)" (cellClick)="openDialogCreatedynamicStatus($event.dataItem)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+
+            <kendo-grid-column field="name" title="{{'App.Dashboard.DynamicStatus.StatusType.StatusTypeName' | translate}}" width="100">
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>
+</div>

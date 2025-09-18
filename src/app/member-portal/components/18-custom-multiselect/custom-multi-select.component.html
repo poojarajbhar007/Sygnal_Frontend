@@ -1,0 +1,23 @@
+<div class="custom-multi-select custom-multi-select-component" fxFlex="100" fxLayout="column">
+    <kendo-multiselect #multiselect class="w-100pcnt h-50" [data]="filteredList" placeholder="Search" [autoClose]="false"
+        [kendoMultiSelectSummaryTag]="1" [textField]="textName" [valueField]="valueName" [filterable]="true" [virtual]="{itemHeight: 40}"
+        [formControl]="parentFormControl" [checkboxes]="true" (filterChange)="filterList($event)" (valueChange)="onValueChange($event)" [readonly] = "isReadonly" [placeholder]="placeHolder">
+        <ng-template kendoMultiSelectHeaderTemplate let-dataItem >
+            <div *ngIf="isEnableSelectAll" class="form-group row col-sm-12 m-1 p-1">
+                <input type="checkbox" kendoCheckBox (click)="toggleSelection($event)" [checked]="data?.length === parentFormControl?.value?.length ? true : false"/> Select All
+            </div>
+        </ng-template>
+        <ng-template kendoMultiSelectItemTemplate let-dataItem>
+            <p class="m-b-0 m-t-0 option-text" title="{{ dataItem?.[textName] }}">{{ dataItem?.[textName] }}</p>
+        </ng-template>
+        <ng-template kendoMultiSelectTagTemplate let-dataItem>
+            <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="chip-text">
+                <p class="m-b-0 m-t-0 option-text" title="{{ dataItem?.[textName] }}">{{ dataItem?.[textName] }}</p>
+                <span class="k-icon k-i-x-circle" (click)="removeTagedItem(dataItem)"></span>
+            </div>
+        </ng-template>
+        <ng-template kendoMultiSelectGroupTagTemplate let-dataItem>
+            <div class="more-items"><p class="m-t-0 m-b-0 option-text" title="{{ dataItem.length }}">{{ dataItem.length }} more</p></div>
+        </ng-template>
+    </kendo-multiselect>
+</div>

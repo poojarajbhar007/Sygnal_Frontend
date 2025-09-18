@@ -1,0 +1,52 @@
+.franchiseedashboard{
+    padding: 0px 10px;
+}
+
+.revenue-container, .grid {
+    position: relative;
+}
+
+.sync-btn {
+    color: #3d559d;
+    font-size: 1.5rem !important;
+    margin-right: 0 !important;
+    height: auto !important;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+
+    .overlay-content {
+        text-align: center;
+        cursor: pointer;
+        img{
+            height: 60px;
+            margin-bottom: 10px;
+        }
+        p{
+            font-weight: 600;
+        }
+    }
+    .overlay-content:hover {
+        p{
+            text-decoration: underline;
+        }   
+    }
+}
+
+::ng-deep .k-chart-overlay {
+    position: absolute;
+    top: 109px;
+    left: calc(50% - 15px);
+    font-size: 18px;
+    font-weight: 800;
+}

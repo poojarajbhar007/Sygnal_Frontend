@@ -1,0 +1,64 @@
+<div fxLayout="column" class="m-b-15 landing-page-new-theme transactions-grid"> 
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="flex-end center" class="search-panel-sec m-b-15" *ngxPermissionsOnly="['ManageTimeOff']">
+        <button class="bgcolor-blue btn-new-theme fntcolor-white" (click)="openCreateTimeOffCreation()" mat-flat-button type="button">
+            {{'App.Dashboard.Employee.Create' | translate}}
+        </button>
+    </div>
+    <div>
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip"
+        [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" [resizable]="true"
+        (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+        info: paginationConfig.info,
+        previousNext : paginationConfig.previousNext,
+        type: paginationConfig.type,
+        pageSizes: paginationConfig.pageSizes}">
+        <kendo-grid-column field="createdDate" title="{{'App.Dashboard.Employee.Timeoff.RequestDate' | translate}}"
+            filter="date" format="{0:dd/MM/yyyy}" width="160">
+            <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+                <kendo-grid-date-filter-cell [column]="column" [filter]="filter" [showOperators]="false" operator="eq">
+                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                </kendo-grid-date-filter-cell>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.createdDate | dateFormat}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="leaveType" title="{{'App.Dashboard.Employee.Timeoff.RequestLeaveType' | translate}}" width="180">
+        </kendo-grid-column>
+        <kendo-grid-column field="startDate" title="{{'App.Dashboard.Employee.Timeoff.StartDate&Time' | translate}}"
+            filter="date" format="{0:dd/MM/yyyy}">
+            <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+                <kendo-grid-date-filter-cell [column]="column" [filter]="filter" [showOperators]="false" operator="eq">
+                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                </kendo-grid-date-filter-cell>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{getLocalDateTime(dataItem.startDate)}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="endDate" title="{{'App.Dashboard.Employee.Timeoff.EndDate&Time' | translate}}"
+            filter="date" format="{0:dd/MM/yyyy}">
+            <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+                <kendo-grid-date-filter-cell [column]="column" [filter]="filter" [showOperators]="false" operator="eq">
+                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                </kendo-grid-date-filter-cell>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{getLocalDateTime(dataItem.endDate)}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="totalDuration"
+            title="{{'App.Dashboard.Employee.Timeoff.RequestedHours/Days' | translate}}">
+        </kendo-grid-column>
+        <kendo-grid-column field="reason" title="{{'App.Dashboard.Employee.Timeoff.Reason' | translate}}" width="160">
+        </kendo-grid-column>
+        <kendo-grid-column *ngxPermissionsOnly="['ManageTimeOff']" title="{{'App.Dashboard.Employee.Timeoff.Action' | translate}}" width="160" field="Actions">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <button class="bgcolor-red fntcolor-white cancel-btn" (click)="openConfirmationDialog(dataItem.id)">
+                    <mat-icon>delete</mat-icon><span>Delete</span>
+                </button>
+            </ng-template>
+        </kendo-grid-column>
+    </kendo-grid>
+    </div>
+</div>

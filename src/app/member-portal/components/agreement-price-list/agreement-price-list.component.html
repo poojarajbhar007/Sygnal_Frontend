@@ -1,0 +1,156 @@
+<div fxLayout="row wrap">
+    <h3 *ngIf="!inputParams || !inputParams['isOneOffPriceList']" class="component-title" fxFlex="100">
+        {{'App.Dashboard.AgreementList.PricingDetails' | translate}}</h3>
+    <h3 *ngIf="inputParams && inputParams['isOneOffPriceList']" class="component-title" fxFlex="100">
+        {{'App.Dashboard.AgreementList.OneOffPricingDetails' | translate}}</h3>
+    <div class="grid-area " fxFlex="100">
+        <kendo-grid class="custom-grid2 custom-compact-grid"
+            [data]="inputParams && inputParams['isOneOffPriceList'] ? supportCategoryOneOffModel : supportCategoryModel"
+            [selectable]="true" [filterable]="false" (add)="addPriceDetailHandler($event)">
+            <ng-template kendoGridToolbarTemplate *ngIf="isEditView">
+                <button kendoGridAddCommand class="k-primary" fxflex="100" fxLayoutAlign="end end">{{'App.Dashboard.AgreementList.AddNew' |
+                    translate}}</button>
+            </ng-template>
+            <!-- <kendo-grid-column width="30px">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <mat-icon class="section-error fntcolor-red" [matTooltip]="'App.Dashboard.AgreementList.lineItemErrorMessage' | translate" *ngIf="dataItem.isInvalid == true">error</mat-icon>
+                </ng-template>
+            </kendo-grid-column> -->
+            <kendo-grid-column field="name" title="{{'App.Dashboard.AgreementList.SupportCategory' | translate}}"
+                width="250">
+            </kendo-grid-column>
+            <kendo-grid-column class="txt-right p-r-15" field="total" title="" width="150"
+                *ngIf="!inputParams || !inputParams['isOneOffPriceList']">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.total | kendoNumber:'c'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column class="txt-right p-r-15" field="oneOffTotal" title="" width="150"
+                *ngIf="inputParams && inputParams['isOneOffPriceList']">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.oneOffTotal | kendoNumber:'c'}}
+                </ng-template>
+            </kendo-grid-column>
+            <ng-template kendoGridDetailTemplate let-dataItem [kendoGridDetailTemplateShowIf]="showRegistrationGroups">
+                <kendo-grid class="grid-height1 kendo-gridstyles" [data]="dataItem.registrationGroups"
+                    [filterable]="false">
+                    <!-- <kendo-grid-column width="30px">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <mat-icon class="section-error fntcolor-red" [matTooltip]="'App.Dashboard.AgreementList.lineItemErrorMessage' | translate" *ngIf="dataItem.isInvalid == true">error</mat-icon>
+                        </ng-template>
+                    </kendo-grid-column> -->
+                    <kendo-grid-column field="name"
+                        title="{{'App.Dashboard.AgreementList.RegistrationGroup' | translate}}" width="200">
+                    </kendo-grid-column>
+                    <kendo-grid-command-column title="{{'App.Dashboard.AgreementList.IsTtp' | translate}}" width="150">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <kendo-dropdownlist [data]="isTtpFilterOptions" [valueField]="'value'"
+                                [value]="dataItem.ttpOption" [disabled]="!isEditView" [textField]="'name'"
+                                [valuePrimitive]="true" (valueChange)="ttpOption(dataItem, $event)">
+                            </kendo-dropdownlist>
+                        </ng-template>
+                    </kendo-grid-command-column>
+                    <kendo-grid-column class="txt-right p-r-15" field="total" title="" width="150"
+                        *ngIf="!inputParams || !inputParams['isOneOffPriceList']">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.total | kendoNumber:'c'}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column class="txt-right p-r-15" field="oneOffTotal" title="" width="150"
+                        *ngIf="inputParams && inputParams['isOneOffPriceList']">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.oneOffTotal | kendoNumber:'c'}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <ng-template kendoGridDetailTemplate let-dataItem
+                        [kendoGridDetailTemplateShowIf]="showAgreementHeaderPricingDetails">
+
+                        <kendo-grid class="third-level-grid" [data]="dataItem.agreementHeaderPricingDetails"
+                            id="pricingGrid" [rowClass]="rowCallback" [sortable]="true" [filterable]="false"
+                            [filter]="filter" (edit)="editHandler($event)">
+                            <!-- <kendo-grid-column width="30px">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <mat-icon class="section-error fntcolor-red" [matTooltip]="'App.Dashboard.AgreementList.lineItemErrorMessage' | translate" *ngIf="dataItem.isInvalid == true">error</mat-icon>
+                                </ng-template>
+                            </kendo-grid-column> -->
+                            <kendo-grid-command-column *ngIf="isEditView" width="40px">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <button kendoGridEditCommand [primary]="true" class="bgcolor-blue fntcolor-white">
+                                        <mat-icon>edit</mat-icon>
+                                    </button>
+                                </ng-template>
+                            </kendo-grid-command-column>
+
+                            <kendo-grid-column field="priceListHeader.itemNumber"
+                                title="{{'App.Dashboard.AgreementList.Code' | translate}}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.priceListHeader.itemNumber}}
+                                    <label *ngIf="!dataItem.priceListHeader.isActiveForFuture"
+                                        class="fntcolor-red">Retired</label>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="priceListHeader.itemDescription"
+                                title="{{'App.Dashboard.AgreementList.DescriptionOfSupport' | translate}}"
+                                width="180px">
+                            </kendo-grid-column>
+                            <kendo-grid-column class="txt-right" [headerClass]="{'txt-right': true}" field="noOfStaff"
+                                title="{{'App.Dashboard.AgreementList.NoOfStaff' | translate}}" editor="numeric">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.noOfStaff}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column class="txt-center" [headerClass]="{'txt-center': true}"
+                                field="unitAmount" title="{{'App.Dashboard.AgreementList.HoursPerWeek' | translate}}"
+                                editor="numeric">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.unitAmount + " (" + dataItem.priceListHeader.unit.name + " )"}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column class="txt-right" [headerClass]="{'txt-right': true}" field="baseRate"
+                                title="{{'App.Dashboard.AgreementList.BaseRate' | translate}}" editor="numeric">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.baseRate | kendoNumber:'c'}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column class="txt-right" [headerClass]="{'txt-right': true}" field="weeklyCost"
+                                *ngIf="!inputParams || !inputParams['isOneOffPriceList']"
+                                title="{{'App.Dashboard.AgreementList.WeeklyCost' | translate}}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.weeklyCost | kendoNumber:'c'}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column class="txt-right" [headerClass]="{'txt-right': true}" field="annualCost"
+                                *ngIf="!inputParams || !inputParams['isOneOffPriceList']"
+                                title="{{'App.Dashboard.AgreementList.TotalCost' | translate}}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.annualCost | kendoNumber:'c'}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column class="txt-right" [headerClass]="{'txt-right': true}" field="weeklyCost"
+                                *ngIf="inputParams && inputParams['isOneOffPriceList']"
+                                title="{{'App.Dashboard.AgreementList.Total' | translate}}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.annualCost | kendoNumber:'c'}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="agreementPaymentMethodId"
+                                title="{{'App.Dashboard.AgreementList.PaidOption' | translate}}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{getPaymentMethod(dataItem.agreementPaymentMethodId)?.name}}
+                                </ng-template>
+                                <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-column="column"
+                                    let-formGroup="formGroup">
+                                    <kendo-dropdownlist [data]="agreementPaymentMethods" [valueField]="'value'"
+                                        [textField]="'name'" [valuePrimitive]="true"
+                                        [formControl]="formGroup.get('agreementPaymentMethodId')">
+                                    </kendo-dropdownlist>
+                                </ng-template>
+                            </kendo-grid-column>
+                        </kendo-grid>
+                    </ng-template>
+                </kendo-grid>
+
+            </ng-template>
+        </kendo-grid>
+    </div>
+</div>

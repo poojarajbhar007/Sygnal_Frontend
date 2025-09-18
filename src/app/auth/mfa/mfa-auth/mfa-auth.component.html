@@ -1,0 +1,28 @@
+<div fxLayout="column" fxLayoutAlign="center center" class="step-content">
+    <div class="auth-box">
+        <h2 class="step-title">{{ 'App.Auth.MFA.ChooseAnAuthenticatorApp' | translate }}</h2>
+        <p class="step-description">
+            {{ 'App.Auth.MFA.MFADescriptionAuth' | translate }}
+        <a class="learn-link" href="https://help.sygnal.tech/hc/en-us/articles/42833102838553-Learn-more-about-multi-factor-authentication" target="_blank">
+            {{ 'App.Auth.MFA.LearnMoreMultiFactorAuthentication' | translate }}
+        </a>
+
+        <div class="auth-app-icon-authenticator">
+        <div fxLayout="row" fxLayoutAlign="center center" fxLayoutGap="16px" class="auth-app-icons m-t-20 m-b-20">
+            <img src="../../../../assets/images/google_icon.png" alt="Google Authenticator" class="auth-icon" />
+            <img src="../../../../assets/images/microsoft_icon.png" alt="Microsoft Authenticator" class="auth-icon" />
+            <img src="../../../../assets/images/authenticator_icon.png" alt="Authenticator" class="auth-icon" />
+        </div>
+
+        <h3 class="auth-box-title m-t-10">{{ 'App.Auth.MFA.UseYourOwnAuthenticatorApp' | translate }}</h3>
+        <p class="auth-box-description">
+            {{ 'App.Auth.MFA.OtherAuthenticatorAppsProvideACode' | translate }}        
+        </p>
+        <button mat-stroked-button color="primary" class="auth-button m-b-20 bgcolor-blue fntcolor-white m-t-10" width="80" (click)="onMoveToNext()">{{ 'App.Auth.MFA.UseMyOwnApp' | translate }}</button>
+        <br>
+    </div>
+        <a class="no-smartphone-link learn-link m-t-20" href="https://help.sygnal.tech/hc/en-us/articles/42833393866265-Don-t-have-a-smart-phone" target="_blank">
+            {{ 'App.Auth.MFA.NoSmartphone' | translate }}
+        </a>
+    </div>
+</div>

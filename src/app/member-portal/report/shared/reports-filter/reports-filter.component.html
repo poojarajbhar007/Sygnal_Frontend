@@ -1,0 +1,52 @@
+<div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20 m-t-10">
+    <div class="search-filter search-filter-landing">
+        <span><mat-icon>search</mat-icon></span><input matInput
+            (change)="searchTextChanged()" placeholder="Search...">
+    </div>
+    <div>
+        <button mat-flat-button class="bgcolor-blue fntcolor-white m-r-15 filter-icon"
+            (click)="toggleFilterModal()">
+            <i class="fa fa-filter" aria-hidden="true"></i>
+        </button>
+        <button class="bgcolor-blue fntcolor-white" (click)="clearFilters()" *ngIf="downloadId > 0" mat-flat-button
+            name="account-info-add" type="button">ViewAll</button>
+        <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button
+            name="account-info-add" type="button" (click)="addEditFormSubmit()">Create</button>
+    </div>
+    <div class="modal-container" *ngIf="isOpened">
+        <div class="hcc-form hcc-form-custom1" *ngIf="filterFieldInfo.length > 0" [formGroup]="filterForm" (ngSubmit)="filterFormSubmit()">
+            <div class="close-btn" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+            <div class="filter-fields" >
+                <div *ngFor="let item of filterFieldInfo" class="filter-field-box">               
+                    <ng-container [ngSwitch]="item.dataType">
+                        <ng-container *ngSwitchCase="'string'" [ngTemplateOutlet]="'stringTemplate'">
+                            <div class="label">
+                                <mat-label>{{ item.translation | translate}}</mat-label>
+                            </div>
+                            <mat-form-field class="filter-createdBy" appearance="outline" >
+                                <input matInput [formControlName]="item.name" [attr.data-ctrl]="item.name">
+                            </mat-form-field>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'date'" [ngTemplateOutlet]="'dateTemplate'">
+                            <div class="date-form-field-custom m-b-20" >
+                                <mat-label class="m-t-0">{{item.translation | translate}}</mat-label>
+                                <kendo-datepicker [formControlName]="item.name" [attr.data-ctrl]="item.name"></kendo-datepicker>
+                            </div>
+                        </ng-container>
+                    </ng-container>                    
+                </div>                
+            </div>
+            <div class="btn-pane">
+                <button mat-flat-button (click)="filterFormReset()"
+                    class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+
+                    {{'Shared.FormButtons.Clear' | translate}}
+                </button>
+                <button mat-flat-button (click)="filterFormSubmit()"
+                    class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn">{{'Shared.FormButtons.Apply'
+                    |
+                    translate}}</button>
+            </div>
+        </div>
+    </div>
+</div>

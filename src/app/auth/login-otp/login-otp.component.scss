@@ -1,0 +1,16 @@
+﻿#resend-otp{
+    background-color: transparent;
+    border: none;
+    font-weight: 700 !important;
+    text-decoration: underline;
+    padding: 0px 10px !important;
+    height: auto !important;
+    width: auto !important;
+    color: #3b3b3b;
+    font-size: 16px;
+    cursor: pointer;
+    &:disabled{
+        cursor: not-allowed;
+        color: #a2a2a2 !important;
+    }
+}

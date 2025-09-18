@@ -1,0 +1,32 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.ClientManage.EmployeeDialog.Title' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <div class="grid-area m-b-15" fxLayout="row wrap">
+        <kendo-grid [data]="gridData" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort"
+            [filter]="state.filter" [sortable]="true" [filterable]="true" (dataStateChange)="dataStateChange($event)"
+            [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="fullName"
+                title="{{'App.Dashboard.ClientManage.EmployeeDialog.Grid.EmployeeName' | translate}}" width="250">
+            </kendo-grid-column>
+            <kendo-grid-command-column width="130">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button [ngClass]="{
+                            'bgcolor-blue':!dataItem.itemSelected,
+                            'fntcolor-white':!dataItem.itemSelected,
+                            'bgcolor-white':dataItem.itemSelected,
+                            'fntcolor-blue':dataItem.itemSelected}" (click)="selectItem(dataItem)"
+                        [ngStyle]="{'width':'120px'}" mat-flat-button name="account-info-add" id="account-info-add"
+                        type="button">
+                        {{'App.Dashboard.ClientManage.EmployeeDialog.Grid.Select' | translate}}
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+</mat-dialog-content>

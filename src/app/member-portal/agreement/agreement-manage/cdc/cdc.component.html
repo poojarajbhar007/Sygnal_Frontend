@@ -1,0 +1,845 @@
+<div class="hcc-form" [formGroup]="hcpFormGroup" fxLayout="row wrap">
+    <mat-accordion class="m-b-15" fxFlex="100">
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                {{'App.Dashboard.AgreementList.CarePlan' | translate }}
+            </mat-expansion-panel-header>
+            <div fxLayout="row wrap">
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.SelectHCPPriceList' | translate}}
+                    </mat-label>
+                    <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="hcpHeaderId" name="hcpHeaderId" id="hcpHeaderId"
+                            (selectionChange)="hcpPriceListChange($event)">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of hcpHeaders" [value]="option.id * 1">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('hcpHeaderId').touched && hcpFormGroup.get('hcpHeaderId').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.CareManagementLevel' | translate}}
+                    </mat-label>
+                    <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="careManagementLevel" name="careManagementLevel"
+                            id="careManagementLevel" (selectionChange)="feeHeaderDetailChange($event, 2, careManagementLevels, null, null)">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of careManagementLevels" [value]="option.id * 1">
+                                {{option.description}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('careManagementLevel').touched && hcpFormGroup.get('careManagementLevel').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.PurposeStatement' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline">
+                        <input matInput formControlName="purposeStatement">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('purposeStatement').touched && hcpFormGroup.get('purposeStatement').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxLayout="row wrap" fxFlex="100">
+                    <h3 class="m-b-15" fxFlex="100">{{'App.Dashboard.AgreementList.Goals' | translate }}</h3>
+                    <div class="grid-area m-b-15" fxFlex="100">
+                        <kendo-grid [data]="goalsModel" [sortable]="true" [filterable]="false"
+                            (edit)="editHandler($event, false)" (cancel)="cancelHandler($event)"
+                            (save)="saveHandler($event)" (remove)="removeHandler($event, false)"
+                            (add)="addHandler($event, false)">
+                            <ng-template *ngIf="!isViewMode" kendoGridToolbarTemplate>
+                                <button class="bgcolor-blue fntcolor-white"
+                                    kendoGridAddCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Add'
+                                    | translate
+                                    }}</button>
+                            </ng-template>
+                            <kendo-grid-column field="consumerGoal"
+                                title="{{'App.Dashboard.AgreementList.ConsumerGoal' | translate }}" width="250"></kendo-grid-column>
+                            <kendo-grid-column field="resourceRequired"
+                                title="{{'App.Dashboard.AgreementList.ResourceRequired' | translate }}" width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-command-column *ngIf="!isViewMode"
+                                title="{{'App.Dashboard.DynamicFormBuilder.Components.Grid.ColumnAction' | translate }}"
+                                width="220">
+                                <ng-template kendoGridCellTemplate let-isNew="isNew">
+                                    <button class="bgcolor-blue fntcolor-white"
+                                        kendoGridEditCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Edit'
+                                        |
+                                        translate }}</button>
+                                    <button class="bgcolor-red fntcolor-white"
+                                        kendoGridRemoveCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Remove'
+                                        |
+                                        translate }}</button>
+                                    <button class="bgcolor-blue fntcolor-white" kendoGridSaveCommand
+                                        [disabled]="formGroup?.invalid">{{
+                                        isNew ? ('App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Save' |
+                                        translate) :
+                                        ('App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Update' | translate)
+                                        }}</button>
+                                    <button class="bgcolor-grey2 fntcolor-white"
+                                        kendoGridCancelCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Cancel'
+                                        |
+                                        translate }}</button>
+                                </ng-template>
+                            </kendo-grid-command-column>
+                        </kendo-grid>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.NextReviewDate' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline">
+                        <input matInput [matDatepicker]="nextReviewDatePicker" formControlName="nextReviewDate"
+                            data-date-format='YYYY-MM-DD' [min]="minDate">
+                        <mat-datepicker-toggle matSuffix [for]="nextReviewDatePicker"></mat-datepicker-toggle>
+                        <mat-datepicker #nextReviewDatePicker></mat-datepicker>
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('nextReviewDate').touched && hcpFormGroup.get('nextReviewDate').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+        </mat-expansion-panel>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                {{'App.Dashboard.AgreementList.Income' | translate }}
+            </mat-expansion-panel-header>
+            <div fxLayout="row wrap">
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.UnspentPackageBalance' | translate}}
+                    </mat-label>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 100% - 250px )" fxFlex.sm="calc( 100% - 250px )" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="unspentPackageBalance" name="unspentPackageBalance"
+                            id="unspentPackageBalance" (selectionChange)="unspentPackageBalanceChange($event)">
+                            <mat-option [value]="''">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option [value]="true">
+                                {{'Shared.CommonFormFields.Yes' | translate}}
+                            </mat-option>
+                            <mat-option [value]="false">
+                                {{'Shared.CommonFormFields.No' | translate}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('unspentPackageBalance').touched && hcpFormGroup.get('unspentPackageBalance').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlexOffset.md="250px" fxFlexOffset.sm="250px" fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue1" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue1').touched && hcpFormGroup.get('annualValue1').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue1">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue1').touched && hcpFormGroup.get('monthlyValue1').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.CarriedForwardUnspentFunds' | translate}}
+                    </mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue2" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue2').touched && hcpFormGroup.get('annualValue2').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue2">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue2').touched && hcpFormGroup.get('monthlyValue2').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <h3 class="m-b-15" fxFlex="100">{{'App.Dashboard.AgreementList.GovernmentSubsidy' | translate }}</h3>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.GovernmentSubsidy' | translate}}
+                    </mat-label>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 100% - 250px )" fxFlex.sm="calc( 100% - 250px )" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="governmentSubsidy" name="governmentSubsidy" id="governmentSubsidy"
+                        (selectionChange)="feeHeaderDetailChange($event, 11, governmentSubsidys, 'annualValue3', 'monthlyValue3')">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of governmentSubsidys" [value]="option.id * 1">
+                                {{option.description}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('governmentSubsidy').touched && hcpFormGroup.get('governmentSubsidy').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlexOffset.md="250px" fxFlexOffset.sm="250px" fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue3" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue3').touched && hcpFormGroup.get('annualValue3').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue3">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue3').touched && hcpFormGroup.get('monthlyValue3').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <h3 class="m-b-15" fxFlex="100">{{'App.Dashboard.AgreementList.SupplimentarySubsidy' | translate }}</h3>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.Subsidy1' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 100% - 250px )" fxFlex.sm="calc( 100% - 250px )" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="subsidy1" name="subsidy1" id="subsidy1"
+                        (selectionChange)="feeHeaderDetailChange($event, 3, subsidys1, 'annualValue4', 'monthlyValue4')">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of subsidys1" [value]="option.id * 1">
+                                {{option.description}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="hcpFormGroup.get('subsidy1').touched && hcpFormGroup.get('subsidy1').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlexOffset.md="250px" fxFlexOffset.sm="250px" fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue4" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue4').touched && hcpFormGroup.get('annualValue4').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue4">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue4').touched && hcpFormGroup.get('monthlyValue4').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.Subsidy2' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 100% - 250px )" fxFlex.sm="calc( 100% - 250px )" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="subsidy2" name="subsidy2" id="subsidy2"
+                        (selectionChange)="feeHeaderDetailChange($event, 4, subsidys2, 'annualValue5', 'monthlyValue5')">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of subsidys2" [value]="option.id * 1">
+                                {{option.description}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="hcpFormGroup.get('subsidy2').touched && hcpFormGroup.get('subsidy2').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlexOffset.md="250px" fxFlexOffset.sm="250px" fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue5" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue5').touched && hcpFormGroup.get('annualValue5').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue5">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue5').touched && hcpFormGroup.get('monthlyValue5').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.Subsidy3' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 100% - 250px )" fxFlex.sm="calc( 100% - 250px )" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="subsidy3" name="subsidy3" id="subsidy3"
+                        (selectionChange)="feeHeaderDetailChange($event, 5, subsidys3, 'annualValue6', 'monthlyValue6')">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of subsidys3" [value]="option.id * 1">
+                                {{option.description}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="hcpFormGroup.get('subsidy3').touched && hcpFormGroup.get('subsidy3').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlexOffset.md="250px" fxFlexOffset.sm="250px" fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue6" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue6').touched && hcpFormGroup.get('annualValue6').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue6">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue6').touched && hcpFormGroup.get('monthlyValue6').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <h3 class="m-b-15" fxFlex="100">{{'App.Dashboard.AgreementList.CustomName' | translate }}</h3>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.CustomName' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 100% - 250px )" fxFlex.sm="calc( 100% - 250px )" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="customName" name="customName" id="customName"
+                        (selectionChange)="feeHeaderDetailChange($event, 6, customNames, 'annualValue7', 'monthlyValue7')">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of customNames" [value]="option.id * 1">
+                                {{option.description}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('customName').touched && hcpFormGroup.get('customName').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlexOffset.md="250px" fxFlexOffset.sm="250px" fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue7" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue7').touched && hcpFormGroup.get('annualValue7').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue7">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue7').touched && hcpFormGroup.get('monthlyValue7').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.SupplimenterySubsidyTotal' | translate}}
+                    </mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue8" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue8').touched && hcpFormGroup.get('annualValue8').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue8">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue8').touched && hcpFormGroup.get('monthlyValue8').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.GovernmentFunding' | translate}}
+                    </mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue9" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue9').touched && hcpFormGroup.get('annualValue9').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue9">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue9').touched && hcpFormGroup.get('monthlyValue9').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.HarshipSuppliment' | translate}}
+                    </mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue10" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue10').touched && hcpFormGroup.get('annualValue10').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue10">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue10').touched && hcpFormGroup.get('monthlyValue10').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.HarshipSuppliment' | translate}}
+                    </mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue11" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue11').touched && hcpFormGroup.get('annualValue11').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue11">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue11').touched && hcpFormGroup.get('monthlyValue11').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.GovernmentSubsidyReduction' | translate}}
+                    </mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue12" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue12').touched && hcpFormGroup.get('annualValue12').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue12">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue12').touched && hcpFormGroup.get('monthlyValue12').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.TotalGovernmentFunding' | translate}}
+                    </mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue13" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue13').touched && hcpFormGroup.get('annualValue13').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue13">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue13').touched && hcpFormGroup.get('monthlyValue13').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.MaritalStatus' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline">
+                        <input matInput formControlName="maritalStatusId" type="text">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('maritalStatusId').touched && hcpFormGroup.get('maritalStatusId').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.EstimatedIncome' | translate}}</mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue14" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue14').touched && hcpFormGroup.get('annualValue14').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue14">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue14').touched && hcpFormGroup.get('monthlyValue14').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.IncomeTestedFee' | translate}}</mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue15" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue15').touched && hcpFormGroup.get('annualValue15').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue15">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue15').touched && hcpFormGroup.get('monthlyValue15').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.BasicDailyCareFee' | translate}}
+                    </mat-label>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 100% - 250px )" fxFlex.sm="calc( 100% - 250px )" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="basicDailyCareFee" name="basicDailyCareFee" id="basicDailyCareFee"
+                        (selectionChange)="feeHeaderDetailChange($event, 10, basicDailyCareFees, 'annualValue16', 'monthlyValue16')">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of basicDailyCareFees" [value]="option.id * 1">
+                                {{option.description}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('basicDailyCareFee').touched && hcpFormGroup.get('basicDailyCareFee').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlexOffset.md="250px" fxFlexOffset.sm="250px" fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue16" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue16').touched && hcpFormGroup.get('annualValue16').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue16">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue16').touched && hcpFormGroup.get('monthlyValue16').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.ConsumerTopup' | translate}}</mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue17" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue17').touched && hcpFormGroup.get('annualValue17').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue17">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue17').touched && hcpFormGroup.get('monthlyValue17').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.YourContribution' | translate}}</mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue18" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue18').touched && hcpFormGroup.get('annualValue18').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue18">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue18').touched && hcpFormGroup.get('monthlyValue18').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.TotalIncome' | translate}}</mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue19" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue19').touched && hcpFormGroup.get('annualValue19').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue19">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue19').touched && hcpFormGroup.get('monthlyValue19').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+        </mat-expansion-panel>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                {{'App.Dashboard.AgreementList.Expenditure' | translate }}
+            </mat-expansion-panel-header>
+            <div fxLayout="row wrap">
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.PackageManagementFee' | translate}}
+                    </mat-label>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 100% - 250px )" fxFlex.sm="calc( 100% - 250px )" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="packageManagementFee" name="packageManagementFee"
+                            id="packageManagementFee" (selectionChange)="feeHeaderDetailChange($event, 1, packageManagementFees, 'annualValue20', 'monthlyValue20')">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of packageManagementFees" [value]="option.id * 1">
+                                {{option.description}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('packageManagementFee').touched && hcpFormGroup.get('packageManagementFee').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlexOffset.md="250px" fxFlexOffset.sm="250px" fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue20" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue20').touched && hcpFormGroup.get('annualValue20').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue20">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue20').touched && hcpFormGroup.get('monthlyValue20').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.CareManagementFee' | translate}}
+                    </mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue21" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue21').touched && hcpFormGroup.get('annualValue21').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue21">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue21').touched && hcpFormGroup.get('monthlyValue21').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.ContingencyFee' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 100% - 250px )" fxFlex.sm="calc( 100% - 250px )" fxFlex.xs="100" appearance="outline">
+                        <mat-select formControlName="contingencyFee" name="contingencyFee" id="contingencyFee"
+                        (selectionChange)="feeHeaderDetailChange($event, 7, contingencyFees, 'annualValue22', 'monthlyValue22')">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of contingencyFees" [value]="option.id * 1">
+                                {{option.description}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('contingencyFee').touched && hcpFormGroup.get('contingencyFee').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlexOffset.md="250px" fxFlexOffset.sm="250px" fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue22" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue22').touched && hcpFormGroup.get('annualValue22').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue22">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue22').touched && hcpFormGroup.get('monthlyValue22').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxLayout="row wrap" fxFlex="100">
+                    <h3 class="m-b-15" fxFlex="100">{{'App.Dashboard.AgreementList.Services' | translate }}</h3>
+                    <div class="grid-area m-b-15" fxFlex="100">
+                        <kendo-grid [data]="servicesModel" [sortable]="true" [filterable]="false"
+                            (edit)="editHandler($event, true)" (remove)="removeHandler($event, true)"
+                            (add)="addHandler($event, true)">
+                            <ng-template *ngIf="!isViewMode" kendoGridToolbarTemplate>
+                                <button class="bgcolor-blue fntcolor-white"
+                                    kendoGridAddCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Add'
+                                    | translate
+                                    }}</button>
+                            </ng-template>
+                            <kendo-grid-column field="supplierService.supplierServiceCategory.name"
+                                title="{{'App.Dashboard.AgreementList.ServiceCategory' | translate }}" width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="supplierService.name"
+                                title="{{'App.Dashboard.AgreementList.Service' | translate }}" width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="frequency"
+                                title="{{'App.Dashboard.AgreementList.Frequency' | translate }}" width="100">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="supplier.name"
+                                title="{{'App.Dashboard.AgreementList.Supplier' | translate }}" width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="annual"
+                                title="{{'App.Dashboard.AgreementList.Annual' | translate }}" width="100">
+                                <ng-template kendoGridFooterTemplate let-column="column">
+                                    {{'App.Dashboard.AgreementList.Total' | translate}}: {{aggregates["annual"]?.sum | kendoNumber:'c'}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="monthly"
+                                title="{{'App.Dashboard.AgreementList.Monthly' | translate }}" width="100">
+                            </kendo-grid-column>
+                            <kendo-grid-command-column *ngIf="!isViewMode"
+                                title="{{'App.Dashboard.DynamicFormBuilder.Components.Grid.ColumnAction' | translate }}"
+                                width="220">
+                                <ng-template kendoGridCellTemplate let-isNew="isNew">
+                                    <button class="bgcolor-blue fntcolor-white"
+                                        kendoGridEditCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Edit'
+                                        |
+                                        translate }}</button>
+                                    <button class="bgcolor-red fntcolor-white"
+                                        kendoGridRemoveCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Remove'
+                                        |
+                                        translate }}</button>
+                                </ng-template>
+                            </kendo-grid-command-column>
+                        </kendo-grid>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.TotalExpenditure' | translate}}</mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue23" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue23').touched && hcpFormGroup.get('annualValue23').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue23">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue23').touched && hcpFormGroup.get('monthlyValue23').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.Surplus' | translate}}</mat-label>
+                    <div fxFlex="calc( 33.33% - 84px )" fxHide.lt-lg></div>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Annual' | translate}}</mat-label>
+                        <input matInput formControlName="annualValue24" type="number"
+                            (change)="calculateMonthlyValue($event)">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('annualValue24').touched && hcpFormGroup.get('annualValue24').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 33.33% - 84px )" fxFlex.md="calc( 50% -  125px )" fxFlex.sm="calc( 50% - 125px )" fxFlex.xs="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Monthly' | translate}}</mat-label>
+                        <input matInput formControlName="monthlyValue24">
+                        <mat-error
+                            *ngIf="hcpFormGroup.get('monthlyValue24').touched && hcpFormGroup.get('monthlyValue24').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+        </mat-expansion-panel>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                {{'App.Dashboard.AgreementList.Finalisation' | translate }}
+            </mat-expansion-panel-header>
+            <div fxFlex="100" fxLayout="row wrap">
+                <mat-label class="m-b-5" fxFlex="250px" fxFlex.xs="100">{{'App.Dashboard.AgreementList.PaymentMethod' | translate}}</mat-label>
+                <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline">
+                    <mat-select formControlName="paymentMethod" name="paymentMethod" id="paymentMethod"
+                    (selectionChange)="feeHeaderDetailChange($event, 9, paymentMethods, null, null)">
+                        <mat-option [value]="0">
+                            {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                        </mat-option>
+                        <mat-option *ngFor="let option of paymentMethods" [value]="option.id * 1">
+                            {{option.description}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error
+                        *ngIf="hcpFormGroup.get('paymentMethod').touched && hcpFormGroup.get('paymentMethod').invalid">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+</div>

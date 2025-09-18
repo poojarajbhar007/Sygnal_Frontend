@@ -1,0 +1,239 @@
+<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{ data.title | translate }}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content fxLayout="column">
+        <div>
+            <h3 class="m-t-0">{{'App.Dashboard.Widgets.Employee.ItemType' | translate}}</h3>
+
+            <div class="hcc-form create-client-forms" fxLayout="row wrap" [formGroup]="employeeItemManageForm">
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <div fxFlex="calc(50% - 15px)" fxFlex.xs="100" class="m-r-15">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label>{{'App.Dashboard.Employee.ItemType' | translate}}</mat-label>
+                            <mat-select formControlName="itemTypeId" name="itemTypeId" id="itemTypeId"
+                                (selectionChange)="itemTypeChange($event)">
+                                <mat-option *ngFor="let option of itemTypes" [value]="option.value * 1">
+                                    {{option.name}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error
+                                *ngIf="employeeItemManageForm.get('itemTypeId').touched && employeeItemManageForm.get('itemTypeId').invalid">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 0px)" fxFlex.xs="100" class="m-r-0">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label>{{'App.Dashboard.Employee.ItemName' | translate}}</mat-label>
+                            <mat-select formControlName="itemId" name="itemId" id="itemId"
+                                (selectionChange)="itemChange($event)">
+                                <mat-option *ngFor="let option of items" [value]="option.id * 1">
+                                    {{option.itemName}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error
+                                *ngIf="employeeItemManageForm.get('itemId').touched && employeeItemManageForm.get('itemId').invalid">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-t-5 m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.Employee.IssuedDate' | translate}}</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="issuedDate" format="dd/MM/yyyy"
+                            formControlName="issuedDate"></kendo-datepicker>
+                        <mat-error
+                            *ngIf="employeeItemManageForm.get('issuedDate').touched && employeeItemManageForm.get('issuedDate').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                    <div fxFlex="calc( 50% - 0px)" fxFlex.sm="100" class="date-form-field-custom m-t-5 m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.Employee.ExpirationDate' | translate}}</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="expirationDate" format="dd/MM/yyyy"
+                            formControlName="expirationDate"></kendo-datepicker>
+                        <mat-error *ngIf="(employeeItemManageForm?.controls?.expirationDate?.errors?.endDateLessThanStartDate)">
+                            {{'Shared.CommonErrorMessage.dateExpiry' | translate }}
+                        </mat-error>
+                        <mat-error
+                            *ngIf="(employeeItemManageForm?.controls?.expirationDate?.touched && employeeItemManageForm?.controls?.expirationDate?.errors?.required)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+
+                <div fxLayout="row wrap" fxFlex="100" *ngIf="currentItem && !currentItem?.customFieldsNotRequired && !currentItem?.formIncluded">
+                    <h4 class="m-b-15" fxFlex="100">{{'App.Dashboard.Employee.CustomFields' | translate}}</h4>
+                    <div fxLayout="row wrap" fxFlex="100" formGroupName="customFieldFormGroup"
+                        *ngFor="let customField of currentItem?.customFieldDetails;let i=index">
+                        <mat-form-field appearance="outline" *ngIf="customField.customFieldTypeId ==1">
+                            <mat-label fxFlex="250px">{{customField.fieldName }}</mat-label>
+                            <input matInput formControlName="{{customField.id}}">
+                            <mat-error
+                                *ngIf="employeeItemManageForm.controls.customFieldFormGroup.get(customField.id.toString()) && employeeItemManageForm.controls.customFieldFormGroup.get(customField.id.toString()).touched && employeeItemManageForm.controls.customFieldFormGroup.get(customField.id.toString()).invalid">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+
+                        </mat-form-field>
+                        <div class="m-b-15" *ngIf="customField.customFieldTypeId ==2">
+                            <mat-label fxFlex="150px">{{customField.fieldName }}</mat-label>
+                            <div fxFlex="calc( 100% - 150px )" fxLayout="row wrap">
+                                <mat-checkbox class="m-r-15"
+                                    formControlName="customFieldOption-{{customFieldOption.id}}"
+                                    *ngFor="let customFieldOption of customField.customFieldOptions;let j=index">
+                                    {{customFieldOption.optionName}}
+                                </mat-checkbox>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div fxLayout="row wrap" fxFlex="100" *ngIf="currentItem && !currentItem?.uploadEvidenceNotRequired && !currentItem?.formIncluded">
+
+                    <h4 class="m-b-15" fxFlex="100">{{'App.Dashboard.Employee.UploadFile' | translate}}</h4>
+                    <kendo-upload #fileUploadItemDocument="kendoUpload" [autoUpload]="false"
+                        [restrictions]="uploadRestrictions" formControlName="employeeItemDocumentDetails" fxFlex="100">
+                        <ng-template kendoUploadFileTemplate let-files let-state="state">
+                            <div class="p-y-5 p-r-5" fxLayout="row" fxLayoutAlign="space-between center"
+                                [ngStyle]="{'width':'500px'}">
+                                <div class="m-r-15">{{ files[0].name }}</div>
+                                <span fxFlex></span>
+                                <button class="bgcolor-green fntcolor-white k-button m-r-5 b-r-5" mat-icon-button
+                                    *ngIf="files[0].fileUrl" (click)="viewEventHandler(files)" matTooltip="View">
+                                    <mat-icon>visibility</mat-icon>
+                                </button>
+                                <button class="attachment-remove bgcolor-red fntcolor-white k-button b-r-5" mat-icon-button
+                                    (click)="removeEventHandler(files, currentEmployeeItem.employeeItemDocumentDetails, fileUploadItemDocument)"
+                                    matTooltip="Remove">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </div>
+                        </ng-template>
+                    </kendo-upload>
+                </div>
+
+                <div fxLayout="row wrap" *ngIf="currentItem && !currentItem?.secondariesNotRequired && !currentItem?.formIncluded">
+
+                    <h4 class="m-b-15" fxFlex="100">{{'App.Dashboard.Employee.SecondariesAndTertiaries' | translate}}</h4>
+                    <div class="grid-area" fxFlex="100">
+                        <kendo-grid class="grid-height1 custom-grid1" [data]="secondaryDetailGridData"
+                            [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort"
+                            [filter]="state.filter" [sortable]="false" [filterable]="false"
+                            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                    info: paginationConfig.info,
+                                    previousNext : paginationConfig.previousNext,
+                                    type: paginationConfig.type,
+                                    pageSizes: paginationConfig.pageSizes}">
+                            <kendo-grid-column field="fieldName" title="Secondary Name" width="280">
+                            </kendo-grid-column>
+                            <kendo-grid-command-column width="200">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <button class="btn-new-theme account-info-add" [ngClass]="{
+                                                'bgcolor-blue':!dataItem.isSelected,
+                                                'fntcolor-white':!dataItem.isSelected || dataItem.isSelected,
+                                                'bgcolor-new-red':dataItem.isSelected}"
+                                                [disabled]="employeeItemId"
+                                        (click)="selectItem(dataItem, false)" [ngStyle]="{'width':'150px'}"
+                                        mat-flat-button name="account-info-add" id="account-info-add" type="button">
+                                        {{dataItem.btnLabel}}
+                                    </button>
+                                </ng-template>
+                            </kendo-grid-command-column>
+                            <ng-template kendoGridDetailTemplate let-dataItem
+                                [kendoGridDetailTemplateShowIf]="showTertiaries">
+                                <section>
+                                    <kendo-grid class="grid-height1" [data]="dataItem.tertiaries">
+                                        <kendo-grid-column field="fieldName" title="Tertiary Name" width="200">
+                                        </kendo-grid-column>
+                                        <kendo-grid-command-column width="200">
+                                            <ng-template kendoGridCellTemplate let-dataItem>
+                                                <button class="btn-new-theme account-info-add" [ngClass]="{
+                                                            'bgcolor-blue':!dataItem.isSelected,
+                                                            'fntcolor-white':!dataItem.isSelected || dataItem.isSelected,
+                                                            'bgcolor-new-red':dataItem.isSelected}"
+                                                            [disabled]="employeeItemId"
+                                                    (click)="selectItem(dataItem, true)" [ngStyle]="{'width':'150px'}"
+                                                    mat-flat-button name="account-info-add" id="account-info-add"
+                                                    type="button">
+                                                    {{dataItem.btnLabel}}
+                                                </button>
+                                            </ng-template>
+                                        </kendo-grid-command-column>
+                                    </kendo-grid>
+                                </section>
+                            </ng-template>
+                        </kendo-grid>
+                    </div>
+                </div>
+
+                <app-hr-forms *ngIf="currentItem && currentItem?.formIncluded && currentEmployeeItem?.id"
+                    [currentEmployee]="currentEmployee" [currentEmployeeItem]="currentEmployeeItem"></app-hr-forms>
+            </div>
+
+            <div class="p-b-15 m-t-20" fxLayout="row wrap" fxLayoutAlign="end center">
+                <mat-chip-set class="m-r-15 custom-margin" fxFlex.lt-md="100"
+                    fxLayoutAlign.lt-md="end center">
+                    <mat-chip class="bgcolor-grey2 btn-new-theme"
+                        *ngIf="currentEmployeeItem && currentEmployeeItem.employeeItemStatusId == 1">{{
+                        currentEmployeeItem.employeeItemStatus.name }}</mat-chip>
+                    <mat-chip class="btn-new-theme bg-color-blue-new-theme"
+                        *ngIf="currentEmployeeItem && currentEmployeeItem.employeeItemStatusId == 2">{{
+                        currentEmployeeItem.employeeItemStatus.name }}</mat-chip>
+                    <mat-chip class="bgcolor-green btn-new-theme"
+                        *ngIf="currentEmployeeItem && currentEmployeeItem.employeeItemStatusId == 3">{{
+                        currentEmployeeItem.employeeItemStatus.name }}</mat-chip>
+                    <mat-chip class="bgcolor-red btn-new-theme"
+                        *ngIf="currentEmployeeItem && currentEmployeeItem.employeeItemStatusId == 4">{{
+                        currentEmployeeItem.employeeItemStatus.name }}</mat-chip>
+                </mat-chip-set>
+            </div>
+            
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row" fxLayoutAlign="space-between center" fxFlex="100">
+            <div>
+                <button *ngIf="employeeItemId && isEditView"
+                    class="back-btn bgcolor-white fntcolor-grey3 btn-new-theme p-l-15 m-r-15 m-b-15 m-t-15"
+                    (click)="navigateToPreviousStage()" mat-flat-button type="button" fxFlex="nogrow">
+                    {{'App.Dashboard.Employee.EmployeeItemsGrid' | translate}}     
+                </button>
+                <button *ngIf="employeeItemId && isEditView && !currentItem?.formIncluded"
+                    class="btn-new-theme bg-color-blue-new-theme m-r-15 m-b-15 m-t-15" (click)="showHistory()" mat-flat-button
+                    name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    {{'App.Dashboard.Employee.UploadHistory' | translate}}
+                </button>
+            </div>
+            <div>
+                <button *ngIf="currentEmployeeItem.employeeItemStatusId != 3 && employeeItemApprovalAllowed && employeeItemId && isEditView"
+                    class="bgcolor-green btn-new-theme p-l-15 m-r-15 m-b-15 m-t-15" (click)="showApprovalDialog()" mat-flat-button
+                    name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    {{'App.Dashboard.Employee.Approval' | translate}}
+                </button>
+            </div>
+        </div>
+
+        <div fxLayout="row" fxLayoutAlign="space-between center" fxFlex="100">
+            <div>
+                <button mat-flat-button class="btn-new-theme bg-color-white-new-theme m-r-15" mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' | translate}}
+                </button>
+            </div>
+            <div>
+                <button *ngIf="employeeItemId && !isEditView" class="btn-new-theme bg-color-blue-new-theme m-r-15 setbottommargin"
+                    (click)="editView()" mat-flat-button name="account-info-add" id="account-info-add" type="button"
+                    fxFlex="nogrow">
+                    {{'App.Dashboard.AgreementList.Edit' | translate}}
+                </button>
+                <button *ngIf="!employeeItemId || isEditView" class="btn-new-theme bg-color-blue-new-theme"
+                    (click)="saveEmployeeItem()" mat-flat-button name="account-info-add" id="account-info-add"
+                    type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Save' | translate}}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</div>

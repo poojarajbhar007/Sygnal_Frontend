@@ -1,0 +1,30 @@
+<div fxFlex="100" *ngIf="!showItemView">
+    <div fxLayout="column" class="transactions-grid landing-page-new-theme" fxFlex="100">
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="flex-end center" class="search-panel-sec m-b-20">
+            <div>            
+                <button class="btn-new-theme bg-color-blue-new-theme" (click)="openDialogAddItem(currentEmployee)" mat-flat-button name="account-info-add" type="button">{{'App.Dashboard.Employee.CreateItemBtn' | translate}}</button>
+            </div>
+        </div>
+        <div class="grid-area" fxFlex="100"> 
+            <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [resizable]="true"
+                [columnMenu]="true" (dataStateChange)="dataStateChange($event)" (cellClick)="openDialogItemMange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                    info: paginationConfig.info, 
+                    previousNext : paginationConfig.previousNext, 
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column field="item.itemTypeName" title="{{'App.Dashboard.Employee.ItemType' | translate}}" width="200">
+                </kendo-grid-column>
+                <kendo-grid-column field="item.itemName" title="{{'App.Dashboard.Employee.ItemName' | translate}}"  width="300">
+                </kendo-grid-column>
+                <kendo-grid-column field="expirationDate" title="{{'App.Dashboard.Employee.ExpirationDate' | translate}}" filter="date" width="200" format="{0:dd/MM/yyyy}">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.expirationDate | dateFormat}}
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="employeeItemStatus.name" title="{{'App.Dashboard.Employee.ItemStatus' | translate}}"  width="100">
+                </kendo-grid-column>
+            </kendo-grid>
+        </div>
+    </div>
+</div>
+<app-item-manage *ngIf="showItemView" (showItemView)="onBackAction($event)" [formData]="currentEmployee" [employeeItemId]="currentEmployeeItemId"></app-item-manage>

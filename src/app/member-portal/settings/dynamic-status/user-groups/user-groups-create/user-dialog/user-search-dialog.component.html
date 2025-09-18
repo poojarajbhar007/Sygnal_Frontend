@@ -1,0 +1,36 @@
+﻿<div fxFlex="100" fxLayout="column" class="create-client-forms">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.UserGroups.Create.UserSearch' | translate}}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content fxLayout="column">
+    <kendo-grid class="grid-height1 grid-new-theme" [data]="gridData" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true"
+                filterable="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+        <kendo-grid-column field="name" title="{{'App.Dashboard.UserGroups.Create.UserName' | translate}}" width="200px">
+        </kendo-grid-column>
+        <kendo-grid-column field="email" title="{{'App.Dashboard.UserGroups.Create.Email' | translate}}" width="200px">
+        </kendo-grid-column>
+        <kendo-grid-column width="60" field="Actions" title="{{'App.Dashboard.User.Actions' | translate}}" class="d-flex">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <button *ngIf="!dataItem.isSelected" kendoGridEditCommand class="grid-icons" (click)="selectUser(dataItem)" [matTooltip]="'App.Dashboard.UserGroups.Create.AddUser' | translate"><img src="../../../../../../assets/images/grid-assign-icon.svg" alt=""></button>
+                <button *ngIf="dataItem.isSelected" class="grid-icon"><img src="../../../../../../assets/images/grid-approveassign-icon.svg" alt=""></button>
+            </ng-template>
+        </kendo-grid-column>
+    </kendo-grid>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxFlex="100" fxLayoutAlign="space-between center">
+        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+            mat-dialog-close>
+            {{'Shared.FormButtons.Cancel' |
+            translate}}
+        </button>
+        <button mat-flat-button class="bg-color-primary dialog-btn m-l-15" mat-dialog-close [mat-dialog-close]="true">{{'Shared.FormButtons.AddLabel' | translate}}</button>
+    </div>
+    </mat-dialog-actions>
+</div>
+

@@ -1,0 +1,98 @@
+<div class="grid franchiseedashboard" fxLayout="column" fxFlex="100" fxLayoutAlign="start">
+    <div fxFlex="100" fxLayoutAlign="start">
+        <div fxLayout="column" fxFlex="100">
+            <div fxFlex="100">
+                <div fxLayout="column" fxFlex="100">
+                    <div fxLayout="row wrap" class="m-b-10">
+                            <h3 class="m-b-0 m-t-0">{{'App.Dashboard.Widgets.FranchiseeRevenue.Title' |
+                                translate}}
+                            </h3>                    
+                        </div>
+                    <div fxFlex="100" fxLayout="column" class="m-r-0" class="revenue-container">
+                        <div fxFlex="100" fxLayoutAlign="space-between center" class="m-b-15">
+                            <div fxFlex="40" fxLayout="row wrap" fxLayoutAlign="start">
+                                <mat-button-toggle-group class="revenue-group" multiple [value]="revenueStatus"
+                                    #revenueStatGrp="matButtonToggleGroup"
+                                    (change)="onRevenueStatusChange(revenueStatGrp.value)">
+                                    <mat-button-toggle class="m-r-0 revenue-toggle m-b-0" 
+                                        value="Approved">{{'App.Dashboard.Widgets.FranchiseeRevenue.Approved' |
+                                        translate}}</mat-button-toggle>
+                                    <mat-button-toggle class="revenue-toggle m-b-0" 
+                                        value="UnApproved">{{'App.Dashboard.Widgets.FranchiseeRevenue.UnApproved' |
+                                        translate}}
+                                    </mat-button-toggle>
+                                </mat-button-toggle-group>
+                            </div>
+                            <div fxFlex="50" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                                <div *ngIf="timeDuration == 'YTD'" [fxFlex]="timeDuration == 'YTD' ? 30 : 0" fxLayout="row wrap" fxLayoutAlign="start">
+                                    <kendo-dropdownlist class="w-100pcnt h-50"  [data]="yearList" textField="label" valueField="value" 
+                                        [valuePrimitive]="true" (valueChange)="onYearFreqChange($event)" [(ngModel)]="currentYear" [disabled]="showOverlay">
+                                    </kendo-dropdownlist>
+                                </div>
+                                <div [fxFlex]="timeDuration == 'YTD' ? 55 : 85" fxLayout="row wrap" fxLayoutAlign="end center" class="min-h-50">
+                                    <mat-button-toggle-group class="revenue-group" [value]="timeDuration"
+                                        #timeFreqGrp="matButtonToggleGroup" (change)="onTimeFreqChange(timeFreqGrp.value)">
+                                        <mat-button-toggle class="m-r-0 revenue-toggle m-b-0"
+                                            value="YTD">{{'App.Dashboard.Widgets.FranchiseeRevenue.YTD' |
+                                            translate}}</mat-button-toggle>
+                                        <mat-button-toggle class="revenue-toggle m-b-0"
+                                            value="MTD">{{'App.Dashboard.Widgets.FranchiseeRevenue.MTD' |
+                                            translate}}</mat-button-toggle>
+                                    </mat-button-toggle-group>
+                                </div>
+                                <div fxFlex="10">
+                                    <button *ngIf="!showOverlay" class="filter-btn" (click)="navigateToLink()" mat-flat-button
+                                        name="account-info-add" type="button"><mat-icon
+                                            class="sync-btn">sync</mat-icon></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid" fxLayout="column" fxFlex="100" fxLayoutAlign="start">
+                            <div class="loading-container spinner-container" *ngIf="isLoading">
+                                <mat-spinner [diameter]="50"></mat-spinner>
+                            </div>
+                            <kendo-chart>
+                                <kendo-chart-tooltip [shared]="true">
+                                    <ng-template kendoChartSharedTooltipTemplate let-category="category"
+                                        let-points="points">
+                                        <div fxLayout="row" fxLayoutAlign="center start">
+                                            <strong>{{ (timeDuration == MTD? currentMonth+' - ': ' ') + category 
+                                                }}</strong>
+                                        </div>
+                                        <div *ngFor="let point of points">
+                                            {{ point.series.name }} : {{ currencyFormatter.format(point.value) }}
+                                        </div>
+                                    </ng-template>
+                                </kendo-chart-tooltip>
+                                <kendo-chart-value-axis>
+                                    <kendo-chart-value-axis-item
+                                        [title]="{text: yAxisLabel | translate}">
+                                        <kendo-chart-value-axis-item-labels format="c0">
+                                        </kendo-chart-value-axis-item-labels>
+                                    </kendo-chart-value-axis-item>
+                                </kendo-chart-value-axis>
+                                <kendo-chart-category-axis>
+                                    <kendo-chart-category-axis-item [title]="{ text: (xAxisLabel | translate) + (timeDuration == 'MTD' ? ' ' + currentMonthLabel : '') }"
+                                        [categories]="categories">
+                                    </kendo-chart-category-axis-item>
+                                </kendo-chart-category-axis>
+                                <kendo-chart-series>
+                                    <kendo-chart-series-item [stack]="true" *ngFor="let item of series" type="column"
+                                        [gap]="0.40" [spacing]="0.75" [data]="item.items" [name]="item.value"
+                                        [color]="getColor(item.value)" categoryField="datePart" field="revenueTotal">
+                                    </kendo-chart-series-item>
+                                </kendo-chart-series>
+                            </kendo-chart>
+                            <div *ngIf="showOverlay" class="overlay">
+                                <div class="overlay-content" (click)="loadDetails()">
+                                    <img src="../../../../assets/images/tap-finger-icon.svg" alt="">
+                                    <p>{{'App.Dashboard.Widgets.FranchiseeRevenue.LoadData' | translate}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

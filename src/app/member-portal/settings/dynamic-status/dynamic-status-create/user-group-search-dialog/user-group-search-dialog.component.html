@@ -1,0 +1,32 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.DynamicStatus.Create.UserGroupSearchLabel' | translate}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <kendo-grid class="grid-new-theme" [data]="gridData" [pageSize]="state.take" [skip]="state.skip"
+            [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="name" title="{{'App.Dashboard.DynamicStatus.Create.UserGroupName' | translate}}"
+                width="200">
+            </kendo-grid-column>
+            <kendo-grid-column width="50" field="Actions" title="{{'App.Dashboard.User.Actions' | translate}}" class="d-flex">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <button *ngIf="!dataItem.isSelected" class="grid-icon" (click)="selectUserGroup(dataItem)" [matTooltip]="'App.Dashboard.DynamicStatus.Create.AddUserGroup' | translate"><img src="../../../../../../assets/images/grid-assign-icon.svg" alt=""></button>
+                <button *ngIf="dataItem.isSelected" class="grid-icon"><img src="../../../../../../assets/images/grid-approveassign-icon.svg" alt=""></button>
+            </ng-template>
+        </kendo-grid-column>
+        </kendo-grid>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button mat-dialog-close
+            name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+            {{'Shared.FormButtons.Save' | translate}}
+        </button>
+    </mat-dialog-actions>
+</div>

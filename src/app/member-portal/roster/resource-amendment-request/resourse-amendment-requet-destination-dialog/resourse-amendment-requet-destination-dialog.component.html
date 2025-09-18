@@ -1,0 +1,80 @@
+﻿<div fxLayout="row wrap" fxFlex="100">
+    <div fxLayout="row" fxFlex="100">
+        <div fxFlex="100" fxLayoutAlign="left center">
+            <h2 *ngIf="this.data.isKmTravelExtended" mat-dialog-title class="m-b-0 pb-0">
+                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.Title' | translate}}
+            </h2>
+            <h2 *ngIf="!this.data.isKmTravelExtended" mat-dialog-title class="m-b-0 pb-0">
+                {{'App.Dashboard.Roster.ResourceAmendmentRequest.ClientKm.Dialog.Title' | translate}}
+            </h2>
+        </div>
+    </div>
+    <div fxFlex="100">
+        <mat-dialog-content [formGroup]="formGroup" fxLayout="column">
+            <div fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="100">
+                    {{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.Client' | translate}}
+                </mat-label>
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <mat-select formControlName="eventScheduleClientsId">
+                        <mat-option *ngFor="let option of data.clients" [value]="option.value">
+                            {{option.name}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div  *ngIf="!this.data.isKmTravelExtended" fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="100">
+                    {{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.KM' | translate}}
+                </mat-label>
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <input matInput type="number" placeholder="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.KM' | translate}}" formControlName="km" />
+                    <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div *ngIf="this.data.isKmTravelExtended" fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="100">
+                    {{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.OdoStart' | translate}}
+                </mat-label>
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <input matInput type="number" placeholder="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.OdoStart' | translate}}" formControlName="odoStart" />
+                    <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div *ngIf="this.data.isKmTravelExtended" fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="100">
+                    {{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.OdoEnd' | translate}}
+                </mat-label>
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <input matInput type="number" placeholder="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.OdoEnd' | translate}}" formControlName="odoEnd" />
+                    <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div *ngIf="this.data.isKmTravelExtended" fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="100">
+                    {{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.Purpose' | translate}}
+                </mat-label>
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.Purpose' | translate}}" formControlName="purpose" />
+                    <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div *ngIf="this.data.isKmTravelExtended" fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="100">
+                    {{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.Destination' | translate}}
+                </mat-label>
+                <mat-form-field fxFlex="100" appearance="outline">
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Destinations.DestinationDialog.Destination' | translate}}" formControlName="destination" />
+                    <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+        </mat-dialog-content>
+    </div>
+    <div fxFlex="100">
+        <mat-dialog-actions fxLayoutAlign="end">
+            <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-l-15" mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial><mat-icon class="m-r-10">close</mat-icon>{{'Shared.FormButtons.Close' | translate}}</button>
+            <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" fxFlex="nogrow" (click)="add()"><i class="fa fa-plus m-r-10" aria-hidden="true"></i>{{'Shared.FormHeadings.Add' | translate}}</button>
+        </mat-dialog-actions>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+<div class="landing-page" fxLayout="row wrap" *ngIf="!showServiceManageView">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">
+        <div class="p-y-15" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="15px" fxFlex="100">
+            <h3 class="m-y-0" fxFlex="auto" >{{'App.Dashboard.Settings.CDCPriceLists.Services' | translate }}</h3>
+            <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15 m-r-15"
+                (click)="navigateToPreviousStage()" mat-flat-button type="button" fxFlex="nogrow">
+                <mat-icon>chevron_left</mat-icon>{{'App.Dashboard.Settings.CDCPriceLists.SupplierGrid' | translate }}
+            </button>
+            <button class="bgcolor-blue fntcolor-white" (click)="navigateToLink(0)"  mat-flat-button name="account-info-add" type="button">{{'App.Dashboard.Settings.CDCPriceLists.CreateRecord' | translate }}</button>
+        </div>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip"
+            [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                        info: paginationConfig.info, 
+                        previousNext : paginationConfig.previousNext, 
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="name"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.Name' | translate}}" width="120">
+            </kendo-grid-column>
+            <kendo-grid-column field="supplierServiceCategory.name"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.ServiceCategory' | translate}}" width="120">
+            </kendo-grid-column>
+            <kendo-grid-column field="sku"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.SKU' | translate}}" width="90">
+            </kendo-grid-column>
+            <kendo-grid-column field="schedule"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.Schedule' | translate}}" width="150">
+            </kendo-grid-column>
+            <kendo-grid-column class="txt-right" [headerClass]="{'txt-right':true}" field="noOfUnits"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.NoOfUnits' | translate}}" width="90">
+            </kendo-grid-column>
+            <kendo-grid-column field="isActive"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.Status' | translate}}" width="90">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.isActive ? 'Active': 'Archived'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdDate" title="{{'App.Dashboard.Settings.CDCPriceLists.CreatedDate' | translate}}"
+                filter="date" format="{0:dd/MM/yyyy}" width="120">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateFormat'}}
+                </ng-template>
+            </kendo-grid-column>            
+            <kendo-grid-command-column width="90">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button kendoGridEditCommand class="k-primary" (click)="navigateToLink(dataItem.id)"
+                        matTooltip="{{'App.Dashboard.Settings.CDCPriceLists.ViewService' | translate}}">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+</div>
+<app-service-manage *ngIf="showServiceManageView" (showServiceManageView)="onServiceBackAction($event)" [supplierId]="supplierId" [serviceId]="currentServiceId"></app-service-manage>

@@ -1,0 +1,40 @@
+﻿<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title>{{'App.Dashboard.Employee.HRFormsDialogHeader' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <div class="grid-area m-b-15" fxLayout="row wrap" fxFlex="100">
+        <kendo-grid [data]="gridData"
+                    [selectable]="selectableSettings"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [sort]="state.sort"
+                    [filter]="state.filter"
+                    [sortable]="true"
+                    [filterable]="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="name" title="{{'App.Dashboard.Employee.HRFormsDialogGridColumnFormName' | translate}}" width="200">
+            </kendo-grid-column>
+            <kendo-grid-command-column width="90">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button [ngClass]="{
+                            'bgcolor-blue':!dataItem.itemSelected,
+                            'fntcolor-white':!dataItem.itemSelected,
+                            'bgcolor-white':dataItem.itemSelected,
+                            'fntcolor-blue':dataItem.itemSelected}"
+                            (click)="onItemClick(dataItem)"
+                            [ngStyle]="{'width':'150px'}"
+                            mat-flat-button name="account-info-add" id="account-info-add" type="button">
+                        {{'App.Dashboard.Employee.HRFormsDialogIssueForm' | translate}}
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+
+</mat-dialog-content>

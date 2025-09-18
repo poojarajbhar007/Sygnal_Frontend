@@ -1,0 +1,200 @@
+<div fxLayout="row wrap" fxFlex="100" class="dashboard-container">
+    <div fxFlex="100">
+        <h3 class="m-b-10 m-t-0" fxFlex="100">
+            {{'App.Dashboard.Widgets.Employee.EmployeeSummary' | translate}}
+        </h3>
+    </div>
+    <mat-card fxLayout="row wrap" fxLayoutGap="20px" fxFlex="100" class="employee-statistics">
+        <mat-card class="child-1" (click)="employeeGrid = 1" [ngClass]="{'selected':employeeGrid == 1}"
+            [ngClass.xs]="{'m-b-15':true}" fxFlex="calc(20% - 20px)" fxFlex.md="calc(50% - 20px)" fxFlex.sm="100%"
+            fxFlex.xs="100%">
+            <div class="info-box" fxLayout="row" fxLayoutAlign="start start">
+                <div fxLayout="column" class="infor-stat">
+                    <span class="count fntcolor-grey3">{{employeeWidget.employeeRfiFormHeaders ?
+                        employeeWidget.employeeRfiFormHeaders.length : 0 }}</span>
+                    <span class="category-name fntcolor-grey2">{{'App.Dashboard.Widgets.Employee.IncompleteRFIForms' |
+                        translate}}</span>
+                </div>
+                <div fxLayout="column">
+                    <img src="../../../assets/images/incomplete-rfi-forms.svg" alt="">
+                </div>
+            </div>
+        </mat-card>
+        <mat-card class="child-2" (click)="employeeGrid = 2" [ngClass.xs]="{'m-b-15':true}"
+            [ngClass]="{'selected':employeeGrid == 2}" fxFlex="calc(20% - 20px)" fxFlex.md="calc(50% - 20px)"
+            fxFlex.sm="100%" fxFlex.xs="100%">
+            <div class="info-box" fxLayout="row" fxLayoutAlign="start start">
+                <div fxLayout="column" class="infor-stat">
+                    <span class="count fntcolor-grey3">{{employeeWidget.employeeItems ?
+                        employeeWidget.employeeItems.length : 0 }}</span>
+                    <span class="category-name fntcolor-grey2">{{'App.Dashboard.Widgets.Employee.AwaitingEvidence' |
+                        translate}}</span>
+                </div>
+                <div fxLayout="column">
+                    <img src="../../../assets/images/awaiting-evidence.svg" alt="">
+                </div>
+            </div>
+        </mat-card>
+        <mat-card class="child-3" (click)="employeeGrid = 3" [ngClass.xs]="{'m-b-15':true}"
+            [ngClass]="{'selected':employeeGrid == 3}" fxFlex="calc(20% - 20px)" fxFlex.md="calc(50% - 20px)"
+            fxFlex.sm="100%" fxFlex.xs="100%">
+
+            <div class="info-box" fxLayout="row" fxLayoutAlign="start start">
+                <div fxLayout="column" class="infor-stat">
+                    <span class="count fntcolor-grey3">{{employeeWidget.employeeItemsHr ?
+                        employeeWidget.employeeItemsHr.length : 0 }}</span>
+                    <span class="category-name fntcolor-grey2">{{'App.Dashboard.Widgets.Employee.HRDocumentPendingItems'
+                        | translate}}</span>
+                </div>
+                <div fxLayout="column">
+                    <img src="../../../assets/images/hr-documents.svg" alt="">
+                </div>
+            </div>
+        </mat-card>
+        <mat-card class="child-4" fxFlex="calc(20% - 20px)" fxFlex.md="calc(50% - 20px)" fxFlex.sm="100%"
+            fxFlex.xs="100%">
+            <div class="info-box" fxLayout="row" fxLayoutAlign="start start">
+                <div fxLayout="column" class="infor-stat">
+                    <span class="count fntcolor-grey3"
+                        (click)="navigateSignatureLanding()">{{pendingSignatureCount}}</span>
+                    <span
+                        class="category-name fntcolor-grey2">{{'App.Dashboard.Widgets.PendingSignature.PendingSignatureCount'
+                        | translate}}</span>
+                </div>
+                <div fxLayout="column">
+                    <img src="../../../assets/images/pending-signatures.svg" alt="">
+                </div>
+            </div>
+        </mat-card>
+        <mat-card *ngxPermissionsOnly="['ManageProfileImageApproval']" class="child-5 m-r-0 mat-card-xs"
+            fxFlex="calc(20% - 20px)" fxFlex.md="calc(50% - 20px)" fxFlex.sm="100%"
+            fxFlex.xs="100%">
+
+            <div class="info-box" fxLayout="row" fxLayoutAlign="start start">
+                <div fxLayout="column" class="infor-stat">
+                    <span class="count fntcolor-grey3"
+                        (click)="navigateImageApprovalLanding()">{{pendingImageApprovalCount}}</span>
+                    <span
+                        class="category-name fntcolor-grey2">{{'App.Dashboard.Widgets.Employee.HRDocumentPendingImageApproval'
+                        | translate}}</span>
+                </div>
+                <div fxLayout="column">
+                    <img src="../../../assets/images/profile-image-approval.svg" alt="">
+                </div>
+            </div>
+        </mat-card>
+    </mat-card>
+    <div class="stat-values w-100" fxLayout="row" fxLayoutAlign="start">
+
+        <div fxFlex="calc(50% - 15px)" class="employee-stat-grids m-r-15" fxLayout="column" fxLayoutAlign="start">
+            <div fxLayout="column" fxFlex="100">
+                <div fxFlex="100">
+                    <div fxLayout="column" *ngIf="employeeGrid == 1" fxFlex="100">
+                        <h3 class="m-b-10" fxLayout="column">Incomplete RFI Forms</h3>
+                        <div fxFlex="100">
+                            <div class="grid incomplete-forms" fxLayout="column" fxFlex="100" fxLayoutAlign="start">
+                                <div class="loading-container spinner-container" *ngIf="isLoading">
+                                    <mat-spinner [diameter]="50"></mat-spinner>
+                                </div>
+                                <div class="header fntcolor-grey3">
+                                    <div fxFlex="200px">{{'App.Dashboard.Widgets.Employee.Form' | translate}}</div>
+                                    <div fxFlex="auto" fxFlex.md="200px">
+                                        {{'App.Dashboard.Widgets.Employee.IssuedBy' | translate}}
+                                    </div>
+                                    <div fxFlex="100px"></div>
+                                </div>
+                                <div class="content" fxLayout="row"
+                                    *ngIf="!employeeWidget.employeeRfiFormHeaders || (employeeWidget.employeeRfiFormHeaders.length == 0)">
+                                    <div fxFlex="auto" fxFlex.md="500px">
+                                        {{'App.Dashboard.Widgets.Employee.NoIncompleteItems' | translate}}
+                                    </div>
+                                </div>
+                                <div class="content" fxLayout="row"
+                                    *ngFor="let item of employeeWidget.employeeRfiFormHeaders">
+                                    <div fxFlex="200px">{{item.formHeader.nameWithVersion}}</div>
+                                    <div fxFlex="auto" fxFlex.md="200px">{{item.issuedBy}}</div>
+                                    <div class="page-link" [routerLink]="[item.url, item.params]" fxFlex="100px"
+                                        fxLayout="row" fxLayoutAlign="center center">
+                                        <mat-icon fxFlex="24px">arrow_forward</mat-icon>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxLayout="column" *ngIf="employeeGrid == 2" fxFlex="100">
+                        <h3 class="m-b-10" fxLayout="column">Awaiting Evidence</h3>
+                        <div fxFlex="100">
+                            <div class="grid" fxLayout="column" fxFlex="100" fxLayoutAlign="start">
+                                <div class="loading-container spinner-container" *ngIf="isLoading">
+                                    <mat-spinner [diameter]="50"></mat-spinner>
+                                </div>
+                                <div class="header">
+                                    <div fxFlex="200px">{{'App.Dashboard.Widgets.Employee.ItemType' | translate}}</div>
+                                    <div fxFlex="auto" fxFlex.md="200px">
+                                        {{'App.Dashboard.Widgets.Employee.ItemName' | translate}}
+                                    </div>
+                                    <div fxFlex="100px"></div>
+                                </div>
+                                <div class="content" fxLayout="row"
+                                    *ngIf="!employeeWidget.employeeItems || (employeeWidget.employeeItems.length == 0)">
+                                    <div fxFlex="auto" fxFlex.md="500px">
+                                        {{'App.Dashboard.Widgets.Employee.NoAwaitingEvidence' | translate}}
+                                    </div>
+                                </div>
+                                <div class="content" fxLayout="row" *ngFor="let item of employeeWidget.employeeItems">
+                                    <div fxFlex="200px">{{item.item.itemTypeName}}</div>
+                                    <div fxFlex="auto" fxFlex.md="200px">{{item.item.itemName}}</div>
+                                    <div class="page-link" [routerLink]="[item.url, item.params]" fxFlex="100px"
+                                        fxLayout="row" fxLayoutAlign="center center">
+                                        <mat-icon fxFlex="24px">arrow_forward</mat-icon>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxLayout="column" *ngIf="employeeGrid == 3" fxFlex="100">
+                        <h3 class="m-b-10" fxLayout="column">Pending HR Documents</h3>
+                        <div fxFlex="100">
+                            <div class="grid" fxLayout="column" fxFlex="100" fxLayoutAlign="start">
+                                <div class="loading-container spinner-container" *ngIf="isLoading">
+                                    <mat-spinner [diameter]="50"></mat-spinner>
+                                </div>
+                                <div class="header">
+                                    <div fxFlex="200px">{{'App.Dashboard.Widgets.Employee.ItemType' | translate}}</div>
+                                    <div fxFlex="auto" fxFlex.md="200px">
+                                        {{'App.Dashboard.Widgets.Employee.ItemName' | translate}}
+                                    </div>
+                                    <div fxFlex="100px"></div>
+                                </div>
+                                <div class="content" fxLayout="row"
+                                    *ngIf="!employeeWidget.employeeItemsHr || (employeeWidget.employeeItemsHr.length == 0)">
+                                    <div fxFlex="auto" fxFlex.md="500px">
+                                        {{'App.Dashboard.Widgets.Employee.NoHRDocumentItems' | translate}}
+                                    </div>
+                                </div>
+                                <div class="content" fxLayout="row" *ngFor="let item of employeeWidget.employeeItemsHr">
+                                    <div fxFlex="200px">{{item.item.itemTypeName}}</div>
+                                    <div fxFlex="auto" fxFlex.md="200px">{{item.item.itemName}}</div>
+                                    <div class="page-link" [routerLink]="[item.url, item.params]" fxFlex="100px"
+                                        fxLayout="row" fxLayoutAlign="center center">
+                                        <mat-icon fxFlex="24px">arrow_forward</mat-icon>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div fxFlex="50" fxFlex.md="100" fxFlex.sm="100" fxFlex.xs="100" fxLayout="column" fxLayoutAlign="start">
+            <div>
+                <h3 class="m-b-10">{{'App.Dashboard.Widgets.EmployeeItemStatus.Title' | translate}}</h3>
+            </div>
+            <div class="items-approval" *ngxPermissionsOnly="['ItemApprovalWidget']"
+                fxFlex="100">
+                <employee-item-status-wise-directive [statusId]="2"></employee-item-status-wise-directive>
+            </div>
+        </div>
+    </div>
+</div>

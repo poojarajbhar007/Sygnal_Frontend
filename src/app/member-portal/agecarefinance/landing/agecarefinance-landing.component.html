@@ -1,0 +1,61 @@
+<div class="landing-page" fxLayout="row wrap">
+    <h2 fxFlex="100">{{'App.Dashboard.AgedCare.AgedCareFinanceHeading' | translate}}</h2>
+    <div class="header-area p-t-0" fxLayout="row wrap" fxLayoutAlign="end center" fxFlex="100"
+        *ngxPermissionsOnly="['ManageAgeCareFinance']">
+        <button class="btn-new-theme bg-color-blue-new-theme m-r-10" (click)="downloadTemplateUploaded()" mat-flat-button
+            name="account-info-add" type="button">
+            {{'App.Dashboard.AgedCare.DownloadTemplate' | translate }}
+        </button>
+        <button class="btn-new-theme bg-color-blue-new-theme" (click)="fileInput.click()" mat-flat-button
+            name="account-info-add" type="button">{{'Shared.FormButtons.UploadFile' |
+            translate }}<input #fileInput type="file" (change)="uploadTemplateFile($event)"
+                accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                style="display:none;" /></button>
+    </div>
+    <div fxFlex="100" *ngxPermissionsOnly="['ViewAgeCareFinance','ManageAgeCareFinance']">
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [sortable]="true" [columnMenu]="true" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [columnMenu]="{filter: true}" (dataStateChange)="dataStateChange($event)"
+            [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                info: paginationConfig.info,
+                previousNext : paginationConfig.previousNext,
+                type: paginationConfig.type,
+                pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="createdDate" title="{{'App.Dashboard.AgedCare.UploadDateAndTime' | translate}}"
+                width="200" [filterable]="false">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateTimeFormat }}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="uploadedBy" title="{{'App.Dashboard.AgedCare.UploadBy' | translate}}" width="200">
+            </kendo-grid-column>
+            <kendo-grid-column field="insertedRecords"
+                title="{{'App.Dashboard.AgedCare.SuccessfulEntries' | translate}}" width="120">
+            </kendo-grid-column>
+            <kendo-grid-column field="totalRecords" title="{{'App.Dashboard.AgedCare.TotalRecords' | translate}}"
+                width="100">
+            </kendo-grid-column>
+            <kendo-grid-column field="isActive" title="{{'App.Dashboard.AgedCare.UploadStatus' | translate}}"
+                width="100" [filterable]="false">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [ngClass]="{'textcolor-red': dataItem.isActive, 'textcolor-green': !dataItem.isActive }">
+                        {{((dataItem.isActive) ? 'App.Dashboard.AgedCare.Pending' :
+                        'App.Dashboard.AgedCare.Completed') | translate}}
+                    </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate}}" width="70" field="Actions" class="d-flex"
+                [columnMenu]="false">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon" *ngIf='dataItem.blobUrl' kendoGridEditCommand
+                        (click)="downloadUploadedFile(dataItem.blobUrl)"
+                        [matTooltip]="'App.Dashboard.AgedCare.DownloadUplodedFile' | translate"><img
+                            src="../../../../assets/images/grid-download-icon.svg" alt=""></button>
+                    <button class="grid-icon" *ngIf='dataItem.uploadErrors' kendoGridEditCommand
+                        (click)="downloadErrorData(dataItem.uploadErrors)"
+                        [matTooltip]="'App.Dashboard.AgedCare.DownloadErrorsList' | translate"><img
+                            src="../../../../assets/images/grid-errorlist-download.svg" alt=""></button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

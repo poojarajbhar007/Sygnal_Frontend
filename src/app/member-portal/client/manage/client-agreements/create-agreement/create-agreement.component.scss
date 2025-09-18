@@ -1,0 +1,64 @@
+.client-type-info{
+    span{
+        border-radius: 4px;
+        padding: 3px 10px;
+        &.aged-care{
+            background-color: #679F76;
+            height: 28px;
+            color: #fff;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+    }
+}
+
+.client-name-info{
+    p{
+        justify-content: center;
+        align-items: center;
+        display: flex;
+
+        img {
+            width: 20px !important;
+        }
+    }
+}
+
+.uploaded-preview {
+    max-width: 180px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.file-sec {
+    padding: 10px 15px;
+    background-color: #fff;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 4px;
+    border-color: #D4D4D4;
+    color: #2F2E41;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    .file-info{
+        display: flex;
+        span{
+            width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    .remove-file{
+        span{
+            cursor: pointer;
+            color: #AAAAAA;
+        }
+    }
+}
+
+.button-link {
+    cursor: pointer !important;
+}

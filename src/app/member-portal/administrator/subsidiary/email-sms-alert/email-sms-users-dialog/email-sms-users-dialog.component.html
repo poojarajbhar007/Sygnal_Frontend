@@ -1,0 +1,59 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.Users' | translate}}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div fxFlex="100" fxLayout="column">
+        <div class="search-filter m-b-15">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput [placeholder]="globalSearchPlaceholder"
+            [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+        </div>
+            <kendo-grid class="grid-new-theme grid-height1 user-assignitems-grid" [data]="gridData"
+                [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter"
+                [sortable]="true" filterable="true" [columnMenu]="true" (dataStateChange)="dataStateChange($event)"
+                [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                            info: paginationConfig.info,
+                            previousNext : paginationConfig.previousNext,
+                            type: paginationConfig.type,
+                            pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column width="30" [columnMenu]="false">
+                    <ng-template kendoGridHeaderTemplate let-column let-columnIndex="columnIndex">
+                        <input type="checkbox" class="k-checkbox" [(ngModel)]="isAllChecked"
+                            (change)="selectAllFields($event)">
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <input type="checkbox" [(ngModel)]="dataItem.isSelected" class="k-checkbox" (change)="selectFields($event,dataItem)">
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="userFullName"
+                    title="{{'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.FullName' | translate}}" width="120">
+                </kendo-grid-column>
+                <kendo-grid-column field="email"
+                    title="{{'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.Email' | translate}}" width="120">
+                </kendo-grid-column>
+                <kendo-grid-column field="roleNames"
+                    title="{{'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.RoleNames' | translate}}" width="100">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{ dataItem.roleNames ? dataItem.roleNames.split(',')[0] : 'N/A' }}
+                        <span class="split-records"
+                            *ngIf="dataItem.roleNames && dataItem.roleNames.split(',').length > 1"
+                            matTooltip="{{ dataItem.roleNames.split(',').slice(1).join(', ') }}">
+                            +{{ dataItem.roleNames.split(',').length - 1 }}
+                        </span>
+                    </ng-template>
+                </kendo-grid-column>
+            </kendo-grid>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div class="create-client-forms w-100pcnt" fxLayout="row" fxLayoutAlign="space-between center">
+            <button mat-flat-button class="bg-color-secondary dialog-btn" mat-dialog-close [mat-dialog-close]="true">
+                {{'Shared.FormButtons.Cancel' | translate}}
+            </button>
+            <button class="bg-color-primary dialog-btn" mat-flat-button type="button" fxFlex="nogrow" (click)="add()">
+                {{'Shared.FormButtons.Save' | translate}}
+            </button>
+        </div>
+    </mat-dialog-actions>
+</div>

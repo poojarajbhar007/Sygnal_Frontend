@@ -1,0 +1,66 @@
+@import '../../../styles/theme.scss';
+
+@media screen and ( min-width: 1280px )  {
+  .hcc-container {
+      width: 1100px !important;
+  }
+}
+
+.feature-inner-content{
+  .text.top-arrow{
+      border-top: 1px solid #ddd;
+  }
+
+  .right-arrow{
+      border-right: 1px solid #ddd;
+  }
+
+  .left-arrow{
+      border-left: 1px solid #ddd;
+  }
+  .text{
+      h3{
+          color: #e88c02;
+          text-transform: uppercase;
+          font-weight: bolder;
+          font-size: 18px;
+          margin-bottom: 0px;
+          @media only screen and (max-width:1199px){
+            word-break: break-word;
+          }
+      }
+      p{
+          margin-top: 0px;
+          margin-bottom: 0px;
+          @media only screen and (max-width:1199px){
+            word-break: break-word;
+          }
+      }
+  }
+}
+
+.text-top-arrow{
+  border-top: 1px solid $primary-color;
+  &.circle-arrow-1::after, &.circle-arrow-2::after, &.circle-arrow-3::after, &.circle-arrow-4::after, &.circle-arrow-5::after{
+      content: '';
+      width: 20px;
+      height: 20px;
+      border-radius: 100%;
+      display: inline-block;
+      background-color: $primary-color;
+      position: absolute;
+  }
+
+  &.circle-arrow-1, &.circle-arrow-2, &.circle-arrow-3, &.circle-arrow-4, &.circle-arrow-5{
+      position: relative;
+  }
+
+  &.circle-arrow-1::after{
+      top: -11px;
+      right: -11px
+  }
+  &.circle-arrow-2::after{
+      top: -11px;
+      left: -11px;
+  }
+}

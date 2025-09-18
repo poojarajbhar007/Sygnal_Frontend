@@ -1,0 +1,17 @@
+.link-text{
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: 600;
+    &:hover{
+        text-decoration: underline;
+    }
+}
+
+.subsidiary-count {
+    padding: 0.3rem;
+    background-color: #4abc22;
+    color: #fff;
+    border-radius: 100%;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}

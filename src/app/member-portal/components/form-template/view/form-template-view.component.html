@@ -1,0 +1,12 @@
+﻿
+<mat-card class="hcc-page-wrapper m-b-30" fxLayout="row wrap">
+    <div class="header-area" fxLayout="row wrap" fxLayoutAlign="end center" fxLayoutGap="15px" fxFlex="100">
+        <span fxFlex></span>
+        <button class="bgcolor-blue fntcolor-white" (click)="generatePdf()" mat-flat-button name="account-info-add" type="button">{{'App.Dashboard.DynamicFormBuilder.FormTemplate.View.Buttons.GeneratePdf' | translate}}</button>
+    </div>
+    <div class="hcc-form hcc-form-custom1" fxLayout="row wrap" fxFlex="100">
+        <kendo-pdf-export #pdf paperSize="A3" margin="1cm" [scale]="scale">
+            <div fxFlex="100" id="divformHeaderTemplate" class="p-x-15" #divformHeaderTemplate [innerHTML]="formHeaderTemplate.template | safeHtml"></div>
+        </kendo-pdf-export>
+    </div>
+</mat-card>

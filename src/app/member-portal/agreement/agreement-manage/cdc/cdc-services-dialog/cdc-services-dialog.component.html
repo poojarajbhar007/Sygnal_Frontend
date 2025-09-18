@@ -1,0 +1,125 @@
+<h2 mat-dialog-title>Service</h2>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <div class="hcc-form" [formGroup]="serviceFormGroup" fxLayout="row wrap">
+
+        <div fxFlex="50" fxFlex.xs="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.Supplier' | translate}}</mat-label>
+                <mat-select formControlName="supplierId" name="supplierId" id="supplierId" (selectionChange)="supplierChange($event)">
+                    <mat-option [value]="">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let option of suppliers" [value]="option.id * 1">
+                        {{option.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="serviceFormGroup.get('supplierId').touched && serviceFormGroup.get('supplierId').invalid">
+                    This is a required field.</mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="50" fxFlex.xs="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.ServiceCategory' | translate}}</mat-label>
+                <mat-select formControlName="supplierServiceCategoryId" name="supplierServiceCategoryId" id="supplierServiceCategoryId" (selectionChange)="supplierServiceCategoryChange($event)">
+                    <mat-option [value]="">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let option of serviceCategories" [value]="option.value * 1">
+                        {{option.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="serviceFormGroup.get('supplierServiceCategoryId').touched && serviceFormGroup.get('supplierServiceCategoryId').invalid">
+                    This is a required field.</mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="50" fxFlex.xs="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.Service' | translate}}</mat-label>
+                <mat-select formControlName="supplierServiceId" name="supplierServiceId" id="supplierServiceId" (selectionChange)="supplierServiceChange($event)">
+                    <mat-option [value]="">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let option of supplierServices" [value]="option.id * 1">
+                        {{option.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="serviceFormGroup.get('supplierServiceId').touched && serviceFormGroup.get('supplierServiceId').invalid">
+                    This is a required field.</mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="50" fxFlex.xs="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.ServiceDetails' | translate}}</mat-label>
+                <input matInput formControlName="serviceDetails">
+                <mat-error
+                    *ngIf="serviceFormGroup.get('serviceDetails').touched && serviceFormGroup.get('serviceDetails').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="50" fxFlex.xs="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.NoOfUnits' | translate}}</mat-label>
+                <input matInput formControlName="noOfUnits" type="number">
+                <mat-error *ngIf="serviceFormGroup.get('noOfUnits').touched && serviceFormGroup.get('noOfUnits').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="50" fxHide.xs></div>
+        <div fxFlex="50" fxFlex.xs="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.ServiceSchedule' | translate}}</mat-label>
+                <mat-select formControlName="supplierServiceScheduleId" name="supplierServiceScheduleId" id="itemTypeId" (selectionChange)="sheduleChange($event)">
+                    <mat-option [value]="">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let option of serviceShedules" [value]="option.value * 1">
+                        {{option.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error *ngIf="serviceFormGroup.get('supplierServiceScheduleId').touched && serviceFormGroup.get('supplierServiceScheduleId').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="m-b-5" fxFlex="50" fxFlex.xs="100">
+            <mat-checkbox class="m-r-30" *ngFor="let day of days" [checked]="day.answerSelected"><span fxFlex="80px">{{day.name}}</span></mat-checkbox>
+        </div>
+        <div class="m-b-15" fxFlex.gt-sm="50" fxFlex="100" fxLayout="row wrap">
+            <mat-label class="hcc-label-sm">Start Time</mat-label>
+            <kendo-timepicker formControlName="fromTime" [format]="'hh:mm:ss a'"
+                placeholder="{{'App.Dashboard.Settings.CDCPriceLists.FromTime' | translate}}" fxFlex="100"
+                matTooltip="{{'App.Dashboard.Settings.CDCPriceLists.FromTime' | translate}}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.fromTime | date:'hh:mm:ss a'}}
+                </ng-template>
+            </kendo-timepicker>
+            <mat-error *ngIf="serviceFormGroup.get('fromTime').touched && serviceFormGroup.get('fromTime').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+        <div class="m-b-15" fxFlex.gt-sm="50" fxFlex="100" fxLayout="row wrap">
+            <mat-label class="hcc-label-sm">End Time</mat-label>
+            <kendo-timepicker formControlName="toTime" [format]="'hh:mm:ss a'"
+                placeholder="{{'App.Dashboard.AgreementList.FromTime' | translate}}" fxFlex="100"
+                matTooltip="{{'App.Dashboard.AgreementList.ToTime' | translate}}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.toTime | date:'hh:mm:ss a'}}
+                </ng-template>
+            </kendo-timepicker>
+            <mat-error *ngIf="serviceFormGroup.get('toTime').touched && serviceFormGroup.get('toTime').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+    
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-flat-button class="bgcolor-blue fntcolor-white m-r-0" *ngIf="isNew" (click)="saveItem()">Add</button>
+    <button mat-flat-button class="bgcolor-blue fntcolor-white m-r-0" *ngIf="!isNew" (click)="saveItem()">Save</button>
+    <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-l-15" mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial>Cancel</button>
+</mat-dialog-actions>

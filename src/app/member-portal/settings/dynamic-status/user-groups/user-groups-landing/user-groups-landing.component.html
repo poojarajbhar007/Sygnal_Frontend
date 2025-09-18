@@ -1,0 +1,37 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.UserGroups.Landing.Title' | translate}}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div class="hcc-page-wrapper create-client-forms modal-forms" fxLayout="column">
+            <div fxFlex="100" fxLayout="row" fxLayoutAlign="flex-end center">
+                <button *ngxPermissionsOnly="['UserGroupCreate']"  class="bgcolor-blue fntcolor-white m-b-15" (click)="openDialogUsersGroupCreate()"
+                    mat-flat-button name="account-info-add" type="button">
+                    {{'App.Dashboard.UserGroups.Landing.CreateUserGroup' | translate }}
+                </button>
+            </div>
+            <div fxLayout="column">
+                <div fxFlex="100">
+                    <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+                        [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                        [columnMenu]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                    info: paginationConfig.info,
+                                    previousNext : paginationConfig.previousNext,
+                                    type: paginationConfig.type,
+                                    pageSizes: paginationConfig.pageSizes}">
+                        <kendo-grid-column field="userGroupName"
+                            title="{{'App.Dashboard.UserGroups.Landing.Name' | translate}}" width="250">
+                        </kendo-grid-column>
+                        <kendo-grid-column *ngxPermissionsOnly="['UserGroupView']" width="40" title="{{'Shared.Grid.Actions' | translate }}" field="Action" class="d-flex">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <button class="grid-icon" (click)="navigateToLink(dataItem.userGroupId)"
+                                    [matTooltip]="'App.Dashboard.UserGroups.Landing.ViewUserGroup' | translate"><img src="../../../../../../assets/images/grid-vieew-icon.svg" alt=""></button>
+                            </ng-template>
+                        </kendo-grid-column>
+                    </kendo-grid>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+</div>

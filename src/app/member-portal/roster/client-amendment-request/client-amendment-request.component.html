@@ -1,0 +1,474 @@
+﻿<mat-expansion-panel fxLayout="row wrap" [expanded]="index === 0 ? true : false">
+    <mat-expansion-panel-header fxFlex="100">
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <div fxFlex="20" class="approval-client-name">{{clientAmendment.client}}</div>
+            <div fxFlex="80" class="resource-status-details" fxLayout="row wrap" fxLayoutAlign="end center">
+                <div fxLayout="row wrap" class="m-r-15">
+                    <div class="appr-text mat-panel-content-custom create-client-forms m-r-0">
+                        <span class="label-field m-r-5">{{'App.Dashboard.Roster.ReviewApprovalView.ApprovalStatus' |
+                            translate}}:</span>
+                        <mat-chip-set><mat-chip
+                                [ngClass]="{ 
+                        'bgcolor-green2': clientAmendment.clientStatusId == clientAmendmentStatus.Approved,                                            
+                        'bgcolor-orange':  clientAmendment.clientStatusId != clientAmendmentStatus.Approved  }">{{clientAmendment.clientStatusName}}</mat-chip></mat-chip-set>
+                    </div>
+                </div>
+                <div class="m-r-15" fxLayout="row wrap">
+                    <div
+                        *ngIf="((!this.isBillableShift && this.clientAmendment?.isAllowAmendment && this.clientAmendment?.isAllowSave)||(this.isBillableShift && this.isPastShift))&& this.isShiftApprovalAllowed && this.eventScheduleStatusId !== eventScheduleStatus.cancelled && clientAmendment.clientStatusId != clientAmendmentStatus.Approved">
+                        <button class="btn-new-theme bg-color-blue-new-theme m-r-15" mat-flat-button
+                            (click)="validateClientAmendmentDetails(false);$event.stopPropagation()"
+                            type="button">{{'App.Dashboard.Roster.ReviewApprovalView.SaveBtnLabel' |
+                            translate}}</button>
+                        <button mat-flat-button (click)="getUserConfirmation(true);$event.stopPropagation()"
+                            class="btn-new-theme bg-color-green-new-theme">
+                            {{'App.Dashboard.Roster.ReviewApprovalView.ApproveBtnLabel' |
+                            translate}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <ng-container
+                *ngIf="(amendedStartDate || amendedEndDate) && isAmended && !isPriceLineItemAdded; then ammendmentBlock else kmAmmendmentBlock"></ng-container>
+            <ng-template #ammendmentBlock>
+                <div fxFlex="100" class="amedment-alert-note">
+                    <p>This shift includes a payroll amendment. Please ensure to update the <span> Client Billed KMs
+                        </span>
+                        and <span>
+                            Billing Contact/Price Line Item</span>.</p>
+                </div>
+            </ng-template>
+            <ng-template #kmAmmendmentBlock>
+                <ng-container
+                    *ngIf="(this.clients.length === 1 && this.actualTravelDistanceHasValue())&& !isAllowCompleteApproval && isPriceLineItemAdded && this.eventScheduleStatusId != this.eventScheduleStatus?.approved && this.eventScheduleStatusId!= eventScheduleStatus.cancelled; then kmAmmendmentInfo"></ng-container>
+                <ng-template #kmAmmendmentInfo>
+                    <div fxFlex="100"
+                        [ngClass]="kMNotAllowedshowWarning ? 'amedment-alert-note' : 'amedment-information-note'"
+                        class="amedment-alert-note"
+                        [innerHtml]="kMNotAllowedshowWarning ? 
+                        '<p><b>Approved KM</b> cannot be charged to the client. Please update the price line item to charge the <b>client KM</b>.</p>' : 
+                        '<p>Info: This shift includes <b>client-billed KMs</b>. Adjustments can be made before approving.</p>'">
+                    </div>
+                </ng-template>
+            </ng-template>
+            <ng-template #showSecondDiv>
+                <div fxFlex="100"
+                    *ngIf="(amendedStartDate || amendedEndDate) && (!amendmentRequestformGroup.get('debtor').value)"
+                    class="amedment-alert-note">
+                    <p>This shift includes a payroll amendment. Please ensure to update the <span> Client Billed KMs
+                        </span> and <span>Billing Contact/Price Line Item</span>.</p>
+                </div>
+            </ng-template>
+        </div>
+    </mat-expansion-panel-header>
+    <div class="m-t-10 mat-panel-content-custom create-client-forms" fxLayout="row wrap"
+        [formGroup]="amendmentRequestformGroup" fxFlex="100">
+        <div class="m-b-10" fxLayout="row wrap" fxLayoutAlign="flex-end center" fxFlex="100">
+            <div class="approved-text"
+                *ngIf="clientAmendment.clientStatusId == 21 && clientAmendment.clientApprovedOrCancelledDateTime && clientAmendment?.clientApprovedOrCancelledBy">
+                <img src="../../../../assets/images/approved-shift.svg" alt="" class="m-r-5">
+                <p><span>{{clientAmendment?.clientApprovedOrCancelledBy}}</span>
+                    {{'App.Dashboard.Roster.ReviewApprovalView.On' | translate}}
+                    <span>{{clientApprovedOrCancelledDateTime | date:"dd/MM/yyyy hh:mm a"}}</span>
+                </p>
+            </div>
+            <div class="save-last-edited-text"
+                *ngIf="clientAmendment.clientStatusId != clientAmendmentStatus.Approved && clientAmendment?.clientApprovedOrCancelledBy">
+                <img src="../../../../../assets/images/edit-grey-icon.svg" alt="" class="m-r-5">
+                <p><span>{{clientAmendment?.clientApprovedOrCancelledBy}}</span>
+                    {{'App.Dashboard.Roster.ReviewApprovalView.On' | translate}}
+                    <span>{{clientApprovedOrCancelledDateTime | date:"dd/MM/yyyy hh:mm a"}}</span>
+                </p>
+            </div>
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <div class="m-b-15" fxFlex="100">
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <div fxFlex="calc(30% - 30px)" fxFlex.sm="100" class="date-form-field-custom m-r-30"
+                        appearance="outline">
+                        <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.StartDate' | translate}}</mat-label>
+                        <kendo-datetimepicker *ngIf="!(isBillableShift && billableShiftTypeId === billableShiftTypeCodes.KM)" [formControl]="amendmentRequestformGroup.controls.localAmendedStartDate"
+                            [format]="'dd/MM/yyyy hh:mm a'" (valueChange)="onChange($event, 1)">
+                        </kendo-datetimepicker>
+                        <kendo-datepicker *ngIf="isBillableShift && billableShiftTypeId === billableShiftTypeCodes.KM" [formControl]="amendmentRequestformGroup.controls.localAmendedStartDate"
+                            [format]="'dd/MM/yyyy'" (valueChange)="onChange($event, 1)">
+                        </kendo-datepicker>
+                        <mat-error
+                            *ngIf="amendmentRequestformGroup?.controls?.localAmendedStartDate?.touched && amendmentRequestformGroup?.controls?.localAmendedStartDate?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                    <div fxFlex="calc(30% - 30px)" fxFlex.sm="100" class="date-form-field-custom m-r-30"
+                        appearance="outline">
+                        <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.EndDate' | translate}}</mat-label>
+                        <kendo-datetimepicker *ngIf="!(isBillableShift && billableShiftTypeId === billableShiftTypeCodes.KM)" [formControl]="amendmentRequestformGroup.controls.localAmendedFinishDate"
+                            [format]="'dd/MM/yyyy hh:mm a'" (valueChange)="onChange($event, 2)">
+                        </kendo-datetimepicker>
+                        <kendo-datepicker *ngIf="isBillableShift && billableShiftTypeId === billableShiftTypeCodes.KM" [formControl]="amendmentRequestformGroup.controls.localAmendedFinishDate"
+                            [format]="'dd/MM/yyyy'" (valueChange)="onChange($event, 2)">
+                        </kendo-datepicker>
+                        <mat-error *ngIf="amendmentRequestformGroup?.controls?.localAmendedFinishDate?.touched && 
+                            amendmentRequestformGroup?.controls?.localAmendedFinishDate?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                    <div fxFlex="calc( 40% - 30px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                        <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.BillingContact'
+                            | translate}}</mat-label>
+                        <kendo-dropdownlist [formControl]="amendmentRequestformGroup.controls.debtor"
+                            [data]="clientBillingContacts" [textField]="'name'" [valueField]="'id'" isRequired="true"
+                            [valuePrimitive]="true" (valueChange)="changeDebtor($event)"
+                            [defaultItem]="defaultBillingContact">
+                            <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                <div class="custom-label-wrapper">
+                                    <label class="k-custom-label">{{ dataItem.name }}</label>
+                                </div>
+                            </ng-template>
+                        </kendo-dropdownlist>
+                        <mat-error
+                            *ngIf="(amendmentRequestformGroup?.controls?.debtor?.touched && amendmentRequestformGroup?.controls?.debtor?.errors?.required) ||
+                                amendmentRequestformGroup?.controls?.debtor?.touched && !(amendmentRequestformGroup?.controls?.debtor?.value > 0)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+            </div>
+            <div class="m-b-15" fxLayout="row wrap" fxLayoutAlign="start center" fxFlex="100"
+                *ngIf="!isBillableShift || (isBillableShift && billableShiftTypeId !== billableShiftTypeCodes.KM)">
+                <div fxFlex="28.5" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.BillingTemplate' |
+                        translate}}</mat-label>
+                    <kendo-dropdownlist [formControl]="amendmentRequestformGroup.controls.clientBillingtemplateId"
+                        [data]="clientBillingTemplates" [textField]="'name'" [valueField]="'value'" isRequired="true"
+                        [valuePrimitive]="true" (valueChange)="selectBillingTemplate($event)"
+                        [defaultItem]="defaultBillingTemplate">
+                        <ng-template kendoDropDownListItemTemplate let-dataItem>
+                            <div class="custom-label-wrapper">
+                                <label class="k-custom-label">{{ dataItem.name }}</label>
+                            </div>
+                        </ng-template>
+                    </kendo-dropdownlist>
+                    <mat-error
+                        *ngIf="amendmentRequestformGroup?.controls?.clientBillingtemplateId?.touched && amendmentRequestformGroup?.controls?.clientBillingtemplateId?.errors?.required">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </div>
+            </div>
+            <div>
+                <kendo-grid #travelGrid
+                    class="mat-expansion-panel-like grid-height1 statusUsergroups-grid amendement-list grid-new-theme"
+                    [data]="travelLineItem" (dataStateChange)="dataStateChange($event)"
+                    *ngIf="isBillableShift && !(billableShiftTypeId === billableShiftTypeCodes.Accommodation || billableShiftTypeId === billableShiftTypeCodes.Service)"
+                    (edit)="editHandler($event, false)" (cancel)="cancelHandler($event)"
+                    (save)="saveHandler($event, null)">
+                    <kendo-grid-column
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.KMQuantity' | translate}}" width="80">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <kendo-numerictextbox class="km-custom-form-field" [formControl]="amendmentRequestformGroup.get('travelDistance')"
+                                placeholder="0.00" [min]="0.01" [max]="1000" [format]="'n2'" [decimals]="2" [spinners]="false">
+                            </kendo-numerictextbox>
+                            <mat-error
+                                *ngIf="amendmentRequestformGroup.get('travelDistance')?.touched && amendmentRequestformGroup.get('travelDistance')?.errors?.required">
+                                {{'Shared.CommonErrorMessage.Required' |
+                                translate
+                                }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="amendmentRequestformGroup.get('travelDistance')?.touched && amendmentRequestformGroup.get('travelDistance')?.errors?.min">
+                                {{'Shared.CommonErrorMessage.MinValueGreaterThanZero'
+                                | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="amendmentRequestformGroup.get('travelDistance')?.touched && amendmentRequestformGroup.get('travelDistance')?.errors?.max">
+                                {{'Shared.CommonErrorMessage.MaxValue1000'
+                                | translate }}
+                            </mat-error>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="shiftTypeName"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.ShiftType' | translate}}" width="130">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.shiftTypeName}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="lineItemId"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.LineItem' | translate}}" width="80">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{ (clientTypes.ndis === clientTypeId ?
+                            (dataItem?.itemNumber ? dataItem?.itemNumber : '') : (dataItem.lineItemName ?
+                            dataItem.lineItemName : (dataItem?.itemName ? dataItem?.itemName : '')) ) }}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="baseRate"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.Rate' | translate}}" width="80"
+                        class="text-right">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{(dataItem.baseRate || dataItem.baseRate === 0 ? (dataItem.baseRate |
+                            currency) : '')}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="billedAmount"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.BilledAmount' | translate}}" width="80"
+                        class="text-right">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{(dataItem.baseRate && dataItem.baseRate>0 &&
+                            this.amendmentRequestformGroup.get('travelDistance')
+                            && this.amendmentRequestformGroup.get('travelDistance').value>0 ? ((dataItem.baseRate *
+                            this.amendmentRequestformGroup?.get('travelDistance')?.value) | currency) : '')}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-command-column *ngIf="!isViewMode" title="Actions" width="100">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <div class="lineitem-grid-actions" fxLayout="row wrap" fxLayoutAlign="space-evenly center">
+                                <span (click)="addTravelPricingGuide(dataItem)" [matTooltip]="'App.Dashboard.Roster.EventCreateFormLabels.AddLineItem'
+                                                        | translate"><img
+                                        src="../../../../../assets/images/add-grey-icon.svg" alt=""></span>
+                            </div>
+                        </ng-template>
+                    </kendo-grid-command-column>
+                </kendo-grid>
+            </div>
+            <div class="m-b-20" fxFlex="100" fxLayoutAlign="flex-end flex-end" *ngIf="!isBillableShift">
+                <button class="btn-kms-value" kendoPopoverAnchor [popover]="kmsdetail" (click)="retrieveTravelDetails()"
+                    themeColor="primary" [style.marginLeft.px]="200">
+                    <img class="m-r-5" src="../../../../assets/images/odometer-kms.svg"
+                        alt="">{{'App.Dashboard.Roster.ReviewApprovalView.RequestedKMBreakdown' | translate}}
+
+                </button>
+                <ng-template #template1>
+                    <div class="client-info">
+                        <div class="client-details">
+                            <p class="client-name ellipsis-text" title="{{ clientAmendment.client }}">
+                                {{ clientAmendment.client }}
+                            </p>
+                            <p class="client-label">Client</p>
+                        </div>
+                        <p class="total-kms">{{ totalTravelDistance | number : '1.2-2' }} KMs</p>
+                    </div>
+                    <div *ngFor="let travel of travelDetails" class="travel-details">
+                        <p class="travel-name ellipsis-text" title="{{ travel.resourceName }}">
+                            {{ travel.resourceName }}
+                        </p>
+                        <p class="travel-kms">{{ travel.travelKm | number : '1.2-2' }} KMs</p>
+                    </div>
+                </ng-template>
+                <ng-template #template2>Not Available!</ng-template>
+                <kendo-popover #kmsdetail position="left">
+                    <ng-template kendoPopoverBodyTemplate>
+                        <div class="popover-container">
+                            <ng-container
+                                *ngTemplateOutlet="travelDetails && travelDetails.length>0 ? template1 : template2"></ng-container>
+                        </div>
+                    </ng-template>
+                </kendo-popover>
+            </div>
+            <div fxLayout="row wrap" fxLayoutAlign="start center" fxFlex="100"
+                *ngIf="!isBillableShift || (isBillableShift && billableShiftTypeId !== billableShiftTypeCodes.KM)"
+                class="m-t-15">
+                <kendo-grid [ngClass]="{
+                                    'mat-expansion-panel-like': isBillableShift && !(billableShiftTypeId === billableShiftTypeCodes.Accommodation || billableShiftTypeId === billableShiftTypeCodes.Service),
+                                    'grid-height1': true,
+                                    'statusUsergroups-grid': true,
+                                    'amendement-list': true,
+                                    'grid-new-theme': true
+                                }" [data]="gridData" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort"
+                    [filter]="state.filter" [sortable]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                    info: paginationConfig.info,
+                                    previousNext : paginationConfig.previousNext,
+                                    type: paginationConfig.type,
+                                    pageSizes: paginationConfig.pageSizes}" (edit)="editHandler($event, false)"
+                    (cancel)="cancelHandler($event)" (save)="saveHandler($event, null)">
+                    <kendo-grid-column field="shiftTypeName"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.ShiftType' | translate}}" width="130">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{(isCustomBillingTemplate && dataItem?.splitShiftDetails?.length > 0) ? 'Custom' :
+                            dataItem.shiftTypeName}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="rosterStart"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.RosterStart' | translate}}" width="120">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{ dataItem.rosterStart | date:dateTimeConstantsFormat: 'UTC'}}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup">
+                            <kendo-datetimepicker [formControl]="formGroup.controls.rosterStart"
+                                [format]="'dd/MM/yyyy hh:mm a'"></kendo-datetimepicker>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="rosterFinish"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.RosterEnd' | translate}}" width="120">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{ dataItem.rosterFinish | date:dateTimeConstantsFormat: 'UTC'}}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup">
+                            <kendo-datetimepicker [formControl]="formGroup.controls.rosterFinish"
+                                [format]="'dd/MM/yyyy hh:mm a'"></kendo-datetimepicker>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="lineItemId"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.LineItem' | translate}}" width="80">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{ dataItem?.splitShiftDetails?.length > 0 ? '' : (clientTypes.ndis === clientTypeId ?
+                            (dataItem?.itemNumber ? dataItem?.itemNumber : '') : (dataItem.lineItemName ?
+                            dataItem.lineItemName : (dataItem?.itemName ? dataItem?.itemName : '')) ) }}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="baseRate"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.Rate' | translate}}" width="80"
+                        class="text-right">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem?.splitShiftDetails?.length > 0 ? '' : (dataItem.baseRate ? (dataItem.baseRate |
+                            currency) : (dataItem.baseRate === 0 ? (dataItem.baseRate | currency) : ''))}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="quantity"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.Quantity' | translate}}" width="50">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{ dataItem?.splitShiftDetails?.length > 0 ? '' : (dataItem.quantity | number:'1.2-2')}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="baseRate"
+                        title="{{'App.Dashboard.Roster.ReviewApprovalView.BilledAmount' | translate}}" width="80"
+                        class="text-right">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem?.splitShiftDetails?.length > 0 ? '' : (dataItem.unitId !== units.Hour ?
+                            (dataItem.baseRate ? (dataItem.baseRate | currency) : (dataItem.baseRate === 0 ?
+                            (dataItem.baseRate | currency) : '')) : (dataItem.baseRate ? ((dataItem.baseRate *
+                            dataItem.quantity) | currency) : (dataItem.baseRate === 0 ? (dataItem.baseRate | currency) :
+                            '')))}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="travelDistance"
+                        title="{{'App.Dashboard.Roster.ClientAmendmentRequest.ClientBilledKMs' | translate}}"
+                        [hidden]="isBillableShift" width="100px" editor="numeric">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <div
+                                *ngIf="(dataItem.travelDistance || dataItem.isAddTravel) && !(dataItem?.splitShiftDetails?.length > 0)">
+                                {{dataItem.travelDistance | number : '1.2-2'}}
+                            </div>
+                            <div
+                                *ngIf="dataItem.lineItemId && dataItem.lineItemId > 0 && (!dataItem.travelDistance && dataItem.isAddTravel === false) && !(dataItem?.splitShiftDetails?.length > 0)">
+                                {{'App.Dashboard.Roster.ClientAmendmentRequest.TravelNotAllowedWarning' | translate}}
+                            </div>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-command-column *ngIf="!isViewMode" title="Actions" width="100">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <div class="lineitem-grid-actions" fxLayout="row wrap" fxLayoutAlign="space-evenly center">
+                                <span kendoGridEditCommand *ngIf="!isBillableShift" [primary]="true" [matTooltip]="'App.Dashboard.Roster.EventCreateFormLabels.Edit'
+                                | translate"><img src="../../../../../assets/images/edit-grey-icon.svg" alt=""></span>
+                                <span *ngIf="formGroup?.valid" kendoGridSaveCommand [primary]="true" [matTooltip]="'App.Dashboard.Roster.EventCreateFormLabels.Save'
+                                | translate"><img src="../../../../../assets/images/save-grey-icon.svg" alt=""></span>
+                                <span kendoGridCancelCommand [primary]="true" [matTooltip]="'App.Dashboard.Roster.EventCreateFormLabels.Cancel'
+                                | translate"><img src="../../../../../assets/images/grid-cancel-icon.svg"
+                                        alt=""></span>
+                                <span (click)="openShiftSplitDialog(dataItem)" [matTooltip]="'App.Dashboard.Roster.EventCreateFormLabels.ConfigureShiftSplits'
+                                | translate"><img src="../../../../../assets/images/split-grey-icon.svg" alt=""></span>
+                                <span *ngIf="!(dataItem?.splitShiftDetails && dataItem?.splitShiftDetails?.length > 0)"
+                                    (click)="addPricingGuide(dataItem)" [matTooltip]="'App.Dashboard.Roster.EventCreateFormLabels.AddLineItem'
+                                    | translate"><img src="../../../../../assets/images/add-grey-icon.svg"
+                                        alt=""></span>
+                            </div>
+                        </ng-template>
+                    </kendo-grid-command-column>
+                    <ng-template kendoGridDetailTemplate let-dataItem let-formGroup="formGroup"
+                        [kendoGridDetailTemplateShowIf]="conditionalSplitShiftTemplateDisplay">
+                        <kendo-grid class="grid-height1 grid-new-theme"
+                            *ngIf="dataItem.splitShiftDetails && dataItem.splitShiftDetails.length > 0"
+                            [data]="dataItem.splitShiftDetails" (edit)="editHandler($event, true)"
+                            (cancel)="cancelHandler($event)" (save)="saveHandler($event, dataItem)">
+                            <kendo-grid-column width="30">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <mat-icon
+                                        [matTooltip]="'App.Dashboard.Roster.EventCreateFormLabels.LineItemConflict' | translate"
+                                        *ngIf="dataItem.isHaveConflict" class="fntcolor-red m-l-0 alert">error
+                                    </mat-icon>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column *ngIf="isCustomBillingTemplate" field="shiftTypeName"
+                                title="{{'App.Dashboard.Roster.ReviewApprovalView.Shift' | translate}}" width="130">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="rosterStart"
+                                title="{{'App.Dashboard.Roster.EventCreateFormLabels.RosterStart' | translate}}"
+                                width="100">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.rosterStart | date:dateTimeConstantsFormat: 'UTC'}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="rosterFinish"
+                                title="{{'App.Dashboard.Roster.EventCreateFormLabels.RosterEnd' | translate}}"
+                                width="100">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.rosterFinish | date:dateTimeConstantsFormat: 'UTC'}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column *ngIf="clientTypes.ndis === clientTypeId" field="itemNumber"
+                                title="{{'App.Dashboard.Roster.EventCreateFormLabels.ItemNo' | translate}}" width="80">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.itemNumber ? dataItem.itemNumber : ''}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column *ngIf="clientTypes.ndis !== clientTypeId" field="itemName"
+                                title="{{'App.Dashboard.Roster.EventCreateFormLabels.LineItemName' | translate}}"
+                                width="80">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem?.lineItemName ? dataItem.lineItemName : dataItem?.itemName ?
+                                    dataItem.itemName : ''}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="baseRate"
+                                title="{{'App.Dashboard.Roster.ReviewApprovalView.Rate' | translate}}" width="70"
+                                class="text-right">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{(dataItem.itemNumber || dataItem.lineItemId) ? (dataItem.baseRate | currency) :
+                                    ''}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="baseRate"
+                                title="{{'App.Dashboard.Roster.ReviewApprovalView.BilledAmount' | translate}}"
+                                width="70" class="text-right">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.unitId !== units.Hour ? (dataItem.baseRate ? '$' + (dataItem.baseRate |
+                                    number : '.0-2') : (dataItem.baseRate === 0 ? '$' + dataItem.baseRate : '')) :
+                                    (dataItem.baseRate ? '$' + ((dataItem.baseRate * dataItem.quantity) | number :
+                                    '.0-2') : (dataItem.baseRate === 0 ? '$' + dataItem.baseRate : ''))}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="travelDistance" [hidden]="isBillableShift"
+                                title="{{'App.Dashboard.Roster.ClientAmendmentRequest.ClientBilledKMs' | translate}}"
+                                width="100px" editor="numeric">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <div *ngIf="(dataItem.travelDistance || dataItem.isAddTravel)">
+                                        {{dataItem.travelDistance | number : '1.2-2'}}
+                                    </div>
+                                    <div
+                                        *ngIf="dataItem.lineItemId && dataItem.lineItemId > 0 && (!dataItem.travelDistance && dataItem.isAddTravel === false)">
+                                        {{'App.Dashboard.Roster.ClientAmendmentRequest.TravelNotAllowedWarning' |
+                                        translate}}
+                                    </div>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-command-column *ngIf="!isViewMode"
+                                title="{{'App.Dashboard.Roster.EventCreateFormLabels.Action' | translate}}" width="100">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <div class="lineitem-grid-actions" fxLayout="row wrap"
+                                        fxLayoutAlign="space-evenly center">
+                                        <span *ngIf="!isBillableShift && dataItem.isAddTravel" kendoGridEditCommand
+                                            [primary]="true"><img src="../../../../../assets/images/edit-grey-icon.svg"
+                                                alt=""></span>
+                                        <span kendoGridSaveCommand [primary]="true"><img
+                                                src="../../../../../assets/images/save-grey-icon.svg" alt=""></span>
+                                        <span kendoGridCancelCommand [primary]="true"><img
+                                                src="../../../../../assets/images/discard-grey-icon.svg" alt=""></span>
+                                        <span class="m-l-10" (click)="addPricingGuide(dataItem)"><img
+                                                src="../../../../../assets/images/add-grey-icon.svg" alt=""></span>
+                                    </div>
+                                </ng-template>
+                            </kendo-grid-command-column>
+                        </kendo-grid>
+                    </ng-template>
+                </kendo-grid>
+            </div>
+        </div>
+    </div>
+</mat-expansion-panel>

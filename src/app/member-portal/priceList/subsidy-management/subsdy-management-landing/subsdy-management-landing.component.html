@@ -1,0 +1,249 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="column">
+  <div fxLayout="column">
+    <h2 fxFlex="100" class="m-b-0">{{'App.Dashboard.PriceList.SubsidyManagement.Subsidy-Management' | translate }}</h2>
+  </div>
+  <!--<div fxFlex="100" fxLayoutAlign="flex-end" class="m-t-15">
+    <mat-form-field class="search-field p-r-0" fxFlex="350px" fxFlex.xs="100" appearance="outline">
+      <input matInput formControlName="email" placeholder="Search...">
+  </mat-form-field>
+  </div>-->
+  <div fxFlex="100" fxLayout="row wrap">
+    <div fxFlex="100" fxLayout="column">
+      <div fxLayout="row wrap" fxLayoutAlign="space-between flex-end" class="m-b-10 m-t-20">
+        <h3 class="m-t-0 m-b-0">{{'App.Dashboard.PriceList.SubsidyManagement.HomeCareSubsidyRates' | translate }}</h3>
+      <div>
+          <span mat-flat-button class="blue-icon"
+            (click)="openDialogSubsidySupplementRatesEdit(hcSubsidyRateGrpCode, 'hcSubsidyRates')" title="Edit"><i
+              class="fa fa-edit text-decoration-none"></i></span>
+      </div>
+      </div>
+      <kendo-grid class="grid-new-theme" [data]="gridData.get(hcSubsidyRateGrpCode)" [loading]="isLoading" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" [resizable]="true">
+        <kendo-grid-column field="name" width="100"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.Level' | translate }}">
+        </kendo-grid-column>
+        <kendo-grid-column field="annualRate" format="{0:c}" width="50" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.AnnualSubsidyRate' | translate }}">
+        </kendo-grid-column>
+        <!-- <kendo-grid-column field="dailyRate" format="{0:c}" width="50" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.DailySubsidyRate' | translate }}">
+        </kendo-grid-column> -->
+        <kendo-grid-column field="startDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.StartDate' | translate}}" width="100">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.startDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="expiryDate" format="{0:dd MMM yyyy}" width="100"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.ExpiryDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.expiryDate | date:dateTimeConstantsFormat : 'UTC'  }}
+          </ng-template>
+        </kendo-grid-column>
+
+        <ng-template kendoGridLoadingTemplate>
+          <div class="loading-container">
+            <mat-spinner [diameter]="50"></mat-spinner>
+          </div>
+        </ng-template>
+      </kendo-grid>
+    </div>
+    <div fxFlex="100" fxLayout="column">
+      <h3 class="m-b-10">{{ getTranslatedTitle('hcSupplements') | translate }}</h3>
+      <div fxLayout="row wrap" fxLayoutAlign="space-between flex-end" class="m-b-10">
+        <p class="m-t-0 m-b-0">{{'App.Dashboard.PriceList.SubsidyManagement.DementiaCognitionVeteransSupplement' | translate }}</p>
+        <div>
+          <span mat-flat-button class="blue-icon"
+            (click)="openDialogSubsidySupplementRatesEdit(dementiaSupplementGrpCode, 'dementiaSupplement')"><i
+              class="fa fa-edit"></i></span>
+      </div>
+      </div>
+      <kendo-grid class="grid-new-theme" [data]="gridData.get(dementiaSupplementGrpCode)" [loading]="isLoading" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" [resizable]="true">
+        <kendo-grid-column width="100" field="name"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.Level' | translate }}">
+        </kendo-grid-column>
+             <kendo-grid-column width="50" field="annualRate" format="{0:c}" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.AnnualAmountOfSupplement' | translate }}">
+        </kendo-grid-column>
+        <!-- <kendo-grid-column width="50" field="dailyRate" format="{0:c}" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.DailyAmountOfSupplement' | translate }}">
+        </kendo-grid-column> -->
+        <kendo-grid-column width="100" field="startDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.StartDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.startDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column width="100" field="expiryDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.ExpiryDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.expiryDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+
+        <ng-template kendoGridLoadingTemplate>
+          <div class="loading-container">
+            <mat-spinner [diameter]="50"></mat-spinner>
+          </div>
+        </ng-template>
+      </kendo-grid>
+    </div>
+    <div fxFlex="100" fxLayout="column">
+      <div fxLayout="row wrap" fxLayoutAlign="space-between flex-end" class="m-b-10 m-t-20">
+   
+          <p class="m-t-0 m-b-0">{{ getTranslatedTitle('eachdSupplement') | translate }}</p>
+ 
+        <div>
+          <span mat-flat-button class="blue-icon"
+            (click)="openDialogSubsidySupplementRatesEdit(eachdSupplementGrpCode, 'eachdSupplement')"><i
+              class="fa fa-edit"></i></span>
+      </div>
+      </div>
+      <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData.get(eachdSupplementGrpCode)" [loading]="isLoading" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" [resizable]="true">
+        <kendo-grid-column width="100" field="name"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.Eligibility' | translate }}">
+        </kendo-grid-column>
+          <kendo-grid-column width="50" field="annualRate" format="{0:c}" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.AnnualAmountOfSupplement' | translate }}">
+        </kendo-grid-column>
+        <!-- <kendo-grid-column width="50" field="dailyRate" format="{0:c}" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.DailyAmountOfSupplement' | translate }}">
+        </kendo-grid-column> -->
+        <kendo-grid-column width="100" field="startDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.StartDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.startDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column width="100" field="expiryDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.ExpiryDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.expiryDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+
+        <ng-template kendoGridLoadingTemplate>
+          <div class="loading-container">
+            <mat-spinner [diameter]="50"></mat-spinner>
+          </div>
+        </ng-template>
+      </kendo-grid>
+    </div>
+    <div fxFlex="100" fxLayout="column">
+      <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="m-b-10 m-t-20">
+          <p class="m-t-0 m-b-0">{{ getTranslatedTitle('oxygenEnternalSupplement') | translate
+            }}</p>
+        <div>
+          <span mat-flat-button class="blue-icon"
+            (click)="openDialogSubsidySupplementRatesEdit(oxygenSupplementGrpCode, 'oxygenEnternalSupplement')"><i
+              class="fa fa-edit"></i></span>
+        </div>
+        </div>
+      <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData.get(oxygenSupplementGrpCode)" [loading]="isLoading" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" [resizable]="true">
+        <kendo-grid-column width="100" field="name"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.Supplement' | translate }}">
+        </kendo-grid-column>
+             <kendo-grid-column width="50" field="annualRate" format="{0:c}" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.AmountOfSupplement' | translate }}">
+        </kendo-grid-column>
+        <!-- <kendo-grid-column width="50" field="dailyRate" format="{0:c}" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.AmountOfSupplement' | translate }}">
+        </kendo-grid-column> -->
+        <kendo-grid-column width="100" field="startDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.StartDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.startDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column width="100" field="expiryDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.ExpiryDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.expiryDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+
+        <ng-template kendoGridLoadingTemplate>
+          <div class="loading-container">
+            <mat-spinner [diameter]="50"></mat-spinner>
+          </div>
+        </ng-template>
+      </kendo-grid>
+    </div>
+    <div fxFlex="100" fxLayout="column">
+      <h3 class="m-t-20 m-b-0">{{ getTranslatedTitle('hcViabilitySupplements') | translate
+      }}</h3>
+      <div fxLayout="row wrap" fxLayoutAlign="flex-end center" class="m-b-10 m-t-10">
+        <div>
+          <span mat-flat-button class="blue-icon"
+            (click)="openDialogSubsidySupplementRatesEdit(hcViabilitySupplementGrpCode, 'hcViabilitySupplements')"><i
+              class="fa fa-edit"></i></span>
+        </div>
+        </div>
+      <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData.get(hcViabilitySupplementGrpCode)" [loading]="isLoading" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" [resizable]="true">
+        <kendo-grid-column width="100" field="name"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.ModifiedModalMonashRates' | translate }}">
+        </kendo-grid-column>
+        <kendo-grid-column field="annualRate" format="{0:c}" width="60" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.AnnualSubsidyRate' | translate }}">
+        </kendo-grid-column>
+        <!-- <kendo-grid-column width="60" field="dailyRate" format="{0:c}" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.DailySubsidyRate' | translate }}">
+        </kendo-grid-column> -->
+        <kendo-grid-column width="100" field="startDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.StartDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.startDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column width="100" field="expiryDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.ExpiryDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.expiryDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+
+        <ng-template kendoGridLoadingTemplate>
+          <div class="loading-container">
+            <mat-spinner [diameter]="50"></mat-spinner>
+          </div>
+        </ng-template>
+      </kendo-grid>
+      </div>
+      <div fxFlex="100" fxLayout="column">
+      <div fxLayout="row wrap" fxLayoutAlign="flex-end" class="m-b-10 m-t-20">
+        <div>
+          <span mat-flat-button class="blue-icon"
+            (click)="openDialogSubsidySupplementRatesEdit(ariaScoreGrpCode, 'hcViabilitySupplements')"><i
+              class="fa fa-edit"></i></span>
+        </div>
+        </div>
+      <kendo-grid class="grid-height2 m-t-0 grid-new-theme" [data]="gridData.get(ariaScoreGrpCode)" [loading]="isLoading" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" [resizable]="true">
+        <kendo-grid-column width="100" field="name"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.ARIARates' | translate }}">
+        </kendo-grid-column>
+        <kendo-grid-column field="annualRate" format="{0:c}" width="60" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.AnnualSubsidyRate' | translate }}">
+        </kendo-grid-column>
+        <!-- <kendo-grid-column width="60" field="dailyRate" format="{0:c}" class="text-right"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.DailySubsidyRate' | translate }}">
+        </kendo-grid-column> -->
+        <kendo-grid-column width="100" field="startDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.StartDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.startDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column width="100" field="expiryDate" format="{0:dd MMM yyyy}"
+          title="{{'App.Dashboard.PriceList.SubsidyManagement.ExpiryDate' | translate }}">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            {{dataItem.expiryDate | date:dateTimeConstantsFormat : 'UTC' }}
+          </ng-template>
+        </kendo-grid-column>
+        <ng-template kendoGridLoadingTemplate>
+          <div class="loading-container">
+            <mat-spinner [diameter]="50"></mat-spinner>
+          </div>
+        </ng-template>
+      </kendo-grid>
+    </div>
+  </div>
+</div>

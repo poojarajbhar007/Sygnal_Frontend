@@ -1,0 +1,565 @@
+@use 'theme' as theme;
+
+@media only screen and (max-width:1500px){
+
+    .stats div{
+        margin-top: 30px;
+    }
+}
+
+@media only screen and (max-width:1439px){
+    .responsive-dialog{
+        width: 68% !important;
+    }
+    
+    .teammember-rates .light-blue-card p{
+        font-size: 0.85rem !important;
+    }
+}
+
+@media only screen and (max-width:1380px){
+    kendo-scheduler-edit-dialog .k-dialog {
+        width: 1200px !important;
+    }
+
+    .address-error {
+        padding-left: 160px;
+    }
+
+    .note-attachment{
+        span{
+            width: 200px !important;
+        }
+    }
+}
+
+@media only screen and (max-width:1280px){
+    .banner-text h2 {
+        font-size: 24px !important;
+        line-height: 30px;
+    }
+
+    .features-panel .hcc-container{
+        padding: 0px !important;
+    }
+
+    incidents-secondary-form-landing{
+        .k-grid-aria-root{
+            width: 1200px;
+        }
+    }
+
+    .employee-summary{
+        max-width: 100% !important;
+    }
+
+    .info-box{
+        max-width: 100% !important;
+    }
+
+    .stat-overview{
+        display: block !important;
+    }
+
+    .items-approval.m-r-15, .employee-summary.m-r-15{
+        margin-right: 0px !important;
+    }
+
+    kendo-scheduler-edit-dialog .k-dialog{
+        width: 1000px !important;
+    }
+
+    .address-error {
+        padding-left: 130px;
+    }
+
+    app-shift-recurrence-dialog{
+        label{
+            font-size: 14px;
+        }
+    }
+
+    .mat-button-toggle-group .mat-button-toggle {
+        margin: 0 15px 0px 0;
+    }
+
+    .stat-values{
+        flex-direction: column !important;
+    }
+
+    .employee-stat-grids{
+        width: 100% !important;
+        max-width: 100% !important;
+        .mat-mdc-card:last-child{
+            margin-right: 0px !important;
+        }
+    }
+
+    .employee-statistics mat-card:nth-child(2) {
+        margin-right: 0px !important;
+    }
+
+    .lineitem-dialog-content, .spliit-dialog-content{
+        width: 70% !important;
+    }
+
+    client-manage .k-tabstrip-items .k-link, .review-approval-detail .k-tabstrip-items .k-link, .employee-manage .k-tabstrip-items .k-link{
+        padding: 14px 15px 7px 15px !important;
+    }
+}
+
+@media only screen and (max-width:1199px){
+
+    .contact-infor{
+        h2{
+            font-size: 20px !important;
+        }
+
+        h3{
+            font-size: 16px !important;
+        }
+
+        .email{
+            display: block !important;
+            .icon{
+                margin-bottom: 10px;
+            }
+        }
+
+        .contact-number{
+            display: block !important;
+            .icon{
+                margin-bottom: 10px;
+            }
+        }
+    }
+
+    .home-banner {
+        background-size: 554px !important;
+    }
+
+    .features-panel{
+        height: auto !important;
+        padding: 0px !important;
+        .hcc-container{
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            div{
+                width: 350px !important;
+                height: 350px !important;
+                padding: 40px !important;
+                position: unset !important;
+                margin-bottom: 10px;
+                margin-top: 10px;
+                margin-right: 10px;
+                ul{
+                    padding-right: 20px;
+                    li{
+                        font-size: 18px;
+                    }
+                }
+            }
+        }
+    }
+
+    client-manage .k-tabstrip-items .k-link, .review-approval-detail .k-tabstrip-items .k-link, .employee-manage .k-tabstrip-items .k-link{
+        padding: 14px 10px 7px 10px !important;
+    }
+}
+
+@media only screen and (max-width:959px){
+    .home-banner{
+        background-size: 483px !important;
+        background-position-y: 328px !important;
+        height: 800px !important;
+    }
+
+    incidents-create{
+        #page-content.dash .landing-page .k-grid.grid-height1{
+            max-height: 100% !important;
+        }
+
+        kendo-pager{
+            width: 600px;
+            max-width: 600px;
+        }
+
+        .mat-button, .mat-icon-button, .mat-stroked-button, .mat-flat-button{
+            min-width: auto !important;
+        }
+
+        .k-grid .k-grid-aria-root{
+            width: 1200px;
+        }
+
+        .hcc-form{
+            margin-top: 20px;
+        }
+
+        .k-grid .k-grid-content {
+            overflow-y: hidden !important;
+            overflow-x: hidden;
+        }
+
+        .k-grid .k-grid-content tr td{
+            width: 200px !important;
+        }
+
+        .hcc-form > div .k-multiselect, .hcc-form > div .mat-form-field{
+            padding-right: 0px;
+        }
+
+        button.mat-button-base.mat-flat-button {
+            padding: 3px 10px;
+        }
+
+       signature-pad-form-directive{
+            .new-component{
+                div{
+                    max-width: 100% !important;
+                    .signature-pad{
+                        width: 100% !important;
+                        canvas{
+                            width: 100% !important;
+                        }
+                    }
+                }
+            }
+        }
+
+        .incidents-btn-panel{
+            display: block !important;
+            mat-chip{
+                position: absolute;
+                top: 27px;
+                right: 13px;
+            }
+        }
+    }
+
+    incidents-secondary-form-create{
+        .status-label{
+            margin-right: 0px !important;
+        }
+
+        kendo-pager{
+            width: 600px;
+            max-width: 600px;
+        }
+    }
+
+    #page-content.dash .landing-page .k-grid.grid-height1{
+        max-height: 100% !important;
+    }
+
+    incidents-secondary-form-landing{
+        kendo-pager{
+            width: 600px;
+            max-width: 600px;
+        }
+    }
+
+    .employee-statistics mat-card {
+        margin-right: 0px !important;
+    }
+
+    .login-form {
+        width: 100% !important;
+    }
+
+    .version-number{
+        width: 100% !important;
+    }
+
+    .login-content .hcc-form, .login-content #page-content{
+        width: 100%;
+    }
+
+    .login-bg{
+        padding: 20px 80px;
+    }
+
+    app-common-auth .container-text, app-reset-password .container-text{
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .container-text img {
+        width: 134px !important;
+        margin: 0px auto !important;
+    }
+
+    .download-app-panel {
+        justify-content: center;
+        align-items: center;
+    }
+
+    app-password .login-content.reset-content div {
+        width: 100% !important;
+    }
+
+    app-password .login-content.reset-content.account-password div.show-hide-pswd{
+        width: unset !important;
+    }
+}
+
+@media only screen and (max-width:768px){
+    app-password .login-content.reset-content div.txt-center, app-password .login-content.reset-content div.txt-center {
+        width: 100% !important;
+        text-align: center;
+    }
+    
+    .contact-form{
+        padding: 20px !important;
+    }
+
+    .container-text {
+        flex: none !important;
+        text-align: center;
+        display: inline-block !important;
+    }
+
+    .login-content{
+        height: auto !important;
+        padding: 20px 40px !important;
+    }
+
+    .container-text p{
+        font-size: 16px !important;
+        line-height: 22px !important;
+        text-align: center;
+    }
+
+    .login-content{
+        display: unset !important;
+        height: auto !important;
+        width: 100%;
+    }
+}
+
+@media only screen and (max-width:767px){
+    .contact-form{
+        padding: 20px !important;
+    }
+
+    .contact-us mat-card{
+        display: unset !important;
+        flex-direction: column !important;
+    }
+
+    .contact-infor{
+        max-width: 100% !important;
+        height: auto !important;
+        h3{
+            margin-top: 0px !important;
+        }
+        h2{
+            margin-bottom: 0px !important;
+        }
+        .email, .contact-number{
+            display: flex !important;
+        }
+    }
+
+    .contact-form{
+        max-width: 100% !important;
+    }
+
+    .container-text {
+        padding: 40px !important;
+        img {
+            width: 134px !important;
+            margin: 0px auto !important;
+        }
+    }
+
+    app-login-username-password-flow, app-reset-password, app-password, app-login-otp{
+        .container-text {
+            padding: 0px !important;
+        }
+    }
+
+}
+
+@media only screen and (max-width:600px){
+    .company-list{
+        display: block !important;
+        mat-card{
+            max-width: 100% !important;
+        }
+    }
+
+    .user-company-infor{
+        width: 70% !important;
+        h1{
+            word-break:keep-all !important;
+            font-size: 20px !important;
+            line-height: 35px !important;
+        }
+    }
+}
+
+@media only screen and (max-width:580px){
+    .client-billing-img{
+        width: 100% !important;
+    }
+
+    .client-sleepover-img{
+        width: 100% !important;
+    }
+
+    .circle-arrow-5{
+        margin-bottom: 0px !important;
+    }
+
+    .home-banner {
+        background-position-y: 450px !important;
+        background-size: 288px !important;
+        height: 700px !important;
+    }
+
+    .feature-page-heading{
+        h2{
+            font-size: 22px !important;
+            margin-bottom: 5px !important;
+            word-break: break-word !important;
+            line-height: 28px !important;
+        }
+    }
+
+    .feature-inner-content{
+        h3{
+            font-size: 16px !important;
+        }
+
+        .transform-img{
+            transform: none !important;
+        }
+
+        .xero-integration{
+            h4{
+                margin-bottom: 5px;
+            }
+            div{
+                justify-content: flex-start !important;
+            }
+        } 
+
+        .hcc-container {
+            div{
+                div{
+                    max-width: 100% !important;
+                    border: none !important;
+                    flex: auto !important;
+                    padding-left: 0px !important;
+                    text-align: left !important;
+                    margin-top:0px !important;
+                    padding-top: 0px !important;
+                    padding-bottom: 0px !important;
+
+                    &:after{
+                        content: none !important;
+                    }
+
+                    .text-top-arrow.left-arrow{
+                        border: none !important;
+                    }
+
+                    .text-top-arrow.right-arrow{
+                        max-width: 100% !important;
+                        border: none !important;
+
+                        &::after{
+                            content: none !important;
+                        }
+
+                        .text{
+                            text-align: left !important;
+                            padding-left: 0px !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .mat-toolbar .hcc-logo img {
+        width: 80px !important;
+    }
+
+    .mat-toolbar .profile, .mat-toolbar{
+        font-size: 12px !important;
+    }
+
+    .icon-menu{
+        width: 50px !important;
+    }
+
+    .icon-menu .mat-icon {
+        font-size: 25px !important;
+    }
+
+    incidents-landing kendo-pager-page-sizes{
+        display: none !important;
+    }
+
+    incidents-create address-directive{
+        div{
+            max-width: 100% !important;
+        }
+    }
+
+    incidents-create mat-expansion-panel-header{
+        min-height: 40px !important;
+        height: auto !important;
+    }
+
+    app-form-list-view{
+        .select-list-options{
+            button{
+                font-size: 12px !important;
+                padding: 2px 10px !important;
+                width: 80px !important;
+                float: right;
+                margin-right: 5px;
+            }
+        }
+    
+        kendo-pager-page-sizes, kendo-pager-info{
+            display: none !important;
+        }
+
+        .k-grid .k-grid-edit-row td, .k-grid .k-command-cell, .k-grid .k-edit-cell, .k-grid .k-grid-edit-row td:not(.k-hierarchy-cell), .k-grid .k-command-cell, .k-grid .k-edit-cell{
+            padding: 0px;
+        }
+
+        .mat-dialog-content{
+            overflow-x: hidden;
+        }
+    }
+
+    .login-bg{
+        padding: 55px 20px !important;
+    }
+}
+
+@media only screen and (max-width:480px){
+    .features-panel{
+        padding: 0px !important;
+
+        .hcc-container div ul li{
+            font-size: 16px;
+        }
+
+        .hcc-container div{
+            width: 280px !important;
+            height: 280px !important;
+            padding: 20px !important;
+            h3{
+                line-height: 22px !important;
+                font-size: 18px !important;
+                padding-top: 17px;
+            }
+        }
+    } 
+}

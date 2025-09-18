@@ -1,0 +1,92 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title *ngIf="dialogType == 'item'" class="m-b-0">{{'App.Dashboard.DynamicStatus.CommonDialog.TilteItems' | translate}}</h2>
+        <h2 mat-dialog-title *ngIf="dialogType == 'rfi'" class="m-b-0">{{'App.Dashboard.DynamicStatus.CommonDialog.TitleRFI' | translate}}</h2>        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+<mat-dialog-content>
+    <kendo-grid class="grid-new-theme" [ngClass]="dialogType == 'rfi' ? 'gridRFI' : 'gridItems' "
+                [data]="gridData"
+                [pageSize]="state.take"
+                [skip]="state.skip"
+                [sort]="state.sort"
+                [filter]="state.filter"
+                [sortable]="true"
+                [columnMenu]="true"
+                (dataStateChange)="dataStateChange($event)"
+                [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+        <kendo-grid-column width="50" [columnMenu]="false">
+            <ng-template kendoGridHeaderTemplate
+                         let-column
+                         let-columnIndex="columnIndex">
+                <input type="checkbox" class="k-checkbox"
+                       [(ngModel)]="isAllChecked" (change)="selectAllFields($event)">
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <input type="checkbox" [(ngModel)]="dataItem.isSelected" class="k-checkbox">
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="name" title="{{'App.Dashboard.DynamicStatus.CommonDialog.Grid.Name' | translate}}" width="180">
+        </kendo-grid-column>
+        <kendo-grid-column *ngIf="dialogType == 'item'" field="itemTypeId" title="{{'App.Dashboard.DynamicStatus.CommonDialog.Grid.ItemType' | translate}}" width="150">
+            <ng-template kendoGridFilterCellTemplate let-filter>
+                <custom-dropdown-filter [filter]="filter"
+                                        [data]="itemType"
+                                        textField="name"
+                                        valueField="itemTypeId">
+                </custom-dropdown-filter>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <span>{{ dataItem.itemType.name }}</span>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="isAutoIssue" title="{{'App.Dashboard.DynamicStatus.CommonDialog.Grid.IsAutoIssue' | translate}}" width="80">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <input type="checkbox" [(ngModel)]="dataItem.isAutoIssue" class="k-checkbox">
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column title="{{'App.Dashboard.DynamicStatus.CommonDialog.Grid.IsMandatory' | translate}}" width="100" field="isMandatory">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <input type="checkbox" [(ngModel)]="dataItem.isMandatory" class="k-checkbox">
+            </ng-template>
+        </kendo-grid-column>
+        <ng-template *ngIf="dialogType == 'item'" kendoGridDetailTemplate let-dataItem>
+            <kendo-grid class="grid-height1 grid-new-theme" [data]="dataItem.secondaryList">
+                <kendo-grid-column field="fieldName" title="{{'App.Dashboard.DynamicStatus.CommonDialog.Grid.SecondaryGrid.SecondaryFieldName' | translate}}" width="200">
+                </kendo-grid-column>
+                <kendo-grid-column field="isMandatory" title="{{'App.Dashboard.DynamicStatus.CommonDialog.Grid.SecondaryGrid.IsMandatory' | translate}}" width="200">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <input type="checkbox" [(ngModel)]="dataItem.isMandatory" class="k-checkbox">
+                    </ng-template>
+                </kendo-grid-column>
+                <ng-template  kendoGridDetailTemplate let-dataItem>
+                    <kendo-grid class="grid-height1" [data]="dataItem.teritoraryList">
+                        <kendo-grid-column field="fieldName" title="{{'App.Dashboard.DynamicStatus.CommonDialog.Grid.TeritoraryGrid.TeritoraryFieldName' | translate}}" width="200">
+                        </kendo-grid-column>
+                        <kendo-grid-column [columnMenu]="false" field="isMandatory" title="{{'App.Dashboard.DynamicStatus.CommonDialog.Grid.TeritoraryGrid.IsMandatory' | translate}}" width="200">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <input type="checkbox" [(ngModel)]="dataItem.isMandatory" class="k-checkbox">
+                            </ng-template>
+                        </kendo-grid-column>
+                    </kendo-grid>
+                </ng-template>
+            </kendo-grid>
+
+        </ng-template>
+    </kendo-grid>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div fxFlex="100" fxLayoutAlign="space-between center">
+        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+        mat-dialog-close>
+        {{'Shared.FormButtons.Cancel' |
+        translate}}
+    </button>
+    <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" fxFlex="nogrow" (click)="add()">
+        {{'Shared.FormButtons.AddLabel' | translate}}</button>
+    </div>
+</mat-dialog-actions>
+</div>

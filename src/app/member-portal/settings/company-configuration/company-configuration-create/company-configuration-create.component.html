@@ -1,0 +1,489 @@
+<div class="transactions-grid" fxLayout="column">
+    <div fxLayout="column">
+        <h2 class="m-b-20" fxFlex="100">{{'App.Dashboard.Settings.CompanyConfiguration.CompanyConfiguration' |
+            translate}}</h2>
+            <app-company-configuration-header [logoUrl]="logoUrl" [companyDetails]="companyDetails"></app-company-configuration-header>
+        <div class="create-client-forms modal-forms p-y-15" [formGroup]="configForm" fxLayout="row wrap">
+        </div>
+    </div>
+</div>
+
+<kendo-tabstrip class="client-tabs" [scrollable]="settings" [style.width.%]="tabstripWidth" [formGroup]="configForm">
+    <kendo-tabstrip-tab [title]="'Overview'" [selected]="true" [class]="{'my-additional-class':true}">
+        <ng-template kendoTabContent>
+            <div fxLayout="column">
+                <div fxFlex="100" fxLayout="column">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100" class="tab-header top-tab-header">
+                        <div fxLayout="column" fxFlex="50">
+                            <h3 class="m-y-0">{{'App.Dashboard.Settings.CompanyConfiguration.CompanyProfile' | translate }}</h3>
+                            <p>{{'App.Dashboard.Settings.CompanyConfiguration.CompanyLogoDetails' | translate }}</p>
+                        </div>
+                        <div fxFlex="30" fxLayoutAlign="flex-end center">
+                            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button
+                                type="button" (click)="save()">
+                                {{'Shared.FormButtons.Save' | translate }}
+                            </button>
+                        </div>
+                        <div *ngIf="isMfaConfigEnabled" fxFlex="calc(33.3% - 15px)" fxLayout="row wrap" class="m-r-15 m-t-15">
+                            <mat-label class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.MfaLoginEnabledOrDisabled' |
+                                translate }}</mat-label>
+                            <mat-slide-toggle class="m-t-0 m-l-10" formControlName="is2FaEnabled" ></mat-slide-toggle>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-body" fxFlex="100" fxLayout="row wrap">
+                    <div fxFlex="100" fxLayout="row wrap" class="logo-wrapper">
+                        <div fxFlex="100" fxLayout="row wrap" class="tab-header m-b-30">
+                            <h3 class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.UploadCompanyLogo' | translate }}</h3>
+                        </div>
+                        <div fxFlex="30" class="m-b-20 dotted-block m-r-15">
+                            <div class="upload-clogo">
+                                <div class="upload-icon">
+                                    <img src="../../../../../assets/images/upload-up-arrow.svg">
+                                </div>
+                                <div class="upload-logo-text"><span (click)="fileInput.click()">{{'App.Dashboard.Settings.CompanyConfiguration.ClickToUpload' | translate }}</span> {{'App.Dashboard.Settings.CompanyConfiguration.UploadCompanyLogo' | translate }}</div>
+                                <input #fileInput type="file" (change)="uploadFile($event)" accept="{{imageRestrictions}}"
+                                        style="display:none;" />
+                                <div class="restrictions-line m-t-10 txt-center">
+                                    {{'App.Dashboard.Settings.CompanyConfiguration.LogoUploadAcceptance' | translate}}
+                                </div>
+                            </div>
+                        </div>
+                        <div fxFlex="30" class="m-b-20 dotted-block bg-clogo">
+                            <div class="upload-clogo uploaded-image">
+                                <img *ngIf="logoUrl && uploadedLogoUrl" [src]="uploadedLogoUrl" alt="" />
+                                <img *ngIf="logoUrl && !uploadedLogoUrl" [src]="logoUrl" alt="" />
+                                <img *ngIf="!logoUrl && !uploadedLogoUrl" [src]="defaultLogoUrl" alt="" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </kendo-tabstrip-tab>
+
+    <kendo-tabstrip-tab [title]="'Invoice'"  [class]="{'my-additional-class':true}">
+        <ng-template kendoTabContent>
+            <div fxFlex="calc(70% - 0px)" fxLayout="column" class="m-b-20 m-r-0">
+                <div fxLayout="column">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100" class="tab-header top-tab-header">
+                        <div fxLayout="column" fxFlex="50">
+                            <h3 class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.Invoice' | translate }}</h3>
+                            <p>{{'App.Dashboard.Settings.CompanyConfiguration.InvoiceDetails' | translate }}</p>
+                        </div>
+                        <div fxFlex="30" fxLayoutAlign="flex-end center">
+                            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button
+                                type="button" (click)="save()">
+                                {{'Shared.FormButtons.Save' | translate }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap" class="m-t-15">
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.DebtorBillingInvoiceStartNumber' |
+                                translate }}</mat-label>
+                            <input matInput formControlName="debtorInvoiceStartNumber" type="number" min="0"
+                                max="1000000">
+                            <mat-error class="k-custom-error"
+                                *ngIf="(configForm.get('debtorInvoiceStartNumber').touched && configForm.get('debtorInvoiceStartNumber').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-0">
+                        <mat-form-field fxFlex="calc(100% - 300px)" fxFlex.xs="100" appearance="outline" class="p-r-0">
+                            <mat-label>{{ndisText}} {{'App.Dashboard.Settings.CompanyConfiguration.InvoicePrefix' | translate
+                                }}</mat-label>
+                            <input matInput formControlName="ndisInvoicePrefix" type="text" maxlength="20"
+                                (blur)="validateDuplicates(configForm.get('ndisInvoicePrefix').value,'ndisInvoicePrefix')">
+                            <mat-error class="k-custom-error"
+                                *ngIf="(configForm.get('ndisInvoicePrefix').touched && configForm.get('ndisInvoicePrefix').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-form-field fxFlex="calc(100% - 300px)" fxFlex.xs="100" appearance="outline" class="p-r-0">
+                            <mat-label>{{agedCareText}} {{'App.Dashboard.Settings.CompanyConfiguration.InvoicePrefix' | translate
+                                }}</mat-label>
+                            <input matInput formControlName="ageCareInvoicePrefix" type="text" maxlength="20"
+                                (blur)="validateDuplicates(configForm.get('ageCareInvoicePrefix').value,'ageCareInvoicePrefix')">
+                            <mat-error class="k-custom-error"
+                                *ngIf="(configForm.get('ageCareInvoicePrefix').touched && configForm.get('ageCareInvoicePrefix').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-0">
+                        <mat-form-field fxFlex="calc(100% - 300px)" fxFlex.xs="100" appearance="outline" class="p-r-0">
+                            <mat-label>{{iCareText}} {{'App.Dashboard.Settings.CompanyConfiguration.InvoicePrefix' | translate
+                                }}</mat-label>
+                            <input matInput formControlName="icareInvoicePrefix" type="text" maxlength="20"
+                                (blur)="validateDuplicates(configForm.get('icareInvoicePrefix').value,'icareInvoicePrefix')">
+                            <mat-error class="k-custom-error"
+                                *ngIf="(configForm.get('icareInvoicePrefix').touched && configForm.get('icareInvoicePrefix').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-form-field fxFlex="calc(100% - 300px)" fxFlex.xs="100" appearance="outline" class="p-r-0">
+                            <mat-label>{{privateText}} {{'App.Dashboard.Settings.CompanyConfiguration.InvoicePrefix' | translate
+                                }}</mat-label>
+                            <input matInput formControlName="privateInvoicePrefix" type="text" maxlength="20"
+                                (blur)="validateDuplicates(configForm.get('privateInvoicePrefix').value,'privateInvoicePrefix')">
+                            <mat-error class="k-custom-error"
+                                *ngIf="(configForm.get('privateInvoicePrefix').touched && configForm.get('privateInvoicePrefix').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-0">
+                        <mat-form-field fxFlex="calc(100% - 300px)" fxFlex.xs="100" appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.CreditNdisInvoicePrefix' |
+                                translate }}</mat-label>
+                            <input matInput formControlName="creditNdisInvoicePrefix" type="text" maxlength="20"
+                                (blur)="validateDuplicates(configForm.get('creditNdisInvoicePrefix').value,'creditNdisInvoicePrefix')">
+                            <mat-error class="k-custom-error"
+                                *ngIf="(configForm.get('creditNdisInvoicePrefix').touched && configForm.get('creditNdisInvoicePrefix').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </kendo-tabstrip-tab>
+
+    <kendo-tabstrip-tab [title]="'Shift'"  [class]="{'my-additional-class':true}">
+        <ng-template kendoTabContent>
+            <div fxLayout="column">
+                <div fxFlex="100" fxLayout="column">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100" class="tab-header top-tab-header">
+                        <div fxLayout="column" fxFlex="50">
+                            <h3 class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.Shift&Location' | translate }}</h3>
+                            <p>{{'App.Dashboard.Settings.CompanyConfiguration.ShiftLocationDetails' | translate }}</p>
+                        </div>
+                        <div fxFlex="30" fxLayoutAlign="flex-end center">
+                            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button
+                                type="button" (click)="save()">
+                                {{'Shared.FormButtons.Save' | translate }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div fxFlex="calc(100% - 15px)" fxLayout="column" class="m-b-15">
+                    <div class="tab-header m-b-15">
+                        <h3 class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.Shift' | translate }}</h3>
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap">
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                            <mat-form-field appearance="outline" class="big-labels-field p-r-0">
+                                <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.PublishedShiftAheadDays' |
+                                    translate
+                                    }}</mat-label>
+                                <input matInput formControlName="publishedShiftAheadDays" type="number">
+                                <mat-error class="k-custom-error"
+                                    *ngIf="(configForm.get('publishedShiftAheadDays').touched && configForm.get('publishedShiftAheadDays').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-0">
+                            <mat-form-field appearance="outline" class="p-r-0">
+                                <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.ClockedinBefore' | translate
+                                    }}</mat-label>
+                                <input matInput formControlName="clockedInBefore" type="text" maxlength="5">
+                                <mat-error class="k-custom-error"
+                                    *ngIf="(configForm.get('clockedInBefore').touched && configForm.get('clockedInBefore').invalid)">
+                                    {{'Shared.CommonErrorMessage.AllowNumbersOnly' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15 m-t-15">
+                            <mat-form-field appearance="outline" class="p-r-0">
+                                <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.ClockedinAfter' | translate
+                                    }}</mat-label>
+                                <input matInput formControlName="clockedInAfter" type="text" maxlength="5">
+                                <mat-error class="k-custom-error"
+                                    *ngIf="(configForm.get('clockedInAfter').touched && configForm.get('clockedInAfter').invalid)">
+                                    {{'Shared.CommonErrorMessage.AllowNumbersOnly' | translate }}
+                                </mat-error>
+                                <mat-error class="k-custom-error" *ngIf="(configForm.get('clockedInAfter').invalid)">
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-0 m-t-15">
+                            <mat-form-field appearance="outline" class="p-r-0 big-labels-field">
+                                <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.SleepoverWorkTypeExternalId' |
+                                    translate
+                                    }}</mat-label>
+                                <input matInput formControlName="sleepoverWorkTypeExternalId" type="text" maxlength="6">
+                                <mat-error class="k-custom-error"
+                                    *ngIf="(configForm.get('sleepoverWorkTypeExternalId').touched && configForm.get('sleepoverWorkTypeExternalId').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+                <div fxFlex="calc(100% - 0px)" fxLayout="column" class="m-r-0 m-b-15">
+                    <div class="tab-header m-b-15">
+                        <h3 class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.Location' | translate }}</h3>
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap">
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                            <mat-form-field appearance="outline" class="p-r-0">
+                                <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.GeoRadius' | translate
+                                    }}</mat-label>
+                                <input matInput formControlName="geoRadius" maxlength="2">
+                                <mat-error class="k-custom-error"
+                                    *ngIf="(configForm.get('geoRadius').touched && configForm.get('geoRadius').invalid)">
+                                    {{'Shared.CommonErrorMessage.Allow1to10Only' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+    
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-0">
+                            <mat-form-field appearance="outline" class="p-r-0 big-labels-field">
+                                <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.KMExportExternalId' | translate
+                                    }}</mat-label>
+                                <input matInput formControlName="kmExternalId" type="text" maxlength="5">
+                                <mat-error class="k-custom-error"
+                                    *ngIf="(configForm.get('kmExternalId').touched && configForm.get('kmExternalId').invalid)">
+                                    {{'Shared.CommonErrorMessage.AllowNumbersOnly' | translate }}
+                                </mat-error>
+                                <mat-error class="k-custom-error" *ngIf="(configForm.get('kmExternalId').invalid)">
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+    
+                        <div fxFlex="calc(33.3% - 15px)" fxLayout="row wrap" class="m-r-15 m-t-15">
+                            <mat-label class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.KMsTravelExtended' |
+                                translate }}</mat-label>
+                            <mat-slide-toggle class="m-t-0 m-l-10" formControlName="isKmTravelExtended"></mat-slide-toggle>
+                        </div>
+    
+                        <div fxFlex="calc(33.3% - 15px)" fxLayout="row wrap" class="m-r-15 m-t-15">
+                            <mat-label
+                                class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.EnableShiftAutoAcceptance' |
+                                translate }}</mat-label>
+                            <mat-slide-toggle class="m-t-0 m-l-10"
+                                formControlName="isAutoAcceptanceEnabled"></mat-slide-toggle>
+                        </div>
+                        <div fxFlex="calc(33.3% - 15px)" fxLayout="row wrap" class="m-r-0 m-t-15" >
+                            <mat-label class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.EnableRequestKmAutoCopy' | translate }}</mat-label>
+                            <mat-slide-toggle class="m-t-0 m-l-10" formControlName="isRequestKmAutoCopyEnabled"></mat-slide-toggle>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </kendo-tabstrip-tab>
+
+    <kendo-tabstrip-tab [title]="'CDC Statement'"  [class]="{'my-additional-class':true}">
+        <ng-template kendoTabContent>
+            <div fxLayout="column">
+                <div fxLayout="column">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100" class="tab-header top-tab-header">
+                        <div fxLayout="column" fxFlex="50">
+                            <h3 class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.CDCStatement' | translate }}</h3>
+                            <p>{{'App.Dashboard.Settings.CompanyConfiguration.CDCStatementDetails' | translate }}</p>
+                        </div>
+                        <div fxFlex="30" fxLayoutAlign="flex-end center">
+                            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button
+                                type="button" (click)="save()">
+                                {{'Shared.FormButtons.Save' | translate }}
+                            </button>
+                        </div>
+                    </div>             
+                </div>
+                <div class="tab-body" fxFlex="100" fxLayout="row wrap">
+                    <div fxFlex="100" fxLayout="row wrap" class="logo-wrapper">
+                        <div fxFlex="100" fxLayout="row wrap" class="tab-header m-b-30">
+                            <h3 class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.UploadCDCLogo' | translate }}</h3>
+                        </div>
+                        <div fxFlex="30" class="m-b-20 dotted-block m-r-15">
+                            <div class="upload-clogo m-r-15">
+                                <div class="upload-icon">
+                                    <img src="../../../../../assets/images/upload-up-arrow.svg">
+                                </div>
+                                <div class="upload-logo-text"><span (click)="fileInputStatement.click()">{{'App.Dashboard.Settings.CompanyConfiguration.ClickToUpload' | translate }}</span> {{'App.Dashboard.Settings.CompanyConfiguration.UploadCDCLogo' | translate }}</div>
+                                <input #fileInputStatement type="file" (change)="uploadStatementFile($event)" accept="{{imageRestrictions}}"
+                                        style="display:none;" />
+                                <div class="restrictions-line restrictions-line-clogo m-t-10 txt-center">
+                                    {{'App.Dashboard.Settings.CompanyConfiguration.LogoUploadAcceptance' | translate}}
+                                </div>
+                            </div>
+                        </div>
+                        <div fxFlex="30" class="m-b-20 dotted-block bg-clogo">
+                            <div class="upload-clogo uploaded-image">
+                                <img *ngIf="statementLogoUrl && uploadedStatementLogoUrl" [src]="uploadedStatementLogoUrl" alt=""  />
+                                <img *ngIf="statementLogoUrl && !uploadedStatementLogoUrl" [src]="statementLogoUrl" alt="" />
+                                <img *ngIf="!statementLogoUrl && !uploadedStatementLogoUrl" [src]="defaultLogoUrl" alt="" />
+                            </div>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap">
+                        <div fxFlex="100" fxLayout="row wrap" class="tab-header m-y-30">
+                            <h3 class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.CompanyDetails' | translate }}</h3>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                            <mat-form-field appearance="outline" class="p-r-0">
+                                <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.CompanyName' |
+                                    translate }}</mat-label>
+                                <input matInput formControlName="companyName" type="text">
+                                <mat-error class="k-custom-error"
+                                    *ngIf="(configForm.get('companyName').touched && configForm.get('companyName').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-0">
+                            <mat-form-field appearance="outline" class="p-r-0">
+                                <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.ABNNumber' | translate
+                                    }}</mat-label>
+                                <input matInput formControlName="abnNumber" type="text" maxlength="20"
+                                    (blur)="validateDuplicates(configForm.get('abnNumber').value,'abnNumber')">
+                                <mat-error class="k-custom-error"
+                                    *ngIf="(configForm.get('abnNumber').touched && configForm.get('abnNumber').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15 m-t-15">
+                            <mat-form-field appearance="outline" class="p-r-0">
+                                <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.CompanyAddress' | translate
+                                    }}</mat-label>
+                                <input matInput formControlName="companyAddress" type="text" maxlength="200">
+                                <mat-error class="k-custom-error"
+                                    *ngIf="(configForm.get('companyAddress').touched && configForm.get('companyAddress').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-b-10 m-t-15 m-r-0">
+                            <mat-form-field appearance="outline" class="p-r-0">
+                                <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.PhoneNumber' | translate
+                                    }}</mat-label>
+                                <input matInput formControlName="phoneNumber" type="text"
+                                    placeholder="{{'App.Dashboard.Settings.CompanyConfiguration.PhoneNumber' | translate}}">
+                                <mat-error *ngIf="configForm?.controls?.phoneNumber?.errors?.required">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="(configForm?.controls?.phoneNumber?.errors?.maxlength || configForm?.controls?.phoneNumber?.errors?.minlength) && !configForm?.controls?.phoneNumber?.errors?.pattern">
+                                    {{'Shared.CommonErrorMessage.InvalidLength10' | translate }}
+                                </mat-error>
+                                <mat-error *ngIf="configForm?.controls?.phoneNumber?.errors?.pattern">
+                                    {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </kendo-tabstrip-tab>
+
+    <kendo-tabstrip-tab [title]="'Billing Templates'"  [class]="{'my-additional-class':true}">
+        <ng-template kendoTabContent>
+            <div fxLayout="column">
+                <div fxFlex="100" fxLayout="column">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100" class="tab-header top-tab-header">
+                        <div fxLayout="column" fxFlex="50">
+                            <h3 class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.BillingTemplates' | translate }}</h3>
+                            <p>{{'App.Dashboard.Settings.CompanyConfiguration.BillingTemplatesDetails' | translate }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div fxFlex="calc(70% - 0px)" fxLayout="column">
+                    <app-custom-billing-template [privateLabel]="privateText" [iCareLabel]="iCareText" [agedCareLabel]="agedCareText"
+                        [ndisLabel]="ndisText"></app-custom-billing-template>
+                </div>
+            </div>
+        </ng-template>
+    </kendo-tabstrip-tab> 
+
+    <kendo-tabstrip-tab [title]="'Notifications'" [class]="{'my-additional-class':true}">
+        <ng-template kendoTabContent>
+            <div fxLayout="column">
+                <div fxFlex="100" fxLayout="column">
+                    <div fxLayout="column">
+                        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100"
+                            class="tab-header top-tab-header">
+                            <div fxLayout="column" fxFlex="50" class="m-b-10">
+                                <h3 class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.NotificationAlertPeriod' |
+                                    translate }}</h3>
+                            </div>
+                            <div fxFlex="30" fxLayoutAlign="flex-end center"
+                                class="m-b-10">
+                                <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                                    mat-flat-button type="button" (click)="save()">
+                                    {{'Shared.FormButtons.Save' | translate }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxLayout="row wrap" fxLayoutAlign="start" fxFlex="100" style="margin:20px;">
+                        <div fxFlex="calc(3.3% - 15px)" fxLayout="row wrap" class="m-r-15 m-t-15">
+                            <mat-label
+                                class="m-t-0">{{'App.Dashboard.Settings.CompanyConfiguration.ClientDocumentAlertPeriod' |
+                                translate }}</mat-label>
+                            <mat-slide-toggle class="m-t-0 m-l-10" formControlName="isClientDocumentAlertPeriod"
+                                (change)="onClientDocumentToggleChange($event)"></mat-slide-toggle>
+                        </div>
+                        <div fxFlex="calc(3.3% - 15px)" fxLayout="row wrap" class="m-r-15 w-100pcnt"
+                            *ngIf="configForm.get('isClientDocumentAlertPeriod')?.value">
+                            <mat-form-field appearance="outline" class="p-r-0">
+                                <mat-label>{{ 'App.Dashboard.Settings.CompanyConfiguration.NotifyPeriodBefore' | translate
+                                    }}</mat-label>
+                                <input matInput formControlName="clientDocumentNotifyPeriodBefore" type="text" maxlength="3"
+                                    placeholder="Enter number between 0–365" />
+                                <mat-error class="k-custom-error"
+                                    *ngIf="configForm.get('clientDocumentNotifyPeriodBefore')?.touched && configForm.get('clientDocumentNotifyPeriodBefore')?.invalid">
+                                    <span *ngIf="configForm.get('clientDocumentNotifyPeriodBefore')?.errors?.['required']">
+                                        {{ 'Shared.CommonErrorMessage.Required' | translate }}
+                                    </span>
+                                    <span
+                                        *ngIf="configForm.get('clientDocumentNotifyPeriodBefore')?.errors?.['min'] || configForm.get('clientDocumentNotifyPeriodBefore')?.errors?.['max']">
+                                        {{ 'App.Dashboard.Settings.CompanyConfiguration.InValidValue' | translate }}
+                                    </span>
+                                    <span *ngIf="configForm.get('clientDocumentNotifyPeriodBefore')?.errors?.['pattern']">
+                                        {{'Shared.CommonErrorMessage.AllowNumbersOnly' | translate }}
+                                    </span>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+    
+                        <div fxFlex="calc(3.3% - 15px)" fxLayout="row wrap" class="w-100pcnt"
+                            *ngIf="configForm.get('isClientDocumentAlertPeriod')?.value">
+                            <mat-form-field appearance="outline" class="p-r-0">
+                                <mat-label class="m-t-0">
+                                    {{ 'App.Dashboard.Settings.CompanyConfiguration.NotifyPeriodAfter' | translate }}
+                                </mat-label>
+                                <input matInput formControlName="clientDocumentNotifyPeriodAfter" type="text" maxlength="3"
+                                    placeholder="Enter number between 0–365" />
+                                <mat-error class="k-custom-error"
+                                    *ngIf="configForm.get('clientDocumentNotifyPeriodAfter')?.touched && configForm.get('clientDocumentNotifyPeriodAfter')?.invalid">
+                                    <span *ngIf="configForm.get('clientDocumentNotifyPeriodAfter')?.errors?.['required']">
+                                        {{ 'Shared.CommonErrorMessage.Required' | translate }}
+                                    </span>
+                                    <span
+                                        *ngIf="configForm.get('clientDocumentNotifyPeriodAfter')?.errors?.['min'] || configForm.get('clientDocumentNotifyPeriodAfter')?.errors?.['max']">
+                                        {{ 'App.Dashboard.Settings.CompanyConfiguration.InValidValue' | translate }}
+                                    </span>
+                                    <span *ngIf="configForm.get('clientDocumentNotifyPeriodAfter')?.errors?.['pattern']">
+                                        {{'Shared.CommonErrorMessage.AllowNumbersOnly' | translate }}
+                                    </span>
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </kendo-tabstrip-tab>
+</kendo-tabstrip>

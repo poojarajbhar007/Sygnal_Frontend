@@ -1,0 +1,231 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">
+            {{formHeading}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content fxLayout="column">
+        <div class="hcc-page-wrapper create-client-forms modal-forms">
+            <div>
+                <div fxLayout="column">
+                    <div class="hcc-form hcc-form-custom1" [formGroup]="itemBuilderForm" fxLayout="row wrap">
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                            <mat-form-field appearance="outline">
+                                <mat-label fxFlex="250px">{{'App.Dashboard.FormBuilder.ItemType' | translate}}</mat-label>
+                                <mat-select formControlName="itemTypeId" name="title" id="title" required>
+                                    <mat-option [value]="0">
+                                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                    </mat-option>
+                                    <mat-option *ngFor="let itemType of itemTypeList" [value]="itemType.value * 1">
+                                        {{itemType.name}}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error
+                                    *ngIf="(itemBuilderForm.get('itemTypeId').touched && itemBuilderForm.get('itemTypeId').invalid)">{{'Shared.CommonErrorMessage.Required'
+                                    | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 0px)" fxLayout="column" class="m-r-0">
+                            <mat-form-field appearance="outline"
+                                class="p-r-0">
+                                <mat-label fxFlex="250px">{{'App.Dashboard.FormBuilder.ItemName' | translate}}</mat-label>
+                                <input (keypress)="omit_special_char($event)" matInput formControlName="itemName" required maxlength="400">
+                                <mat-error
+                                    *ngIf="(itemBuilderForm.get('itemName').touched && itemBuilderForm.get('itemName').invalid)"
+                                    class="error-msg">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="100" fxLayout="row wrap" class="mat-form-field-wrapper">
+                            <mat-label class="m-r-10">{{'App.Dashboard.FormBuilder.IncludeHRDocument' |
+                                translate}}</mat-label>
+                            <mat-slide-toggle class="m-t-15" formControlName="formIncluded"
+                                (change)="formIncludedOnChange($event)"></mat-slide-toggle>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" *ngIf="includeHRDocument" class="date-form-field-custom multiselect m-b-15 m-r-15 m-t-15">
+                            <mat-label>{{'App.Dashboard.FormBuilder.HrDocuments' |
+                                translate}}</mat-label>
+                            <custom-multi-select fxFlex="100" fxLayout="column" [parentFormControl]="itemBuilderForm.get('itemHrDocuments')" [textName]="'name'" [valueName]="'formHeaderId'" [data] = "itemHrDocumentsList"></custom-multi-select>
+                            <mat-error
+                                *ngIf="(itemBuilderForm.get('itemHrDocuments').touched && itemBuilderForm.get('itemHrDocuments').invalid)"
+                                class="m-l-25">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+
+                        </div>
+                        <div fxFlex="50">
+                        <div fxFlex="calc(50% - 0px)" fxLayout="column" class="date-form-field-custom multiselect m-r-0 m-t-15">
+                            <mat-label>{{'App.Dashboard.FormBuilder.CustomLevelLabel' |
+                                translate}}</mat-label>
+                            <custom-multi-select fxFlex="100" fxLayout="column" [parentFormControl]="itemBuilderForm.get('customLevelDetails')" [textName]="'customLevelName'" [valueName]="'customLevelId'" [data]="customLevels"></custom-multi-select>
+                            <mat-error
+                                *ngIf="(itemBuilderForm.get('customLevelDetails').touched && itemBuilderForm.get('customLevelDetails').invalid)"
+                                class="m-l-25">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </div>
+                    </div>
+                        <div fxFlex="100" fxLayout="row wrap">
+                        <div class="m-t-15 m-r-15" fxFlex="calc(50% - 15px)">
+                            <mat-checkbox
+                                formControlName="issuedDateRequired">{{'App.Dashboard.FormBuilder.IssuedDateNotRequired'
+                                |
+                                translate}}</mat-checkbox>
+                        </div>
+                        <div class="m-t-15 m-r-0" fxFlex="calc(50% - 0px)">
+                            <mat-checkbox 
+                                formControlName="expirationDateRequired">{{'App.Dashboard.FormBuilder.ExpirationDateNotRequired'
+                                | translate}}</mat-checkbox>
+                        </div>
+                    </div>
+                        <div class="m-y-15" fxLayout="row wrap" fxFlex="100" *ngIf="!includeHRDocument">
+                            <div fxFlex="100" fxLayout="row" fxLayoutAlign="flex-start baseline">
+                                <h3 fxFlex="nogrow">{{'App.Dashboard.FormBuilder.CustomFields' | translate}}</h3>
+                                <mat-checkbox fxFlexOffset="15px" fxFlex class="m-y-15"
+                                    formControlName="customFieldsNotRequired">{{'App.Dashboard.FormBuilder.NotRequiredLabel'
+                                    |
+                                    translate}}</mat-checkbox>
+                            </div>
+                            <div fxFlex="100" fxLayoutAlign="flex-end center">
+                            <button class="bgcolor-blue fntcolor-white m-b-15 dialog-btn btn-bdr-radius new-theme-btn"
+                                *ngIf="!isViewMode && !isItemRetired && !itemBuilderForm.get('customFieldsNotRequired').value"
+                                (click)="addCustomFileds()" mat-flat-button type="button">
+                                {{'App.Dashboard.FormBuilder.AddCustomFields' | translate}}
+                            </button>
+                            </div>
+                            <div class="transactions-grid" fxFlex="100">
+                                <kendo-grid class="grid-height1 grid-new-theme" [data]="gridDataCustomFields"
+                                    [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort"
+                                    [filter]="state.filter" [sortable]="false" 
+                                    (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                    info: paginationConfig.info,
+                                    previousNext : paginationConfig.previousNext,
+                                    type: paginationConfig.type,
+                                    pageSizes: paginationConfig.pageSizes}">
+                                    <kendo-grid-column field="fieldName"
+                                        title="{{'App.Dashboard.FormBuilder.GridFieldName' | translate}}" width="250">
+                                    </kendo-grid-column>
+                                    <kendo-grid-column field="customFieldTypeId"
+                                        title="{{'App.Dashboard.FormBuilder.GridFieldType' | translate}}" width="200">
+                                        <ng-template kendoGridCellTemplate let-dataItem>
+                                            <span>{{ dataItem.customFieldTypeId | getGridDisplayValue: 1 }}</span>
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <kendo-grid-command-column *ngIf="!isViewMode" width="150">
+                                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                            <button kendoGridEditCommand *ngIf="!isItemRetired"
+                                                class="grid-icon" (click)="editCustomField(dataItem)"
+                                                [matTooltip]="'App.Dashboard.FormBuilder.ToolTips.EditCustomField' | translate"><img src="../../../../../assets/images/grid-edit-icon.svg" alt=""></button>
+                                            <button kendoGridEditCommand
+                                                *ngIf="!isItemRetired && !(isItemLocked && dataItem.id > 0)"
+                                                class="grid-icon"
+                                                (click)="deleteCustomFiled(dataItem, rowIndex)"
+                                                [matTooltip]="'App.Dashboard.FormBuilder.ToolTips.RemoveCustomField' | translate"><img src="../../../../../assets/images/grid-delete-icon.svg" alt=""></button>
+                                        </ng-template>
+                                    </kendo-grid-command-column>
+                                    <ng-template kendoGridDetailTemplate
+                                        [kendoGridDetailTemplateShowIf]="conditionalTemplateDisplay" let-dataItem>
+                                        <section>
+                                            <kendo-grid class="grid-height1" [data]="dataItem.customFieldOptions">
+                                                <kendo-grid-column field="optionName"
+                                                    title="{{'App.Dashboard.FormBuilder.GridOptionName' | translate}}"
+                                                    width="90">
+                                                </kendo-grid-column>
+                                            </kendo-grid>
+                                        </section>
+                                    </ng-template>
+                                </kendo-grid>
+                            </div>
+                        </div>
+                        <div class="m-y-15" fxLayout="row wrap" fxFlex="100" *ngIf="!includeHRDocument">
+                            <div fxFlex="100" fxLayout="row" fxLayoutAlign="flex-start baseline">
+                                <h3 fxFlex="nogrow">{{'App.Dashboard.FormBuilder.Secondaries&Tertiaries' | translate}}
+                                </h3>
+                                <mat-checkbox class="m-y-15" fxFlexOffset="15px" fxFlex
+                                    formControlName="secondariesNotRequired">{{'App.Dashboard.FormBuilder.NotRequiredLabel'
+                                    |
+                                    translate}}</mat-checkbox>
+                            </div>
+                            <div fxFlex="100" fxLayoutAlign="flex-end center">
+                            <button class="bgcolor-blue fntcolor-white m-b-15 dialog-btn btn-bdr-radius new-theme-btn"
+                                *ngIf="!isViewMode && !isItemRetired && !itemBuilderForm.get('secondariesNotRequired').value"
+                                (click)="addSecondaries()" mat-flat-button type="button">
+                                {{'App.Dashboard.FormBuilder.AddSecondaries' | translate}}
+                            </button>
+                        </div>
+                            <div class="transactions-grid" fxFlex="100">
+                                <kendo-grid class="grid-height1 grid-new-theme" [data]="gridDataSecondaries"
+                                    [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort"
+                                    [filter]="state.filter" [sortable]="false" 
+                                    (dataStateChange)="dataStateChangeSecondaries($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                    info: paginationConfig.info,
+                                    previousNext : paginationConfig.previousNext,
+                                    type: paginationConfig.type,
+                                    pageSizes: paginationConfig.pageSizes}">
+                                    <kendo-grid-column field="fieldName"
+                                        title="{{'App.Dashboard.FormBuilder.GridSecondaryName' | translate}}"
+                                        width="200">
+                                    </kendo-grid-column>
+                                    <kendo-grid-command-column *ngIf="!isViewMode" width="150">
+                                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                            <button kendoGridEditCommand *ngIf="!isItemRetired"
+                                                class="grid-icon" (click)="editSecondary(dataItem)"
+                                                [matTooltip]="'App.Dashboard.FormBuilder.ToolTips.EditSecondary' | translate"><img src="../../../../../assets/images/grid-edit-icon.svg" alt=""></button>
+                                            <button kendoGridEditCommand
+                                                *ngIf="!isItemRetired && !(isItemLocked && dataItem.id > 0)"
+                                                class="grid-icon"
+                                                (click)="deleteSecondary(dataItem, rowIndex)"
+                                                [matTooltip]="'App.Dashboard.FormBuilder.ToolTips.RemoveSecondary' | translate"><img src="../../../../../assets/images/grid-delete-icon.svg" alt=""></button>
+                                        </ng-template>
+                                    </kendo-grid-command-column>
+                                    <ng-template kendoGridDetailTemplate
+                                        [kendoGridDetailTemplateShowIf]="conditionalSecondaryTemplateDisplay"
+                                        let-dataItem>
+                                        <section>
+                                            <kendo-grid class="grid-height1" [data]="dataItem.tertiaries">
+                                                <kendo-grid-column field="fieldName"
+                                                    title="{{'App.Dashboard.FormBuilder.GridTertiaryName' | translate}}"
+                                                    width="90">
+                                                </kendo-grid-column>
+                                            </kendo-grid>
+                                        </section>
+                                    </ng-template>
+                                </kendo-grid>
+                            </div>
+                        </div>
+                        <div fxFlex="100" fxLayout="row" *ngIf="!includeHRDocument">
+                            <h3 fxFlex="nogrow">{{'App.Dashboard.FormBuilder.UploadEvidenceField' | translate}}</h3>
+                            <mat-checkbox class="m-y-15" fxFlex fxFlexOffset="15px"
+                                formControlName="uploadEvidenceNotRequired">{{'App.Dashboard.FormBuilder.NotRequiredLabel'
+                                |
+                                translate}}</mat-checkbox>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayoutAlign="space-between center" fxFlex="100">
+            <div>
+                <!-- <button *ngIf="!isViewMode && !isItemRetired" mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn">
+                    {{'Shared.FormButtons.Clear' | translate}}
+                </button> -->
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                    mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' |
+                    translate}}
+                </button>
+            </div>
+            <div>                
+                <button *ngIf="!isViewMode && !isItemRetired" class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn"
+                    (click)="saveItemBuilderDetails(false)" mat-flat-button name="account-info-add" id="account-info-add"
+                    type="button" fxFlex="nogrow">
+                    {{(itemId ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate}}
+                </button>
+                <button *ngIf="isViewMode && !isItemRetired" class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn"
+                    (click)="enableControlls(true)" mat-flat-button name="account-info-add" id="account-info-add"
+                    type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Edit' | translate}}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</div>

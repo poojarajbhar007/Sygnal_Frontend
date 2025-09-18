@@ -1,0 +1,8 @@
+﻿<div fxFlex="100" class="new-component" [formGroup]="component" fxLayout="row wrap">
+    <h3 *ngIf="!isClientForm" class="component-title" fxFlex="100">{{component.value.displayOrder + " . " + component.value.displayName}}</h3>
+    <mat-form-field fxFlex="auto" appearance="outline">
+        <mat-label *ngIf="isClientForm">{{component.value.displayName}}</mat-label>
+        <input matInput type="text" placeholder="{{component.value.displayName}}" formControlName="{{component.value.formHeaderSectionComponentId}}" (input)="onChange($event.target.value)" />
+        <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+    </mat-form-field>
+</div>

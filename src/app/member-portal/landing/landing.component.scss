@@ -1,0 +1,50 @@
+.header-section-block {
+    margin: -14px -13px;
+    border-radius: 0px !important;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 30px !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid #f6f6f6 !important;
+    .mat-slim-dropdown{
+        align-items: center !important;  
+        @media only screen and (max-width:440px) {
+            display: block !important;
+        } 
+    }
+}
+
+.default-dashboard-container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    .user-company-infor{
+        width: 50%;
+    }
+    p{
+        margin-bottom: 0px !important;
+        margin-top: 0px !important;
+    }
+    h3{
+        font-size: 28px;
+        font-weight: 800 !important;
+        margin-bottom: 20px;
+        margin-top: 0px !important;
+    }
+    h1{
+        margin-top: 0px;
+        font-weight: 900 !important;
+        color: #20439E;
+        font-size: 40px !important;
+    }
+}
+
+.default-dashboard{
+    max-width: 100% !important;
+    height: calc(100vh - 54px);
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}

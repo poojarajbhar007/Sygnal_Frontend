@@ -1,0 +1,139 @@
+<div fxFlex="100" class="m-t-15">
+    <div class="transactions-grid landing-page-new-theme" fxFlex="100">
+        <div fxLayout="column">
+            <div class="transactions-grid" fxFlex="100" fxLayout="column">
+                <div class="search-panel-sec search-revamp m-b-15">
+                    <div class="grip-upper">
+                        <div class="search-filter">
+                            <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email"
+                            [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+                        </div>
+                        <div class="search-section">
+                            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+                            <div *ngxPermissionsOnly="['GenerateCDCStatement']">
+                                <button mat-flat-button class="btn-new-theme bg-color-blue-new-theme" [disabled]="!clientData.clientStatus" 
+                                    (click)="toggleStatementModal()">{{'App.Dashboard.ClientManage.Statements.GenerateCDCStatement' | translate}}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-container modal-revamp" *ngIf="isOpened">
+                        <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" fxFlex="100" fxLayout="column" [formGroup]="filterFormGroup">
+                            <div class="close-btn m-b-15" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                            <div fxFlex="100" fxLayout="row">
+                                <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-b-15 m-r-15" appearance="outline">
+                                    <mat-label>From Date</mat-label>
+                                    <kendo-datepicker class="w-100pcnt h-50" name="fromDate" format="dd/MM/yyyy" [(value)]="fromDate" formControlName="fromDate"></kendo-datepicker>
+                                </div>
+                                <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-b-15 m-r-15" appearance="outline">
+                                    <mat-label>End Date</mat-label>
+                                    <kendo-datepicker class="w-100pcnt h-50" name="endDate" format="dd/MM/yyyy" [(value)]="endDate" formControlName="endDate"></kendo-datepicker>
+                                </div>
+                                <mat-form-field class="m-r-15" appearance="outline" fxFlex="calc(33% - 15px)">
+                                    <mat-label>Created By</mat-label>
+                                    <input matInput type="text" placeholder="Created By"
+                                        formControlName="createdBy">
+                                </mat-form-field>
+                            </div>
+                            <div fxLayout="row" fxFlex="100">
+                                <div fxFlex="33" class="date-form-field-custom m-b-10" appearance="outline">
+                                    <mat-label>Created Date</mat-label>
+                                    <kendo-datepicker class="w-100pcnt h-50" name="createdDate" format="dd/MM/yyyy" [(value)]="createdDate" formControlName="createdDate"></kendo-datepicker>
+                                </div>
+                            </div>
+                            <div class="btn-pane">
+                                <button mat-flat-button (click)="resetFilter()" class="btn-new-theme bg-color-white-new-theme m-b-10">
+                                    {{'Shared.FormButtons.Clear' | translate}}
+                                </button>
+                                <button mat-flat-button (click)="applyFilter()" class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                                    {{'Shared.FormButtons.Apply' | translate}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-container" *ngIf="isStatementModalOpened">
+                        <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" fxFlex="100" fxLayout="column"
+                            [formGroup]="reportGenerateForm">
+                            <div class="close-btn" (click)="toggleStatementModal()"><mat-icon>close</mat-icon></div>
+                            <div fxFlex="100" fxLayout="column" class="m-b-10 m-t-15" [formGroup]="reportGenerateForm">
+                                <div fxFlex.sm="100" class="date-form-field-custom m-b-15"
+                                    appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Statements.StartDate' | translate}}</mat-label>
+                                    <kendo-datepicker class="w-100pcnt h-50" name="startDate" format="dd/MM/yyyy"
+                                        formControlName="startDate" [max]="maxEndDate" (valueChange)="onDateChange()">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="reportGenerateForm?.controls?.startDate?.touched && reportGenerateForm?.controls?.startDate?.errors?.required">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="reportGenerateForm?.controls?.startDate?.value && reportGenerateForm?.controls?.startDate?.value > today">
+                                        Future Dates Not Allowed
+                                    </mat-error>
+                                </div>
+                                <div fxFlex.sm="100" class="date-form-field-custom m-b-15" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Statements.EndDate' | translate}}</mat-label>
+                                    <kendo-datepicker class="w-100pcnt h-50" name="endDate" format="dd/MM/yyyy" formControlName="endDate"
+                                        [max]="maxEndDate" (valueChange)="onDateChange()"></kendo-datepicker>
+                                        <mat-error *ngIf="reportGenerateForm?.controls?.endDate?.touched && reportGenerateForm?.controls?.endDate?.errors?.required">
+                                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                                        </mat-error>
+                                        <mat-error *ngIf="reportGenerateForm?.controls?.endDate?.value && reportGenerateForm?.controls?.endDate?.value < reportGenerateForm?.controls?.startDate?.value && reportGenerateForm?.controls?.endDate?.value < today">
+                                            End Date should be greater than Start Date
+                                        </mat-error>
+                                        <mat-error *ngIf="reportGenerateForm?.controls?.endDate?.value && reportGenerateForm?.controls?.endDate?.value > today">
+                                            Future Dates Not Allowed
+                                        </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10"><mat-error class="error-text" *ngIf="limitExceeded">Maximum date range
+                                    is
+                                    between 45 days only</mat-error></div>
+                            <div class="btn-pane">
+                                <button mat-flat-button (click)="resetFields()" class="btn-new-theme bg-color-white-new-theme m-b-10">
+                                    {{'Shared.FormButtons.Clear' | translate}}
+                                </button>
+                                <button class="btn-new-theme bg-color-blue-new-theme m-b-10" mat-flat-button type="button" fxFlex="nogrow" [disabled]="isDisabled"
+                                    (click)="showConfirmationDialog()">{{'App.Dashboard.ClientManage.Statements.Generate' |
+                                    translate}}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip"
+                    [sort]="state.sort" [filter]="state.filter" [sortable]="true" (dataStateChange)="dataStateChange($event)" [columnMenu]="{filter: true}" 
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+                    <kendo-grid-column width="100" title="Statement ID" field="statementId">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.version ?'CDC'+ dataItem.statementId + "("+ dataItem.version +")":'CDC'+ dataItem.statementId}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column width="200" title="Duration" field="fromDate">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.fromDate | dateFormat}} to {{ dataItem.toDate | dateFormat}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column width="150" title="Created By" field="createdBy">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.createdBy || 'N/A'}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column width="100" title="Creation Date" field="createdDate">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.createdDate | dateFormat}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column width="100" title="View File" field="actions">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <span class="grid-icon">
+                                <img src="../../../../../../assets/images/grid-vieew-icon.svg" alt=""
+                                    (click)="viewStatement(dataItem.blobUrl)">
+                            </span>
+                        </ng-template>
+                    </kendo-grid-column>
+                </kendo-grid>
+            </div>
+        </div>
+    </div>
+</div>

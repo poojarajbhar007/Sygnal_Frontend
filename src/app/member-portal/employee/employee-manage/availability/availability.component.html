@@ -1,0 +1,94 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center">
+    <div class="dialog-sec-header">
+        <h3 class="m-y-0" fxFlex="auto" fxFlex.lt-lg="100">
+            {{'App.Dashboard.Employee.Availability.AvailableDays' | translate }}
+        </h3>
+    </div>
+    <div *ngxPermissionsOnly="['EmployeeAvailability']" class="button-container" fxLayout="column">
+        <button  class="bgcolor-blue btn-new-theme fntcolor-white update-btn" mat-button type="button"
+            fxFlex="nogrow" *ngIf="!editEnabled" (click)="toggleEdit()">
+            <ng-container>
+                {{'Shared.FormButtons.Edit' | translate }}
+            </ng-container>
+        </button>
+        <div fxLayout="row">
+            <button class="bgcolor-blue fntcolor-white update-btn m-r-15" mat-button type="button" fxFlex="nogrow"
+                *ngIf="editEnabled" (click)="openConfirmationDialog()">
+                <ng-container>
+
+                    {{'Shared.FormButtons.Save' | translate }}
+                </ng-container>
+            </button>
+            <button class="bgcolor-grey2 fntcolor-white update-btn" mat-button type="button" fxFlex="nogrow"
+                *ngIf="editEnabled" (click)="toggleEdit()">
+                <ng-container>
+
+                    {{'Shared.FormButtons.Cancel' | translate }}
+                </ng-container>
+            </button>
+        </div>
+    </div>
+</div>
+<div fxLayout="row wrap" class="m-y-15">
+    <mat-button-toggle-group #group="matButtonToggleGroup" name="days" aria-label="days" multiple>
+        <ng-container *ngFor="let day of availableDays; index as i">
+            <mat-button-toggle class="day-btn" value="i" [disabled]="!editEnabled"
+                [checked]="!isDayChecked(day.id ? day.id : day.dayId)"
+                (change)="toggleDay(day.id ? day.id : day.dayId, i)">
+                {{getNameFromString(day.name ? day.name : day.day)}}
+            </mat-button-toggle>
+        </ng-container>
+    </mat-button-toggle-group>
+</div>
+<div fxLayout="row wrap" class="m-t-40 dialog-sec-header">
+    <h3 class="m-y-0" fxFlex="auto" fxFlex.lt-lg="100">
+        {{'App.Dashboard.Employee.Availability.AvailableTimeSlots' | translate }}
+    </h3>
+</div>
+<div class="availability-form" [formGroup]="availabilityForm" fxLayout="row wrap">
+    <ng-container formArrayName="availabilityDays">
+        <ng-container *ngFor="let ctrl of availabilityDaysFormArray['controls']; let i = index" [formGroupName]="i">
+            <div class="day-control p-15 m-y-15" *ngIf="ctrl.controls.isActive.value === true">
+                <div fxLayout="row" fxLayoutAlign="start center" class="day-group-header m-b-15">
+                    <div class="dialog-sec-header">
+                        <h3 fxFlex="150px">{{ctrl.controls.day.value | translate }}</h3>
+                    </div>
+                    <div fxLayout="row" fxLayoutAlign="start center">
+                        <mat-checkbox formControlName="isAllDay" [disabled]="!editEnabled"
+                            (change)="setAllDay($event.checked, i)"></mat-checkbox>
+                        <mat-label fxFlex="150px">{{'App.Dashboard.Employee.Availability.AllDay' | translate
+                            }}</mat-label>
+                    </div>
+                </div>
+                <div fxLayout="row wrap">
+                    <div class="w-50pnt">
+                        <mat-label>{{'App.Dashboard.Employee.Availability.StartTime' | translate }}</mat-label>
+                        <div fxLayout="row wrap">
+                            <kendo-timepicker class="m-r-15" fxFlex="100" fxFlex.xs="100" formControlName="startTime"
+                                [max]="ctrl.controls.endTime.value"
+                                [disabled]="ctrl.controls.isAllDay.value || (!ctrl.controls.isAllDay.value && !editEnabled)">
+                            </kendo-timepicker>
+                        </div>
+                        <mat-error
+                            *ngIf="ctrl.controls.startTime.touched && ctrl.controls.startTime.errors?.required">{{'Shared.CommonErrorMessage.Required'
+                            | translate }}</mat-error>
+                    </div>
+                    <div class="w-50pnt">
+                        <mat-label>{{'App.Dashboard.Employee.Availability.EndTime' | translate}}</mat-label>
+                        <div fxLayout="row wrap">
+                            <kendo-timepicker class="m-r-15" fxFlex="100" fxFlex.xs="100" formControlName="endTime"
+                                [min]="ctrl.controls.startTime.value"
+                                [disabled]="ctrl.controls.isAllDay.value || (!ctrl.controls.isAllDay.value && !editEnabled)">
+                            </kendo-timepicker>
+                            <mat-error
+                                *ngIf="ctrl.controls.endTime.touched && ctrl.controls.endTime.errors?.required">{{'Shared.CommonErrorMessage.Required'
+                                | translate }}</mat-error>
+                        </div>
+                    </div>
+                    <mat-error *ngIf="validateTime(ctrl.controls)">
+                        Start time should be less than end time</mat-error>
+                </div>
+            </div>
+        </ng-container>
+    </ng-container>
+</div>

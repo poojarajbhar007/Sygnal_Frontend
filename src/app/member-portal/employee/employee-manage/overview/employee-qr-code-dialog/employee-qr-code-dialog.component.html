@@ -1,0 +1,22 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Employee.EmployeeQRCode' | translate }}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content class="hcc-dialog" fxLayout="column" fxLayoutAlign="center center">
+    <div [formGroup]="employeeQrCodeForm" id="qrCodeComponent">
+        <qrcode id="qrcode" [qrdata]="myAngularxQrCode" [width]="256" [errorCorrectionLevel]="'M'"></qrcode>
+    </div>
+    <a class="m-b-30" href="{{myAngularxQrCode}}" target="_blank">View Employee Details</a>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div class="p-l-24" fxLayoutAlign="space-between center" fxFlex="100">
+        <button mat-flat-button class="bg-color-secondary btn-new-theme">
+            {{'Shared.FormButtons.Clear' | translate}}
+        </button>
+        <button class="btn-new-theme bg-color-blue-new-theme" (click)="printQrCode()"
+            mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+            {{'Shared.FormButtons.Download' | translate}}
+        </button>
+    </div>
+
+</mat-dialog-actions>

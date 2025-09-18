@@ -1,0 +1,29 @@
+<h2 mat-dialog-title>{{'App.Dashboard.DynamicFormBuilder.Dialogs.FormAddSectionRolesDialog.Title' | translate}}</h2>
+
+<mat-dialog-content class="hcc-dialog" fxLayout.gt-md="row" fxLayout="row wrap">
+    <div fxLayout="row wrap" fxFlex="100">
+        <!--<div fxLayout="row">-->
+            <mat-label fxFlex="250px">Roles</mat-label>
+        <!--</div>-->     
+        <!--<div fxLayout="row">-->
+            <kendo-multiselect #multiselectRole
+                               [data]="formConfigRolesList"
+                               [(ngModel)]="selectedRolesList"
+                               [textField]="'roleName'"
+                               [valueField]="'roleId'"
+                               [filterable]="true"
+                               [autoClose]="false"
+                               [virtual]="{itemHeight: 40}"
+                               >
+                <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                    <input type="checkbox" class="k-checkbox"
+                           [checked]="isItemSelected(dataItem.roleId)">
+                    <label class="k-checkbox-label option-text" title="{{dataItem.roleName}}">{{ dataItem.roleName }}</label>
+                </ng-template>
+            </kendo-multiselect>
+        <!--</div>-->
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button class="mat-raised-button mat-primary al" (click)="save()">Save</button>
+</mat-dialog-actions>

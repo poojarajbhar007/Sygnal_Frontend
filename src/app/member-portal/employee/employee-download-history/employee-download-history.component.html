@@ -1,0 +1,54 @@
+﻿<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <h2 fxFlex="100">{{'App.Dashboard.TeamMemberRecordDownloadHistory.Title' | translate}}</h2>
+    <div class="header-area" fxLayout="row wrap" fxFlex="100" fxLayoutAlign="flex-end center" *ngIf="downloadId > 0">
+        <button class="bgcolor-blue fntcolor-white" (click)="loadAll()" mat-flat-button
+            name="account-info-add" type="button">{{'App.Dashboard.TeamMemberRecordDownloadHistory.ViewAll' | translate
+            }}</button>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height1 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="downloadStartDate"
+                title="{{'App.Dashboard.TeamMemberRecordDownloadHistory.DownloadCreatedDate' | translate}}" width="250">
+
+                <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+                    <kendo-grid-string-filter-cell [column]="column" [filter]="filter" [showOperators]="false"
+                        operator="contains">
+                        <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                    </kendo-grid-string-filter-cell>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="downloadReadyStatus"
+                title="{{'App.Dashboard.TeamMemberRecordDownloadHistory.DownloadStatus' | translate}}" width="250">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter" [data]="downloadStatus" textField="name"
+                        valueField="downloadReadyStatus">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                  
+                        <span
+                            [ngClass]="{'textcolor-orange': dataItem.downloadReadyStatus == false , 'textcolor-green': dataItem.downloadReadyStatus == true }">
+                            {{((dataItem.downloadReadyStatus == true) ?
+                            'App.Dashboard.TeamMemberRecordDownloadHistory.DownloadStatusLabels.Complete':
+                            'App.Dashboard.TeamMemberRecordDownloadHistory.DownloadStatusLabels.Pending') | translate}}
+                            </span>
+                    
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate}}" width="40" field="Actions" class="d-flex">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon" *ngIf='dataItem.downloadLink' kendoGridEditCommand (click)="downloadTeamMemberRecords(dataItem.downloadLink)"
+                        [matTooltip]="'App.Dashboard.TeamMemberRecordDownloadHistory.Download' | translate">
+                        <img src="../../../../assets/images/grid-download-icon.svg" alt="">
+                </button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

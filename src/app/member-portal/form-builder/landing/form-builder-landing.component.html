@@ -1,0 +1,159 @@
+﻿
+<div fxLayout="column" class="transactions-grid landing-page-new-theme" fxFlex="100">
+    <h2>{{'App.Dashboard.DynamicFormBuilder.Landing.Title' | translate}}</h2>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20 search-revamp">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput (input)="searchFilter($event.target.value)" formControlName="email" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+        </div>
+        <div fxLayout="row" fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+            <div fxLayout="row wrap" fxLayoutAlign="end center" fxFlex="100" *ngxPermissionsOnly="['FormAddEdit']">
+                <kendo-dropdownbutton [data]="formCategoryCreateList"
+                    [textField]="'name'"
+                    (itemClick)="onItemClick($event)"
+                    themeColor="primary"
+                    [popupSettings]="{ popupClass: 'form-create-btn', align:'center' }"
+                    class="form-builder-popup" mat-flat-button>
+                    {{'App.Dashboard.DynamicFormBuilder.Landing.btnCreate' | translate}}
+                </kendo-dropdownbutton>
+            </div>
+        </div>
+        <div class="modal-container modal-revamp" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup" fxLayout="column" fxFlex="100">
+                <div class="close-btn m-b-15 m-t-10" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                <div fxLayout="row" fxFlex="100">
+                    <mat-form-field fxFlex="calc(33% - 15px)" appearance="outline" class="m-r-15">
+                        <mat-label>{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.Name' | translate}}</mat-label>
+                        <input matInput type="text"
+                            placeholder="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.Name' | translate}}"
+                            formControlName="name">
+                    </mat-form-field>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-r-15" appearance="outline">
+                        <mat-label class="m-t-0">{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.FormCategory' | translate}}</mat-label>
+                        <kendo-dropdownlist class="w-100pcnt h-50" [data]="formCategoryArray" formControlName="formCategoryName"
+                            [textField]="'name'" [valueField]="'value'" [valuePrimitive]="true" [defaultItem]="defaultFormCategory">
+                        </kendo-dropdownlist>
+                    </div>
+                    <mat-form-field fxFlex="calc(33% - 15px)" appearance="outline">
+                        <mat-label>{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.Version' | translate}}</mat-label>
+                        <input matInput type="text"
+                            placeholder="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.Version' | translate}}"
+                            formControlName="version">
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-15">
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-r-15" appearance="outline">
+                        <mat-label class="m-t-0">{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.FormStatus' |
+                            translate}}</mat-label>
+                        <kendo-dropdownlist class="w-100pcnt h-50" [data]="statusArray" formControlName="isLatestPublishedText"
+                            [textField]="'name'" [valueField]="'value'" [valuePrimitive]="true" [defaultItem]="defaultStatus">
+                        </kendo-dropdownlist>
+                    </div>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-r-15" appearance="outline">
+                        <mat-label class="m-t-0">{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.Published' | translate}}</mat-label>
+                        <kendo-dropdownlist class="w-100pcnt h-50" [data]="publishedStatusArray" formControlName="isPublishedText"
+                            [textField]="'name'" [valueField]="'value'" [valuePrimitive]="true" [defaultItem]="defaultPublishedValue">
+                        </kendo-dropdownlist>
+                    </div>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom" appearance="outline">
+                        <mat-label class="m-t-0">{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.PublishedDate' |
+                            translate}}</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="date" format="dd/MM/yyyy" [(value)]="date"
+                            formControlName="publishedDate"></kendo-datepicker>
+                    </div>
+                </div>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="resetFilter()" class="btn-new-theme bg-color-white-new-theme m-b-10">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="applyFilter()" class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                        {{'Shared.FormButtons.Apply' | translate}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div *ngxPermissionsOnly="['FormListView']" fxFlex="100">
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [pageSize]="state.take" [skip]="state.skip"
+        [sort]="state.sort" [filter]="state.filter" [sortable]="true" (dataStateChange)="dataStateChange($event)" [columnMenu]="true" 
+        [pageable]="{ buttonCount: paginationConfig.buttonCount,
+            info: paginationConfig.info,
+            previousNext : paginationConfig.previousNext,
+            type: paginationConfig.type,
+            pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+            <kendo-grid-column field="name" title="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.Name' | translate}}"
+                width="120">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.name ? dataItem.name : 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="formCategoryName" title="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.FormCategory' | translate}}" width="120">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="isLatestPublishedText" title="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.FormStatus' | translate}}" width="80">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [ngClass]="{'textcolor-red': (dataItem.isActive == false || dataItem.isLatestPublished == false), 'textcolor-orange': dataItem.isRetired, 'textcolor-green': dataItem.isLatestPublished == true }">
+                            {{(dataItem.isLatestPublishedText)}}
+                        </span>
+                </ng-template>
+
+            </kendo-grid-column>
+
+            <kendo-grid-column field="version" title="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.Version' | translate}}" width="80">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="isPublishedText" title="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.Published' | translate}}" width="60">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="publishedDate" title="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.PublishedDate' | translate}}" width="120">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.publishedDate ? (dataItem.publishedDate | utcDateTimeFormat) : 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="publishedUser" title="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.PublishedUser' | translate}}" width="100">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.publishedUser ? dataItem.publishedUser: 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate}}" width="80" field="Actions">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div fxLayout="row" fxLayoutAlign="space-around">
+                        <ng-template [ngxPermissionsOnly]="['FormAddEdit']">
+                            <button kendoGridEditCommand class="grid-icon-forms"  *ngIf="(dataItem.isCreatedAllowed && !dataItem.isPublished) || !dataItem.isCreatedAllowed" [matTooltip]="getToolTip(dataItem)" (click)="navigate(dataItem.id,false)">
+                                <img src="../../../../assets/images/grid-edit-icon.svg" alt="">
+                            </button>
+                            <button class="grid-icon-forms" (click)="navigate(dataItem.id,false)">
+                                <img *ngIf="!((dataItem.isCreatedAllowed && !dataItem.isPublished) || !dataItem.isCreatedAllowed)" src="../../../../assets/images/grid-vieew-icon.svg" alt="" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.View' | translate}}">
+                            </button>
+                        </ng-template>
+                        <ng-template [ngxPermissionsOnly]="['FormCopy']">
+                            <button kendoGridEditCommand class="grid-icon-forms" *ngIf="dataItem?.isCopyOptionAvailable && dataItem.isActive" (click)="copy(dataItem.id)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.TooltipCopy' | translate}}">
+                                <mat-icon class="icon-theme-color">content_copy</mat-icon>
+                            </button>
+                        </ng-template>
+                        <ng-template [ngxPermissionsOnly]="['FormTemplate']">
+                            <button kendoGridEditCommand class="grid-icon-forms" *ngIf="dataItem?.isPrintableOptionAvailable && dataItem.isActive" (click)="navigateToFormTemplate(dataItem.id , dataItem.name)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.TooltipTemplate' | translate}}">
+                                <img src="../../../../assets/images/grid-recepit-icon.svg" alt="">
+                            </button>
+                        </ng-template>
+                        <ng-template [ngxPermissionsOnly]="['FormRetire']">
+                            <button kendoGridEditCommand class="grid-icon-forms" *ngIf="dataItem?.isRetireOptionAvailable && dataItem.isLatestPublished && !dataItem.isRetired" (click)="getConsentToFormRetire(dataItem)" matTooltip="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.TooltipDelete' | translate}}">
+                                <img src="../../../../assets/images/grid-delete-icon.svg" alt="">
+                            </button>
+                        </ng-template>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <ng-template kendoGridLoadingTemplate>
+                <div class="loading-container">
+                    <mat-spinner [diameter]="50"></mat-spinner>
+                </div>
+            </ng-template>
+        </kendo-grid>
+    </div>
+</div>
+
+
+

@@ -1,0 +1,39 @@
+﻿<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.DynamicFormBuilder.FormTemplate.Dialog.Title' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height2"
+                    [data]="gridData"
+                    [selectable]="true"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [sort]="state.sort"
+                    [filter]="state.filter"
+                    [sortable]="true"
+                    filterable="true"
+                    [columnMenu]="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="templateName" title="{{'App.Dashboard.DynamicFormBuilder.FormTemplate.Landing.Grid.TemplateName' | translate}}" width="200">
+            </kendo-grid-column>
+
+            <kendo-grid-column width="200" field="Action" title="{{'App.Dashboard.DynamicFormBuilder.FormTemplate.Landing.Grid.Action' | translate}}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon-forms" (click)="navigate(dataItem.id)" [matTooltip]="'Shared.Grid.TooltipView' | translate">
+                        <img src="../../../../assets/images/grid-vieew-icon.svg" alt="">
+                    </button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+       
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-l-15" mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial>{{'Shared.FormButtons.Cancel' | translate}}</button>
+</mat-dialog-actions>

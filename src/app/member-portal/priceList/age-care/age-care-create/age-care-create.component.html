@@ -1,0 +1,392 @@
+﻿<div fxFlex="100" fxLayout="column">
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">
+        {{ title | translate }}
+    </h2>    
+    <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content class="client-create-dialog" fxLayout="column">
+    <div class="hcc-page-wrapper" fxLayout="row wrap">
+        <div fxFlex="100">
+            <div fxLayout="column">
+                <!--#region aged care-->
+                <div class="hcc-form hcc-form-custom1 p-x-24" [formGroup]="agedCareForm" fxLayout="row wrap">
+
+                        <div fxFlex="calc(100% - 15px)" fxLayout="column">
+                            <mat-chip-set>
+                                <mat-chip 
+                                    [ngClass]="{'bgcolor-red': isActiveItem == false , 'bgcolor-green2': isActiveItem == true, 'fntcolor-white': true }">
+                                    {{(isActiveItem == true) ? 'Active': 'Retired'}}
+                                </mat-chip>
+                            </mat-chip-set>
+                        </div>
+
+                    <!--#region age care header-->
+                    <!-- Unit -->
+                    <div fxFlex="100" fxLayout="row wrap">
+                        <div fxFlex="calc(33% - 15px)" fxLayout="row wrap" class="m-r-15 m-t-10">
+                            <mat-label class="m-b-15 m-t-0">{{'App.Dashboard.Settings.PriceList.IsAddTravel' |
+                                translate}}</mat-label>
+                            <mat-slide-toggle class="m-b-15 m-l-10" formControlName="isAddTravel" (change)="onAddTravelValChange($event)">
+                            </mat-slide-toggle>
+                        </div>
+                        <div fxFlex="calc(33% - 0px)" fxLayout="row wrap" class="m-r-0 m-t-10" *ngxPermissionsOnly="['BillableShiftManage']">
+                            <mat-label class="m-b-15 m-t-0">{{'App.Dashboard.Settings.PriceList.IsAddAccommodation' |
+                                translate}}</mat-label>
+                            <mat-slide-toggle class="m-b-15 m-l-10" formControlName="isAddAccommodation"
+                                (change)="onAddAccommodationValChange($event)">
+                            </mat-slide-toggle>
+                        </div>
+                        <div fxFlex="calc(33% - 0px)" fxLayout="row wrap" class="m-r-0 m-t-10" *ngxPermissionsOnly="['BillableShiftManage']">
+                            <mat-label class="m-t-0">{{'App.Dashboard.Settings.PriceList.CareManagement' |
+                                translate}}</mat-label>
+                            <mat-slide-toggle class="m-l-10" formControlName="isCareManagement"></mat-slide-toggle>
+                        </div>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15 m-b-10">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label>{{'App.Dashboard.PriceList.AgedCare.Create.Unit' | translate}}</mat-label>
+                            <mat-select formControlName="unitId" name="unitId" id="unitId">
+                                <mat-option [value]="''">
+                                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                </mat-option>
+                                <mat-option *ngFor="let unit of unitList" [value]="unit.value * 1">
+                                    {{unit.name}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error
+                                *ngIf="(agedCareForm.get('unitId').touched && agedCareForm.get('unitId').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <!-- Shift Type -->
+                    <div fxFlex="calc(50% - 0px)" fxLayout="column" class="m-r-0 m-b-10">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label>{{'App.Dashboard.PriceList.AgedCare.Create.ShiftType' | translate}}
+                            </mat-label>
+                            <mat-select formControlName="weekTypeId" name="weekTypeId" id="weekTypeId">
+                                <mat-option [value]="''">
+                                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                </mat-option>
+                                <mat-option *ngFor="let weekType of weekTypeList" [value]="weekType.value * 1">
+                                    {{weekType.name}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error
+                                *ngIf="(agedCareForm.get('weekTypeId').touched && agedCareForm.get('weekTypeId').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <!-- Item Number -->
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15 m-b-10">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label>{{'App.Dashboard.PriceList.AgedCare.Create.CategoryType' | translate}}
+                            </mat-label>
+                            <mat-select formControlName="categoryTypeId" name="categoryTypeId" id="categoryTypeId" (selectionChange)="onCategoryTypeChange($event)">
+                                <mat-option [value]="''">
+                                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                </mat-option>
+                                <mat-option *ngFor="let categoryType of categoryTypeList" [value]="categoryType.value * 1">
+                                    {{categoryType.name}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error
+                                *ngIf="(agedCareForm.get('categoryTypeId').touched && agedCareForm.get('categoryTypeId').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <!-- Service Type -->
+                    <div fxFlex="calc(50% - 0px)" fxLayout="column" class="m-r-0 m-b-10">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label>{{'App.Dashboard.PriceList.AgedCare.Create.ServiceType' | translate}}
+                            </mat-label>
+                            <mat-select formControlName="serviceTypeId" name="serviceTypeId" id="serviceTypeId">
+                                <mat-option [value]="''">
+                                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                </mat-option>
+                                <mat-option *ngFor="let serviceType of filteredServiceTypeList" [value]="serviceType.value * 1">
+                                    {{serviceType.name}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error
+                                *ngIf="(agedCareForm.get('serviceTypeId').touched && agedCareForm.get('serviceTypeId').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Name -->
+                    <div fxFlex="calc(50% -15px)" fxLayout="column" class="m-r-15 m-b-10">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label>{{'App.Dashboard.PriceList.AgedCare.Create.ItemNumber' | translate}}</mat-label>
+                            <input matInput formControlName="itemNo">
+                            <mat-error
+                                *ngIf="(agedCareForm.get('itemNo').touched && agedCareForm.get('itemNo').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="calc(50% - 0px)" fxLayout="column" class="m-r-0 m-b-10">
+                    <mat-form-field appearance="outline" class="w-100pcnt">
+                        <mat-label class="m-t-0">
+                            {{'App.Dashboard.PriceList.AgedCare.Create.Name' | translate }}
+                        </mat-label>
+                        <input matInput formControlName="name">
+                        <mat-error
+                            *ngIf="(agedCareForm.get('name').touched && agedCareForm.get('name').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    </div>
+                <div fxFlex="50%" fxLayout="row" fxLayoutGap="15px" class="m-b-10">
+                    <!-- Start Time -->
+                    <div fxFlex="50%" fxLayout="column">
+                        <kendo-timepicker formControlName="startTime" [format]="'hh:mm a'" placeholder="Start Time">
+                        </kendo-timepicker>
+                        <mat-error *ngIf="(agedCareForm.get('startTime').touched && agedCareForm.get('startTime').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                    <!-- End Time -->
+                    <div fxFlex="50%" fxLayout="column">
+                        <kendo-timepicker formControlName="endTime" [format]="'hh:mm a'" placeholder="End Time">
+                        </kendo-timepicker>
+                        <mat-error *ngIf="(agedCareForm.get('endTime').touched && agedCareForm.get('endTime').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+                    <!-- Reference Number -->
+                    <div *ngIf= "isIntegrationAllowed" fxFlex="47.5" fxLayout="column" class="m-t-5">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label class="m-t-0">
+                                {{'App.Dashboard.PriceList.AgedCare.Create.BCReferenceNumber' | translate }}
+                            </mat-label>
+                            <input matInput formControlName="bcReferenceNumber">
+                        <mat-error *ngIf="(agedCareForm.get('bcReferenceNumber').invalid)">
+                            {{'Shared.CommonErrorMessage.InvalidLength20' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    </div>
+                    <!-- Subsidiaries -->
+                    <div fxFlex="calc(100% - 0px)" fxLayout="column" class="p-r-0 aged-care-subsidiary m-r-0">
+                        <mat-label class="m-t-0">
+                            {{'App.Dashboard.PriceList.AgedCare.Create.Subsidiary' | translate }}
+                        </mat-label>
+                        <kendo-multiselect #multiselectSubsidiary [data]="filteredSubsidiaryList"
+                            formControlName="assignedSubsidiaries" textField="name" valueField="value"
+                            [filterable]="true" [autoClose]="false" fxFlex="calc(100% - 250px)" fxFlex.xs="100"
+                            class="p-r-0" (valueChange)="subsidiaryValueChange($event)" [virtual]="{itemHeight: 40}">
+                            <ng-template kendoMultiSelectHeaderTemplate let-dataItem>
+                                <div class="form-group row col-sm-12 m-1 p-1">
+                                    <input type="checkbox" kendoCheckBox [checked]="isSubsidiaryAllSelected"
+                                        (click)="toggleSubsidiarySelection($event)" /> Select All
+                                </div>
+                            </ng-template>
+                            <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                                <input type="checkbox" class="k-checkbox"
+                                    [checked]="checked(multiselectSubsidiary.value, dataItem)">
+                                <label class="k-checkbox-label option-text" title="{{ dataItem.name }}">{{ dataItem.name }}</label>
+                            </ng-template>
+                        </kendo-multiselect>
+                        <mat-error
+                            *ngIf="(agedCareForm.get('assignedSubsidiaries').touched && agedCareForm.get('assignedSubsidiaries').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                    <!-- Global Pricing -->
+                    <div fxFlex="50" fxLayout="row wrap" fxLayoutAlign="flex-start center" class="m-t-15">
+                        <mat-label class="m-t-0">{{'App.Dashboard.Settings.PriceList.isGlobalPricing'
+                            | translate }}</mat-label>
+                        <mat-slide-toggle formControlName="isGlobalPricing"
+                            (change)="onIsGlobalPricingChange($event)"></mat-slide-toggle>
+                    </div>
+                    <!--#endregion-->
+                    <!--#region age care pricing grid-->
+                    <div class="dialog-sec-header" fxFlex="100" fxLayout="column">
+                        <h3 class="m-b-10">{{'App.Dashboard.PriceList.AgedCare.Create.PricingGrid.Title' |
+                            translate}}</h3>
+                    </div>
+                    <div class="grid-area grid-travel" fxFlex="100">
+                        <kendo-grid #priceGrid class="grid-new-theme dialog-inner-grid" [sortable]="true"
+                            [data]="priceListGridData" [columnMenu]="true" (edit)="editHandlerPriceList($event)"
+                            (cancel)="cancelHandlerPriceList($event)" (save)="saveHandlerPriceList($event)"
+                            (remove)="removeHandlerPriceList($event)" (add)="addHandlerPriceList($event)"
+                            fxFlex="100">
+
+                            <ng-template [ngxPermissionsOnly]="['ManageAgedCarePriceList']"
+                                kendoGridToolbarTemplate>
+                                <button *ngIf="!id || !isView"
+                                    class="btn-new-theme bg-color-blue-new-theme p-sub-btn" kendoGridAddCommand>
+                                    {{'App.Dashboard.PriceList.AgedCare.Create.PricingGrid.Add' |translate}}
+                                </button>
+                            </ng-template>
+
+                            <kendo-grid-column field="effectivFromDate" editor="date"
+                                title="{{'App.Dashboard.PriceList.AgedCare.Create.PricingGrid.EffectiveDate' | translate }}"
+                                width="180">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.effectivFromDate | dateFormat}}
+                                </ng-template>
+                                <ng-template kendoGridEditTemplate let-dataItem="dataItem"
+                                    let-formGroup="priceListForm" let-column="column">
+                                    <kendo-datepicker [format]="'dd/MM/yyyy'" [min]="getMinDateForPriceLineItem()"
+                                        [formControl]="priceListForm.get('effectivFromDate')" [readOnlyInput]="true"
+                                        [matTooltip]="priceListForm.get('effectivFromDate').value | dateFormat">
+                                    </kendo-datepicker>
+                                </ng-template>
+                            </kendo-grid-column>
+
+                            <kendo-grid-column field="createdByName"
+                                title="{{'App.Dashboard.PriceList.AgedCare.Create.PricingGrid.CreatedBy' | translate }}"
+                                width="200">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.createdByName}}
+                                </ng-template>
+                            </kendo-grid-column>
+
+                            <kendo-grid-column field="unitAmount"
+                                title="{{'App.Dashboard.PriceList.AgedCare.Create.PricingGrid.UnitAmount' | translate }}"
+                                editor="numeric" width="100">
+                            </kendo-grid-column>
+
+                            <kendo-grid-column *ngIf="!id || !isView"
+                                title="{{'App.Dashboard.PriceList.AgedCare.Create.Action' | translate }}"
+                                width="100" field="Action">
+                                <ng-template kendoGridCellTemplate let-isNew="isNew" let-dataItem>
+                                    <button class="grid-icon" *ngIf="dataItem.id == 0" kendoGridEditCommand
+                                        matTooltip="edit">
+                                        <img src="../../../../../assets/images/grid-edit-icon.svg" alt="">
+                                    </button>
+                                    <button class="grid-icon" *ngIf="dataItem.id == 0" kendoGridRemoveCommand
+                                        matTooltip="remove">
+                                        <img src="../../../../../assets/images/grid-delete-icon.svg" alt="">
+                                    </button>
+                                    <button class="grid-icon" kendoGridSaveCommand
+                                        [ngClass]="{'bgcolor-grey5':priceListForm?.invalid,'fntcolor-grey2':priceListForm?.invalid}"
+                                        matTooltip="save">
+                                        <img src="../../../../../assets/images/grid-save-icon.svg" alt="">
+                                    </button>
+                                    <button class="grid-icon" kendoGridCancelCommand matTooltip="cancel">
+                                        <img src="../../../../../assets/images/grid-cancel-icon.svg" alt="">
+                                    </button>
+                                </ng-template>
+                            </kendo-grid-column>
+
+                        </kendo-grid>
+                    </div>
+                    <!--#endregion-->
+                    <!--#region travel grid-->
+                    <div *ngIf="!(isAddTravel|| isAddAccommodation)" fxFlex="100" fxLayout="row wrap">
+                        <div class="dialog-sec-header">
+                            <h3 class="m-b-10">{{'App.Dashboard.Settings.PriceList.TravelDetails' | translate}}</h3>
+                        </div>
+                        <div class="grid-area grid-travel" fxFlex="100">
+                            <kendo-grid class="grid-new-theme dialog-inner-grid" [data]="addTravelGridData" [sortable]="true"
+                                [columnMenu]="true" (edit)="editAddTravelHandler($event)" (cancel)="cancelAddTravelHandler($event)"
+                                (save)="saveAddTravelHandler($event)" (remove)="removeAddTravelHandler($event)"
+                                (add)="addTravelHandler($event)" fxFlex="100">
+                                <ng-template [ngxPermissionsOnly]="['ManageAgedCarePriceList']" kendoGridToolbarTemplate>
+                                    <button *ngIf="(!id && !isAddTravel) || (!isView && !isAddTravel)"
+                                        class="btn-new-theme bg-color-blue-new-theme p-sub-btn" kendoGridAddCommand>
+                                        {{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Add' |translate}}
+                                    </button>
+                                </ng-template>
+                                <kendo-grid-column field="effectiveDate" editor="date"
+                                    title="{{'App.Dashboard.Settings.PriceList.EffectiveDate' | translate }}" width="200">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        {{dataItem.effectiveDate | dateFormat}}
+                                    </ng-template>
+                                    <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="addTravelformGroup"
+                                        let-column="column">
+                                        <kendo-datepicker [format]="'dd/MM/yyyy'" [formControl]="addTravelformGroup.get('effectiveDate')"
+                                            [readOnlyInput]="true" [min]="getMinDateForTravelPriceLineItem()"
+                                            [matTooltip]="addTravelformGroup.get('effectiveDate').value | dateFormat">
+                                        </kendo-datepicker>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="createdByName"
+                                    title="{{'App.Dashboard.Settings.PriceList.CreatedBy' | translate }}" width="200">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        {{dataItem.createdByName}}
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="kmrate" title="{{'App.Dashboard.Settings.PriceList.KMRate' | translate }}"
+                                    editor="numeric" width="100">
+                                </kendo-grid-column>
+                                <kendo-grid-column field="hccTPriceListHeaderAgedCareRefId"
+                                    title="{{'App.Dashboard.Settings.PriceList.ReferenceNumber' | translate }}" width="150">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        {{ reference(dataItem.hccTPriceListHeaderAgedCareRefId)?.referenceValue }}
+                                    </ng-template>
+                                    <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-column="column"
+                                        let-formGroup="addTravelformGroup">
+                                        <kendo-dropdownlist [data]="referenceValues" textField="referenceValue"
+                                            valueField="hccTPriceListHeaderAgedCareRefId" [valuePrimitive]="true"
+                                            [formControl]="addTravelformGroup.get('hccTPriceListHeaderAgedCareRefId')"
+                                            [matTooltip]="showSelectedReferenceText()">
+                                        </kendo-dropdownlist>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column *ngIf="(!id && !isAddTravel) || (!isView && !isAddTravel)"
+                                    title="{{'App.Dashboard.Settings.PriceList.Action' | translate }}" width="100" field="Action">
+                                    <ng-template kendoGridCellTemplate let-isNew="isNew" let-dataItem>
+                                        <button class="grid-icon" *ngIf="dataItem.id == 0" kendoGridEditCommand matTooltip="edit">
+                                            <img src="../../../../../assets/images/grid-edit-icon.svg" alt="">
+                                        </button>
+                                        <button class="grid-icon" *ngIf="dataItem.id == 0" kendoGridRemoveCommand matTooltip="remove">
+                                            <img src="../../../../../assets/images/grid-delete-icon.svg" alt="">
+                                        </button>
+                                        <button class="grid-icon" kendoGridSaveCommand
+                                            [ngClass]="{'bgcolor-grey5':addTravelformGroup?.invalid,'fntcolor-grey2':addTravelformGroup?.invalid}"
+                                            matTooltip="save">
+                                            <img src="../../../../../assets/images/grid-save-icon.svg" alt="">
+                                        </button>
+                                        <button class="grid-icon" kendoGridCancelCommand matTooltip="cancel">
+                                            <img src="../../../../../assets/images/grid-cancel-icon.svg" alt="">
+                                        </button>
+                                    </ng-template>
+                                </kendo-grid-column>
+                            </kendo-grid>
+                        </div>
+                    </div>
+                    <!--#endregion-->
+                </div>
+            </div>
+        </div>
+    </div>
+
+</mat-dialog-content>
+<mat-dialog-actions>
+    <ng-template [ngxPermissionsOnly]="['ManageAgedCarePriceList']">
+        <div class="w-100pcnt" fxLayoutAlign="space-between center">
+            <div>
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                    mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' |
+                    translate}}
+                </button>
+            </div>
+            <div>
+                <button *ngIf="id && isView && isAgeCareCreateAllowed && isActiveItem"
+                    class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn m-r-15"
+                    (click)="changeToViewMode(false)" mat-flat-button name="account-info-add" id="account-info-add"
+                    type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Edit' |
+                    translate}}
+                </button>
+                <button *ngIf="(!id || !isView) && isAgeCareCreateAllowed"
+                    class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" (click)="save()" mat-flat-button
+                    name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    {{(id > 0 ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate}}
+                </button>
+
+            </div>
+        </div>
+    </ng-template>
+</mat-dialog-actions>
+</div>

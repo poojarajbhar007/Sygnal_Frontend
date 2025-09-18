@@ -1,0 +1,324 @@
+.r-client-type {
+    color: #058E2B;
+    text-transform: uppercase;
+}
+
+.user-type-text {
+    span {
+        font-size: 14px;
+        font-weight: 400;
+        color: #6C757D;
+        font-family: 'Mulish', sans-serif !important;
+    }
+}
+
+.name-initials {
+    width: 28px;
+    height: 28px;
+    background-color: #6C757D;
+    color: #fff;
+    border-radius: 35px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Mulish', sans-serif !important;
+}
+
+.review-header-right {
+
+    .review-header-box {
+        width: 16%;
+        min-height: 55px;
+        padding: 3px 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        font-family: 'Mulish', sans-serif !important;
+    }
+    
+    .bg-payroll-hours {
+        background-color: #FFDCD1;
+    }
+    
+    .bg-billed-hours {
+        background-color: #FFD0FD;
+    }
+    
+    .bg-billed-amount {
+        background-color: #FDFEB9;
+    }
+    
+    .bg-total-kms {
+        background-color: #DBE4FF;
+    }
+    
+    .bg-billed-kms {
+        background-color: #98FFC1;
+    }
+}
+
+.numeric-text, .string-text {
+    font-family: 'Mulish', sans-serif !important;
+    font-size: 14px;
+
+    @media screen and (max-width: 1360px) {
+        font-size: 12px;
+    }
+}
+
+.numeric-text {
+    font-weight: 700;
+}
+
+.split-records {
+    padding: 0.3rem;   
+    color: #3d559d;
+    border-radius: 100%;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    margin: -5px 5px;   
+    font-size: smaller;
+    text-decoration: underline;
+}
+
+.label-field {
+    font-size: 14px;
+    font-weight: 400;
+    color: #6C757D;
+    margin-right: 5px;
+    font-family: 'Mulish', sans-serif !important;
+}
+
+.mat-standard-chip {
+    border-radius: 3px;
+    padding: 5px 10px;
+    background-color: #FFC12D;
+    color: #fff;
+    font-family: 'Mulish', sans-serif !important;
+}
+
+.client-tabs {
+    width: 100%;
+    margin: 0px;
+}
+
+mat-accordion {
+    width: 100%;
+}
+
+.mat-panel-content-custom {
+    span {
+        font-size: 16px;
+        line-height: 25px;
+
+        @media screen and (max-width: 1360px) {
+            font-size: 14px;
+        }
+    }
+
+    .f-w-500 {
+        font-family: 'Mulish', sans-serif !important;
+        font-weight: 600;
+    }
+}
+
+.success-text {
+    color: #0B8517;
+}
+
+.failure-text {
+    color: red;
+}
+
+.appr-text{
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.panel-head {
+    h3 {
+        font-family: 'Mulish', sans-serif !important;
+        font-size: 17px;
+        font-weight: bold;
+
+        @media screen and (max-width: 1360px) {
+            font-size: 16px;
+        }
+    }
+}
+
+.panel-content-bottom {
+    .string-text {
+        color: #6C757D;
+    }
+}
+
+.location-link {
+    color: #3D559D;
+    text-decoration: underline;
+    line-height: 20px;
+    cursor: pointer;
+}
+
+.profile-img-common {
+    max-width: 27px;
+    max-height: 27px;
+
+    img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50px;
+        aspect-ratio: 1;
+    }
+}
+@media screen and (max-width: 1480px){
+    .review-header-left{
+        span{
+            font-size: 14px;
+        }
+    }
+
+    .user-main span.main-value.count_value {
+        width: 89px !important;
+    }
+}
+
+@media screen and (max-width: 1420px) {
+    .review-header-left, .sub-section {
+        font-size: 15px !important;
+    }
+}
+
+@media screen and (max-width: 1360px) {
+    .review-header-left, .sub-section {
+        font-size: 14px !important;
+    }
+
+    .r-client-type {
+        margin-left: 7px !important;
+    }
+}
+
+@media screen and (max-width: 1280px) {
+    .review-header-left {
+        margin-right: 0 !important;
+    }
+    
+    .panel-user-sec {
+        margin-bottom: 15px !important;
+    }
+
+    .user-main {
+        margin-left: 10px;
+    }
+    
+    .location-link {
+        margin-right: 10px;
+    }
+
+    .panel-card-main {
+        padding: 10px !important;
+    }
+}
+
+@media screen and (max-width: 1100px) {
+    .review-header-left > div {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+    }
+
+    .panel-user-sec {
+        margin-top: 15px !important;
+    }
+
+    .k-link {
+        font-size: 15px !important;
+    }
+}
+
+// @media (max-width: 1010px) {
+//     .location-check, .clock-out {
+//         margin-left: 0 !important;
+//     }
+// }
+@media (max-width: 1279px) {
+    .clock-out {
+        margin-left: 0 !important;
+        margin-top: 10px !important;
+    }
+}
+
+@media (min-width: 1280px) {
+    .clock-out {
+        margin-left: 30px !important;
+        margin-top: 0 !important;
+    }
+}
+
+.travel-details{
+    border-top: 1px dashed #cccccc;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.expense-record-view{
+    p{
+        font-weight: 700;
+        color: #000;
+    }
+}
+
+.lineitem-grid-actions {
+    span {
+        padding: 0 !important;
+        width: max-content !important;
+        height: max-content !important;
+        line-height: initial !important;
+    }
+}
+
+.approval-client-name {
+    font-weight: 700;
+}
+
+.cancelation-note{
+    min-height: 64px;
+    background-color: #F8D7DA;
+    border: 1px solid #FFC9C9;
+    border-radius: 4px;
+    padding: 0px 20px;
+    p{
+        color: #E81A1A;
+        span{
+            font-weight: bold;
+        }
+    }
+}
+
+.approved-note{
+        min-height: 64px;
+        background-color: #E6FFED;
+        border: 1px solid #87E596;
+        border-radius: 4px;
+        padding: 0px 20px;
+        p{
+            color: #156f45;
+            span{
+                font-weight: bold;
+            }
+        }
+}
+
+.cancelled-by {
+    text-transform: capitalize;
+}
+
+.updated-infor-review{
+    font-size: 14px;
+}

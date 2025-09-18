@@ -1,0 +1,16 @@
+@import '../../../../styles/hcc-pallet.scss';
+
+input[type="radio"] {
+    zoom: 1.7;
+}
+
+.component-title {
+    color: map-get($hcc-palette,grey3);
+}
+
+:host ::ng-deep h4 {
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 15px
+}
+

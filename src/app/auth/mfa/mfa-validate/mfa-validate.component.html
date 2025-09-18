@@ -1,0 +1,40 @@
+<div *ngIf="!isBackupOptionSelected" fxLayout="column" fxLayoutAlign="center center" class="setup-app-container">
+    <div class="auth-box auth-stepper-main">
+        <h1 class="step-header m-b-0 p-b-0">Two Factor Authentication</h1>
+        <h2 class="step-title m-b-20 m-l-30 m-r-30">
+            {{ 'App.Auth.MFA.EnterThe6DigitCode' | translate }}
+        </h2>
+        <div fxLayout="row" fxLayoutAlign="center center" class="auth-app-icons m-b-20">
+            <img src="../../../../assets/images/enter-code-auth.svg" alt="Google Authenticator" class="image-style">
+        </div>
+        <div class="inner-div-authenticator">
+
+            <input matInput type="text" type="number" class="custom-input m-b-0" placeholder="Code" maxlength="6"
+                [(ngModel)]="otpCode" />
+
+            <div fxLayout="row" class="m-t-20">
+                <button (click)="validateCode()" [disabled]="isButtonDisabled" mat-flat-button
+                    class="m-b-15 fntcolor-white" type="submit" fxFlex="100"
+                    [ngClass]="{'bgcolor-blue': !isButtonDisabled, 'bgcolor-grey': isButtonDisabled}">
+                    {{ 'App.Auth.MFA.Confirm' | translate }}
+                </button>
+            </div>
+        </div>
+        <div class="fntcolor-blue" *ngIf="isButtonDisabled">
+            {{ 'App.Auth.MFA.DisableBtnMsg' | translate }}
+        </div>
+        <a *ngIf="!isButtonDisabled" class="auth-link link-default" (click)="performNavigationAction(true)">{{
+            'App.Auth.MFA.IDontHaveACode' | translate
+            }}</a>
+        <div class="auth-links m-t-30">
+            <a class="auth-link learn-link"
+                href="https://help.sygnal.tech/hc/en-us/articles/42833686182809-Need-help-authenticating"
+                target="_blank">{{
+                'App.Auth.MFA.NeedHelpAuthenticating' | translate }}?</a>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="isBackupOptionSelected">
+    <app-mfa-backup-verify [backupEmail]="backupEmail" (refreshPage)="refreshPage()"></app-mfa-backup-verify>
+</div>

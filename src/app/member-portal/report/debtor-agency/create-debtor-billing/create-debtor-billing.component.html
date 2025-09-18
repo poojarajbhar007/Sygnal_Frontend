@@ -1,0 +1,30 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{title | translate }}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="hcc-dialog" fxLayout="column">
+      
+            <mat-tab-group class="h-100pcnt" #debtorGroup [(selectedIndex)]="selectedTabIndex"
+                (selectedTabChange)="onTabChanged($event);">
+                <mat-tab>
+                    <ng-template mat-tab-label>{{'App.Dashboard.Roster.DebtorBillingExport.DebtorBillingGenerationTab' |
+                        translate }}</ng-template>
+                    <app-debtor-billing-invoice-generation [debtorType]="generationBillingType" [clientList]="clientList" [clientCategories]="clientCategories"
+                        [customFlagsList]="data.customFlagsList" [subsidiryList]="subsidiryList" [clientTypes]="clientTypes"
+                        (formSubmitted)="successFormSubmission()">
+                    </app-debtor-billing-invoice-generation>
+                </mat-tab>
+                <mat-tab>
+                    <ng-template mat-tab-label>{{'App.Dashboard.Roster.DebtorBillingExport.DebtorBillingExportTab' |
+                        translate }}</ng-template>
+                    <app-debtor-billing-invoice-generation [debtorType]="exportBillingType" [clientList]="clientList" [clientCategories]="clientCategories"
+                        [customFlagsList]="data.customFlagsList" [clientTypes]="clientTypes" [subsidiryList]="subsidiryList"
+                        (formSubmitted)="successFormSubmission()">
+                    </app-debtor-billing-invoice-generation>
+                </mat-tab>
+            </mat-tab-group>
+       
+    </mat-dialog-content>
+</div>

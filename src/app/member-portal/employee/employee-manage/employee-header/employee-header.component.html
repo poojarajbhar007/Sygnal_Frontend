@@ -1,0 +1,207 @@
+<div *ngIf="employeeData" fxFlex="100" class="client-header team-member-details" fxLayout="row wrap">
+    <div class="profile-basic-info responsive-profile-info">
+        <div class="profile-img-common responsive-profile-image">
+            <img src="{{imageUrl}}" alt="">
+        </div>
+        <div fxLayout="column" fxLayoutAlign="center start" class="profile-name">
+            <div fxLayout="row">
+                <span class="name">
+                    <h3>{{employeeData.id}}</h3>                    
+                    <div *ngxPermissionsOnly="['ManageTeamMember', 'ManageCorporateTeamMember']">
+                        <i *ngIf="employeeData.isActive && isEditAllowed()" class="fa fa-edit"
+                            (click)="openDialogEditEmployee(employeeData.id)">
+                        </i>
+                    </div>
+                </span>
+            </div>
+            <div fxLayout="row" class="m-t-0">
+                <span class="team-membername" matTooltip="{{employeeData.firstName + ' ' + employeeData.lastName}}">{{employeeData.firstName + ' ' + employeeData.lastName}}</span>
+            </div>
+            <div fxLayout="row" class="m-t-0">
+                <span class="profile-age m-r-10" *ngIf="age">{{age}} Y | </span>
+                <span class="blue-text">{{gender}}</span>
+            </div>
+            <div class="profile-mail m-t-0">
+                <span [matTooltip]="employeeData.email">{{employeeData.email}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="detailed-info">
+        <div class="profile-infor p-r-0 p-l-5 search-panel-sec search-revamp" fxLayout="column" fxFlex="100">
+            <div fxFlex="100" fxLayout="row wrap" class="m-t-10 info">
+                <div fxFlex="25" class="billing-box">
+                    <h4 class="common-name m-b-0 m-t-0"><img src="../../../../assets/images/Path 65.svg" alt=""
+                            class="m-r-10">
+                        <span class="name">{{employeeData.vendorName[0] || 'N/A'}}</span>
+                        <span class="split-records" *ngIf="employeeData.vendorName.length > 1"
+                            matTooltip="{{ employeeData.vendorName.join(', ') }}">
+                            +{{ employeeData.vendorName.length - 1 }}
+                        </span>
+                    </h4>
+                    <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.VendorName" | translate}}
+                    </div>
+                </div>
+                <div fxFlex="25" class="billing-box">
+                    <div *ngIf="!employeeData.isAussieCitizen">
+                        <h4 class="common-name remaindays-label m-b-0 m-t-0"><img
+                                src="../../../../assets/images/document-page.svg" alt=""
+                                class="m-r-10">{{employeeData.visaExpiry || 'N/A'}} Days Remaining</h4>
+                        <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.VisaExpiry" | translate}}
+                        </div>
+                    </div>
+                </div>
+
+                <div fxFlex="19" class="billing-box">
+                    <h4 class="m-b-10 m-t-0 member-type-label">{{teamMemberType || 'N/A'}}</h4>
+                    <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.TeamMemberType" | translate}}
+                    </div>
+                </div>
+                <div fxFlex="21" class="billing-box utilization-div">
+                    <div fxLayout="row" class="w-100pcnt m-b-5" fxLayoutAlign="space-around center">
+                        <h4 class="common-name remaindays-label m-b-0 m-t-0 m-l-15"><img src="../../../../assets/images/graph-icon.svg" alt=""
+                                class="m-r-10"><span>{{employeeData.employeeHoursUtilizationDetails.totalHourUtilized}}<span
+                                    class="black-text">/{{employeeData.maxWorkHour }}</span></span></h4>
+                    
+                        <div *ngIf="employeeData.employeeHoursUtilizationDetails.totalWeeklySleepover > 0">
+                            <span class="sleepover-label">{{employeeData.employeeHoursUtilizationDetails.totalWeeklySleepover}}SL</span>
+                        </div>
+                    </div>
+                    <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.FortnightWorkUtilization" | translate}}
+                        {{employeeData.workUtilizationStartFrom | dateFormat }} -
+                        {{employeeData.workUtilizationEndFrom | dateFormat}}
+                    </div>
+                </div>
+                <div fxFlex="5" class="billing-box">
+                    <span class="filter-btn p-x-20 m-r-15" (click)="toggleWeekFilter()">
+                        <i class="fa fa-filter" aria-hidden="true"></i>
+                        <i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i>
+                    </span>
+                </div>
+                <div class="modal-container modal-revamp" *ngIf="isOpened">
+                    <div fxLayout="column" class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="dateFormGroup">
+                        <div class="close-btn m-b-15 m-t-10" (click)="toggleWeekFilter()"><mat-icon>close</mat-icon></div>
+                        <div fxFlex="100" fxLayout="row">
+                            <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-b-10 m-r-15" appearance="outline">
+                                <mat-label class="m-t-0">{{ "App.Dashboard.Employee.EmployeeHeader.StartTime" | translate}}</mat-label>
+                                <kendo-datepicker class="w-100pcnt h-50" name="date" format="dd/MM/yyyy" formControlName="workUtilizationStartFrom" (valueChange)="onChangeStartDate($event)">
+                                </kendo-datepicker>
+                            </div>
+                            <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-b-10" appearance="outline">
+                                <mat-label class="m-t-0">{{ "App.Dashboard.Employee.EmployeeHeader.EndTime" | translate}}</mat-label>
+                                <kendo-datepicker class="w-100pcnt h-50" name="date" format="dd/MM/yyyy" formControlName="workUtilizationEndFrom"
+                                    [max]="maxDate" [min]="dateFormGroup?.controls?.workUtilizationStartFrom?.value">
+                                </kendo-datepicker>
+                                <mat-error
+                                    *ngIf="dateFormGroup?.controls?.workUtilizationEndFrom?.value && dateFormGroup?.controls?.workUtilizationEndFrom?.value > maxDate">
+                                    {{'Shared.CommonErrorMessage.SelectValidDateRange' | translate}}
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="dateFormGroup?.controls?.workUtilizationEndFrom?.value && dateFormGroup?.controls?.workUtilizationEndFrom?.value < dateFormGroup?.controls?.workUtilizationStartFrom?.value">
+                                    {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate}}
+                                </mat-error>
+                            </div>
+                        </div>
+                        <div class="btn-pane">
+                            <button mat-flat-button class="btn-new-theme bg-color-white-new-theme m-b-10" (click)="resetFilters()">
+                                {{'Shared.FormButtons.Clear' | translate}}
+                            </button>
+                            <button [disabled]="!dateFormGroup?.valid" mat-flat-button class="btn-new-theme bg-color-blue-new-theme m-b-10" (click)="getEmployeeHeaderDetails()">
+                                {{'Shared.FormButtons.Apply' | translate}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="vendor-box teammember-details desktop-header" fxFlex="100">
+                <div fxFlex="50" fxLayout="row" class="m-t-10">
+                    <div class="billing-box" fxFlex="100">
+                        <h4 class="common-name location-label m-b-0 m-t-0"><img
+                                src="../../../../assets/images/address-icon.svg" alt=""
+                                class="m-r-10">{{employeeData.workLocation || 'N/A'}}</h4>
+                        <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.WorkLocation" | translate}}
+                        </div>
+                    </div>
+                </div>
+                <div fxFlex="50" fxLayout="column" class="m-t-10">
+                    <div fxFlex="100" fxLayout="row wrap">
+                        <div fxFlex="calc(25% - 5px)" class="m-r-5 hour-box sleepover">
+                            <h4 class="location-label m-b-0 m-t-0">
+                                {{employeeData.employeeHoursUtilizationDetails.sleepover}}</h4>
+                            <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.Sleepover" | translate}}
+                            </div>
+                        </div>
+                        <div fxFlex="calc(25% - 5px)" class="m-r-5 hour-box weekday">
+                            <h4 class="location-label m-b-0 m-t-0">
+                                {{employeeData.employeeHoursUtilizationDetails.weekday}}H
+                            </h4>
+                            <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.Weekday" | translate}}
+                            </div>
+                        </div>
+                        <div fxFlex="calc(25% - 5px)" class="m-r-5 hour-box weekend">
+                            <h4 class="location-label m-b-0 m-t-0">
+                                {{employeeData.employeeHoursUtilizationDetails.weekend}}H
+                            </h4>
+                            <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.Weekend" | translate}}
+                            </div>
+                        </div>
+                        <div fxFlex="calc(25% - 5px)" class="m-r-5 hour-box public-holiday">
+                            <h4 class="location-label m-b-0 m-t-0">
+                                {{employeeData.employeeHoursUtilizationDetails.publicHoliday}}H</h4>
+                            <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.PublicHoliday" |
+                                translate}}
+                            </div>
+                        </div>
+                    </div>
+                    <div fxLayout="column" fxFlex="100" class="m-t-5 m-r-5" fxLayoutAlign="flex-end flex-end">
+                        <span *ngxPermissionsOnly="['ManageTeamMember','EmployeeStatusChange']" class="employee-status">
+                            <mat-slide-toggle class="m-t-0 opaque m-r-10"                             
+                                [checked]="employeeData.isActive" 
+                                [disabled]="!employeeData.isAllowToChangeStatus"
+                                (change)="showConfirmationDialog($event,employeeData)">
+                            </mat-slide-toggle>
+                        Status</span>  
+                    </div>                    
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="detailed-info mobile-header">
+        <div class="profile-infor p-r-0 p-l-5" fxLayout="column" fxFlex="100">
+            <div class="vendor-box teammember-details">
+                <div fxFlex="45" fxLayout="row" class="m-t-10 address-infor">
+                    <div class="billing-box" fxFlex="100">
+                        <h4 class="common-name location-label m-b-0 m-t-0"><img
+                                src="../../../../assets/images/address-icon.svg" alt=""
+                                class="m-r-10">{{employeeData.workLocation || 'N/A'}}</h4>
+                        <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.WorkLocation" | translate}}
+                        </div>
+                    </div>
+                </div>
+                <div fxFlex="55" fxLayout="row" class="m-t-10 hour-count">
+                    <div fxFlex="25" class="m-r-5 hour-box sleepover">
+                        <h4 class="location-label m-b-0 m-t-0">
+                            {{employeeData.employeeHoursUtilizationDetails.sleepover}}H</h4>
+                        <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.Sleepover" | translate}}</div>
+                    </div>
+                    <div fxFlex="25" class="m-r-5 hour-box weekday">
+                        <h4 class="location-label m-b-0 m-t-0">{{employeeData.employeeHoursUtilizationDetails.weekday}}
+                        </h4>
+                        <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.Weekday" | translate}}</div>
+                    </div>
+                    <div fxFlex="25" class="m-r-5 hour-box weekend">
+                        <h4 class="location-label m-b-0 m-t-0">{{employeeData.employeeHoursUtilizationDetails.weekend}}
+                        </h4>
+                        <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.Weekend" | translate}}</div>
+                    </div>
+                    <div fxFlex="25" class="m-r-5 hour-box public-holiday">
+                        <h4 class="location-label m-b-0 m-t-0">
+                            {{employeeData.employeeHoursUtilizationDetails.publicHoliday}}</h4>
+                        <div class="type-label">{{ "App.Dashboard.Employee.EmployeeHeader.PublicHoliday" | translate}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>    
+</div>

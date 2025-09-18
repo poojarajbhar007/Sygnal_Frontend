@@ -1,0 +1,10 @@
+:host ::ng-deep canvas.signature-pad {
+    border: 1px solid #0d3e62;
+    padding-bottom: 1px;
+    width: auto !important;
+    height: auto !important;
+}
+
+.new-component, .signature-main-wrap {
+    width: 100% !important;
+}

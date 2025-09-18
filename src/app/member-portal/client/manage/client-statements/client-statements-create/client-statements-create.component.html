@@ -1,0 +1,23 @@
+<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.ClientManage.Statements.GenerateCDCStatement' | translate}}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div fxFlex="100" fxLayout="row" class="m-b-10 m-t-30 create-client-forms" fxLayoutAlign="space-between start" [formGroup]="reportGenerateForm">
+            <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15" appearance="outline">
+                <mat-label>{{'App.Dashboard.ClientManage.Statements.StartDate' | translate}}</mat-label>
+                <kendo-datepicker class="w-100pcnt h-50" name="startDate" format="dd/MM/yyyy" formControlName="startDate" [max]="maxEndDate" (valueChange)="onDateChange()">
+                </kendo-datepicker>
+            </div>
+            <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                <mat-label>{{'App.Dashboard.ClientManage.Statements.EndDate' | translate}}</mat-label>
+                <kendo-datepicker class="w-100pcnt h-50" name="endDate" format="dd/MM/yyyy" formControlName="endDate" [max]="maxEndDate" (valueChange)="onDateChange()"></kendo-datepicker>
+            </div>
+        </div>
+        <div fxFlex="100" fxLayout="row"><mat-error class="error-text" *ngIf="limitExceeded">Maximum date range is between 45 days only</mat-error></div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end" class="m-t-20">
+        <button class="bgcolor-blue btn-bdr-radius fntcolor-white" mat-flat-button type="button" fxFlex="nogrow" [disabled]="isDisabled" (click)="showConfirmationDialog()">{{'App.Dashboard.ClientManage.Statements.Generate' | translate}}</button>
+    </mat-dialog-actions>
+</div>

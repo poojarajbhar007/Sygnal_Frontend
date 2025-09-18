@@ -1,0 +1,136 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">
+        <h2 class="m-b-0" fxFlex="100">{{'App.Dashboard.Roster.RosterDownloadHistory.RosterDownloadHistory' |
+            translate }}</h2>
+    </div>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center"
+        class="search-panel-sec m-b-20 m-t-10 search-revamp">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput (input)="searchTextChanged($event)"
+            [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+        </div>
+        <div fxLayoutAlign="space-between end">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter"
+                    aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+            <button class="bgcolor-blue fntcolor-white" (click)="clearFilters()" *ngIf="downloadId > 0" mat-flat-button
+                name="account-info-add" type="button">{{'App.Dashboard.Roster.RosterDownloadHistory.ViewAll' |
+                translate }}</button>
+
+            <button *ngxPermissionsOnly="['Roster']" class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button
+                name="account-info-add" type="button" (click)="openDialogCreateRosterDownload()">Create</button>
+        </div>
+        <div class="modal-container modal-revamp" *ngIf="isOpened" [formGroup]="filterForm"
+            (ngSubmit)="filterFormSubmit()">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" fxLayout="column" fxFlex="100">
+                <div class="close-btn" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                <div fxLayout="row" fxFlex="100">
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-b-20 m-r-15">
+                        <mat-label>{{'App.Dashboard.Roster.RosterDownloadHistory.RosterStartDate' |
+                            translate}}</mat-label>
+                        <kendo-datepicker formControlName="fromDate" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-b-20 m-r-15">
+                        <mat-label>{{'App.Dashboard.Roster.RosterDownloadHistory.RosterEndDate' |
+                            translate}}</mat-label>
+                        <kendo-datepicker formControlName="toDate" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-b-20 m-r-15">
+                        <mat-label>{{'App.Dashboard.Roster.RosterDownloadHistory.CreatedDate' |
+                            translate}}</mat-label>
+                        <kendo-datepicker formControlName="createdDate" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row">
+                    <mat-form-field fxFlex="calc(50% - 15px)" class="filter-createdBy m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.Roster.RosterDownloadHistory.ClientType' |
+                            translate}}</mat-label>
+                        <mat-select formControlName="templateType" name="templateType" id="templateType">
+                            <mat-option [value]="''">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of filterTemplateTypeList" [value]="option.value * 1">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="49" class="filter-createdBy m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.Roster.RosterDownloadHistory.CreatedBy' |
+                            translate}}</mat-label>
+                        <mat-select formControlName="createdByName" name="createdByName" id="createdByName">
+                            <mat-option [value]="''">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of filterCreatedbyList" [value]="option.value * 1">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="filterFormReset()"
+                        class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="filterFormSubmit()"
+                        class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn">{{'Shared.FormButtons.Apply'
+                        |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+            [resizable]="true" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" filterable="true"
+            [sortable]="true" [columnMenu]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="templateType"
+                title="{{'App.Dashboard.Roster.RosterDownloadHistory.ClientType' | translate}}" width="130">
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Roster.RosterDownloadHistory.ResourceClient' | translate}}"
+                width="130" field="clients">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.clients ? dataItem.clients : dataItem.resources}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="fromDate" width="100"
+                title="{{'App.Dashboard.Roster.RosterDownloadHistory.RosterStartDate' | translate}}" filter="date"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.fromDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="toDate" width="100"
+                title="{{'App.Dashboard.Roster.RosterDownloadHistory.RosterEndDate' | translate}}" filter="date"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.toDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdDate" width="100"
+                title="{{'App.Dashboard.Roster.RosterDownloadHistory.CreatedDate' | translate}}" filter="date"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdByName" width="120"
+                title="{{'App.Dashboard.Roster.RosterDownloadHistory.CreatedBy' | translate}}">
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate }}" width="60" field="actions">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon" [ngClass]="{'status-label-report': dataItem.blobUrl}"
+                        (click)="downloadFile(dataItem.blobUrl)" [matTooltip]="(dataItem.blobUrl ? 'App.Dashboard.Roster.DebtorBillingExport.Download' : 
+                                                  'App.Dashboard.Report.ClientExpenseExport.Pending') | translate">
+                        <img [src]="getDownloadImage(dataItem.blobUrl)" alt="">
+                    </button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

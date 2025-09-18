@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>{{'App.Dashboard.Roster.EventCreateFormLabels.SpecifyShiftAddBtnLabel' | translate}}</h2>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <div class="grid-area m-b-15" fxLayout="row wrap" fxFlex="100">
+        <kendo-grid class="custom-grid1 grid-new-theme"
+                    [data]="gridData"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [columnMenu]="true"
+                    [sort]="state.sort"
+                    [filter]="state.filter"
+                    [sortable]="false"
+                    filterable="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column width="40" [columnMenu]="false">
+                <ng-template kendoGridHeaderTemplate
+                             let-column
+                             let-columnIndex="columnIndex">
+                    <!--<input type="checkbox" class="k-checkbox" (change)="selectAllFields($event)">-->
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <input type="checkbox" [(ngModel)]="dataItem.isSelected" (change)="selectItems($event , dataItem, 'item')" class="k-checkbox">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="formId" title="{{'App.Dashboard.Roster.EventCreateFormLabels.SpecifyShiftDocumentFormIdLabel' | translate}}" width="200">
+            </kendo-grid-column>
+            <kendo-grid-column field="name" title="{{'App.Dashboard.Roster.EventCreateFormLabels.SpecifyShiftDocumentTypeLabel' | translate}}" width="200">
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button class="bgcolor-grey2 fntcolor-white m-r-15" mat-flat-button type="button" fxFlex="nogrow" (click)="close()"><mat-icon class="m-r-10">lock_open</mat-icon>{{'Shared.FormButtons.Cancel' | translate}}</button>
+    <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" fxFlex="nogrow" (click)="save()"><i class="fa fa-plus m-r-10" aria-hidden="true"></i>{{'Shared.FormButtons.AddLabel' | translate}}</button>
+</mat-dialog-actions>

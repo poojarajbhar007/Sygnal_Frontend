@@ -1,0 +1,202 @@
+<div class="p-y-15" fxLayout="row" fxLayoutAlign="end center">
+    <h3 class="m-y-0" *ngIf="serviceId && isEditView" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.EditService' | translate }}
+        ({{currentService.name}})
+    </h3>
+    <h3 class="m-y-0" *ngIf="serviceId && !isEditView" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.ViewService' | translate }}
+        ({{currentService.name}})
+    </h3>
+    <h3 class="m-y-0" *ngIf="!serviceId" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.CreateServiceRecord' | translate}}
+    </h3>
+    <button *ngIf="isEditView" class="bgcolor-grey2 fntcolor-white m-r-15" (click)="navigateToPreviousStage()"
+        mat-flat-button type="button">
+        {{'Shared.FormButtons.Cancel' | translate}}
+    </button>
+    <button *ngIf="!serviceId || !isEditView" class="back-btn bgcolor-white fntcolor-grey3 p-l-15 m-r-15"
+        (click)="navigateToPreviousStage()" mat-flat-button type="button" fxFlex="nogrow">
+        <mat-icon>chevron_left</mat-icon> {{'App.Dashboard.Settings.CDCPriceLists.ServicesGrid' | translate}}
+    </button>
+    <button *ngIf="!serviceId || isEditView" class="bgcolor-blue fntcolor-white" (click)="saveSupplierService()"
+        mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Save' | translate}}
+    </button>
+    <button *ngIf="serviceId && !isEditView" class="bgcolor-blue fntcolor-white" (click)="editView(true)"
+        mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Edit' | translate}}
+    </button>
+</div>
+<div class="hcc-form" [formGroup]="serviceFormGroup" fxLayout="row wrap">
+
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.ServiceCategory' | translate}}</mat-label>
+            <mat-select formControlName="supplierServiceCategoryId" name="supplierServiceCategoryId" id="itemTypeId">
+                <mat-option [value]="">
+                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                </mat-option>
+                <mat-option *ngFor="let option of serviceCategories" [value]="option.value * 1">
+                    {{option.name}}
+                </mat-option>
+            </mat-select>
+            <mat-error
+                *ngIf="serviceFormGroup.get('supplierServiceCategoryId').touched && serviceFormGroup.get('supplierServiceCategoryId').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.Name' | translate}}</mat-label>
+            <input matInput formControlName="name">
+            <mat-error *ngIf="serviceFormGroup.get('name').touched && serviceFormGroup.get('name').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.SKU' | translate}}</mat-label>
+            <input matInput formControlName="sku">
+            <mat-error *ngIf="serviceFormGroup.get('sku').touched && serviceFormGroup.get('sku').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.ServiceDetails' | translate}}</mat-label>
+            <input matInput formControlName="serviceDetails">
+            <mat-error
+                *ngIf="serviceFormGroup.get('serviceDetails').touched && serviceFormGroup.get('serviceDetails').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.NoOfUnits' | translate}}</mat-label>
+            <input matInput formControlName="noOfUnits" type="number">
+            <mat-error *ngIf="serviceFormGroup.get('noOfUnits').touched && serviceFormGroup.get('noOfUnits').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxHide.xs></div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.ServiceSchedule' | translate}}</mat-label>
+            <mat-select formControlName="supplierServiceScheduleId" name="supplierServiceScheduleId" id="itemTypeId"
+                (selectionChange)="sheduleChange($event)">
+                <mat-option [value]="">
+                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                </mat-option>
+                <mat-option *ngFor="let option of serviceShedules" [value]="option.value * 1">
+                    {{option.name}}
+                </mat-option>
+            </mat-select>
+            <mat-error
+                *ngIf="serviceFormGroup.get('supplierServiceScheduleId').touched && serviceFormGroup.get('supplierServiceScheduleId').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div class="m-b-5" fxFlex="50" fxFlex.xs="100">
+        <mat-checkbox class="m-r-30" *ngFor="let day of days" formControlName="day-{{day.id}}"
+            [checked]="day.answerSelected"><span fxFlex="80px">{{day.name}}</span></mat-checkbox>
+    </div>
+    <div class="m-b-15" fxFlex.gt-sm="50" fxFlex="100" fxLayout="row wrap">
+        <mat-label class="hcc-label-sm">{{'App.Dashboard.Settings.CDCPriceLists.StartTime' | translate}}</mat-label>
+        <kendo-timepicker formControlName="fromTime" [format]="'hh:mm:ss a'"
+            placeholder="{{'App.Dashboard.Settings.CDCPriceLists.FromTime' | translate}}" fxFlex="100"
+            matTooltip="{{'App.Dashboard.Settings.CDCPriceLists.FromTime' | translate}}">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.fromTime | date:'hh:mm:ss a'}}
+            </ng-template>
+        </kendo-timepicker>
+        <mat-error *ngIf="serviceFormGroup.get('fromTime').touched && serviceFormGroup.get('fromTime').invalid">
+            {{'Shared.CommonErrorMessage.Required' | translate }}
+        </mat-error>
+    </div>
+    <div class="m-b-15" fxFlex.gt-sm="50" fxFlex="100" fxLayout="row wrap">
+        <mat-label class="hcc-label-sm">{{'App.Dashboard.Settings.CDCPriceLists.ToTime' | translate}}</mat-label>
+        <kendo-timepicker formControlName="toTime" [format]="'hh:mm:ss a'"
+            placeholder="{{'App.Dashboard.Settings.CDCPriceLists.ToTime' | translate}}" fxFlex="100"
+            matTooltip="{{'App.Dashboard.Settings.CDCPriceLists.ToTime' | translate}}">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.toTime | date:'hh:mm:ss a'}}
+            </ng-template>
+        </kendo-timepicker>
+        <mat-error *ngIf="serviceFormGroup.get('toTime').touched && serviceFormGroup.get('toTime').invalid">
+            {{'Shared.CommonErrorMessage.Required' | translate }}
+        </mat-error>
+    </div>
+    <div class="m-b-15" fxFlex.gt-sm="50" fxFlex="100" fxLayout="row wrap">
+        <mat-label fxFlex="250px">{{'App.Dashboard.Settings.CDCPriceLists.Status' | translate}}</mat-label>
+        <mat-slide-toggle class="m-t-15" formControlName="isActive"></mat-slide-toggle>
+    </div>
+</div>
+<div fxLayout="row wrap">
+    <h3 class="m-b-15" fxFlex="100">{{'App.Dashboard.Settings.CDCPriceLists.PricingTable' | translate }}</h3>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid [data]="gridData" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [sortable]="true"
+            [filterable]="false" (dataStateChange)="onStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                info: paginationConfig.info, 
+                previousNext : paginationConfig.previousNext, 
+                type: paginationConfig.type,
+                pageSizes: paginationConfig.pageSizes}" (edit)="editHandler($event)" (cancel)="cancelHandler($event)"
+            (save)="saveHandler($event)" (remove)="removeHandler($event)" (add)="addHandler($event)">
+            <ng-template *ngIf="!serviceId || isEditView" kendoGridToolbarTemplate>
+                <button class="bgcolor-blue fntcolor-white"
+                    kendoGridAddCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Add' | translate
+                    }}</button>
+            </ng-template>
+            <kendo-grid-column field="fromDay" editor="date"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.EffectiveDate' | translate }}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.fromDay | dateFormat}}
+                </ng-template>
+                <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup"
+                    let-column="column">
+                    <kendo-datepicker [format]="'dd/MM/yyyy'" [readOnlyInput]="true" [min]="minDate"
+                        [formControl]="formGroup.get(column.field)"></kendo-datepicker>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="price" editor="numeric"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.Rate' | translate }}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.price | kendoNumber:'c'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="isActive" title="{{'App.Dashboard.Settings.CDCPriceLists.Status' | translate }}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.isActive ? 'Active': 'Archived'}}
+                </ng-template>
+                <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-column="column"
+                    let-formGroup="formGroup">
+                    <kendo-dropdownlist [data]="statusList" [valueField]="'value'" [textField]="'name'"
+                        [valuePrimitive]="true" [formControl]="formGroup.get('isActive')">
+                    </kendo-dropdownlist>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-command-column *ngIf="!serviceId || isEditView"
+                title="{{'App.Dashboard.DynamicFormBuilder.Components.Grid.ColumnAction' | translate }}" width="220">
+                <ng-template kendoGridCellTemplate let-isNew="isNew" let-dataItem>
+                    <button class="bgcolor-blue fntcolor-white"
+                        kendoGridEditCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Edit' |
+                        translate }}</button>
+                    <button class="bgcolor-red fntcolor-white" *ngIf="dataItem.id == 0"
+                        kendoGridRemoveCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Remove' |
+                        translate }}</button>
+                    <button class="bgcolor-blue fntcolor-white" kendoGridSaveCommand [disabled]="formGroup?.invalid">{{
+                        isNew ? ('App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Save' | translate) :
+                        ('App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Update' | translate) }}</button>
+                    <button class="bgcolor-grey2 fntcolor-white"
+                        kendoGridCancelCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Cancel' |
+                        translate }}</button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+
+</div>

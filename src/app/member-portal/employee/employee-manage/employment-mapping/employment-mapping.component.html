@@ -1,0 +1,47 @@
+<div class="landing-page-new-theme landing-page" fxLayout="row wrap">
+    <div fxFlex="100">
+        <kendo-grid class="grid-new-theme" [data]="gridData" [skip]="state.skip" [sort]="state.sort" [resizable]="true"
+            [filter]="state.filter" [sortable]="true" [columnMenu]="true" (edit)="editHandler($event)"
+            (save)="saveHandler($event, null)" (cancel)="cancelHandler($event)">
+
+            <kendo-grid-column field="subsidiaryName"
+                title="{{'App.Dashboard.Employee.EmploymentMapping.Subsidary' | translate}}" width="200">
+            </kendo-grid-column>
+
+            <kendo-grid-column title="{{'App.Dashboard.Employee.EmploymentMapping.Vendor' | translate}}" width="200"
+                field="vendor">
+
+                <ng-template kendoGridEditTemplate let-formGroup="formGroup">
+                    <kendo-dropdownlist [data]="businessPartnerList" textField="name" valueField="id"
+                        [valuePrimitive]="true" [formControl]="formGroup.get('vendor')" [defaultItem]="defaultVendor">
+                    </kendo-dropdownlist>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.vendor ? dataItem.vendor.vendorName : '' }}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="Actions" *ngxPermissionsOnly="['ManageVendor']" width="50" class="d-flex" title="{{'App.Dashboard.Employee.Action' | translate}}">
+                <ng-template kendoGridCellTemplate let-dataItem let-isNew="isNew">
+                   
+                        <button kendoGridEditCommand [primary]="true" class="grid-icon"
+                            [matTooltip]="'App.Dashboard.Employee.EmploymentMapping.Edit' | translate">
+                            <img src="../../../../../assets/images/grid-edit-icon.svg" alt="">
+                        </button>
+                        <button kendoGridSaveCommand class="grid-icon m-r-0"
+                            [matTooltip]="'App.Dashboard.Employee.EmploymentMapping.Save' | translate"
+                            [disabled]="formGroup?.invalid">
+                            <img src="../../../../../assets/images/grid-save-icon.svg" alt="">
+                        </button>
+                        <button kendoGridCancelCommand class="grid-icon m-l-0"
+                            [matTooltip]="'App.Dashboard.Employee.EmploymentMapping.Cancel' | translate">
+                            <img src="../../../../../assets/images/grid-cancel-icon.svg" alt="">
+                        </button>
+
+                  
+                </ng-template>
+            </kendo-grid-column>
+
+        </kendo-grid>
+    </div>
+</div>

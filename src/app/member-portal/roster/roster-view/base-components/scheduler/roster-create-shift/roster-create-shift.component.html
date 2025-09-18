@@ -1,0 +1,314 @@
+<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Roster.EventCreateFormLabels.CreateShift' | translate}}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content fxLayout="column">
+        <mat-tab-group (selectedTabChange)="tabClick($event)">
+            <mat-tab label="Shift">
+                <div fxFlex="100" fxLayout="column" class="create-client-forms create-event-form">
+                    <div fxFlex="100" fxLayout="row">
+                        <div class="m-b-15 step-title">{{'App.Dashboard.Roster.EventCreateFormLabels.SelectClients' | translate}}</div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" class="m-b-15">
+                        <div fxFlex=50 fxFlex.xs="100" class="date-form-field-custom" appearance="outline">
+                            <mat-label>Search Clients</mat-label>
+                            <kendo-combobox
+                                [data]="clientList"
+                                placeholder="Search Client"
+                                textField="name"
+                                valueField="value"
+                                clearButton="true"
+                                [valuePrimitive]="true"
+                                (valueChange)="selectClient($event)">
+                                <ng-template kendoComboBoxItemTemplate let-dataItem>
+                                    <span class="user-name">
+                                        {{ dataItem.name}}
+                                        <div class="user-email-div">{{ dataItem.email}}</div> 
+                                    </span>
+                                </ng-template> 
+                            </kendo-combobox>
+                        </div>
+                    </div>
+                    <div *ngIf="selectedClients.length > 0" fxFlex="100" fxLayout="row wrap" class="m-b-30">
+                        <div class="m-t-10 m-r-10" fxFlex.lg="30" fxFlex.xs="100" fxFlex.md="30" *ngFor="let item of selectedClients">
+                            <div class="bg-blue-content">
+                                <img class="client-image m-r-10"
+                                    src="http://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/nebula_blue.s2014.png">
+                                <div class="client-name m-r-5" [matTooltip]="item.name">{{item.name}}</div>
+                                <div class="close-icon"><mat-icon class="m-t-5" (click)="removeClient(item.value)">close</mat-icon></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" class="m-b-15 min-h-56" fxLayoutAlign="space-between center">
+                        <div fxFlex="calc( 50% - 15px)" class="m-l-5" fxLayoutAlign="start center">
+                            <mat-checkbox (change)="notBillableToggle($event)">{{'App.Dashboard.Roster.EventCreateFormLabels.NotBillable' | translate}}</mat-checkbox>
+                        </div>
+                        <div *ngIf="isNotBillable" fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-l-15" appearance="outline">
+                            <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.ShiftManager' | translate}}</mat-label>
+                            <kendo-dropdownlist defaultItem="Select Manager" data="staffManagersList" [textField]="'userName'"
+                            [valueField]="'userId'">
+                            </kendo-dropdownlist>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="column" class="m-b-15">
+                        <div class="m-b-15 step-title">{{'App.Dashboard.Roster.EventCreateFormLabels.WhoAreManagers' | translate}}</div>
+                        <div fxFlex="100" fxLayout="row" class="m-b-15">
+                            <div fxFlex=50 fxFlex.xs="100" class="date-form-field-custom" appearance="outline">
+                                <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.ShiftManager' | translate}}</mat-label>
+                                <kendo-dropdownlist defaultItem="Select Manager">
+                                </kendo-dropdownlist>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" class="m-b-15" fxLayoutAlign="space-between start">
+                        <div fxFlex="70" class="step-title">{{'App.Dashboard.Roster.EventCreateFormLabels.ShiftStartEnd' | translate}}</div>
+                        <div fxFlex="30" class="step-title">{{'App.Dashboard.Roster.EventCreateFormLabels.Billing' | translate}}</div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" class="m-b-30" fxLayoutAlign="space-between start">
+                        <div fxFlex="calc( 33% - 15px)" class="date-form-field-custom m-r-15" appearance="outline">
+                            <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.StartDate' | translate}}</mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="startDate"
+                                format="dd/MM/yyyy"></kendo-datepicker>
+                        </div>
+                        <div fxFlex="calc( 33% - 15px)" class="date-form-field-custom m-r-15" appearance="outline">
+                            <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.EndDate' | translate}}</mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="endDate"
+                                format="dd/MM/yyyy"></kendo-datepicker>
+                        </div>
+                        <div fxFlex="calc( 33% - 15px)" class="date-form-field-custom" appearance="outline">
+                            <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.SelectBillingType' | translate}}</mat-label>
+                            <kendo-dropdownlist defaultItem="Select Manager">
+                            </kendo-dropdownlist>
+                        </div>
+                    </div>
+                    <div class="landing-page-new-theme m-b-30">
+                        <kendo-grid class="grid-height2 grid-new-theme shift-grid" [data]="selectedClients">
+                            <kendo-grid-column field="name" title="{{'App.Dashboard.Roster.EventCreateFormLabels.Name' | translate}}" width="100">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="status" title="{{'App.Dashboard.Roster.EventCreateFormLabels.Status' | translate}}" width="100">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <mat-chip-set>
+                                        <mat-chip
+                                            [ngClass]="{ 'bgcolor-orange': dataItem.status == 'Pending' , 'fntcolor-white': 'true', 'bgcolor-green2': dataItem.status == 'Completed' }">
+                                            {{(dataItem.status)}}
+                                        </mat-chip>
+                                    </mat-chip-set>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="billing" title="{{'App.Dashboard.Roster.EventCreateFormLabels.BillingTemplate' | translate}}" width="100">
+                            </kendo-grid-column>
+                            <kendo-grid-column width="100">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <div fxLayout="row" fxLayoutAlign="start stretch">
+                                        <span class="m-x-5 m-t-5">
+                                            <i class="fa fa-edit edit-icon-grid close-icon"></i>
+                                        </span>
+                                        <span class="m-x-5 m-t-5">
+                                            <mat-icon class=" close-icon close-icon-grid">close</mat-icon>
+                                        </span>
+                                    </div>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <ng-template kendoGridDetailTemplate let-dataItem>
+                                <kendo-grid class="grid-height2 grid-new-theme shift-grid shift-grid-custom" [data]="gridData">
+                                    <kendo-grid-column field="shiftType" title="{{'App.Dashboard.Roster.EventCreateFormLabels.ShiftType' | translate}}" width="100">
+                                    </kendo-grid-column>
+                                    <kendo-grid-column title="{{'App.Dashboard.Roster.EventCreateFormLabels.RosterStart' | translate}}" width="100">
+                                        <ng-template kendoGridCellTemplate let-dataItem>
+                                            {{dataItem.rosterStart}}
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <kendo-grid-column title="{{'App.Dashboard.Roster.EventCreateFormLabels.RosterFinish' | translate}}" width="100">
+                                        <ng-template kendoGridCellTemplate let-dataItem>
+                                            {{dataItem.rosterFinish}}
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <kendo-grid-column width="200">
+                                        <ng-template kendoGridCellTemplate let-dataItem>
+                                            <div class="m-t-10" fxLayout="row" fxLayoutAlign="start stretch">
+                                                <div fxLayout="row" class="close-icon scheduler-client-grid"
+                                                    (click)="openShiftSplitDialog(dataItem)"
+                                                    fxLayoutAlign="space-between center">
+                                                    <button class="shift-split-btn"
+                                                        [matTooltip]="'App.Dashboard.Roster.ClientAmendmentRequest.TimeSlotSplitActionLabel' | translate">
+                                                        <mat-icon>dns</mat-icon>
+                                                    </button>
+                                                </div>
+                                                <div fxLayout="row" class="close-icon m-x-15" (click)="toggleLineModal()"
+                                                    fxLayoutAlign="space-between center">
+                                                    <img src="../../../../../../../assets/images/icon-add-note.svg"
+                                                        alt="" class="m-r-5">
+                                                    <div class="add-icons">Add Line Item</div>
+                                                </div>
+                                                <span class="m-r-5 m-t-5">
+                                                    <i class="fa fa-edit edit-icon-grid close-icon"></i>
+                                                </span>
+                                                <span class="m-r-5 m-t-5">
+                                                    <mat-icon class=" close-icon close-icon-grid">close</mat-icon>
+                                                </span>
+                                            </div>
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <ng-template kendoGridDetailTemplate let-dataItem>
+                                        <kendo-grid class="grid-height2 grid-new-theme shift-grid" [data]="financialGridData">
+                                            <kendo-grid-column field="itemId" title="{{'App.Dashboard.Roster.EventCreateFormLabels.ItemId' | translate}}" width="40">
+                                            </kendo-grid-column>
+                                            <kendo-grid-column title="{{'App.Dashboard.Roster.EventCreateFormLabels.ItemDescription' | translate}}" width="100">
+                                                <ng-template kendoGridCellTemplate let-dataItem>
+                                                    {{dataItem.itemDescription}}
+                                                </ng-template>
+                                            </kendo-grid-column>
+                                            <kendo-grid-column title="{{'App.Dashboard.Roster.EventCreateFormLabels.ItemRate' | translate}}" width="50">
+                                                <ng-template kendoGridCellTemplate let-dataItem>
+                                                    {{dataItem.itemRate}}
+                                                </ng-template>
+                                            </kendo-grid-column>
+                                        </kendo-grid>
+                                    </ng-template>
+                                </kendo-grid>
+                            </ng-template>
+                        </kendo-grid>
+                    </div>
+                    <div fxFlex="100" fxLayout="column" class="m-b-30">
+                        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between stretch" class="m-b-15">
+                            <div fxFlex="50" fxFlex.xs="30" class="step-title">{{'App.Dashboard.Roster.EventCreateFormLabels.Address' | translate}}</div>
+                            <div fxFlex="50" fxFlex.xs="70" fxLayout="row" fxLayoutAlign="flex-end start">
+                                <div fxLayout="row" class="close-icon m-r-10" (click)="toggleClientAddressModal()">
+                                    <img src="../../../../../../../assets/images/icon-add-note.svg" alt=""
+                                        class="m-r-5">
+                                    <div class="add-icons">{{'App.Dashboard.Roster.EventCreateFormLabels.AddClientLocations' | translate}}</div>
+                                </div>
+                                <div fxLayout="row" class="close-icon" (click)="toggleAddressModal()">
+                                    <img src="../../../../../../../assets/images/icon-add-note.svg" alt=""
+                                        class="m-r-5">
+                                    <div class="add-icons">{{'App.Dashboard.Roster.EventCreateFormLabels.AddAddress' | translate}}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div fxFlex="100">
+                            <div fxFlex="60" fxFlex.xs="80" class="bg-blue-content">
+                                <img class="client-image"
+                                    src="http://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/nebula_blue.s2014.png">
+                                <div class="client-address m-l-10">{{'14 Eshelby Drive, Vincent, Queensland, Astralia'}}
+                                </div>
+                                <div class="close-icon"><mat-icon class="m-t-5">close</mat-icon></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="column" class="m-b-30">
+                        <div fxFlex="100" fxLayout="row" class="m-b-10 step-title">{{'App.Dashboard.Roster.EventCreateFormLabels.ShiftDescription' | translate}}</div>
+                        <div fxFlex="100">
+                            <mat-label>Description</mat-label>
+                            <div class="m-t-5">
+                                <kendo-textarea class="description-box" resizable="vertical"></kendo-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between start" class="m-b-10">
+                        <mat-form-field fxFlex=50 fxFlex.xs="100" appearance="outline">
+                            <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.ShiftKmsBudget' | translate}}</mat-label>
+                            <input matInput type="number" placeholder="{{'Shift Kms budget'}}">
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="100" fxLayout="column" class="m-b-30">
+                        <div fxLayout="row" class="m-b-15 step-title">{{'App.Dashboard.Roster.EventCreateFormLabels.SupportStaff' | translate}}</div>
+                        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between start">
+                            <div fxFlex=50 fxFlex.xs="100" class="date-form-field-custom" appearance="outline">
+                                <mat-label>Search Staff</mat-label>
+                                <kendo-combobox
+                                [data]="resourceList"
+                                placeholder="Search Staff"
+                                textField="userName"
+                                valueField="empId"
+                                clearButton="true"
+                                [valuePrimitive]="true"
+                                (valueChange)="selectStaff($event)">
+                                <ng-template kendoComboBoxItemTemplate let-dataItem>
+                                    <div class="m-b-10" fxFlex="row" fxLayoutAlign="flex-start center">
+                                        <img class="resource-image m-r-10"
+                                            src="http://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/nebula_blue.s2014.png">
+                                        <span class="m-r-10">{{ dataItem.userName }}</span>
+                                        <span class="m-r-10">-</span>
+                                        <div class="availiblity-hrs  m-r-10">
+                                            <img class="m-r-5" src="../../../../../../../assets/images/clock.svg" />
+                                            {{ dataItem.reason ? dataItem.reason : 'N/A' }}
+                                        </div>
+                                        <div class="resource-charge  m-r-10">
+                                            <img class="m-r-5" src="../../../../../../../assets/images/available.svg" />
+                                            {{dataItem.utilizedHours}}/{{dataItem.maxWorkHour}}
+                                        </div>
+                                    </div>
+                                </ng-template> 
+                            </kendo-combobox>
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="selectedStaffs.length > 0" fxFlex="100" fxLayout="row wrap" class="m-b-30">
+                        <div fxFlex.lg="30" fxFlex.xs="100" fxFlex.md="30" class="m-r-10 m-t-10" *ngFor="let item of selectedStaffs">
+                            <div class="bg-blue-content" fxFlex="100">
+                                <img class="client-image m-r-5"
+                                    src="http://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/nebula_blue.s2014.png">
+                                <div fxLayout="column" fxFlex="60">
+                                    <div class="staff-name" [matTooltip]="item.userName">{{item.userName}}</div>
+                                    <div fxLayout="row" fxLayoutAlign="space-between center">
+                                        <div class="staff-charge" fxLayout="row" fxLayoutAlign="center">
+                                            <img class="m-r-5" src="../../../../../../../assets/images/available.svg" />
+                                            {{item.utilizedHours}}/{{item.maxWorkHour}}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div fxFlex="20" class="close-icon m-l-5"><mat-icon class="m-t-5" (click)="removeStaff(item.empId)">close</mat-icon></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="column" class="m-b-15">
+                        <div fxLayout="row" class="m-b-15 step-title">Debtor</div>
+                        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between start">
+                            <div fxFlex=50 fxFlex.xs="100" class="date-form-field-custom" appearance="outline">
+                                <mat-label>Search Debtor</mat-label>
+                                <kendo-dropdownlist defaultItem="Search Debtor">
+                                </kendo-dropdownlist>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" fxLayoutAlign="flex-start baseline" class="m-b-15">
+                        <div class="slider" fxFlex="50" fxLayoutAlign="start center">
+                            <mat-slide-toggle (change)="mealBreakToggle($event)"></mat-slide-toggle>
+                            <div class="slider-label">{{'App.Dashboard.Roster.EventCreateFormLabels.MealBreakToggle' | translate}}</div>
+                        </div>
+                        <div fxFlex="50" fxLayout="row" fxLayoutAlign="space-between center">
+                            <mat-form-field fxFlex="100" class="m-r-15" appearance="outline">
+                                <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.MealBreakMinutes' | translate}}</mat-label>
+                                <input matInput type="number" placeholder="Meal Brake Minutes" [disabled]="isMealBreakDisabled">
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center" class="m-b-30">
+                        <div class="slider m-b-5" fxFlex="50">
+                            <mat-slide-toggle></mat-slide-toggle>
+                            <div class="slider-label">{{'App.Dashboard.Roster.EventCreateFormLabels.MoveOn' | translate}}</div>
+                        </div>
+                        <div class="slider m-b-15" fxFlex="50">
+                            <mat-slide-toggle></mat-slide-toggle>
+                            <div class="slider-label">{{'App.Dashboard.Roster.EventCreateFormLabels.ForceAccepted' | translate}}</div>
+                        </div>
+                    </div>
+                    <div fxFlex="100" flexLayoutAlign="space-between center" class="roster-new-theme-btn">
+                        <div fxFlex="50">
+                            <button class="btn-new-theme bg-color-blue-new-theme" mat-flat-button type="button">{{'App.Dashboard.Roster.EventCreateFormLabels.Recurrence' | translate}}</button>
+                        </div>
+                        <div class="btn-pane" fxFlex="50">
+                            <button class="btn-new-theme btn-bdr-radius cancel-btn m-l-15" mat-flat-button type="button">{{'App.Dashboard.Roster.EventCreateFormLabels.Cancel' | translate}}</button>
+                            <button class="btn-new-theme btn-bdr-radius bg-color-blue-new-theme m-l-15" mat-flat-button type="button">{{'App.Dashboard.Roster.EventCreateFormLabels.Save' | translate}}</button>
+                            <button class="btn-new-theme btn-bdr-radius publish-btn m-l-15" mat-flat-button type="button">{{'App.Dashboard.Roster.EventCreateFormLabels.Publish' | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="Shift-Notes">
+                <app-roster-shift-notes></app-roster-shift-notes>
+            </mat-tab>
+        </mat-tab-group>
+    </mat-dialog-content>
+</div>

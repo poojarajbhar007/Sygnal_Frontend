@@ -1,0 +1,37 @@
+﻿<h2 mat-dialog-title>Forms List</h2>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <div class="grid-area m-b-15" fxLayout="row wrap" fxFlex="100">
+        <kendo-grid [data]="gridData"
+                    [selectable]="selectableSettings"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [sort]="state.sort"
+                    [filter]="state.filter"
+                    [sortable]="true"
+                    [filterable]="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="name" title="Form Name" width="200">
+            </kendo-grid-column>
+            <kendo-grid-command-column width="75">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button [ngClass]="{
+                            'bgcolor-blue':!dataItem.itemSelected,
+                            'fntcolor-white':!dataItem.itemSelected,
+                            'bgcolor-white':dataItem.itemSelected,
+                            'fntcolor-blue':dataItem.itemSelected}"
+                            (click)="selectItem(dataItem)"
+                            [ngStyle]="{'width':'150px'}"
+                            mat-flat-button name="account-info-add" id="account-info-add" type="button">
+                        Select This
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+
+</mat-dialog-content>

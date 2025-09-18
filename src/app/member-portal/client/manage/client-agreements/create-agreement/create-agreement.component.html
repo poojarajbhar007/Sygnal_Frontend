@@ -1,0 +1,230 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2  *ngIf="!viewmode"  mat-dialog-title class="m-b-0">{{'App.Dashboard.ClientManage.ClientAgreements.DialogTitle' | translate}}</h2>
+    <h2  *ngIf="viewmode"  mat-dialog-title class="m-b-0">{{'App.Dashboard.ClientManage.ClientAgreements.ViewDialogTitle' | translate}}</h2>
+    <a href="javascript:void(0)" (click)="closeDialog()"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content>
+    <div fxLayout="column" class="create-client-forms">
+        <div class="agreement-header" fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <div class="client-name-info">
+                <p class="m-t-0 m-b-0"><img [src]="clientData.imageUrl" alt="" class="m-r-10">{{clientData.clientFullName}}</p>
+            </div>
+            <div class="client-type-info">
+                <span class="aged-care">{{clientData.clientType}}</span>
+            </div>
+        </div>
+        <div>
+            <mat-tab-group class="client-tabs m-t-10" mat-align-tabs="start" (selectedTabChange)="tabClick($event)">
+                <mat-tab *ngIf="viewPhysicalAgreement"  label="Physical">
+                    <div fxLayout="column" [formGroup]="physicalFormGroup">
+                        <div class="hcc-form m-t-10" fxFlex="100" fxLayout="row wrap">
+                            <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                                <div class="date-form-field-custom m-b-20">
+                                    <mat-label [ngClass]="(physicalFormGroup?.controls?.physicalStartDate?.touched && physicalFormGroup?.controls?.physicalStartDate?.errors?.required)
+                                        || (physicalFormGroup?.controls?.physicalStartDate?.errors?.startDateGreaterThanEndDate) ? 'textcolor-red' : ''">
+                                        {{
+                                        'App.Dashboard.ClientManage.ClientAgreements.OnBoardingDate' |
+                                        translate
+                                        }}
+                                    </mat-label>
+                                    <kendo-datepicker [disabled]="viewmode" class="w-100pcnt h-50" name="physicalStartDate" format="dd/MM/yyyy" formControlName="physicalStartDate">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(physicalFormGroup?.controls?.physicalStartDate?.touched && physicalFormGroup?.controls?.physicalStartDate?.errors?.required)">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="calc(50% - 0px)" class="m-r-0">
+                                <div class="date-form-field-custom m-b-20">
+                                    <mat-label [ngClass]="(physicalFormGroup?.controls?.physicalEndDate?.touched && physicalFormGroup?.controls?.physicalEndDate?.errors?.required)
+                                    || ( physicalFormGroup?.controls?.physicalEndDate?.errors?.endDateLessThanStartDate) ? 'textcolor-red' : ''">
+                                        {{
+                                    'App.Dashboard.ClientManage.ClientAgreements.AgreementExpiryDate' |
+                                    translate
+                                        }}
+                                    </mat-label>
+                                    <kendo-datepicker [disabled]="viewmode" class="w-100pcnt h-50" name="physicalEndDate" format="dd/MM/yyyy" formControlName="physicalEndDate" [min] = "physicalFormGroup?.controls?.physicalStartDate?.value"></kendo-datepicker>
+                                    <mat-error *ngIf="(physicalFormGroup?.controls?.physicalEndDate?.touched && physicalFormGroup?.controls?.physicalEndDate?.errors?.required)">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="physicalFormGroup?.controls?.physicalEndDate?.value && physicalFormGroup?.controls?.physicalEndDate?.errors?.pastDate">
+                                        {{'Shared.CommonErrorMessage.EndDateGreaterThanStart' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                           
+                            <div fxFlex="calc(50% - 15px)" class="m-r-15" *ngIf = "isNDIS">
+                                <div class="date-form-field-custom m-b-20">
+                                    <mat-label>{{'App.Dashboard.AgreementList.AgreementLocation' | translate}}</mat-label>
+                                    <kendo-dropdownlist [disabled]="viewmode" [defaultItem]="defaultPhysicalAgreementLocTemplate" class="w-100pcnt h-50" [data]="agreementLocations" textField="name"
+                                    valueField="value" formControlName="physicalAgreementLocationId">
+                                   </kendo-dropdownlist>
+                                    <mat-error *ngIf="physicalFormGroup.get('physicalAgreementLocationId').touched && physicalFormGroup.get('physicalAgreementLocationId').invalid">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="calc(50% - 0px)" class="m-r-0" *ngIf = "isNDIS">
+                                <div class="date-form-field-custom m-b-20">
+                                    <mat-label>{{'App.Dashboard.AgreementList.States' | translate}}</mat-label>
+                                    <kendo-dropdownlist [disabled]="viewmode" [defaultItem]="defaultPhysicalAgreemenStateTemplate" class="w-100pcnt h-50" [data]="states" textField="name"
+                                    valueField="value" formControlName="physicalStatesId">
+                                   </kendo-dropdownlist>
+                                <mat-error *ngIf="physicalFormGroup.get('physicalStatesId').touched && physicalFormGroup.get('physicalStatesId').invalid">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                                </div>
+                            </div>
+                          
+                        </div>
+                        <div>
+                            <div  *ngIf="!viewmode">
+                            <h3 class="m-t-0">Upload Agreements</h3>
+                            <div class="upload-image-wrapper" fxLayout="column">
+                                <div fxLayout="row wrap" class="upload-line">
+                                    <img class="m-r-15 doc-icon"
+                                        src="../../../../assets/images/icon-open-document.svg" />
+                                    Click on <span class="upload-btn m-x-5" (click)="fileInput.click()">Upload</span> to
+                                    upload files
+                                </div>
+                                <input #fileInput type="file" style="display:none;"  (change)="uploadFile($event)" />
+                                <div class="restrictions-line m-t-10">{{'App.Dashboard.ClientManage.ClientAgreements.FileUploadRestriction20MB'
+                                    | translate}}</div>
+                                    <mat-error *ngIf="(physicalFormGroup?.controls?.physicalDocFile?.touched && physicalFormGroup?.controls?.physicalDocFile?.errors?.required)">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                            </div>
+                            </div>
+                               <div fxLayout="row wrap" fxLayoutAlign="start center" class="m-t-10">
+                                <ng-container *ngFor="let file of allFiles; let i = index">
+                                    <div fxFlex="48" fxLayout="row wrap" class="file-sec m-r-10 m-b-10">
+                                        <div class="file-info">
+                                            <img src="../../../../../../assets/images/file-icon.svg" alt="" class="m-r-10"><span class="file-name">{{file.fileName}}</span>
+                                        </div>
+                                        <div class="remove-file">
+                                            <span class="m-l-10" (click)="removeFile(i)"><mat-icon>highlight_off</mat-icon></span>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+
+                </mat-tab>
+                <mat-tab *ngIf="!viewPhysicalAgreement || !viewmode"  label="Digital">
+                    <div fxLayout="column" [formGroup]="digitalFormGroup">
+                        <div class="hcc-form m-t-10" fxFlex="100" fxLayout="row wrap">
+                            <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                                <div class="date-form-field-custom m-b-20">
+                                    <mat-label [ngClass]="(digitalFormGroup?.controls?.digitalStartDate?.touched && digitalFormGroup?.controls?.digitalStartDate?.errors?.required)
+                                        || (digitalFormGroup?.controls?.digitalStartDate?.errors?.startDateGreaterThanEndDate) ? 'textcolor-red' : ''">
+                                        {{
+                                        'App.Dashboard.ClientManage.ClientAgreements.OnBoardingDate' |
+                                        translate
+                                        }}
+                                    </mat-label>
+                                    <kendo-datepicker [disabled]="isAgreementViewable || isArchivedAggreement" class="w-100pcnt h-50" name="digitalStartDate" format="dd/MM/yyyy" formControlName="digitalStartDate">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(digitalFormGroup?.controls?.digitalStartDate?.errors?.startDateGreaterThanEndDate)">
+                                        {{'Shared.CommonErrorMessage.StartDateGreaterThanEndDate' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="(clientData.clientTypeId != clientTypes.ndis && digitalFormGroup?.controls?.digitalStartDate?.touched && digitalFormGroup?.controls?.digitalStartDate?.errors?.required)">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="calc(50% - 0px)" class="m-r-0">
+                                <div class="date-form-field-custom m-b-20">
+                                    <mat-label [ngClass]="(digitalFormGroup?.controls?.digitalEndDate?.touched && digitalFormGroup?.controls?.digitalEndDate?.errors?.required)
+                                    || (digitalFormGroup?.controls?.digitalEndDate?.errors?.endDateLessThanStartDate) ? 'textcolor-red' : ''">
+                                        {{
+                                    'App.Dashboard.ClientManage.ClientAgreements.AgreementExpiryDate' |
+                                    translate
+                                        }}
+                                    </mat-label>
+                                    <kendo-datepicker [disabled]="isAgreementViewable || isArchivedAggreement" class="w-100pcnt h-50" name="digitalEndDate" format="dd/MM/yyyy" formControlName="digitalEndDate" [min] = "digitalFormGroup?.controls?.digitalStartDate?.value">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(digitalFormGroup?.controls?.digitalEndDate?.touched && digitalFormGroup?.controls?.digitalEndDate?.errors?.required)">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="digitalFormGroup?.controls?.digitalEndDate?.value && digitalFormGroup?.controls?.digitalEndDate?.errors?.pastDate">
+                                        {{'Shared.CommonErrorMessage.EndDateGreaterThanStart' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                           
+                            <div fxFlex="calc(50% - 15px)" class="m-r-15" *ngIf="isNDIS">
+                                <div class="date-form-field-custom m-b-20">
+                                    <mat-label>{{'App.Dashboard.AgreementList.AgreementLocation' | translate}}</mat-label>
+                                    <kendo-dropdownlist [disabled]="isAgreementViewable || isArchivedAggreement"  [defaultItem]="defaultDigitalAgreementLocationTemplate" class="w-100pcnt h-50" [data]="agreementLocations" textField="name"
+                                    valueField="value" formControlName="digitalAgreementLocationId" >
+                                   </kendo-dropdownlist>
+                                    <mat-error *ngIf="digitalFormGroup.get('digitalAgreementLocationId').touched && digitalFormGroup.get('digitalAgreementLocationId').invalid">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="calc(50% - 0px)" class="m-r-0" *ngIf = "isNDIS">
+                                <div class="date-form-field-custom m-b-20">
+                                    <mat-label>{{'App.Dashboard.AgreementList.States' | translate}}</mat-label>
+                                    <kendo-dropdownlist [disabled]="isAgreementViewable || isArchivedAggreement" [defaultItem]="defaultDigitalAgreemenStateTemplate" class="w-100pcnt h-50" [data]="states" textField="name"
+                                    valueField="value" formControlName="digitalStatesId" >
+                                   </kendo-dropdownlist>
+                                <mat-error *ngIf="digitalFormGroup.get('digitalStatesId').touched && digitalFormGroup.get('digitalStatesId').invalid">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                                </div>
+                            </div>
+                           
+                        </div>
+                        <div>
+                            <h3 class="m-t-0">Agreements</h3>
+                            <mat-card class="m-b-10" *ngIf="idOfFirstAgreement == 0">
+                                <div fxLayout="column" class="p-y-15 p-x-15">
+                                    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                                    </div>
+                                    <div>
+                                        <a *ngIf="!formName" target="_parent">{{'App.Dashboard.AgreementList.NoAgreementMapped' | translate}}</a>
+                                        <a *ngIf="formName" (click)="onCreate()" class="button-link bgcolor-green" target="_parent">{{formName}}</a>
+                                    </div>
+                                </div>
+                            </mat-card>
+                            <mat-card class="m-b-10" *ngIf="idOfFirstAgreement > 0">
+                                <div fxLayout="column" class="p-y-15 p-x-15">
+                                    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                                        <div class="agreement-name">
+                                            <p class="m-t-0">National Disability Insurance Support Service Agreement</p>
+                                        </div>
+                                        <div class="agreement-status">
+                                            <span class="status-submit">
+                                                {{model.agreementStatus.name}}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div fxLayout="row wrap">
+                                        <a *ngIf="isDraftAggreement || isAgreementViewable"  href="javascript:void(0)" (click)="onEdit()" class="button-link bgcolor-blue m-r-15">Edit Digital Agreement</a>
+                                        <a href="javascript:void(0)" (click)="onPreview()" class="button-link bgcolor-blue m-r-15"> Preview</a>
+                                    </div>
+                                </div>
+                            </mat-card>
+                        </div>
+                    </div>
+
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+
+    <div *ngIf="!viewmode || isDraftAggreement" fxLayoutAlign="space-between center" fxFlex="100">
+        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+            mat-dialog-close>
+            {{'Shared.FormButtons.Cancel' |
+            translate}}
+        </button>
+        <button mat-flat-button (click)="saveAgreement()" class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn">
+            {{ 'Shared.FormButtons.Save' | translate }}
+        </button>
+    </div>
+</mat-dialog-actions>

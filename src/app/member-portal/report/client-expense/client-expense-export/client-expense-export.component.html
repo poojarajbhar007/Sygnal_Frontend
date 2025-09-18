@@ -1,0 +1,105 @@
+<div class="transactions-grid landing-page-new-theme" fxLayout="row wrap">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">
+        <h2 class="m-b-15" fxFlex="100">Client Expense</h2>
+    </div>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput (input)="searchTextChanged($event)" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+        </div>
+        <div class="row" fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+            <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn m-r-15" (click)="clearFilters()"
+                *ngIf="downloadId > 0" mat-flat-button name="account-info-add"
+                type="button">{{'App.Dashboard.Report.ClientExpenseExport.ViewAll' |
+                translate }}</button>
+            <button *ngxPermissionsOnly="['ClientExpenses']" class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button
+                name="account-info-add" type="button" (click)="openDialogCreateClientExpense()">Create</button>
+        </div>
+        <div class="modal-container" *ngIf="isOpened">
+            <div class="create-client-forms modal-forms" [formGroup]="filterForm">
+                <div class="close-btn" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                <div class="date-form-field-custom m-b-20">
+                    <mat-label>{{'App.Dashboard.Report.ClientExpenseExport.FromDate' | translate}}</mat-label>
+                    <kendo-datepicker formControlName="fromDate" class="w-100pcnt h-50" format="dd/MM/yyyy"></kendo-datepicker>
+                </div>
+                <div class="date-form-field-custom m-b-20">
+                    <mat-label>{{'App.Dashboard.Report.ClientExpenseExport.ToDate' | translate}}</mat-label>
+                    <kendo-datepicker formControlName="toDate" class="w-100pcnt h-50" format="dd/MM/yyyy"></kendo-datepicker>
+                </div>
+                <div class="date-form-field-custom m-b-20">
+                    <mat-label>{{'App.Dashboard.Report.ClientExpenseExport.CreatedDate' |
+                        translate}}</mat-label>
+                        <kendo-datepicker formControlName="createdDate" class="w-100pcnt h-50" format="dd/MM/yyyy"></kendo-datepicker>
+                </div>
+                <div class="btn-pane">
+                    <button mat-flat-button class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary" (click)="clearFilterForm()">
+            
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button type="submit" (click)="filterFormSubmit()"
+                        class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn ">{{'Shared.FormButtons.Apply'
+                        |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100">
+        <kendo-grid class="grid-new-theme k-grid" [data]="gridData" [selectable]="true" [pageSize]="state.take" [resizable]="true"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" 
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="fromDate"
+                title="{{'App.Dashboard.Report.ClientExpenseExport.FromDate' | translate}}" width="180"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.fromDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="toDate"
+                title="{{'App.Dashboard.Report.ClientExpenseExport.ToDate' | translate}}" width="180"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.toDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <!-- <kendo-grid-column field="subsidiaries"
+                title="{{'App.Dashboard.Report.ClientExpenseExport.Subsidiary' | translate}}" width="180">
+            </kendo-grid-column>
+            <kendo-grid-column field="expenseStatus"
+                title="{{'App.Dashboard.Report.ClientExpenseExport.ExpenseStatus' | translate}}" width="180">
+            </kendo-grid-column> -->
+            <kendo-grid-column field="createdDate"
+                title="{{'App.Dashboard.Report.ClientExpenseExport.CreatedDate' | translate}}" width="120"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdBy"
+                title="{{'App.Dashboard.Report.ClientExpenseExport.CreatedBy' | translate}}" width="150">
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Report.ClientExpenseExport.DownloadStatus' | translate}}"
+                field="downloadStatus" width="100" [sortable]="false">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [ngClass]="{'textcolor-red': !dataItem.blobUrl, 'textcolor-green': dataItem.blobUrl }">
+                        {{((!dataItem.blobUrl) ? 'App.Dashboard.Employee.EmployeeUploadHistory.Pending' :
+                        'App.Dashboard.Employee.EmployeeUploadHistory.Completed') | translate}}
+                    </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate }}" width="60" field="actions" class="d-flex" [sortable]="false">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon" [ngClass]="{'status-label-report': dataItem.blobUrl}" (click)="downloadFile(dataItem.blobUrl)"
+                        [matTooltip]="(dataItem.blobUrl? 'App.Dashboard.Roster.DebtorBillingExport.Download' : 
+                                'App.Dashboard.Report.ClientExpenseExport.Pending') | translate">
+                        <img [src]="getDownloadImage(dataItem.blobUrl)" alt="">
+                </button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

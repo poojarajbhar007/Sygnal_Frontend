@@ -1,0 +1,33 @@
+<mat-card class="landing-page" fxLayout="row wrap">
+    <h2 fxFlex="100" class="m-b-0">{{'App.Dashboard.BusinessPartner.Landing.Title' | translate}}</h2>
+    <div class="header-area sticky-header" fxLayout="row wrap" fxLayoutAlign="end center" fxFlex="100">
+        <button class="bgcolor-blue fntcolor-white" (click)="create()" mat-flat-button name="account-info-add" type="button">{{'Shared.FormButtons.Create' | translate }}</button>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height1" [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                    [filterable]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}"
+                    [ngStyle]="{'max-height':'calc( 100vh - 326px )'}">
+                    <kendo-grid-command-column width="50">
+                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                            <button kendoGridEditCommand class="bgcolor-blue fntcolor-white" (click)="edit(dataItem)" matTooltip="{{'App.Dashboard.BusinessPartner.Tooltips.View' | translate}}"><mat-icon>visibility</mat-icon></button>
+                        </ng-template>
+                    </kendo-grid-command-column>
+            <kendo-grid-column field="name" title="{{'App.Dashboard.BusinessPartner.Landing.Grid.Name' | translate}}" width="150">
+            </kendo-grid-column>
+            <kendo-grid-column field="subsidiaryString" title="{{'App.Dashboard.BusinessPartner.Landing.Grid.Subsidiary' | translate}}" width="250">  
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div [innerHtml]="dataItem.subsidiaryString"></div>
+                </ng-template>
+                <!--<ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <ul *ngFor="let item of dataItem.subsidiaries;let i = index">
+                        <li>{{item.name}}</li>
+                    </ul>
+                </ng-template>-->
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</mat-card>

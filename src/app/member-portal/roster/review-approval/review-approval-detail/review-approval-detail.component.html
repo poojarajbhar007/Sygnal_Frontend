@@ -1,0 +1,237 @@
+<div class="review-approval-detail" fxLayout="row wrap">
+    <div fxLayout="row wrap" fxFlex="100">
+        <div class="row header-text" fxFlex="100">
+            <h2>{{'App.Dashboard.Roster.ReviewApprovalView.Title' | translate}}</h2>
+        </div>
+        <mat-card class="panel-card-main" fxLayout="row wrap" fxFlex="100">
+            <div class="review-header-left m-r-30 p-r-15" fxLayout="row wrap" fxFlex="calc( 50% - 30px)" fxFlex.md="100"
+                fxFlex.sm="100">
+                <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                    <div fxLayout="row wrap" fxLayoutAlign="center">
+                        <div><span>{{headerDetails?.shiftId}}</span></div>
+                        <div class="m-l-10 r-client-type">{{headerDetails?.clientTypeName}}</div>
+                    </div>
+                    <div fxLayout="row wrap" fxLayoutAlign="center"><img
+                            src="../../../../../assets/images/review-calendar-icon.svg"><span
+                            class="m-l-5">{{headerDetails?.eventScheduleStartDate | dateTimeFormat}} -
+                            {{headerDetails?.eventScheduleEndDate | dateTimeFormat}}</span></div>
+                    <div fxLayout="row wrap" fxLayoutAlign="center" (click)="viewLocation(headerDetails?.address)"
+                        matTooltip="{{headerDetails?.address}}"><img
+                            src="../../../../../assets/images/review-address-icon.svg"><span
+                            class="m-l-5 location-link">View Location</span></div>
+                </div>
+                <div class="m-t-30 panel-user-sec" fxLayout="row wrap" fxLayoutAlign="space-between center"
+                    fxFlex="100">
+                    <div *ngIf="clients && clients?.length > 0" class="user-main">
+                        <div fxLayout="row wrap" fxLayoutAlign="center">
+                            <div class="profile-img-common">
+                                <img src="{{clientImageUrl}}" alt="">
+                            </div>
+                            <span class="m-l-5 main-value" [ngClass]="{'count_value': resources.length > 1}"
+                                matTooltip="{{clients}}">{{clients[0] ? clients[0] : 'N/A'}}</span>
+
+                            <span class="split-records" *ngIf="clients.length > 1"
+                                matTooltip="{{ clients.join(', ') }}">
+                                +{{ clients.length - 1 }} More
+                            </span>
+                        </div>
+                        <div class="m-t-5 user-type-text"><span>{{'App.Dashboard.Roster.ReviewApprovalView.Clients' | translate}}</span></div>
+                    </div>
+                    <div class="user-main">
+                        <div fxLayout="row wrap" fxLayoutAlign="center">
+                            <div class="profile-img-common">
+                                <img *ngIf="resources?.length > 0" [src]="resourceImageUrl" alt="">
+                            </div>
+                    
+                            <span class="m-l-5 main-value" [ngClass]="{'count_value': resources?.length > 1}"
+                                matTooltip="{{ resources?.length > 0 ? resources : '' }}">
+                                {{ resources?.length > 0 ? resources[0] : 'N/A' }}
+                            </span>
+                    
+                            <span class="split-records" *ngIf="resources?.length > 1" matTooltip="{{ resources.join(', ') }}">
+                                +{{ resources.length - 1 }} More
+                            </span>
+                        </div>
+                    
+                        <div class="m-t-5 user-type-text">
+                            <span>{{'App.Dashboard.Roster.ReviewApprovalView.Resources' | translate}}</span>
+                        </div>
+                    </div>
+                    <div class="user-main">
+                        <div fxLayout="row wrap" fxLayoutAlign="center">
+                            <div class="profile-img-common">
+                                <img src="{{shiftManagerImageUrl}}" alt="">
+                            </div>
+                            <span class="m-l-5" matTooltip="{{headerDetails?.shifManager?.firstName}}
+                            {{headerDetails?.shifManager?.lastName}}">{{headerDetails?.shifManager?.firstName}}
+                                {{headerDetails?.shifManager?.lastName}}</span>
+                        </div>
+                        <div class="m-t-5 user-type-text"><span>{{'App.Dashboard.Roster.ReviewApprovalView.ShiftManager' | translate}}</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-header-right m-r-0" fxLayout="row wrap" fxFlex="calc( 50% - 0px)" fxFlex.sm="100"
+                fxFlex.md="100">
+                <div fxLayout="row wrap" fxLayoutAlign="space-between start" fxFlex="100">
+                    <div class="review-header-box bg-payroll-hours m-r-5" fxFlex="calc(20% - 5px)" *ngIf="!isBillableShift">
+                        <div class="numeric-text">
+                            <span *ngIf="headerDetails.payrollHours > 0">{{headerDetails?.payrollHours}}H</span>
+                            <span *ngIf="headerDetails.payrollHours > 0 && headerDetails.sleepoverHours > 0"> + </span>
+                            <span *ngIf="headerDetails.sleepoverHours > 0">SL</span>
+                        </div>
+                        <div class="string-text">{{'App.Dashboard.Roster.ReviewApprovalView.PayrollHours' | translate}}</div>
+                    </div>
+                    <div class="review-header-box bg-billed-hours m-r-5" fxFlex="calc(20% - 5px)">
+                        <div class="numeric-text">{{headerDetails?.billedHours}}H</div>
+                        <div class="string-text">{{'App.Dashboard.Roster.ReviewApprovalView.BilledHours' | translate}}
+                        </div>
+                    </div>
+                    <div class="review-header-box bg-billed-amount m-r-5" fxFlex="calc(20% - 5px)">
+                        <div class="numeric-text">{{headerDetails?.billedAmount | kendoNumber:'c' }}</div>
+                        <div class="string-text">{{'App.Dashboard.Roster.ReviewApprovalView.BilledAmount' | translate}}
+                        </div>
+                    </div>
+                    <div class="review-header-box bg-billed-kms m-r-5" fxFlex="calc(20% - 5px)" *ngIf="!isBillableShift">
+                        <div class="numeric-text">{{headerDetails?.totalBilledKilometers}}KM</div>
+                        <div class="string-text">{{'App.Dashboard.Roster.ReviewApprovalView.StaffPaidKMs' | translate}}
+                        </div>
+                    </div>
+                    <div class="review-header-box bg-total-kms m-r-5" fxFlex="calc(20% - 5px)">
+                        <div class="numeric-text">{{headerDetails?.clientBilledKms}}KM</div>
+                        <div class="string-text">{{'App.Dashboard.Roster.ReviewApprovalView.ClientBilledKMs' |
+                            translate}}</div>
+                    </div>
+                </div>
+                <div class="m-t-15 sub-section" fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                    <div fxLayout="row wrap">
+                        <span class="label-field">{{'App.Dashboard.Roster.ReviewApprovalView.Subsidiary' | translate}}:</span>
+                        <span>{{headerDetails?.subsidiaryName || 'N/A'}}</span>
+                    </div>
+                    <div fxLayout="row wrap" *ngIf="isBillableShift">
+                        <span class="label-field">{{'App.Dashboard.Roster.ReviewApprovalView.BillableShiftType' | translate}}:</span>
+                        <span>{{headerDetails?.billableShiftTypeName}}</span>
+                    </div>
+                    <div fxLayout="row wrap">
+                        <span class="label-field">{{'App.Dashboard.Roster.ReviewApprovalView.Status' | translate}}:</span>
+                        <mat-chip-set><mat-chip
+                                [ngClass]="{
+                            'bgcolor-green2': headerDetails?.eventScheduleStatusId == eventScheduleStatus.approved,                                            
+                            'bgcolor-orange':  headerDetails?.eventScheduleStatusId != eventScheduleStatus.approved  }">{{headerDetails?.eventScheduleStatusName}}</mat-chip></mat-chip-set>
+                    </div>
+                </div>
+            </div>
+        </mat-card>
+        <div *ngIf="cancellationReason?.reason" class="cancelation-note m-t-30" fxFlex="100">
+            <p>{{'App.Dashboard.Roster.ReviewApprovalView.ShiftScheduledFor' |
+                translate}} <span>{{headerDetails?.eventScheduleStartDate | date:"hh:mm a"}}</span> on
+                <span>{{headerDetails?.eventScheduleStartDate | dateFormat}} </span>{{'App.Dashboard.Roster.ReviewApprovalView.HasBeenCancelledBy' |
+                translate}} <span
+                    class="cancelled-by">{{cancellationReason.cancelledBy}}</span> due to
+                <span>{{cancellationReason.reason}}</span>.
+            </p>
+        </div>
+        <div *ngIf="headerDetails?.eventScheduleStatusId == eventScheduleStatus.approved && headerDetails?.eventScheduleStatusId !== eventScheduleStatus.cancelled"
+            class="approved-note m-t-30" fxFlex="100">
+            <p>{{'App.Dashboard.Roster.ReviewApprovalView.ShiftApprovedBy' |
+                translate}} <span>{{shiftApprovedOrCancelledBy}}</span> on <span>{{shiftApprovedOrCancelledDateTIme
+                    | dateFormat}}</span><span class="m-l-5">{{shiftApprovedOrCancelledDateTIme | date:"hh:mm a"}}</span></p>
+        </div>
+        <kendo-tabstrip #tabstrip class="m-t-10" [scrollable]="settings"
+            [style.width.%]="tabstripWidth" (tabSelect)="onTabSelect($event)">
+            <kendo-tabstrip-tab *ngIf="resourceAmendments?.length > 0" [title]="'Payroll'" [selected]="!isAllowToProceedClientBillingApproval || this.headerDetails.clientTypeId == clientTypes.NotBillable">
+                <ng-template kendoTabContent>
+                    <div fxFlex="100" fxLayout="row wrap">
+                        <ng-container *ngIf="headerDetails?.eventScheduleStatusId !== eventScheduleStatus.approved && headerDetails?.eventScheduleStatusId !== eventScheduleStatus.cancelled">   
+                            <div class="m-t-10" fxFlex="100" fxLayoutAlign="end end" *ngxPermissionsOnly="['ShiftCancel']">
+                                <button mat-flat-button class="btn-new-theme bgcolor-darkred fntcolor-white" (click)="openCancelShiftDialog()">
+                                    {{'App.Dashboard.Roster.ReviewApprovalView.CancelShiftDialog.CancelShift' | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <div fxFlex="100" class="hcc-form m-t-15" fxLayout="row wrap">
+                            <mat-accordion class="m-b-30">
+                                <ng-container *ngFor="let resourceAmendment of resourceAmendments; let i = index;">
+                                    <resource-amendment-request 
+                                        [resourceAmendment]="resourceAmendment" 
+                                        [isShiftCancelled]="isShiftCancelled" 
+                                        [eventScheduleStatusId]="headerDetails?.eventScheduleStatusId" 
+                                        [index]="i" 
+                                        (refreshDetails)="refreshDetails()" 
+                                        (onApproved)="resourceAmmendmentApproved($event)"
+                                        [shiftCancellationDetails]="cancellationReason" 
+                                        [resourcesDetail]="resources" 
+                                        [eventStartDate]="headerDetails?.eventScheduleStartDate" 
+                                        [eventEndDate]="headerDetails?.eventScheduleEndDate">
+                                    </resource-amendment-request>
+                                </ng-container>
+                            </mat-accordion>
+                            <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="end center" >
+                                <div *ngIf="!isShiftCancelled">
+                                    <button mat-flat-button (click)="proceedClientBillingApproval()"
+                                        *ngIf="isAllowToProceedClientBillingApproval && showProceedClientBillingApprovalButton && headerDetails.clientTypeId != clientTypes.NotBillable"
+                                        class="btn-new-theme bg-color-green-new-theme">
+                                        {{'App.Dashboard.Roster.ReviewApprovalView.ProceedClientBillingApproval' | translate}}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </kendo-tabstrip-tab>
+            <kendo-tabstrip-tab *ngIf="clientAmendments?.length > 0" [title]="'Client Billing'"
+                [class]="{'my-additional-class':true}" [disabled]="!isAllowToProceedClientBillingApproval" [selected]="isAllowToProceedClientBillingApproval" >
+                <ng-template kendoTabContent>
+                    <div fxLayout="column">
+                        <div fxFlex="100" fxLayout="row wrap">
+                            <ng-container
+                                *ngIf="headerDetails?.eventScheduleStatusId !== eventScheduleStatus.approved && headerDetails?.eventScheduleStatusId !== eventScheduleStatus.cancelled">
+                                <div class="m-t-10" fxFlex="100" fxLayoutAlign="end end"
+                                    *ngxPermissionsOnly="['ShiftCancel']">
+                                    <button mat-flat-button class="btn-new-theme bgcolor-darkred fntcolor-white m-l-15"
+                                        (click)="openCancelShiftDialog()">
+                                        {{'App.Dashboard.Roster.ReviewApprovalView.CancelShiftDialog.CancelShift' |
+                                        translate}}
+                                    </button>
+                                </div>
+                            </ng-container>
+                            <div class="hcc-form m-t-15" fxLayout="row wrap">
+                                <mat-accordion class="m-b-15">
+                                    <ng-container *ngFor="let clientAmendment of clientAmendments; let j = index;">
+                                        <client-amendment-request [clientAmendment]="clientAmendment"
+                                            [filteredClientBillingTemplates]="filteredClientBillingTemplates"
+                                            [eventScheduleStatusId]="headerDetails?.eventScheduleStatusId" [index]="j"
+                                            (onApprove)="clientAmendmentSaved()"
+                                            [shiftCancellationDetails]="cancellationReason"
+                                            [amendedStartDate]="amendedStartDate" 
+                                            [amendedEndDate]="amendedEndDate" [clients]="clients"
+                                            [localAmendedFinishDate] = "localAmendedFinishDate"
+                                            [localAmendedStartDate] = "localAmendedStartDate"
+                                            [eventScheduleEnd] = "eventScheduleEnd"
+                                            [eventScheduleStart] = "eventScheduleStart"
+                                            [actualTravelDistance] = "actualTravelDistance" 
+                                            [isSaved] = "isSaved"
+                                            [isAllowCompleteApproval] = "isAllowCompleteApproval"
+                                            [isBillableShift]= "isBillableShift"
+                                            [billableShiftTypeId] ="billableShiftTypeId"
+                                            ></client-amendment-request>
+                                    </ng-container>
+                                </mat-accordion>
+                                <div fxLayout="row wrap" fxLayoutAlign="end center" fxFlex="100">
+                                    <button mat-flat-button (click)="previousTab()" class="btn-new-theme bgcolor-grey2" *ngIf="resourceAmendments?.length > 0">
+                                        {{'App.Dashboard.Roster.ReviewApprovalView.PreviousBtnLabel' | translate}}
+                                    </button>
+                                    <button mat-flat-button (click)="getUserConfirmationForComplete()"
+                                        *ngIf="isAllowCompleteApproval && headerDetails?.eventScheduleStatusId != eventScheduleStatus?.approved && headerDetails?.eventScheduleStatusId !== eventScheduleStatus.cancelled"
+                                        class="btn-new-theme bg-color-green-new-theme m-l-15">
+                                        {{'App.Dashboard.Roster.ReviewApprovalView.CompleteApprovalBtnLabel' |
+                                        translate}}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </kendo-tabstrip-tab>
+        </kendo-tabstrip>
+    </div>
+</div>

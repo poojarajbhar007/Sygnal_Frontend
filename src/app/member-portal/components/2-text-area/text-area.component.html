@@ -1,0 +1,10 @@
+﻿<div fxFlex="100" class="new-component" [formGroup]="component" fxLayout="row wrap">
+    <h3 *ngIf="!isClientForm" class="component-title" fxFlex="100">{{component.value.displayOrder + " . " + component.value.displayName}}</h3>
+    <div class="txt-area-custom date-form-field-custom m-b-20">
+        <mat-label class="m-t-0" *ngIf="isClientForm">{{component.value.displayName}}</mat-label>
+        <textarea class="m-b-0" id="text" placeholder="{{component.value.displayName}}" formControlName="{{component.value.formHeaderSectionComponentId}}" (input)="onChange($event.target.value)"></textarea>
+        <mat-error *ngIf="component.get([component.value.formHeaderSectionComponentId]).hasError('required') && component.get([component.value.formHeaderSectionComponentId]).touched && (!component.get([component.value.formHeaderSectionComponentId]).value || component.get([component.value.formHeaderSectionComponentId]).value == '')" class="m-t-10">
+            {{'Shared.CommonErrorMessage.Required' | translate }}
+        </mat-error>
+    </div>
+</div>

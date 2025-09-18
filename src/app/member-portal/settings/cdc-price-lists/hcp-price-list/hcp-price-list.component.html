@@ -1,0 +1,41 @@
+<div class="landing-page" fxLayout="row wrap" *ngIf="!showHcpManageView && !showHcpFeesView">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">               
+        <div class="p-y-15" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="15px" fxFlex="100">
+            <h3 class="m-y-0" fxFlex="auto" >{{'App.Dashboard.Settings.CDCPriceLists.HCPPriceList' | translate }}</h3>
+            <button class="bgcolor-blue fntcolor-white" (click)="navigateToLink(0)"  mat-flat-button name="account-info-add" type="button">{{'App.Dashboard.Settings.CDCPriceLists.CreateRecord' | translate }}</button>
+        </div>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip"
+            [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                        info: paginationConfig.info, 
+                        previousNext : paginationConfig.previousNext, 
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="name"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.HCPName' | translate}}" width="200">
+            </kendo-grid-column>
+            <kendo-grid-column field="frequency.name" title="{{'App.Dashboard.Settings.CDCPriceLists.PaymentCycle' | translate}}" width="200">
+            </kendo-grid-column>   
+            <kendo-grid-column field="contactFirstName" title="{{'App.Dashboard.Settings.CDCPriceLists.ContactFirstName' | translate}}" width="200">
+            </kendo-grid-column>          
+            <kendo-grid-column field="mobile" title="{{'App.Dashboard.Settings.CDCPriceLists.Phone' | translate}}" width="200">
+            </kendo-grid-column> 
+            <kendo-grid-command-column width="200">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button kendoGridEditCommand class="k-primary" (click)="navigateToLink(dataItem.id)"
+                        matTooltip="{{'App.Dashboard.Settings.CDCPriceLists.ViewHCP' | translate}}">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                    <button kendoGridEditCommand class="k-primary" (click)="navigateToFees(dataItem.id)"
+                        matTooltip="{{'App.Dashboard.Settings.CDCPriceLists.Fees' | translate}}">
+                        <mat-icon>payments</mat-icon>
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+</div>
+<app-hcp-manage *ngIf="showHcpManageView" (showHcpManageView)="onHcpBackAction($event)" [hcpHeaderId]="currentHcpId"></app-hcp-manage>
+<app-hcp-fee-list *ngIf="showHcpFeesView" (showHcpFeesView)="onHcpFeesBackAction($event)" [hcpHeaderId]="currentHcpId"></app-hcp-fee-list>

@@ -1,0 +1,7 @@
+﻿<div class="p-y-15 signature-wrapper" fxFlex="30">
+    <canvas #canvas class="signature-pad"
+        (pointerdown)="drawStart()"
+        (pointerup)="drawComplete()"></canvas>
+
+    <button class="bgcolor-blue fntcolor-white" mat-flat-button (click)="clearSignaturePad()" *ngIf="!savedSignatureDisable">Clear</button>
+</div>

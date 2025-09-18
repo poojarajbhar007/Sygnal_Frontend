@@ -1,0 +1,65 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="row">
+    <div fxFlex="100" class="employee-manage">
+        <app-employee-header [formHeaderId]="currentEmployee.employeeFormHeaderId" (refreshRateList)="rateChanged()" (getTeamMemberTypeId)="getTeamMemberTypeId($event)"
+            [formHeaderAnswersId]="currentEmployee.formHeaderAnswersId" [employeeId]="employeeId" [countryData]="countryData"></app-employee-header>
+            <kendo-tabstrip mat-align-tabs="start" [scrollable]="settings" [style.width.%]="tabstripWidth">
+            <kendo-tabstrip-tab [title]="'Overview'" [selected]="tabIndex == 2 ? false : true">
+                <ng-template kendoTabContent>
+                    <app-overview #overview [formData]="currentEmployee" [isRateValueChanged]="isRateValueChanged"
+                        (tabError)="setTabStatus($event)"></app-overview>
+                </ng-template>
+            </kendo-tabstrip-tab>
+            
+            <kendo-tabstrip-tab [title]="'Status Summary'" [class]="{'my-additional-class':true}">
+                <ng-template kendoTabContent>
+                    <app-status-summary #statusSummary [employeeId]="employeeId"></app-status-summary>
+                </ng-template>
+            </kendo-tabstrip-tab>
+
+            <kendo-tabstrip-tab [title]="'RFI Forms'"[selected]="tabIndex == 2 ? true : false">
+                <ng-template kendoTabContent>
+                    <app-rfi-forms #rfi [formData]="currentEmployee" (tabError)="setTabStatus($event)"></app-rfi-forms>
+                </ng-template>
+            </kendo-tabstrip-tab>
+
+            <kendo-tabstrip-tab label="Employee Items" [title]="'Items'">
+                <ng-template kendoTabContent>
+                    <app-items [formData]="currentEmployee" [filterStatus]="filterStatus" [employeeRefData]="employeeRefData"></app-items>
+                </ng-template>
+            </kendo-tabstrip-tab>
+
+            <kendo-tabstrip-tab label="Notes" [title]="'Notes'" *ngxPermissionsOnly="['ViewTeamMemberNotes']">
+                <ng-template kendoTabContent>
+                    <app-employee-notes [currentEmployee]="currentEmployee"></app-employee-notes>
+                </ng-template>
+            </kendo-tabstrip-tab>
+            
+            <kendo-tabstrip-tab *ngxPermissionsOnly="['EmployeeAvailability','ViewEmployeeAllRecords']" [title]="'Availability'">
+                <ng-container *ngIf="employeeId && employeeId != 0">
+                    <ng-template kendoTabContent>
+                        <app-availability [employeeId]="employeeId "></app-availability>
+                    </ng-template>
+                </ng-container>
+            </kendo-tabstrip-tab>
+
+            <kendo-tabstrip-tab *ngxPermissionsOnly="['ViewTimeOff', 'ManageTimeOff', 'ViewEmployeeAllRecords']" [title]="'Time off'">
+                <ng-container *ngIf="employeeId && employeeId != 0">
+                    <ng-template kendoTabContent>
+                        <app-time-off-request [employeeId]="employeeId" [leaveType]="leaveType" [teamMemberTypeId]="teamMemberTypeId"></app-time-off-request>
+                    </ng-template>
+                </ng-container>
+            </kendo-tabstrip-tab>
+
+            <ng-container *ngIf="employmentTypeId != 1">
+                <kendo-tabstrip-tab *ngxPermissionsOnly="['ManageVendor','ViewEmployeeAllRecords' ]" [title]="'Employment Mapping'">
+                    <ng-container *ngIf="employeeId && employeeId != 0">
+                        <ng-template kendoTabContent>
+                            <app-employment-mapping [employeeId]="employeeId "></app-employment-mapping>
+                        </ng-template>
+                    </ng-container>
+                </kendo-tabstrip-tab>
+            </ng-container>
+
+        </kendo-tabstrip>
+    </div>
+</div>

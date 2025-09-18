@@ -1,0 +1,193 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.PayRoll.TimeSheet.Title' | translate}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="p-l-24 p-r-24" fxLayout="column">
+        <div fxLayout="row wrap">
+            <div fxLayout="column">
+                <div class="header-area p-b-0 payroll-header" fxLayout="row wrap" fxFlex="100" [formGroup]="formGroup">
+                    <div fxFlex="100" fxLayoutAlign="flex-start start">
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                            <mat-form-field appearance="outline" class="w-100pcnt">
+                                <mat-label>{{'App.Dashboard.AgreementList.ClientType' | translate}}</mat-label>
+                                <mat-select formControlName="clientTypeId" name="clientTypeId" id="clientTypeId"
+                                    (selectionChange)="handleClientCategory($event)">
+                                    <mat-option [value]="''">
+                                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                    </mat-option>
+
+                                    <mat-option *ngFor="let option of clientTypes" [value]="option.value  * 1">
+                                        {{option.name}}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error
+                                    *ngIf="formGroup.get('clientTypeId').touched && formGroup.get('clientTypeId').invalid">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 date-form-field-custom">
+                            <div *ngIf="isPrivate" class="w-100pcnt">
+                                <mat-label>
+                                    {{'App.Dashboard.ClientManage.ClientCategory' | translate }}
+                                </mat-label>
+
+                                <kendo-dropdownlist [data]="clientCategories" formControlName="clientCategories"
+                                    [textField]="'name'" [valueField]="'value'" isRequired="true"
+                                    [valuePrimitive]="true" [defaultItem]="defaultClientCategory" filterable="true"
+                                    (filterChange)="handleFilterCategoryType($event)" [disabled]="!isPrivate">
+                                    <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                        <div class="custom-label-wrapper">
+                                            <label class="k-custom-label">{{ dataItem.name }}</label>
+                                        </div>
+                                    </ng-template>
+                                </kendo-dropdownlist>
+                                <mat-error class="k-custom-error"
+                                    *ngIf="(formGroup.get('clientCategories').touched && formGroup.get('clientCategories').value == null) && (isPrivate)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap">
+
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 m-r-15 date-form-field-custom">
+                            <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.FromDate' |
+                                translate}}
+                                <span
+                                    [ngClass]="formGroup.get('fromDate').touched && formGroup.get('fromDate').hasError('required') ? 'textcolor-red' : ''">*
+                                </span>
+                            </mat-label>
+                            <kendo-datepicker class="datepicker-style" name="fromDate" formControlName="fromDate"
+                                [format]="'dd/MM/yyyy'" [max]="maxDate"
+                                placeholder="{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.FromDate' | translate }}"
+                                fxFlex="100" fxFlex.xs="100"></kendo-datepicker>
+                            <mat-error fxFlex="100"
+                                *ngIf="formGroup.get('fromDate').touched && formGroup.get('fromDate').hasError('required')">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </div>
+
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 date-form-field-custom m-r-0">
+                            <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.ToDate' |
+                                translate}}
+                                <span
+                                    [ngClass]="formGroup.get('toDate').touched && formGroup.get('toDate').hasError('required') ? 'textcolor-red' : ''">*
+                                </span>
+                            </mat-label>
+                            <kendo-datepicker class="datepicker-style" name="toDate" formControlName="toDate"
+                                [format]="'dd/MM/yyyy'" [min]="minDate"
+                                placeholder="{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.ToDate' | translate }}"
+                                fxFlex="100" fxFlex.xs="100"></kendo-datepicker>
+                            <mat-error fxFlex="100"
+                                *ngIf="formGroup.get('toDate').touched && formGroup.get('toDate').hasError('required')">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                            <mat-error
+                                *ngIf="(formGroup.get('toDate').value && formGroup.get('toDate').touched && formGroup.get('toDate').invalid)">
+                                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                            </mat-error>
+                        </div>
+
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 m-r-15 date-form-field-custom">
+                            <mat-label class="m-t-0">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.ShiftManager' |
+                                translate}}
+                            </mat-label>
+                            <div class="custom-multi-select custom-multi-select-component" fxFlex="100" fxLayout="column">
+                                <custom-multi-select fxFlex="100" [parentFormControl]="formGroup.get('users')" [textName]="'userName'"
+                                    [valueName]="'id'" [data]="users" [isEnableSelectAll]="true"></custom-multi-select>
+                            </div>
+                        </div>
+
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 date-form-field-custom m-r-0">
+                            <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.Subsidiary' |
+                                translate}}
+                            </mat-label>
+                            <div class="custom-multi-select custom-multi-select-component" fxFlex="100" fxLayout="column">
+                                <custom-multi-select fxFlex="100" [parentFormControl]="formGroup.get('subsidiaries')" [textName]="'name'"
+                                    [valueName]="'value'" [data]="subsidiaries" [isEnableSelectAll]="true"></custom-multi-select>
+                            </div>
+                        </div>
+
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 m-r-15 date-form-field-custom">
+                            <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.Resources' |
+                                translate}}
+                            </mat-label>
+                            <div class="custom-multi-select custom-multi-select-component" fxFlex="100" fxLayout="column">
+                                <custom-multi-select fxFlex="100" [parentFormControl]="formGroup.get('employees')" [textName]="'userName'"
+                                    [valueName]="'id'" [data]="employees" [isEnableSelectAll]="true" (focusout)="changeEmployeeFilter()"></custom-multi-select>
+                            </div>
+                        </div>
+
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 date-form-field-custom m-r-0">
+                            <mat-label
+                                fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.EmployedSubsidiary' |
+                                translate}}
+                            </mat-label>
+                            <div class="custom-multi-select custom-multi-select-component" fxFlex="100" fxLayout="column">
+                                <custom-multi-select fxFlex="100" [parentFormControl]="formGroup.get('employedSubsidiaries')" [textName]="'name'"
+                                    [valueName]="'value'" [data]="employedSubsidiaries" [isEnableSelectAll]="true"></custom-multi-select>
+                            </div>
+                        </div>
+
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 date-form-field-custom m-r-15">
+                            <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.EmployementType' |
+                                translate}}
+                            </mat-label>
+                            <div class="custom-multi-select custom-multi-select-component" fxFlex="100" fxLayout="column">
+                                <custom-multi-select fxFlex="100" [parentFormControl]="formGroup.get('employmentTypes')" [textName]="'name'"
+                                    [valueName]="'value'" [data]="tempEmploymentTypes" [isEnableSelectAll]="true"></custom-multi-select>
+                            </div>
+
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 date-form-field-custom m-r-0">
+                            <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.Vendor' |
+                                translate}}
+                            </mat-label>
+                            <div class="custom-multi-select custom-multi-select-component" fxFlex="100" fxLayout="column">
+                                <custom-multi-select fxFlex="100" [parentFormControl]="formGroup.get('vendors')" [textName]="'name'"
+                                    [valueName]="'id'" [data]="tempVendorList" [isEnableSelectAll]="true"></custom-multi-select>
+                            </div>
+                        </div>
+
+                        <div *ngIf="isDynamicPayrollEnable" fxFlex="calc(50% - 15px)" fxLayout="row wrap"
+                            class="m-b-15 date-form-field-custom m-r-15">
+                            <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.ShiftPeriod' |
+                                translate}}
+                            </mat-label>
+                            <div class="custom-multi-select custom-multi-select-component" fxFlex="100" fxLayout="column">
+                                <custom-multi-select fxFlex="100" [parentFormControl]="formGroup.get('shiftPeriod')" [textName]="'name'"
+                                    [valueName]="'value'" [data]="shiftPeriod" [isEnableSelectAll]="true"></custom-multi-select>
+                            </div>
+                        </div>
+
+                        <div *ngIf="isDynamicPayrollEnable" fxFlex="calc(50% - 15px)" fxLayout="row wrap"
+                            class="m-b-15 date-form-field-custom m-r-0">
+                            <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.OtherInfo' |
+                                translate}}
+                            </mat-label>
+                            <div class="custom-multi-select custom-multi-select-component" fxFlex="100" fxLayout="column">
+                                <custom-multi-select fxFlex="100" [parentFormControl]="formGroup.get('otherInfo')" [textName]="'name'"
+                                    [valueName]="'value'" [data]="otherInfo" [isEnableSelectAll]="true" (filterChange)="handleFilterOtherInfo($event)"></custom-multi-select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' |
+                translate}}
+            </button>
+
+            <button class="bgcolor-blue fntcolor-white m-l-15 btn-bdr-radius new-theme-btn" mat-flat-button
+                name="account-info-add" type="button" (click)="download()">{{'Shared.FormButtons.Download' | translate
+                }}</button>
+        </div>
+    </mat-dialog-actions>
+</div>

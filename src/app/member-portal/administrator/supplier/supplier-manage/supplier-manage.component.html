@@ -1,0 +1,208 @@
+<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{ data.title | translate }}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="hcc-dialog create-client-forms modal-forms" fxLayout="column">
+        <div fxFlex="100" fxLayout="row wrap" [formGroup]="supplierForm">
+            <div *ngxPermissionsOnly="['ManageSupplier']" fxFlex="100" fxLayout="row" class="m-b-20">
+                <mat-label class="m-r-15">{{'App.Dashboard.Settings.Supplier.Status' |
+                    translate}}</mat-label>
+                <mat-slide-toggle formControlName="isActive"></mat-slide-toggle>
+            </div>
+            <div fxFlex="calc(50% - 15px)" class="m-b-10 m-r-15">
+                <mat-form-field appearance="outline" class="w-100pcnt">
+                    <mat-label>{{'App.Dashboard.Settings.Supplier.Name' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Settings.Supplier.Name' | translate}}"
+                        formControlName="name" (keypress)="omit_special_char($event)">
+                    <mat-error
+                        *ngIf="supplierForm.get('name').touched && supplierForm?.controls?.name?.errors?.required">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                    <mat-error *ngIf="supplierForm?.controls?.name?.errors?.maxlength">
+                        {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 0px)" class="m-b-10 m-r-0">
+                <mat-form-field appearance="outline" class="w-100pcnt">
+                    <mat-label>{{'App.Dashboard.Settings.Supplier.ContactPerson' | translate}}</mat-label>
+                    <input matInput type="text"
+                        placeholder="{{'App.Dashboard.Settings.Supplier.ContactPerson' | translate}}"
+                        formControlName="contactPerson">
+                    <mat-error
+                        *ngIf="supplierForm.get('contactPerson').touched && supplierForm?.controls?.contactPerson?.errors?.required">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                    <mat-error *ngIf="supplierForm?.controls?.contactPerson?.errors?.maxlength">
+                        {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="calc(50% - 15px)" class="m-b-10 m-r-15">
+                <mat-form-field appearance="outline" class="w-100pcnt">
+                    <mat-label>{{'App.Dashboard.Settings.Supplier.PhoneNumber' | translate}}</mat-label>
+                    <input matInput type="text"
+                        placeholder="{{'App.Dashboard.Settings.Supplier.PhoneNumber' | translate}}"
+                        formControlName="phoneNumber">
+                    <mat-error
+                        *ngIf="supplierForm.get('phoneNumber').touched && supplierForm?.controls?.phoneNumber?.errors?.required">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                    <mat-error
+                        *ngIf="(supplierForm?.controls?.phoneNumber?.errors?.maxlength || supplierForm?.controls?.phoneNumber?.errors?.minlength) && !supplierForm?.controls?.phoneNumber?.errors?.pattern">
+                        {{'Shared.CommonErrorMessage.InvalidLength10digits' | translate }}
+                    </mat-error>
+                    <mat-error *ngIf="supplierForm?.controls?.phoneNumber?.errors?.pattern">
+                        {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 0px)" class="m-b-10 m-r-0">
+                <mat-form-field appearance="outline" class="w-100pcnt">
+                    <mat-label>{{'App.Dashboard.Settings.Supplier.Email' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Settings.Supplier.Email' | translate}}"
+                        formControlName="emailId">
+                    <mat-error
+                        *ngIf="supplierForm.get('emailId').touched && supplierForm?.controls?.emailId?.errors?.required">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                    <mat-error
+                        *ngIf="supplierForm?.controls?.emailId?.errors?.pattern && !supplierForm?.controls?.emailId?.errors?.maxlength">
+                        {{'Shared.CommonErrorMessage.InvalidEmail' | translate }}
+                    </mat-error>
+                    <mat-error *ngIf="supplierForm?.controls?.emailId?.errors?.maxlength">
+                        {{('Shared.CommonErrorMessage.InvalidLength' | translate).replace('{0}', '100') }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 15px)" class="m-b-10 m-r-15">
+                <mat-form-field appearance="outline" class="w-100pcnt">
+                    <mat-label>{{'App.Dashboard.Settings.Supplier.Address1' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Settings.Supplier.Address1' | translate}}"
+                        formControlName="addressLine1">
+                    <mat-error
+                        *ngIf="supplierForm.get('addressLine1').touched && supplierForm?.controls?.addressLine1?.errors?.required">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 0px)" class="m-b-10 m-r-0">
+                <mat-form-field appearance="outline" class="w-100pcnt">
+                    <mat-label>{{'App.Dashboard.Settings.Supplier.Address2' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Settings.Supplier.Address2' | translate}}"
+                        formControlName="addressLine2">
+                </mat-form-field>
+
+            </div>
+            <div fxFlex="calc(50% - 15px)" class="m-b-10 m-r-15">
+                <mat-form-field appearance="outline" class="w-100pcnt">
+                    <mat-label class="m-b-0">{{'App.Dashboard.Settings.Supplier.State' | translate}}</mat-label>
+                    <mat-select formControlName="stateId" (selectionChange)="stateChange($event)">
+                        <mat-option [value]="''">
+                            {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                        </mat-option>
+                        <mat-option *ngFor="let option of stateList" [value]="option.value">
+                            {{option.name}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="supplierForm.get('stateId').touched && supplierForm.get('stateId').invalid">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 0px)" class="m-b-10 m-r-0">
+                <div class="date-form-field-custom">
+                    <mat-label class="m-t-0">{{'App.Dashboard.Settings.Supplier.ZipCode' | translate}}</mat-label>
+                    <div fxLayout="row">
+                        <kendo-dropdownlist class="p-r-0 post-code" [data]="filteredPostcodeList" [textField]="'name'"
+                            [valuePrimitive]="true" [valueField]="'name'" [filterable]="true"
+                            [defaultItem]="defaultZipCode" (filterChange)="handleFilterPostcodes($event)"
+                            (valueChange)="getSuburbsByPostCode($event)" formControlName="zipCode" fxFlex="100">
+                        </kendo-dropdownlist>
+                    </div>
+                </div>
+            </div>
+            <div fxFlex="calc(50% - 15px)" class="m-b-10 m-r-15">
+                <mat-form-field appearance="outline" class="w-100pcnt">
+                    <mat-label class="m-b-0">{{'App.Dashboard.Settings.Supplier.Suburb' | translate}}</mat-label>
+                    <mat-select formControlName="suburbId">
+                        <mat-option [value]="''">
+                            {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                        </mat-option>
+                        <mat-option *ngFor="let option of suburbList" [value]="option.value">
+                            {{option.name}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="supplierForm.get('suburbId').touched && supplierForm.get('suburbId').invalid">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 0px)" class="m-b-10 m-r-0 multiselect date-form-field-custom">
+                <mat-label class="m-t-15">{{'App.Dashboard.Settings.Supplier.SubsidiaryName' | translate}}</mat-label>
+                <custom-multi-select fxFlex="100" fxLayout="column"
+                    [parentFormControl]="supplierForm.get('subsidiaryIds')" [textName]="'name'" [valueName]="'value'"
+                    [data]="subsidiaryList" [isEnableSelectAll]="true"></custom-multi-select>
+                <mat-error
+                    *ngIf="(supplierForm.get('subsidiaryIds').touched && supplierForm.get('subsidiaryIds').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </div>
+            <div fxFlex="100" fxLayout="row wrap" class="m-b-20">
+                <div fxFlex="100">
+                    <h4 class="m-t-0"><strong>{{'App.Dashboard.Settings.Supplier.SuppClientInfo' |
+                            translate}}</strong></h4>
+                </div>
+                <mat-radio-group formControlName="billPaymentTypeId" (change)="changeBillTypeInfo($event)">
+                    <mat-radio-button [value]="supplierBsb" checked="true">{{'App.Dashboard.Settings.Supplier.BSB' |
+                        translate}}</mat-radio-button>
+                    <mat-radio-button [value]="supplierBpay" class="m-l-20">{{'App.Dashboard.Settings.Supplier.BPay'
+                        | translate}}</mat-radio-button>
+                </mat-radio-group>
+            </div>
+
+            <div fxFlex="100" fxLayoutAlign="flex-start flex-start" fxLayout="row wrap">
+                <div fxFlex="calc(33.3% - 15px)" class="m-b-10 m-r-15">
+                    <mat-form-field appearance="outline" class="w-100pcnt">
+                        <mat-label>{{getLabelValue() | translate}}</mat-label>
+                        <input matInput type="text" placeholder="{{getLabelValue() | translate}}"
+                            formControlName="bsbBpay">
+                        <mat-error
+                            *ngIf="supplierForm.get('bsbBpay').touched && supplierForm?.controls?.bsbBpay?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="calc(33.3% - 0px)" class="m-b-10 m-r-0">
+                    <mat-form-field appearance="outline" class="w-100pcnt"
+                        *ngIf="supplierForm.get('billPaymentTypeId').value === supplierBsb">
+                        <mat-label>{{'App.Dashboard.Settings.Supplier.AccountNo' | translate}}</mat-label>
+                        <input matInput type="text"
+                            placeholder="{{'App.Dashboard.Settings.Supplier.AccountNo' | translate}}"
+                            formControlName="accountNo">
+                        <mat-error
+                            *ngIf="supplierForm.get('accountNo').touched && supplierForm?.controls?.accountNo?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" (click)="cancel()"
+                mat-flat-button type="button">
+                {{'Shared.FormButtons.Cancel' | translate}} </button>
+            <button *ngxPermissionsOnly="['ManageSupplier']"
+                class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                fxFlex="nogrow" (click)="submitForm()">
+                {{(data.id > 0 ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate}}
+            </button>
+        </div>
+    </mat-dialog-actions>
+</div>

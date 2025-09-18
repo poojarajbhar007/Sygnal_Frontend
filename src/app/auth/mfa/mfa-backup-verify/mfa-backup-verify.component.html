@@ -1,0 +1,104 @@
+<div *ngIf="!isBackupEmailAvailable" class="security-container">
+    <div class="auth-box auth-stepper-main">
+        <h1 class="step-title">{{ 'App.Auth.MFA.VerifyYourIdentity' | translate }}</h1>
+        <p class="instruction">{{ 'App.Auth.MFA.PleaseAnswerYourSecurityQuestionsToVerifyYourIdentity' | translate }}
+        </p>
+
+        <div fxLayout="row" fxLayoutAlign="center center" class="auth-app-icons m-b-20">
+            <img src="../../../../assets/images/verify-identity.svg" alt="Google Authenticator" class="image-style">
+        </div>
+        <div class="inner-div-authenticator-verify m-t-20">
+            <form [formGroup]="securityForm" (ngSubmit)="onSubmit()">
+                <div class="question-group">
+                    <div fxFlex.sm="100" class="date-form-field-custom m-b-20" appearance="outline">
+                        <mat-label
+                            *ngIf="securityForm.controls.question1.errors?.required && securityForm.controls.question1.touched"
+                            class="textcolor-red">Question *</mat-label>
+                        <kendo-dropdownlist class="kendo-dropdownlist-style" [data]="securityQuestions"
+                            [defaultItem]="defaultQuestion" [textField]="'text'" formControlName="question1"
+                            [valueField]="'id'" [filterable]="false" style="text-align: justify;">
+                        </kendo-dropdownlist>
+                        <div class="error-container">
+                            <mat-error
+                                *ngIf="securityForm.controls.question1.errors?.required && securityForm.controls.question1.touched">
+                                {{ 'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                    <div fxFlex.sm="100" class="date-form-field-custom m-b-20" appearance="outline">
+                        <mat-label
+                            *ngIf="securityForm.controls.answer1.errors?.required && securityForm.controls.answer1.touched"
+                            class="textcolor-red">Answer *</mat-label>
+                        <input type="text" class="custom-input" formControlName="answer1"
+                            placeholder="Answer for this question">
+                        <div class="error-container m-t-15">
+                            <mat-error
+                                *ngIf="securityForm.controls.answer1.errors?.required && securityForm.controls.answer1.touched">
+                                {{ 'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-button bgcolor-blue fntcolor-white">
+                    {{ 'App.Auth.MFA.Submit' | translate }}
+                </button>
+                <button type="button" class="submit-button bgcolor-white fntcolor-blue bold" (click)="navigate()">
+                    {{ 'App.Auth.MFA.GoBack' | translate }}
+                </button>
+                <div class="additional-links">
+                    <a class="learn-link"
+                        href="https://help.sygnal.tech/hc/en-us/articles/42833977590041-Learn-about-security-questing"
+                        target="_blank">{{ 'App.Auth.MFA.LearnMoreAboutSecurityQuestions' | translate }}</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="isBackupEmailAvailable" fxLayout="column" fxLayoutAlign="center center" class="setup-app-container">
+    <div class="auth-box auth-stepper-main">
+        <h2 class="step-title">
+            {{ 'App.Auth.MFA.CheckYourBackupEmailAndEnterTheCode' | translate }}
+        </h2>
+        <div fxLayout="row" fxLayoutAlign="center center" class="auth-app-icons">
+            <img src="../../../../assets/images/backup-mail.svg" alt="Google Authenticator" class="image-style">
+        </div>
+        <div class="inner-div-authenticator-verify">
+            <p class="auth-box-description">
+                {{ 'App.Auth.MFA.EnterTheCodeSentToYourBackupEmailAddress' | translate }}
+            </p>
+
+            <input matInput type="text" type="number" class="custom-input  m-b-15" placeholder="Code"
+                [(ngModel)]="otp" />
+
+            <div fxLayout="row">
+                <button mat-flat-button [disabled]="isButtonDisabled" class="bgcolor-blue fntcolor-white" type="button"
+                    mat-flat-button fxFlex="100"
+                    [ngClass]="{'bgcolor-blue': !isButtonDisabled, 'bgcolor-grey': isButtonDisabled}"
+                    (click)="verifyCode()">
+                    {{ 'App.Auth.MFA.Confirm' | translate }}
+                </button>
+            </div>
+            <div class="fntcolor-blue m-t-10" *ngIf="isButtonDisabled">
+                {{ 'App.Auth.MFA.DisableBtnMsg' | translate }}
+            </div>
+            <div fxLayout="row" style="justify-content: center;" *ngIf="!isButtonDisabled">
+                <div class="p-t-0 p-b-0 m-t-10" fxLayout="column" fxLayoutAlign="start center">
+                    <p>
+                        <button mat-flat-button id="resend-otp" type="button" mat-flat-button
+                            [ngClass]="{'bgcolor-blue fntcolor-white': isResendEnable, 'bgcolor-grey': !isResendEnable}"
+                            (click)="sendCode()" fxFlex="100" [disabled]="!isResendEnable">
+                            {{ 'App.Auth.MFA.Resend' | translate }}
+                        </button>
+                    </p>
+                </div>
+            </div>
+            <div fxLayout="row">
+                <button mat-flat-button class="bgcolor-white fntcolor-blue bold m-t-15" type="button" mat-flat-button
+                    fxFlex="100" (click)="navigate()">
+                    {{ 'App.Auth.MFA.GoBack' | translate }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

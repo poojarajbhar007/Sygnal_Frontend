@@ -1,0 +1,258 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+        <h2 mat-dialog-title>Edit Oxygen and Enteral feeding supplements</h2>
+        <mat-icon class="m-r-10 modal-close-icon">close</mat-icon>
+    </div>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <mat-tab-group>
+        <mat-tab>
+            <ng-template mat-tab-label>Rates</ng-template>
+            <div fxFlex="100" fxLayout="row wrap">
+                <div fxLayout="column" fxFlex="100">
+                    <h4 class="m-t-0 m-b-5">Oxygen supplement</h4>
+                </div>
+                <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                    <mat-label>Daily amount of supplement
+                    </mat-label>
+                    <mat-form-field appearance="outline">
+                        <input matInput formControlName="firstName">
+                        <mat-error>
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                    <mat-label>Start Date
+                    </mat-label>
+                    <kendo-datepicker format="dd/MM/yyyy">
+                    </kendo-datepicker>
+                </div>
+                <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+                    <mat-label>Expiry Date
+                    </mat-label>
+                    <kendo-datepicker format="dd/MM/yyyy">
+                    </kendo-datepicker>
+                </div>
+             </div>
+             <div fxFlex="100" fxLayout="row wrap">
+                <div fxLayout="column" fxFlex="100">
+                <h4 class="m-b-5 m-t-0">Enteral feeding supplement – Bolus</h4>
+                </div>
+                <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                    <mat-label>Daily amount of supplement
+                    </mat-label>
+                    <mat-form-field appearance="outline">
+                        <input matInput formControlName="firstName">
+                        <mat-error>
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                    <mat-label>Start Date
+                    </mat-label>
+                    <kendo-datepicker format="dd/MM/yyyy">
+                    </kendo-datepicker>
+                </div>
+                <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+                    <mat-label>Expiry Date
+                    </mat-label>
+                    <kendo-datepicker format="dd/MM/yyyy">
+                    </kendo-datepicker>
+                </div>
+             </div>
+             <div fxFlex="100" fxLayout="row wrap">
+                <div fxLayout="column" fxFlex="100">
+                <h4 class="m-b-5 m-t-0">Enteral feeding supplement – Non-bolus</h4>
+                </div>
+                <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                    <mat-label>Daily amount of supplement
+                    </mat-label>
+                    <mat-form-field appearance="outline">
+                        <input matInput formControlName="firstName">
+                        <mat-error>
+                            {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                    <mat-label>Start Date
+                    </mat-label>
+                    <kendo-datepicker format="dd/MM/yyyy">
+                    </kendo-datepicker>
+                </div>
+                <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+                    <mat-label>Expiry Date
+                    </mat-label>
+                    <kendo-datepicker format="dd/MM/yyyy">
+                    </kendo-datepicker>
+                </div>
+             </div>
+            </mat-tab>
+            <mat-tab>
+                <ng-template mat-tab-label>Schedule</ng-template>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <div fxLayout="column" fxFlex="100">
+                        <h4 class="m-t-0 m-b-5">Oxygen supplement</h4>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Daily amount of supplement
+                        </mat-label>
+                        <mat-form-field appearance="outline">
+                            <input matInput formControlName="firstName">
+                            <mat-error>
+                                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Start Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+                        <mat-label>Expiry Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                 </div>
+                 <div fxFlex="100" fxLayout="row wrap">
+                    <div fxLayout="column" fxFlex="100">
+                    <h4 class="m-b-5 m-t-0">Enteral feeding supplement – Bolus</h4>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Daily amount of supplement
+                        </mat-label>
+                        <mat-form-field appearance="outline">
+                            <input matInput formControlName="firstName">
+                            <mat-error>
+                                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Start Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+                        <mat-label>Expiry Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                 </div>
+                 <div fxFlex="100" fxLayout="row wrap">
+                    <div fxLayout="column" fxFlex="100">
+                    <h4 class="m-b-5 m-t-0">Enteral feeding supplement – Non-bolus</h4>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Daily amount of supplement
+                        </mat-label>
+                        <mat-form-field appearance="outline">
+                            <input matInput formControlName="firstName">
+                            <mat-error>
+                                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Start Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+                        <mat-label>Expiry Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                 </div>
+                </mat-tab>
+            <mat-tab>
+                <ng-template mat-tab-label>History</ng-template>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <div fxLayout="column" fxFlex="100">
+                        <h4 class="m-t-0 m-b-5">Oxygen supplement</h4>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Daily amount of supplement
+                        </mat-label>
+                        <mat-form-field appearance="outline">
+                            <input matInput formControlName="firstName">
+                            <mat-error>
+                                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Start Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+                        <mat-label>Expiry Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                 </div>
+                 <div fxFlex="100" fxLayout="row wrap">
+                    <div fxLayout="column" fxFlex="100">
+                    <h4 class="m-b-5 m-t-0">Enteral feeding supplement – Bolus</h4>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Daily amount of supplement
+                        </mat-label>
+                        <mat-form-field appearance="outline">
+                            <input matInput formControlName="firstName">
+                            <mat-error>
+                                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Start Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+                        <mat-label>Expiry Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                 </div>
+                 <div fxFlex="100" fxLayout="row wrap">
+                    <div fxLayout="column" fxFlex="100">
+                    <h4 class="m-b-5 m-t-0">Enteral feeding supplement – Non-bolus</h4>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Daily amount of supplement
+                        </mat-label>
+                        <mat-form-field appearance="outline">
+                            <input matInput formControlName="firstName">
+                            <mat-error>
+                                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-label>Start Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+                        <mat-label>Expiry Date
+                        </mat-label>
+                        <kendo-datepicker format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                    </div>
+                 </div>
+                </mat-tab>
+            </mat-tab-group>
+ 
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button class="bgcolor-grey2 fntcolor-white m-r-10" mat-flat-button type="button" fxFlex="nogrow">{{'Shared.FormButtons.Cancel' | translate}}</button>
+    <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" fxFlex="nogrow">{{'Shared.FormButtons.Save' | translate}}</button>
+</mat-dialog-actions>
+</div>

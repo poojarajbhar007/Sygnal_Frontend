@@ -1,0 +1,29 @@
+﻿
+<div class="hcc-page-wrapper" fxLayout="column" fxLayoutGap="15px">
+    <h2 mat-dialog-title>{{'App.Dashboard.Roster.ShiftAdjustments.LatestAdjustmentView.Title' | translate}}</h2>
+    <div class="header-area sticky-header" fxLayout="row wrap" fxLayoutAlign="end center" fxLayoutGap="15px">
+        <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateBack()" mat-flat-button
+                type="button">
+            <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate }}
+        </button>
+        <span fxFlex></span>
+        <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15 m-r-10" (click)="redirectToAdjustmentAuditLogView()" mat-flat-button
+        type="button">
+        <mat-icon class="m-r-5">view_list</mat-icon> {{'App.Dashboard.Roster.ShiftAdjustments.OriginalView.OriginalShiftNavigationBtnLabel' | translate }}
+</button>
+        <button class="bgcolor-blue fntcolor-white" (click)="navigateToAdjustmentAuditLog()"
+                mat-flat-button type="button">
+                <mat-icon class="m-r-5 slider-icon">tune</mat-icon>{{'App.Dashboard.Roster.ShiftAdjustments.AuditLog.AuditLogNavigationBtnLabel' | translate }}
+        </button>
+
+    </div>
+        <!--Load Shift Nested Elements-->
+        <shift-breakdown-view [shiftId]="shiftId"
+                              [shiftAdjustmentId]="shiftAdjustmentId"
+                              [isShiftOriginalView]="false"
+                              [isAdjustment]="true"
+                              [isContainerized]="true"
+                              [isViewMode]="true"
+                              >
+        </shift-breakdown-view>
+</div>

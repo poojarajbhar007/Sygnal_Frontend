@@ -1,0 +1,89 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">Notification Subscription</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="p-x-24 p-y-24" fxLayout="column">
+        <mat-tab-group [(selectedIndex)]="tabIndex" (selectedTabChange)="tabChange($event)" mat-align-tabs="start">
+            <mat-tab>
+                <ng-template mat-tab-label>
+                    {{'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.Email' |
+                    translate}}
+                    <mat-icon class="fntcolor-red m-l-5"
+                        *ngIf="isSaveClicked && clientForm.touched && !clientForm.valid">
+                        info
+                    </mat-icon>
+                </ng-template>
+                <div class="hcc-form hcc-form-custom1 p-y-15" [formGroup]="clientForm" fxLayout="row wrap">
+                    <div class="grid-area" fxFlex="100">
+                        <kendo-grid class="grid-height1 grid-new-theme" [data]="gridData" [selectable]="true"
+                            [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter"
+                            [sortable]="true" [columnMenu]="true" filterable="true"
+                            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                        info: paginationConfig.info,
+                                        previousNext : paginationConfig.previousNext,
+                                        type: paginationConfig.type,
+                                        pageSizes: paginationConfig.pageSizes}">
+                            <kendo-grid-column field="name"
+                                title="{{'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.NotificationType' | translate}}"
+                                width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="users"
+                                title="{{'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.Users' | translate}}"
+                                width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column width="50" field="Action" title="{{'Shared.Grid.Actions' | translate}}"
+                                class="d-flex">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                        <button kendoGridEditCommand class="grid-icon" (click)="openDialog(dataItem)"
+                                            [matTooltip]="'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.AddEditToolTip' | translate">
+                                            <img src="../../../../../../assets/images/grid-edit-icon.svg" alt="">
+                                    </button>
+                                </ng-template>
+                            </kendo-grid-column>
+                        </kendo-grid>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab *ngIf="false">
+                <ng-template mat-tab-label>
+                    {{'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.SMS' |
+                    translate}}
+                    <mat-icon class="fntcolor-red m-l-5"
+                        *ngIf="isSaveClicked && clientForm.touched && !clientForm.valid">
+                        info
+                    </mat-icon>
+                </ng-template>
+                <div class="hcc-form hcc-form-custom1 p-y-15" [formGroup]="clientFormSMS" fxLayout="row wrap">
+                    <div class="grid-area" fxFlex="100">
+                        <kendo-grid class="grid-height1 grid-new-theme" [data]="gridDataSMS" [selectable]="true"
+                            [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter"
+                            [sortable]="true" filterable="true" [columnMenu]="true"
+                            (dataStateChange)="dataStateChangeSMS($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                        info: paginationConfig.info,
+                                        previousNext : paginationConfig.previousNext,
+                                        type: paginationConfig.type,
+                                        pageSizes: paginationConfig.pageSizes}">
+                            <kendo-grid-column field="name"
+                                title="{{'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.NotificationType' | translate}}"
+                                width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="users"
+                                title="{{'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.Users' | translate}}"
+                                width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column width="50" field="Action" title="{{'Shared.Grid.Actions' | translate}}" class="d-flex">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <button kendoGridEditCommand class="grid-icon" (click)="openDialogSms(dataItem)"
+                                        [matTooltip]="'App.Dashboard.SubsidiaryManagement.EmailSMSAlert.AddEditToolTip' | translate">
+                                        <img src="../../../../../../assets/images/grid-edit-icon.svg" alt="">
+                                </button>
+                                </ng-template>
+                            </kendo-grid-column>
+                        </kendo-grid>
+                    </div>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </mat-dialog-content>
+</div>

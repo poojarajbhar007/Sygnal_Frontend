@@ -1,0 +1,42 @@
+﻿<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Roster.EventCreateFormLabels.AddClientLocations' | translate}}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div fxFlex="100" fxLayout="row" class="create-client-forms shift-client-location p-x-24">
+            <div *ngFor="let client of clients" fxflex="100" fxLayout="row wrap">
+                <div fxLayout="row" fxFlex="100" class="m-b-15">
+                    {{client.clientName}}
+                </div>
+                <div *ngIf="client.clientAddresses == undefined || client.clientAddresses == null || client.clientAddresses.length == 0"
+                    fxLayout="row" fxFlex="100" class="address-block">
+                    {{'App.Dashboard.Roster.EventCreateFormLabels.LocationDialog.NotAvailableMsg' | translate}}
+                </div>
+                <div *ngFor="let clientAddress of client.clientAddresses" fxLayout="row" fxFlex="100" class="address-block">
+                    <div>
+                        <mat-checkbox [(ngModel)]="clientAddress.isSelected"
+                            (change)="checkBoxChange($event , clientAddress)" class="m-r-10"></mat-checkbox>
+                    </div>
+                    <div>
+                        <span *ngIf="clientAddress.isFavourite" class="fa fa-star m-r-10 checked"></span>
+    
+                    </div>
+                    <div>
+                        {{clientAddress.locationName}}
+                    </div>
+    
+                    <div><span class="m-r-5 m-l-5">&#8211;</span>{{clientAddress.addressDetails.address}}</div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div class="m-t-15 p-x-24" fxLayout="row" fxFlex="100" fxLayoutAlign="space-between center">
+            <button mat-flat-button class="btn-new-theme bg-color-white-new-theme" mat-dialog-close
+                [mat-dialog-close]="true">{{'Shared.FormButtons.Cancel' | translate}}</button>
+            <button mat-flat-button class="btn-new-theme bg-color-blue-new-theme"
+                (click)="AddAddress()">{{'Shared.FormButtons.AddLabel' | translate}}</button>
+        </div>
+    </mat-dialog-actions>
+</div>

@@ -1,0 +1,50 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0" fxFlex="{{this.data.longTitle ? '80' : 'auto'}}">{{ 'Shared.FormHeadings.Edit' | translate }} {{ data.title | translate }}
+        </h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="hcc-dialog" fxLayout="column">
+        <mat-tab-group #subsidyGroup [(selectedIndex)]="selectedTabIndex" (selectedTabChange)="onTabChanged($event);">
+            <mat-tab>
+                <ng-template mat-tab-label>{{'App.Dashboard.PriceList.SubsidyManagement.Rates' | translate
+                    }}</ng-template>
+                <app-subsidy-form-update #rates [primaryData]="approvedData" [subsidyFormType]="ratesSubsidyType"
+                    [groupCode]="groupCode" [hasManageSubsidyAccess]="hasManageSubsidyAccess"
+                    (formSubmitted)="getSubmitCallBack(ratesSubsidyType, $event)">
+                </app-subsidy-form-update>
+            </mat-tab>
+            <mat-tab>
+                <ng-template mat-tab-label>{{'App.Dashboard.PriceList.SubsidyManagement.Schedule' | translate
+                    }}</ng-template>
+                <app-subsidy-form-update #schedules [primaryData]="scheduledData" [ratesData]="approvedData"
+                    [subsidyFormType]="schedulesSubsidyType" [groupCode]="groupCode"
+                    [hasManageSubsidyAccess]="hasManageSubsidyAccess"
+                    (formSubmitted)="getSubmitCallBack(schedulesSubsidyType, $event)">
+                </app-subsidy-form-update>
+            </mat-tab>
+            <mat-tab>
+                <ng-template mat-tab-label>{{'App.Dashboard.PriceList.SubsidyManagement.History' | translate
+                    }}</ng-template>
+                <app-subsidy-form-update #history [primaryData]="expiredData" [ratesData]="approvedData"
+                    [subsidyFormType]="historySubsidyType" [groupCode]="groupCode">
+                </app-subsidy-form-update>
+            </mat-tab>
+        </mat-tab-group>
+
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <div fxFlex="100" fxLayoutAlign="space-between center">
+            <!-- <button *ngIf="selectedTabIndex != 2 && hasManageSubsidyAccess" (click)="onClear()"
+            class="btn-new-theme bg-color-white-new-theme" mat-flat-button type="button" fxFlex="nogrow">{{'Shared.FormButtons.Clear' | translate}}</button> -->
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' |
+                translate}}
+            </button>
+            <button *ngIf="selectedTabIndex != 2 && hasManageSubsidyAccess" (click)="onSubmit()"
+                class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button
+                type="button">{{'Shared.FormButtons.Save' | translate}}</button>
+        </div>
+    </mat-dialog-actions>
+</div>

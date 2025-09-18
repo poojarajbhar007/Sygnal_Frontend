@@ -1,0 +1,22 @@
+<div class="hcc-page-wrapper" fxLayout="row">
+    <mat-card fxFlex="100">
+        <!-- <div class="header-area" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="15px">
+            <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToPreviousStage()" mat-flat-button
+                type="button">
+                <mat-icon>chevron_left</mat-icon>Back
+            </button><span fxFlex></span>            
+        </div> -->
+        <mat-tab-group mat-align-tabs="start" [selectedIndex]="selectedTab">
+            <mat-tab label="Service Price List">
+                <ng-template mat-tab-label><i class="fa fa-credit-card m-r-10" aria-hidden="true"></i>
+                    {{'App.Dashboard.Settings.CDCPriceLists.ServicePriceList' | translate }}<mat-icon class="fntcolor-red m-l-5" *ngIf="false">info</mat-icon></ng-template>
+                <app-supplier-list #service></app-supplier-list>
+            </mat-tab>
+            <mat-tab label="HCP Price List">
+                <ng-template mat-tab-label><i class="fa fa-money m-r-10" aria-hidden="true"></i>
+                    {{'App.Dashboard.Settings.CDCPriceLists.HCPPriceList' | translate }}<mat-icon class="fntcolor-red m-l-5" *ngIf="false">info</mat-icon></ng-template>
+                <app-hcp-price-list #hcp></app-hcp-price-list>
+            </mat-tab>
+        </mat-tab-group>
+    </mat-card>
+</div>

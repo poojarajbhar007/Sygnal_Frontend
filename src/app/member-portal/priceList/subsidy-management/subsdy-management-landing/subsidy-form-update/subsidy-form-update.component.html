@@ -1,0 +1,62 @@
+<div fxFlex="100" fxLayout="column" [formGroup]="subsidyForm">
+    <div fxFlex="100" fxLayout="row wrap" *ngIf="showNoRecordsAvailableMsg()" fxLayoutAlign="center"
+        class="m-t-30 m-b-30">
+        {{'Shared.CommonErrorMessage.NoRecordsAvailable' | translate }}
+    </div>
+    <ng-container *ngIf="!showNoRecordsAvailableMsg()">
+        <div class="create-client-forms big-labels m-b-15" fxFlex="100" fxLayout="row wrap" *ngFor="let item of data; index as i;">
+            <div fxFlex="100" fxLayout="column">
+                <h4 class="m-t-0 m-b-15">{{ item.name }}</h4>
+            </div>
+            <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15 date-form-field-custom">
+                <mat-label>{{getDailyRateDisplayValue() | translate}}
+                </mat-label>
+                <kendo-numerictextbox
+                    [ngClass]="{'form-field-invalid w-100pcnt h-50' : isFieldInvalid(item, startDateColumn, undefined)}"
+                    [formControlName]="getFormControlName(item,rateColumn)" placeholder="0.00" [min]="0">
+                </kendo-numerictextbox>
+                <mat-error *ngIf="isFieldInvalid(item, rateColumn, 'required')">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+                <mat-error *ngIf="isFieldInvalid(item, rateColumn, 'minError')">
+                    {{'App.Dashboard.PriceList.SubsidyManagement.MinValueZero' | translate }}
+                </mat-error>
+            </div>
+            <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15 date-form-field-custom">
+                <mat-label>{{'App.Dashboard.PriceList.SubsidyManagement.StartDate' | translate}}
+                </mat-label>
+                <kendo-datepicker
+                    [ngClass]="{'mat-form-field-invalid w-100pcnt h-50' : isFieldInvalid(item, startDateColumn, undefined)}"
+                    format="dd/MM/yyyy" (valueChange)="onStartDateChange($event, item)"
+                    [formControlName]="getFormControlName(item,startDateColumn)"
+                    [min]="getMinDate(item,startDateColumn)" [max]="getMaxDate(item,startDateColumn)" [focusedDate]="getMinDate(item,startDateColumn)">
+                </kendo-datepicker>
+                <mat-error *ngIf="isFieldInvalid(item, startDateColumn, 'required')">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+                <mat-error *ngIf=" !isFieldInvalid(item, startDateColumn, 'required') && 
+                    isFieldInvalid(item, startDateColumn, undefined)">
+                    {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                </mat-error>
+            </div>
+            <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0 date-form-field-custom">
+                <mat-label>{{'App.Dashboard.PriceList.SubsidyManagement.ExpiryDate' | translate }}
+                </mat-label>
+                <kendo-datepicker format="dd/MM/yyyy"
+                    [ngClass]="{'mat-form-field-invalid w-100pcnt h-50' : isFieldInvalid(item, expiryDateColumn, undefined)}"
+                    (valueChange)="onExpiryDateChange($event, item)"
+                    [formControlName]="getFormControlName(item,expiryDateColumn)"
+                    [min]="getMinDate(item,expiryDateColumn)"
+                    [focusedDate]="!getSelectedDate(item, expiryDateColumn) ? getMinDate(item, expiryDateColumn) : null">
+                </kendo-datepicker>
+                <mat-error *ngIf="isFieldInvalid(item, expiryDateColumn, 'required')">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+                <mat-error *ngIf=" !isFieldInvalid(item, startDateColumn, 'required') && 
+                    isFieldInvalid(item, startDateColumn, undefined)">
+                    {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                </mat-error>
+            </div>
+        </div>
+    </ng-container>
+</div>

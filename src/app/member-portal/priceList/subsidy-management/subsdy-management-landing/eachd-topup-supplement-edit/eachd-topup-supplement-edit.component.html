@@ -1,0 +1,99 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+        <h2 mat-dialog-title>Edit EACHD Top Up supplement</h2>
+        <mat-icon class="m-r-10 modal-close-icon">close</mat-icon>
+    </div>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <mat-tab-group>
+        <mat-tab>
+            <ng-template mat-tab-label>Rates</ng-template>
+    <h4 class="m-t-0">For consumers who were in receipt of an EACHD the package on 31 July 2013</h4>
+ <div fxFlex="100" fxLayout="row wrap">
+    
+    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+        <mat-label>Daily amount of supplement
+        </mat-label>
+        <mat-form-field appearance="outline">
+            <input matInput type="text" formControlName="firstName">
+            <mat-error>
+                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+        <mat-label>Start Date
+        </mat-label>
+        <kendo-datepicker format="dd/MM/yyyy">
+        </kendo-datepicker>
+    </div>
+    <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+        <mat-label>Expiry Date
+        </mat-label>
+        <kendo-datepicker format="dd/MM/yyyy">
+        </kendo-datepicker>
+    </div>
+ </div>
+ </mat-tab>
+ <mat-tab>
+    <ng-template mat-tab-label>Schedule</ng-template>
+<h4 class="m-t-0">For consumers who were in receipt of an EACHD the package on 31 July 2013</h4>
+<div fxFlex="100" fxLayout="row wrap">
+
+<div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+<mat-label>Daily amount of supplement
+</mat-label>
+<mat-form-field appearance="outline">
+    <input matInput type="text" formControlName="firstName">
+    <mat-error>
+        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+</mat-form-field>
+</div>
+<div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+<mat-label>Start Date
+</mat-label>
+<kendo-datepicker format="dd/MM/yyyy">
+</kendo-datepicker>
+</div>
+<div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+<mat-label>Expiry Date
+</mat-label>
+<kendo-datepicker format="dd/MM/yyyy">
+</kendo-datepicker>
+</div>
+</div>
+</mat-tab>
+ <mat-tab>
+    <ng-template mat-tab-label>History</ng-template>
+    <h4 class="m-t-0">For consumers who were in receipt of an EACHD the package on 31 July 2013</h4>
+ <div fxFlex="100" fxLayout="row wrap">
+    
+    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+        <mat-label>Daily amount of supplement
+        </mat-label>
+        <mat-form-field appearance="outline">
+            <input matInput type="text" formControlName="firstName">
+            <mat-error>
+                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+        <mat-label>Start Date
+        </mat-label>
+        <kendo-datepicker format="dd/MM/yyyy">
+        </kendo-datepicker>
+    </div>
+    <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+        <mat-label>Expiry Date
+        </mat-label>
+        <kendo-datepicker format="dd/MM/yyyy">
+        </kendo-datepicker>
+    </div>
+ </div>
+</mat-tab>
+ </mat-tab-group>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button class="bgcolor-grey2 fntcolor-white m-r-10" mat-flat-button type="button" fxFlex="nogrow">{{'Shared.FormButtons.Cancel' | translate}}</button>
+    <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" fxFlex="nogrow">{{'Shared.FormButtons.Save' | translate}}</button>
+</mat-dialog-actions>
+
+</div>

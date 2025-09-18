@@ -1,0 +1,44 @@
+<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Employee.UploadHistory' | translate}}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+        <div class="grid-area m-b-15" fxLayout="row wrap" fxFlex="100">
+            <kendo-grid class="grid-new-theme" [data]="gridData" [pageSize]="state.take" [skip]="state.skip"
+                [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                    info: paginationConfig.info, 
+                    previousNext : paginationConfig.previousNext, 
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column field="originalFileName" title="{{'App.Dashboard.Employee.FileName' | translate}}"
+                    width="180">
+                </kendo-grid-column>
+                <kendo-grid-column field="employeeItemStatus.name"
+                    title="{{'App.Dashboard.Employee.ItemStatus' | translate}}" width="200">
+                </kendo-grid-column>
+                <kendo-grid-column field="comment" title="{{'App.Dashboard.Employee.Comment' | translate}}" width="300">
+                </kendo-grid-column>
+                <kendo-grid-column field="statusChangedDate"
+                    title="{{'App.Dashboard.Employee.StatusChangedDate' | translate}}" width="150">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <div>{{ dataItem.statusChangedDate | dateTimeFormat }}</div>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="statusChangedBy"
+                    title="{{'App.Dashboard.Employee.StatusChangedBy' | translate}}" width="150">
+                </kendo-grid-column>
+                <kendo-grid-command-column width="120" field="actions" title="{{'Shared.Grid.Actions' | translate}}">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <button kendoGridEditCommand class="k-primary" (click)="viewDocument(dataItem.fileUrl)"
+                            matTooltip="{{'App.Dashboard.Employee.View' | translate}}"><mat-icon>visibility</mat-icon></button>
+                    </ng-template>
+                </kendo-grid-command-column>
+            </kendo-grid>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions fxLayoutAlign="flex-start flex-start">
+        <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-dialog-close
+            [mat-dialog-close]="true">Close</button>
+    </mat-dialog-actions>

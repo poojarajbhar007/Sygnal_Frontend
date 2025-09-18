@@ -1,0 +1,95 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Roster.ShiftSplitDialog.Title' | translate}}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div class="hcc-form hcc-form-custom1" [formGroup]="shiftSplitFormGroup" fxLayout="row wrap">
+            <div fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="250px">{{'App.Dashboard.Roster.ClientAmendmentRequest.RosterStart' |
+                    translate}}</mat-label>
+                <mat-label fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline">
+                    : <strong>{{rosterStart | date:dateTimeConstantsFormat: 'UTC'}}</strong>
+                </mat-label>
+            </div>
+            <div fxFlex="100" fxLayout="row wrap" class="p-y-15">
+                <mat-label fxFlex="250px">{{'App.Dashboard.Roster.ClientAmendmentRequest.RosterFinish' |
+                    translate}}</mat-label>
+                <mat-label fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline">
+                    : <strong>{{rosterFinish | date:dateTimeConstantsFormat: 'UTC'}}</strong>
+                </mat-label>
+            </div>
+            <div class="create-client-forms" fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="250px">{{'App.Dashboard.Roster.ShiftSplitDialog.NumberOfSplitInputLabel' |
+                    translate}}</mat-label>
+                <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline">
+                    <input matInput type="number" min="2" formControlName="numberOfSplits">
+                    <mat-error
+                        *ngIf="(shiftSplitFormGroup.get('numberOfSplits').touched && shiftSplitFormGroup.get('numberOfSplits').invalid)">{{'Shared.CommonErrorMessage.Required'
+                        | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="p-y-15 roster-new-theme-btn" fxFlex="100" fxLayout="row" fxLayoutAlign="end center">
+                <button class="bg-color-blue-new-theme btn-new-theme" mat-flat-button type="button" fxFlex="nogrow"
+                    (click)="splitShift()">
+                    {{'App.Dashboard.Roster.ShiftSplitDialog.SplitActionLabel' | translate}}</button>
+            </div>
+            <div class="hcc-divider2"></div>
+            <div fxFlex="100" fxLayout="row wrap" class="amendment-grid-view transactions-grid">
+                <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [pageSize]="state.take"
+                    [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                    (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                info: paginationConfig.info,
+                previousNext : paginationConfig.previousNext,
+                type: paginationConfig.type,
+                pageSizes: paginationConfig.pageSizes}" (cellClick)="cellClickHandler($event)"
+                    (cellClose)="cellCloseHandler($event)">
+                    <kendo-grid-column field="rosterStart"
+                        title="{{'App.Dashboard.Roster.ClientAmendmentRequest.RosterStart' | translate}}" width="190px">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <span *ngIf="!(dataItem.isEdited)" class="edit-icon"><mat-icon>edit</mat-icon></span>
+                            {{dataItem.rosterStart | date:dateTimeConstantsFormat: 'UTC'}}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup">
+                            <kendo-datetimepicker [formControl]="formGroup.get('rosterStart')"
+                                [format]="'dd/MM/yyyy hh:mm a'"></kendo-datetimepicker>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column editor="date" field="rosterFinish"
+                        title="{{'App.Dashboard.Roster.ClientAmendmentRequest.RosterFinish' | translate}}"
+                        width="190px">
+
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <span *ngIf="!(dataItem.isEdited)"
+                                class="edit-icon"><mat-icon>edit</mat-icon></span>{{dataItem.rosterFinish |
+                            date:dateTimeConstantsFormat: 'UTC'}}
+                        </ng-template>
+
+                        <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup">
+                            <kendo-datetimepicker [formControl]="formGroup.get('rosterFinish')"
+                                [format]="'dd/MM/yyyy hh:mm a'"></kendo-datetimepicker>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-command-column width="100px">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <div fxFlex="row" fxLayoutAlign="start stretch">
+                                <span class="m-x-5 m-t-5" (click)="removeSplitTimeSlot(dataItem)"
+                                    [matTooltip]="'App.Dashboard.Roster.ShiftSplitDialog.DeleteShiftLabel' | translate">
+                                    <img src="../../../../../assets/images/delete-grey-icon.svg" alt="">
+                                </span>
+                            </div>
+                        </ng-template>
+                    </kendo-grid-command-column>
+                </kendo-grid>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end" class="p-x-24">
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">
+            <button class="btn-new-theme bg-color-white-new-theme" mat-flat-button type="button" mat-dialog-close
+                [mat-dialog-close]="true">{{'Shared.FormButtons.Cancel' | translate}}</button>
+            <button class="bg-color-blue-new-theme btn-new-theme" mat-flat-button type="button" fxFlex="nogrow"
+                (click)="addSpliShifts()">{{'Shared.FormButtons.Update' | translate}}</button>
+        </div>
+    </mat-dialog-actions>
+</div>

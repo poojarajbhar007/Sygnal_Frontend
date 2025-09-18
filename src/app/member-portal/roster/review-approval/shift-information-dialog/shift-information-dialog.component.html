@@ -1,0 +1,16 @@
+﻿<h2 mat-dialog-title>
+    <strong>
+        <i class="fa fa-info-circle m-r-5" aria-hidden="true"></i>
+        {{'App.Dashboard.Roster.ReviewApprovalView.InformationDialog.Title' | translate}}
+    </strong>
+</h2>
+<mat-dialog-content>
+    <div *ngIf="displayData.kmInformation.totalTravelDistanse != null" fxFlexLayout="row wrap">
+        <div fxFlex="50">{{'App.Dashboard.Roster.ReviewApprovalView.InformationDialog.lblPayroll' | translate}}<strong class="m-l-15">: {{displayData.kmInformation.totalTravelDistanse}}</strong></div>
+        <div fxFlex="50">{{'App.Dashboard.Roster.ReviewApprovalView.InformationDialog.lblBilled' | translate}}<strong class="m-l-15">: {{displayData.kmInformation.billedTravelDistanse}}</strong></div>
+    </div>
+    <div *ngFor="let error of displayData.errors">
+        {{error}}
+    </div>
+
+</mat-dialog-content>

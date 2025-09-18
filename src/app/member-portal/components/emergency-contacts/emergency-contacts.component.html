@@ -1,0 +1,40 @@
+﻿<div class="hcc-form p-15 m-b-15" fxLayout="row wrap" [formGroup]="emergencyContactForm" *ngFor="let emergencyContact of emergencyContactList ; index as i"
+     [ngStyle]="{'border':'1px solid grey', 'borderRadius': '5px'}">
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'Shared.CommonFormFields.Name' | translate}}</mat-label>
+            <input matInput [formControlName]="'name_'+emergencyContact.emergencyContactId" >
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'Shared.CommonFormFields.ContactNo' | translate}}</mat-label>
+            <input matInput [formControlName]="'contact_no_' + emergencyContact.emergencyContactId" >
+        </mat-form-field>
+    </div>
+    <div fxFlex="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'Shared.CommonFormFields.OptionSelect' | translate}}</mat-label>
+            <mat-select [formControlName]="'client_relationship_'+emergencyContact.emergencyContactId" name="client-relationship" id="client-relationship">
+                <mat-option [value]="null">
+                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                </mat-option>
+                <mat-option *ngFor="let relationship of relationships" [value]="relationship.value * 1">
+                    {{relationship.name}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+    <div fxLayout="row" *ngIf="i != 0 && !(isView == 1)" fxLayoutAlign="start center" fxFlex="100" style="padding-bottom:10px">
+        <button class="bgcolor-darkred fntcolor-white btn-round" (click)="deleteEmergencyContactDetails(emergencyContact)" mat-flat-button name="account-info-add" id="account-info-add" type="button">
+            Delete contact
+        </button>
+    </div>
+</div>
+
+<div *ngIf="!(isView == 1)" class="hcc-form" fxLayout="row wrap" fxLayoutAlign="start center">
+    <button class="bgcolor-blue fntcolor-white" (click)="addEmergencyContact()" mat-flat-button name="emergency-contact" id="emergency-contact" type="button">
+        {{'App.Dashboard.SupportRequest.EmergencyContacts.AddEmergencyContact' | translate}}
+    </button>
+</div>
+    

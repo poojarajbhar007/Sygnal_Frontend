@@ -1,0 +1,56 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.DynamicStatus.Landing.ViewStatus' | translate}}{{ statusTypeName ? ' (' + statusTypeName + ')': '' }}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div fxLayout="row wrap">
+            <div fxLayoutAlign="flex-end center" fxFlex="100" class="m-b-15">
+                <div fxLayout="row wrap" >
+                <button *ngxPermissionsOnly="['DynamicStatusCreate']" class="bgcolor-blue fntcolor-white m-r-15 dialog-btn btn-bdr-radius new-theme-btn" (click)="openDialogCreateDynamicStatus()" mat-flat-button
+                    type="button" fxFlex="nogrow">
+                    {{'App.Dashboard.DynamicStatus.Landing.CreateStatus' | translate }}
+                </button>
+                <button *ngxPermissionsOnly="['DynamicStatusEdit']" class="bgcolor-blue fntcolor-white m-r-15 dialog-btn btn-bdr-radius new-theme-btn" (click)="openDialogCreateStatusSequence()" mat-flat-button
+                    type="button">
+                    {{'App.Dashboard.DynamicStatus.Landing.ManageStatusSequence' | translate }}
+                </button>
+                <button *ngxPermissionsOnly="['DynamicStatusEdit']" class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" (click)="navigateToUserGroups()" mat-flat-button type="button">
+                    {{'App.Dashboard.DynamicStatus.Landing.ManageUserGroups' | translate }}
+                </button>
+            </div>
+            </div>
+            <div fxLayout="column">
+                <div fxFlex="100">
+                    <kendo-grid class="grid-new-theme m-t-0" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+                        [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                        [columnMenu]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                            info: paginationConfig.info,
+                            previousNext : paginationConfig.previousNext,
+                            type: paginationConfig.type,
+                            pageSizes: paginationConfig.pageSizes}">
+                        <kendo-grid-column field="employeeStatus"
+                            title="{{'App.Dashboard.DynamicStatus.Landing.StatusName' | translate}}" width="350"
+                            [sticky]="true">
+                        </kendo-grid-column>
+                        <kendo-grid-command-column width="70" [sticky]="true" [columnMenu]="false">
+                            <!-- <ng-template kendoGridCellTemplate let-dataItem>
+                                <button kendoGridEditCommand class="bgcolor-blue fntcolor-white m-r-10"
+                                    (click)="navigateToLink(dataItem.employeeStatusId)"
+                                    [matTooltip]="'App.Dashboard.DynamicStatus.Landing.ViewStatus' | translate"><mat-icon>visibility</mat-icon></button>
+                                <button kendoGridEditCommand class="bgcolor-red fntcolor-white"
+                                    *ngIf="isDynamicStatusDeleteAllowed"
+                                    (click)="openStatusDeleteConfirmationDialog(dataItem.employeeStatusId)"
+                                    [matTooltip]="'App.Dashboard.DynamicStatus.Landing.DeleteStatusLabel' | translate"><mat-icon>delete</mat-icon></button>
+                            </ng-template> -->
+                        </kendo-grid-command-column>
+                    </kendo-grid>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+
+    </mat-dialog-actions>
+</div>

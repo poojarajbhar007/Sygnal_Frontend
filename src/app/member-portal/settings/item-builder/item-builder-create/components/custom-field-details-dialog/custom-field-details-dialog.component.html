@@ -1,0 +1,64 @@
+﻿<div fxFle="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{headerLabels + ' '}}{{'App.Dashboard.FormBuilder.CustomFieldHeading' | translate}}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content fxLayout="column">
+        <div class="hcc-form hcc-form-custom1 create-client-forms m-b-10" [formGroup]="customFieldsForm" fxLayout="row wrap">
+            <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">
+                <div fxFlex="calc(50% - 15px)">
+                    <mat-form-field class="m-r-15" fxFlex="auto" appearance="outline">
+                        <mat-label fxFlex="150px">{{'App.Dashboard.FormBuilder.FieldName' | translate}}</mat-label>
+                        <input matInput formControlName="fieldName" maxlength="400" placeholder="{{'App.Dashboard.FormBuilder.FieldName' | translate}}" (keypress)="omit_special_char($event)">
+                        <mat-error *ngIf="(customFieldsForm.get('fieldName').touched && customFieldsForm.get('fieldName').invalid)">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="calc(50% - 15px)">
+                    <mat-form-field fxFlex="auto" appearance="outline">
+                        <mat-label fxFlex="150px">{{'App.Dashboard.FormBuilder.FieldType' | translate}}</mat-label>
+                        <mat-select formControlName="customFieldTypeId" name="title" id="title">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let customFieldType of customFiledTypeList" [value]="customFieldType.value * 1">
+                                {{customFieldType.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="(customFieldsForm.get('customFieldTypeId').touched && customFieldsForm.get('customFieldTypeId').invalid)">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div fxFlex="100" *ngIf="optionList.length > 0">
+                <h3 class="m-t-0">{{'App.Dashboard.FormBuilder.Options' | translate}}</h3>
+            </div>
+            <div fxFlex="100" *ngFor="let option of optionList">
+                <div *ngIf="!option.isDeleted">
+                    <mat-form-field fxFlex="auto" appearance="outline">
+                        <mat-label fxFlex="150px">{{'App.Dashboard.FormBuilder.OptionName' | translate}}</mat-label>
+                        <input matInput [formControlName]="'option_'+option.optionId" maxlength="400" (keypress)="omit_special_char($event)">
+                        <mat-error *ngIf="(customFieldsForm.get('option_'+option.optionId).touched && customFieldsForm.get('option_'+option.optionId).errors?.required)">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <div fxFlex="56px" style="padding-left: 10px; margin-top: 20px;" *ngIf="option.isNew ? true : isDeleteAllowed">
+                        <span fxlayoutalign="center center" class="grid-icon" (click)="deleteOption(option)" [matTooltip]="'App.Dashboard.FormBuilder.DeleteOption' | translate">
+                            <mat-icon>delete</mat-icon>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div fxFlex="100" fxLayout="row" fxLayoutAlign="end start">
+                <button class="bgcolor-grey5 fntcolor-grey3" *ngIf="isCustomFieldOptionsVisible" (click)="addCustomFieldOptions()" mat-flat-button type="button">
+                    {{'App.Dashboard.FormBuilder.AddOption' | translate}}
+                </button>
+            </div>
+            
+        </div>
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">
+            <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial>
+                {{'Shared.FormButtons.Cancel' | translate}}
+            </button>
+            <button class="bgcolor-blue fntcolor-white" (click)="addCustomField()" mat-flat-button type="button">
+                {{headerLabels}}
+            </button>    
+        </div>
+    </mat-dialog-content>
+</div>

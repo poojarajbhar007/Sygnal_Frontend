@@ -1,0 +1,109 @@
+<div fxLayout="column" class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="searchForm"> 
+    <div fxFlex="100" fxLayout="row">
+        <div fxFlex="calc(33% -15px)" class="date-form-field-custom m-b-15 m-r-15" appearance="outline">
+            <mat-label>{{'App.Dashboard.DynamicFilterForm.FromDate' | translate }}</mat-label>
+            <kendo-datepicker name="fromDate" class="w-100pcnt h-50" [format]="'dd/MM/yyyy'"
+                k-min="configService.configFileObject.KendoDatePickerConfig.MinDate"
+                k-max="configService.configFileObject.KendoDatePickerConfig.MaxDate" [formControlName]="'fromDate'"
+                (valueChange)="onChangeFromDate($event)">
+            </kendo-datepicker>
+            <mat-error *ngIf="(searchForm.get('fromDate').touched && searchForm.get('fromDate').invalid)">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+        <div fxFlex="calc(33% -15px)" class="date-form-field-custom m-b-15 m-r-15" appearance="outline">
+            <mat-label>{{'App.Dashboard.DynamicFilterForm.ToDate' | translate }}</mat-label>
+            <kendo-datepicker name="toDate" class="w-100pcnt h-50" [format]="'dd/MM/yyyy'"
+                k-min="configService.configFileObject.KendoDatePickerConfig.MinDate"
+                k-max="configService.configFileObject.KendoDatePickerConfig.MaxDate" [formControlName]="'toDate'"
+                (valueChange)="onChangeToDate($event)">
+            </kendo-datepicker>
+            <mat-error *ngIf="(searchForm.get('toDate').touched && searchForm.get('toDate').invalid)">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+        <div fxFlex="calc(33% -15px)" class="date-form-field-custom m-b-15">
+            <mat-label>{{'App.Dashboard.DynamicFilterForm.FormSelect' | translate }}</mat-label>
+            <kendo-dropdownlist fxFlex="100" [disabled]="isDisabledForms" class="w-100pcnt h-50" [data]="dataForm"
+                [value]="selectedForm" [textField]="'formName'" [valueField]="'formName'"
+                (valueChange)="handleFormChange($event)" [filterable]="true" (filterChange)="handleFilterForm($event)"
+                formControlName="formHeader" [defaultItem]="defaultFormSelect">
+            </kendo-dropdownlist>
+            <mat-error *ngIf="(searchForm.get('formHeader').touched && searchForm.get('formHeader').invalid)">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+    </div>
+    <div fxFlex="100" fxLayout="row">
+        <div fxFlex="33" class="date-form-field-custom m-b-15 m-r-15">
+            <mat-label>{{'App.Dashboard.DynamicFilterForm.ComponentSelect' | translate }}</mat-label>
+            <kendo-dropdownlist fxFlex="100" [disabled]="isDisabledComponents" class="w-100pcnt h-50"
+                                [data]="groupedData"
+                                [value]="selectedComponent"
+                                [textField]="'question'"
+                                [valueField]="'question'"
+                                (selectionChange)="handleComponentChange($event)"
+                                [filterable]="true"
+                                (filterChange)="handleFilterComponent($event)"
+                                formControlName="sectionComponent"
+                                [defaultItem]="defaultComponentSelect">
+            </kendo-dropdownlist>                
+        </div>
+        <div fxFlex="33" *ngIf="textComponet">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.DynamicFilterForm.SearchText' | translate }}</mat-label>
+                <input matInput type="text" formControlName="searchText" />
+                <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="33" *ngIf="textAreaComponent">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.DynamicFilterForm.SearchText' | translate }}</mat-label>
+                <textarea matInput type="text" formControlName="searchTextArea"></textarea>
+                <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="33" class="date-form-field-custom m-b-15" *ngIf="datePicker">
+            <mat-label>{{'App.Dashboard.DynamicFilterForm.SearchDate' | translate }}</mat-label>
+            <kendo-datepicker name="jobDate" class="w-100pcnt h-50"
+                              [format]="'dd/MM/yyyy'"
+                              k-min="configService.configFileObject.KendoDatePickerConfig.MinDate"
+                              k-max="configService.configFileObject.KendoDatePickerConfig.MaxDate"
+                              formControlName="searchDate">
+            </kendo-datepicker>
+            <mat-error *ngIf="(searchForm.get('searchDate').touched && searchForm.get('searchDate').invalid)">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+        <div fxFlex="33" *ngIf="singleChoice">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.DynamicFilterForm.SearchSc' | translate }}</mat-label>
+                <mat-select formControlName="scOptionId">
+                    <mat-option *ngFor="let option of dataOptions" [value]="option.optionName">
+                        {{option.optionName}}
+                    </mat-option>
+                </mat-select>
+                <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="33" class="date-form-field-custom m-b-15 multiselect-form multiselect" appearance="outline" *ngIf="multiChoice">
+            <mat-label>{{'App.Dashboard.DynamicFilterForm.SearchMc' | translate }}</mat-label>
+            <kendo-multiselect [data]="dataOptions" class="w-100pcnt h-50"
+                               textField="optionName" 
+                               valueField="optionName"
+                               formControlName="mcOption">
+            </kendo-multiselect>
+            <mat-error *ngIf="(searchForm.get('mcOption').touched && searchForm.get('mcOption').invalid)">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+    </div>
+            <div class="btn-pane">
+                <button mat-flat-button (click)="clear()" class="btn-new-theme bg-color-white-new-theme m-b-10">
+                    {{'Shared.FormButtons.Clear' | translate}}
+                </button>
+                <button mat-flat-button (click)="search()" class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                    {{'Shared.FormButtons.Search' | translate }}
+                </button>
+            </div>
+</div>

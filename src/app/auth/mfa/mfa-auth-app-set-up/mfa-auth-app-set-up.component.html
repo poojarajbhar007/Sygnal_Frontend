@@ -1,0 +1,114 @@
+<div class="step-content" fxLayout="column" fxLayoutAlign="center center" class="step-content"
+    *ngIf="!isBackupOptionSelected">
+    <div *ngIf="!isOtpScreenRequested">
+        <div class="auth-box">
+            <h2 class="step-title m-b-0">{{ 'App.Auth.MFA.FollowTheseSteps' | translate }}</h2>
+            <div class="auth-box-description">
+                <div class="step-container m-b-5" fxLayout="column">
+                    <p class="step-text m-b-0 m-t-15">
+                        <b>{{ 'App.Auth.MFA.Step1' | translate }}:</b> {{ 'App.Auth.MFA.OpenYourAuthenticatorApp' |
+                        translate }}
+                        <a class="inline-link m-b-0 learn-link"
+                            href="https://help.sygnal.tech/hc/en-us/articles/42833102838553-Learn-more-about-multi-factor-authentication"
+                            target="_blank">{{
+                            'App.Auth.MFA.DontHaveOneLearnAboutAuthentication' | translate }}</a>
+                    </p>
+                </div>
+            </div>
+            <hr class="border-separtion">
+            <div class="auth-box-description" *ngIf="isScanner">
+                <p class="step-text m-t-0 m-b-0"><b>{{ 'App.Auth.MFA.Step2' | translate }}:</b> {{
+                    'App.Auth.MFA.AddYourAccountToTheAppByScanningThisQR' | translate }}</p>
+                <div *ngIf="qrCodeData" class="qr-container m-t-5" fxLayout="column" fxLayoutAlign="center center">
+                    <qrcode [qrdata]="qrCodeData"></qrcode>
+                    <a class="setup-link m-t-0" (click)="changeIsScanner($event)">{{
+                        'App.Auth.MFA.CantScanTheQRCodeEnterASetupKeyInstead' | translate }}</a>
+                </div>
+            </div>
+            <div [formGroup]="form" class="copy-text-container" *ngIf="!isScanner">
+                <p class="step-text m-t-0 m-b-0"><b>{{ 'App.Auth.MFA.Step2' | translate }}:</b> {{
+                    'App.Auth.MFA.AddYourAccountToTheAppBySetUpKey' | translate }}</p>
+                <div class="copy-item">
+                    <div>{{ 'App.Auth.MFA.Email' | translate }}</div>
+                    <div> <input class="text-style" matInput formControlName="email"></div>
+                    <mat-icon class="copy-icon" (click)="copyText('email')">content_copy</mat-icon>
+                </div>
+
+                <div class="copy-item">
+                    <div>{{ 'App.Auth.MFA.SetupKey' | translate }}</div>
+                    <div> <input class="text-style" matInput formControlName="key"></div>
+                    <mat-icon class="copy-icon" (click)="copyText('key')">content_copy</mat-icon>
+                </div>
+                <a class="setup-link m-t-0" (click)="changeIsScanner($event)">{{ 'App.Auth.MFA.ScanQRInstead' |
+                    translate }}</a>
+            </div>
+
+            <hr class="border-separtion">
+
+            <div class="auth-box-description">
+                <p class="step-text m-b-0"><b>{{ 'App.Auth.MFA.Step3' | translate }}:</b> {{
+                    'App.Auth.MFA.EnterThe6DigitCode' | translate }} <span class="email-text">{{userName}}</span></p>
+                <div fxLayout="row" fxLayoutAlign="center center" class="m-b-10 m-t-15">
+                    <button (click)="performNavigationAction(true)" mat-flat-button class="bgcolor-blue fntcolor-white"
+                        type="button" mat-flat-button fxFlex="200px">
+                        {{ 'App.Auth.MFA.EnterCode' | translate }}
+                    </button>
+                </div>
+                <a class="inline-link learn-link"
+                    href="https://help.sygnal.tech/hc/en-us/articles/42833686182809-Need-help-authenticating"
+                    target="_blank">{{ 'App.Auth.MFA.NeedHelpAuthenticating' | translate }}?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Input Screen -->
+    <div *ngIf="isOtpScreenRequested" class="auth-box">
+        <div *ngIf="!isVerified">
+            <div fxLayout="column" fxLayoutAlign="center center" class="setup-app-container">
+                <div fxLayout="row" fxLayoutAlign="center center" class="auth-app-icons">
+                    <img src="../../../../assets/images/enter-code-auth.svg" alt="Google Authenticator"
+                        class="image-style">
+                </div>
+
+                <div class="inner-div-authenticator">
+                    <h2 class="step-title">
+                        {{ 'App.Auth.MFA.EnterThe6DigitCode' | translate }}
+                    </h2>
+
+                    <input matInput type="text" type="number" class="custom-input" placeholder="Code" maxlength="6"
+                        [(ngModel)]="otpCode" />
+
+                    <div fxLayout="row">
+                        <button (click)="validateCode()" mat-flat-button class="bgcolor-blue fntcolor-white m-t-20"
+                            [disabled]="isButtonDisabled"
+                            [ngClass]="{'bgcolor-blue': !isButtonDisabled, 'bgcolor-grey': isButtonDisabled}"
+                            type="button" fxFlex="100" mat-flat-button>
+                            {{ 'App.Auth.MFA.Confirm' | translate }}
+                        </button>
+                    </div>
+                    <div class="fntcolor-blue m-t-10" *ngIf="isButtonDisabled">
+                        {{ 'App.Auth.MFA.DisableBtnMsg' | translate }}
+                    </div>
+                    <div fxLayout="row" fxLayoutAlign="center center" class="m-b-10">
+                        <button (click)="performNavigationAction(false)" type="button" mat-flat-button fxFlex="200px"
+                            class="link-default">
+                            {{ 'App.Auth.MFA.GoBack' | translate }}
+                        </button>
+                    </div>
+                </div>
+                <div class="auth-links m-t-20">
+                    <a class="auth-link learn-link" (click)="navigate(true)"
+                        *ngIf="!isBackupNeedToshow && !isButtonDisabled">{{
+                        'App.Auth.MFA.IDontHaveACode' | translate }}</a><br />
+                    <a class="auth-link learn-link" (click)="navigate(true)"
+                        href="https://help.sygnal.tech/hc/en-us/articles/42833686182809-Need-help-authenticating"
+                        target="_blank">{{
+                        'App.Auth.MFA.NeedHelpAuthenticating' | translate }}?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div *ngIf="isBackupOptionSelected">
+    <app-mfa-backup-verify [backupEmail]="backupEmail" (refreshPage)="refreshPage()"></app-mfa-backup-verify>
+</div>

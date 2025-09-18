@@ -1,0 +1,43 @@
+.align-center-content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.client-create-dialog {
+    padding: 12px !important;
+}
+
+.c-first-row {
+
+    mat-label {
+        display: block;
+        min-height: 35px;
+        margin-top: 0;
+    }
+}
+
+.k-date-wrapper {
+
+    mat-label {
+        display: block;
+        width: 80%;
+        word-break: break-word !important;
+        line-height: 18px;
+    }
+
+    kendo-datepicker {
+        max-width: 100% !important;
+    }
+}
+
+kendo-dropdownlist {
+    border: 1px solid;
+    border-color: #ddd !important;
+}
+
+
+kendo-dropdownlist, kendo-datepicker, kendo-multiselect {
+    min-height: 51px !important;
+    height: auto !important;
+}

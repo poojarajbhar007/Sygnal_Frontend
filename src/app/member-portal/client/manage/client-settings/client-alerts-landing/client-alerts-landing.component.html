@@ -1,0 +1,50 @@
+<div fxFlex="100" fxLayout="row wrap" class="m-b-60" *ngxPermissionsOnly="['ViewClientAlert']">
+    <div fxFlex="100" fxLayout="row wrap">
+        <div fxFlex="70">
+            <h3 class="sub-sec-heading m-t-10">{{'App.Dashboard.ClientManage.Settings.ClientAlerts' | translate}}</h3>
+        </div>
+        <div fxFlex="30" *ngxPermissionsOnly="['ManageClientAlerts']">
+            <div class="m-b-15" fxFlex="100" fxLayout="row" fxLayoutAlign="end center">
+                <button mat-flat-button class="btn-new-theme bg-color-blue-new-theme m-r-10"
+                        (click)="openDialogAddClientAlert()">
+                    {{
+'App.Dashboard.ClientManage.Settings.Create' |
+                    translate
+                    }}
+                </button>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100" fxLayout="row wrap">
+        <kendo-grid class="grid-height2 grid-new-theme client-settings-grid" [data]="gridData" [selectable]="true" (cellClick)="openDetailDialog($event)"
+                    [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                    [filterable]="false" [columnMenu]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                info: paginationConfig.info,
+                previousNext : paginationConfig.previousNext,
+                type: paginationConfig.type,
+                pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+            <kendo-grid-column field="title" title="{{'App.Dashboard.ClientAlert.Title' | translate}}" width="100">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.title}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="description" title="{{'App.Dashboard.ClientAlert.Description' | translate}}" width="280">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <app-see-more-text [text]="dataItem.description"></app-see-more-text>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate }}" field="actions" class="d-flex" width="40" [sortable]="false">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div fxFlex="100" *ngxPermissionsOnly="['ManageClientAlerts']" fxLayout="row wrap" fxLayoutAlign="center center">
+                        <button (click)="openClientAlert(dataItem.id)" class="grid-icon m-r-0">
+                            <img src="../../../../../../assets/images/grid-edit-icon.svg" alt="">
+                        </button>
+                        <button class="grid-icon m-l-0" (click)="deleteAlert(dataItem.id)">
+                            <img src="../../../../../../assets/images/grid-delete-icon.svg" alt="">
+                        </button>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

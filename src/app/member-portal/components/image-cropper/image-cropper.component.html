@@ -1,0 +1,22 @@
+<div class="tooltipcontent" *ngIf="imageChangedEvent">
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap">
+        <div fxFlex="100" fxLayout="column" class="m-b-15">
+            <div [style.display]="showCropper ? 'none' : null">{{'Shared.blockUI.Loading' | translate}}</div>
+            <image-cropper [imageChangedEvent]="imageChangedEvent" [maintainAspectRatio]="true"
+                [aspectRatio]="aspectRatio" [resizeToWidth]="300" format="png"
+                [style.display]="showCropper ? null : 'none'" (imageLoaded)="imageLoaded()"
+                (loadImageFailed)="loadImageFailed()" (imageCropped)="imageCropped($event)"></image-cropper>
+        </div>
+        <div fxFlex="calc(50% - 15px)" class="m-r-15">
+            <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn"
+                (click)="close()">{{'Shared.FormButtons.Cancel' | translate}}</button>
+        </div>
+        <div fxFlex="calc(50% - 200px)" class="m-r-0">
+            <button mat-flat-button [class.disabled]="!showCropper"
+                class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                (click)="cropImage()">{{'Shared.FormButtons.Crop' | translate}}</button>
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,96 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">
+            {{'App.Dashboard.Report.ClientShiftNote.GenerateClientNoteReport' | translate }}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="p-l-24 p-r-24" fxLayout="column">
+        <div fxLayout="column">
+            <div class="p-b-0 payroll-header modal-forms" fxLayout="row wrap" fxFlex="100" [formGroup]="formGroup">
+                <div fxLayout="column" fxFlex="calc(50% - 15px)" class="date-form-field-custom m-r-15 m-b-20">
+                    <mat-label>
+                        {{'App.Dashboard.Report.ClientShiftNote.StartDate' | translate}}
+                        <span
+                        [ngClass]="formGroup.get('fromDate').touched && formGroup.get('fromDate').hasError('required') ? 'textcolor-red' : ''">*
+                    </span>
+                    </mat-label>
+                    <kendo-datepicker class="datepicker-style" name="fromDate" formControlName="fromDate"
+                        [format]="'dd/MM/yyyy'" [max]="maxDate"
+                        placeholder="{{'App.Dashboard.Report.ClientShiftNote.StartDate' | translate }}" fxFlex.xs="100">
+                    </kendo-datepicker>
+                    <mat-error
+                        *ngIf="formGroup.get('fromDate').touched && formGroup.get('fromDate').hasError('required')">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </div>
+                <div class="date-form-field-custom m-b-20" fxLayout="column" fxFlex="calc(50% - 15px)">
+                    <mat-label>{{'App.Dashboard.Report.ClientShiftNote.ToDate' | translate}}
+                        <span
+                        [ngClass]="formGroup.get('toDate').touched && formGroup.get('toDate').hasError('required') ? 'textcolor-red' : ''">*
+                    </span>
+                    </mat-label>
+                    <kendo-datepicker class="datepicker-style" name="toDate" formControlName="toDate"
+                        [format]="'dd/MM/yyyy'" [min]="minDate"
+                        placeholder="{{'App.Dashboard.Report.ClientShiftNote.ToDate' | translate }}"
+                        fxFlex.xs="100"></kendo-datepicker>
+                    <mat-error *ngIf="formGroup.get('toDate').touched && formGroup.get('toDate').hasError('required')">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </div>
+                <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="date-form-field-custom m-b-20 m-r-15">
+                    <mat-label>{{'App.Dashboard.Report.ClientShiftNote.NotesCategory' | translate}}
+                        <span
+                            [ngClass]="formGroup.get('categoryTypes').touched && formGroup.get('categoryTypes').hasError('required') ? 'textcolor-red' : ''">*
+                        </span>
+                    </mat-label>
+                    <custom-multi-select fxFlex="100" fxLayout="column"
+                        [parentFormControl]="formGroup.get('categoryTypes')" [textName]="'name'" [valueName]="'value'"
+                        [data]="categoryTypes" [isEnableSelectAll]="true"></custom-multi-select>
+                    <mat-error
+                        *ngIf="formGroup.get('categoryTypes').touched && formGroup.get('categoryTypes').hasError('required')">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </div>
+                <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="date-form-field-custom m-b-20">
+                    <mat-label>{{'App.Dashboard.Report.AgedCareClaims.Subsidiary' | translate}}
+                        <span
+                            [ngClass]="formGroup.get('subsidiaries').touched && formGroup.get('subsidiaries').hasError('required') ? 'textcolor-red' : ''">*
+                        </span>
+                    </mat-label>
+                    <custom-multi-select fxFlex="100" fxLayout="column"
+                        [parentFormControl]="formGroup.get('subsidiaries')" [textName]="'name'"
+                        [valueName]="'subsidiaryId'" [data]="subsidiaries" [isEnableSelectAll]="true"
+                        [isSelectAllManaged]="true" (valueChange)="filterClients($event)"
+                        #subsidiariesList></custom-multi-select>
+                    <mat-error
+                        *ngIf="formGroup.get('subsidiaries').touched && formGroup.get('subsidiaries').hasError('required')">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </div>
+                <div fxFlex="49" fxLayout="row wrap" class="date-form-field-custom m-b-20">
+                    <mat-label>{{'App.Dashboard.Report.AgedCareClaims.Client' | translate}}
+                        <span
+                            [ngClass]="formGroup.get('client').touched && formGroup.get('client').hasError('required') ? 'textcolor-red' : ''">*
+                        </span>
+                    </mat-label>
+                    <custom-multi-select fxFlex="100" fxLayout="column" [parentFormControl]="formGroup.get('client')"
+                        [textName]="'client'" [valueName]="'id'" [data]="filteredClientList"
+                        [isEnableSelectAll]="true"></custom-multi-select>
+                    <mat-error *ngIf="formGroup.get('client').touched && formGroup.get('client').hasError('required')">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' |
+                translate}}
+            </button>
+            <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" (click)="download()"
+                mat-flat-button type="button" fxFlex="nogrow">
+                {{'Shared.FormButtons.Generate' | translate}}
+            </button>
+        </div>
+    </mat-dialog-actions>
+</div>

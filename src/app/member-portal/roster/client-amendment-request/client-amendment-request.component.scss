@@ -1,0 +1,322 @@
+﻿
+@import '../../../../styles/hcc-pallet.scss';
+
+.fntcolor-white .approved.mat-icon-no-color {
+    color: #83d446;
+}
+
+.not-approved {
+    color: #ffffff;
+    background-color: #ec7575;
+    border-radius: 10px;
+    padding: 0px 10px;
+    font-weight: 600;
+    font-size: 10px;
+}
+
+.published {
+    color: #f5a800;
+    background-color: #f5a800;
+    border-radius: 10px;
+    padding: 0px 10px;
+    font-weight: 600;
+    font-size: 10px;
+}
+
+.hcc-divider2 {
+    margin: 30px 0;
+    border-bottom: 1px dashed rgba(map-get( $hcc-palette, grey1 ),0.25) !important;
+    border-top: none;
+}
+
+.green-txt{
+    color: green;
+}
+
+// New CSS
+.mat-panel-content-custom {
+    font-family: 'Mulish', sans-serif !important;
+    span {
+        font-size: 16px;
+        line-height: 25px;
+
+        @media screen and (max-width: 1360px) {
+            font-size: 14px;
+        }
+    }
+
+    .f-w-500 {
+        font-family: 'Mulish', sans-serif !important;
+        font-weight: 600;
+    }
+
+    .label-field {
+        font-size: 14px;
+        font-weight: 400;
+        color: #6C757D;
+        margin-right: 5px;
+        font-family: 'Mulish', sans-serif !important;
+    }
+
+    .mat-standard-chip {
+        border-radius: 3px;
+        padding: 5px 10px;
+        background-color: #FFC12D;
+        color: #fff;
+    }
+
+    .lineitem-grid-actions {
+        span {
+            padding: 0 !important;
+            width: max-content !important;
+            height: max-content !important;
+            line-height: initial !important;
+        }
+    }
+
+    .numeric-text, .string-text {
+        font-family: 'Mulish', sans-serif !important;
+        font-size: 14px;
+    
+        @media screen and (max-width: 1360px) {
+            font-size: 12px;
+        }
+    }
+
+    .numeric-text {
+        font-weight: 700;
+    }
+}
+
+.approval-client-name {
+    font-weight: 700;
+}
+
+.approved-text{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0px;
+    img{
+        width: 15px;
+    }
+    p{
+      color: #92d050;
+      font-size: 16px;
+      margin: 0px 0px 0px 0px;
+      span{
+          font-weight: bold;
+      }
+    }  
+  }
+  
+  .label-field {
+    font-size: 14px;
+    font-weight: 400;
+    color: #6C757D;
+    margin-right: 5px;
+    font-family: 'Mulish', sans-serif !important;
+}
+
+.appr-text{
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.save-last-edited-text{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0px;
+    img{
+        width: 15px;
+    }
+    p{
+      color: #3d559d;
+      font-size: 16px;
+      margin: 0px 0px 0px 0px;
+      span{
+          font-weight: bold;
+      }
+    } 
+}
+
+.amedment-alert-note {
+    color: #E81A1A;
+
+    span {
+        font-weight: bold;
+    }
+}
+
+.amedment-information-note{
+    color: #218bfc;
+
+    span {
+        font-weight: bold;
+    }
+
+    p{
+        margin-top: 0px;
+        margin-bottom: 0px;
+    }
+}
+
+.btn-kms-value{
+    background-color: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    text-decoration: underline;
+    font-weight: 500;
+    color: #3d559d;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.custom-popover {
+    background-color: #333 !important;  /* Dark background */
+    color: white !important;            /* White text */
+    border-radius: 8px !important;       /* Rounded corners */
+    padding: 10px !important;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+.popover-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    padding: 12px;
+    min-width: 220px;
+}
+
+.client-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5f7ff;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.client-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.client-name {
+    color: #333;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+.client-label {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+}
+
+.total-kms {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.travel-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.travel-details:last-child {
+    border-bottom: none;
+}
+
+.travel-name {
+    font-size: 14px;
+    color: #333;
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+.travel-kms {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.ellipsis-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 250px;
+}
+
+.km-budget-container {
+    display: flex;
+    align-items: center;
+}
+
+.km-budget-input {
+    min-width: 150px;
+    max-width: 200px;
+    margin-top:-19px;
+}
+
+.km-custom-form-field {
+    width: 82%;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.km-details {
+    background-color: #FAF8FE !important;
+    height: 26px;
+    border-radius: 7px;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 154px;
+    font-size: 15px;
+    font-weight: bold;
+    padding-left: 10px;
+}
+
+.mat-expansion-panel-like {
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+    padding: 16px;
+    background-color: white;
+}
+
+.k-numerictextbox .k-select {
+  display: none;
+}
+
+.k-numerictextbox .k-numeric-wrap {
+  padding-right: 2px;
+}
+
+::ng-deep kendo-numerictextbox .k-spin-button {
+    display: none !important;
+}

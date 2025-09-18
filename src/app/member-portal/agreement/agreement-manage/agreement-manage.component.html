@@ -1,0 +1,222 @@
+<mat-card>
+    <div fxLayout="column">
+        <h2 *ngIf="agreementId && isEditView">
+            {{'App.Dashboard.AgreementList.EditAgreement' | translate}}
+            <span class="txt-fullname">{{currentAgreement.uniqueId}} of {{currentAgreement.user.fullName}}</span>
+        </h2>
+        <h2 *ngIf="agreementId && !isEditView">
+            {{'App.Dashboard.AgreementList.ViewAgreement' | translate}}
+            <span class="txt-fullname">{{currentAgreement.uniqueId}} of {{currentAgreement.user.fullName}}</span>
+        </h2>
+        <h2 *ngIf="!agreementId">
+            {{'App.Dashboard.AgreementList.CreateAgreement' | translate}}
+            <span class="txt-fullname">for {{currentClientName}}</span>
+        </h2> 
+    <div class="header-area sticky-header" fxLayout="column" fxLayoutGap="15px">
+        <div class="button-panel" fxLayout="row wrap" fxLayoutAlign="space-around center">
+            <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToPreviousStage()"
+                    mat-flat-button type="button">
+                <mat-icon>chevron_left</mat-icon>Back
+            </button><span fxFlex></span>
+            <div *ngIf="agreementId && isNdis && formHeaderId != 0" class="m-r-0">
+                <form-view-action-directive [id]="formHeaderAnswersId" [formHeaderId]="formHeaderId" [inputParams]="{referenceId : userId, userType: 1, isViewMode:!isEditView}" [formGroup]="manageAgreementForm"
+                                            (saveClick)="saveAgreement()" (cancelClick)="cancel()" (submitClick)="getStatusUpdateConfirmation()" (editClick)="editView()">
+                </form-view-action-directive>
+            </div>
+            <div *ngIf="!(agreementId && isNdis && formHeaderId != 0)">
+                <button *ngIf="!agreementId || isEditView" class="bgcolor-blue fntcolor-white" (click)="saveAgreement()"
+                        mat-flat-button name="account-info-add" id="account-info-add" type="button">
+                    <mat-icon class="m-r-10">save</mat-icon> {{'Shared.FormButtons.Save' | translate}}
+                </button>
+                <button *ngIf="agreementId && !isEditView && (currentAgreement.agreementStatusId == 1)"
+                        class="bgcolor-blue fntcolor-white" (click)="editView()" mat-flat-button name="account-info-add"
+                        id="account-info-add" type="button">
+                    <i class="fa fa-pencil m-r-10" aria-hidden="true"></i>{{'App.Dashboard.AgreementList.Edit' | translate}}
+                </button>
+                <!-- <button *ngIf="agreementId && !isEditView" class="bgcolor-blue fntcolor-white"
+                        (click)="sendForSignature()" mat-flat-button name="account-info-add" id="account-info-add"
+                        type="button">
+                    {{'App.Dashboard.AgreementList.SendForSignature' | translate}}
+                </button> -->
+                <button *ngIf="agreementId && isEditView && (currentAgreement.agreementStatusId == 1)" class="bgcolor-green fntcolor-white m-l-15"
+                        (click)="getStatusUpdateConfirmation()" mat-flat-button name="account-info-add" id="account-info-add"
+                        type="button">
+                    <mat-icon class="m-r-5">send</mat-icon>  {{'App.Dashboard.AgreementList.AgreementComplete' | translate}}
+                </button>
+            </div>
+            <button *ngIf="agreementId !isEditView" class="bgcolor-blue fntcolor-white" (click)="viewForms()"
+                    mat-flat-button name="account-info-add" id="account-info-add" type="button">
+                <i class="fa fa-file-text m-r-10 m-l-10" aria-hidden="true"></i>{{'App.Dashboard.AgreementList.ViewForms' | translate}}
+            </button>
+        </div>
+    </div>
+    <client-basic-header-directive [userId]="userId"></client-basic-header-directive>
+    <div class="hcc-page-wrapper" fxLayout="row wrap" fxLayoutGap="15px" fxLayoutGap.lt-lg="0">
+        <mat-card fxFlex="calc( 100% - 365px )" fxFlex.lt-lg="100" fxFlexOrder.lt-lg="2" fxFlexOrder="1">
+            <div class="hcc-form" [formGroup]="manageAgreementForm" fxLayout="row wrap">
+                <div fxFlex="50" fxFlex.xs="100" *ngIf="agreementId && !isEditView">
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.Status' | translate}}</mat-label>
+                        <input matInput formControlName="agreementStatus">
+                    </mat-form-field>
+                </div>
+                <div fxFlex="50" fxFlex.xs="100">
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.ClientType' | translate}}</mat-label>
+                        <mat-select formControlName="clientTypeId" name="clientTypeId" id="clientTypeId"
+                                    (selectionChange)="clientTypeChange($event)">
+                            <mat-option [value]="">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of clientTypes" [value]="option.value  * 1">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="manageAgreementForm.get('clientTypeId').touched && manageAgreementForm.get('clientTypeId').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="50" fxFlex.xs="100" *ngIf="isNdis">
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.NdisNumber' | translate}}</mat-label>
+                        <input matInput formControlName="ndis" maxlength="9" minlength="9">
+                        <mat-error *ngIf="manageAgreementForm.get('ndis').touched && manageAgreementForm.get('ndis').invalid">
+                            {{'Shared.CommonErrorMessage.InvalidLenght' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="50" fxFlex.xs="100">
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.AgreementLocation' | translate}}</mat-label>
+                        <mat-select formControlName="agreementLocationId" name="agreementLocationId"
+                                    id="agreementLocationId" (selectionChange)="updatePriceValues($event)">
+                            <mat-option [value]="">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of agreementLocations" [value]="option.value * 1">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="manageAgreementForm.get('agreementLocationId').touched && manageAgreementForm.get('agreementLocationId').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="50" fxFlex.xs="100">
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{'App.Dashboard.AgreementList.States' | translate}}</mat-label>
+                        <mat-select formControlName="statesId" name="statesId" id="statesId"
+                                    (selectionChange)="updatePriceValues($event)">
+                            <mat-option [value]="">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of states" [value]="option.value * 1">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="manageAgreementForm.get('statesId').touched && manageAgreementForm.get('statesId').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="50" fxFlex.xs="100" class="custom-mat-field suburb">
+                    <mat-label>{{'App.Dashboard.AgreementList.Suburb' | translate}}</mat-label>
+                    <kendo-dropdownlist class="p-r-0"
+                                        [data]="suburbs"
+                                        [textField]="'name'"
+                                        [valuePrimitive]="true"
+                                        [valueField]="'value'"
+                                        [filterable]="true"
+                                        (filterChange)="handleFilterSuburb($event)"
+                                        formControlName="suburbId">
+                    </kendo-dropdownlist>
+                    <mat-error *ngIf="manageAgreementForm.get('suburbId').touched && manageAgreementForm.get('suburbId').invalid">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </div>
+                <div fxFlex="50" fxFlex.xs="100">
+                    <mat-form-field appearance="outline">
+                        <mat-label fxFlex="250px">{{'App.Dashboard.AgreementList.StartDate' | translate}}</mat-label>
+                        <input matInput [matDatepicker]="startDatePicker" formControlName="startDate" name="startDate"
+                               data-date-format='dd/MM/yyyy' readonly (dateChange)="calculateWeekSummary($event)">
+                        <mat-datepicker-toggle matSuffix [for]="startDatePicker"></mat-datepicker-toggle>
+                        <mat-datepicker #startDatePicker></mat-datepicker>
+                        <mat-error *ngIf="manageAgreementForm.get('startDate').touched && manageAgreementForm.get('startDate').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="50" fxFlex.xs="100">
+                    <mat-form-field appearance="outline">
+                        <mat-label fxFlex="250px">{{'App.Dashboard.AgreementList.EndDate' | translate}}</mat-label>
+                        <input matInput [matDatepicker]="endDatePicker" formControlName="endDate" name="endDate" [min]="minEndDate"
+                               data-date-format='dd/MM/yyyy' readonly (dateChange)="calculateWeekSummary($event)">
+                        <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
+                        <mat-datepicker #endDatePicker></mat-datepicker>
+                        <mat-error *ngIf="manageAgreementForm.get('endDate').touched && manageAgreementForm.get('endDate').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="landing-page m-y-15" fxLayout="row wrap" *ngIf="agreementId && isNdis && formHeaderId != 0">
+                <form-view-directive [id]="formHeaderAnswersId" [formHeaderId]="formHeaderId"
+                                     [formGroup]="manageAgreementForm" [inputParams]="{versionDisplay: formHeader.versionDisplay , referenceId : userId, userType: 1, isViewMode: !agreementId || !isEditView}" [isFormSubmitted]="isSaveClicked">
+                </form-view-directive>
+            </div>
+            <!-- <div class="landing-page m-y-15" fxLayout="row wrap" *ngIf="agreementId && !isNdis && !isCdc">
+                <app-agreement-price-list [formGroup]="manageAgreementForm"></app-agreement-price-list>
+            </div>
+            <div class="landing-page m-b-15" fxLayout="row wrap" *ngIf="agreementId && !isNdis && !isCdc">
+                <app-agreement-general [formGroup]="manageAgreementForm"></app-agreement-general>
+            </div> -->
+            <div class="landing-page m-b-15" fxLayout="row wrap" *ngIf="agreementId && isCdc">
+                <mat-tab-group fxFlex="100">
+                    <mat-tab label="General">
+                        <app-cdc [formGroup]="manageAgreementForm" [userId]="userId"></app-cdc>
+                    </mat-tab>
+                </mat-tab-group>
+            </div>
+        </mat-card>
+        <mat-card class="hcc-summary-box m-b-15" fxFlex="350px" fxFlex.lt-lg="100" fxFlexOrder.lt-lg="1" fxFlexOrder="2"
+                  *ngIf="agreementId && !isEditView">
+            <h2>Summary Indicator</h2>
+            <mat-progress-bar mode="determinate" value="0"></mat-progress-bar>
+            <mat-nav-list class="document-list-options">
+                <mat-list-item *ngIf="!summaryIndicator || summaryIndicator.length == 0" [style.backgroundColor]="'#ba000d'"
+                               class="fntcolor-white">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                        <div fxLayout="row" fxLayoutAlign="start center" fxFlex="100">
+                            <div fxFlex="auto">{{'App.Dashboard.AgreementList.SummaryIndicatorNotConfigured' | translate}}</div>
+                        </div>
+                    </div>
+                </mat-list-item>
+                <mat-list-item *ngFor="let formType of summaryIndicator"
+                               [style.backgroundColor]="(formType.isPending == true) ? '#ba000d' : '#92D050'"
+                               class="fntcolor-white">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                        <!-- <div [ngStyle]="{'height':'30px'}" *ngIf="formType.id == 2" fxLayout="row"
+                            fxLayoutAlign="start center" fxFlex="100">
+                            <mat-checkbox class="hcc-chkbox-small" (change)="generalConcentToggle($event)"
+                                [disabled]="generalConsentRequiredDisabled" [checked]="isGeneralConsentRequired"
+                                fxFlex="100">General Consent Required
+                            </mat-checkbox>
+                        </div> -->
+                        <div fxLayout="row" fxLayoutAlign="start center" fxFlex="100">
+                            <!-- *ngIf="formType.id != 2 || (formType.id == 2 && isGeneralConsentRequired)"> -->
+                            <!-- <div fxLayout="row"  fxFlex> -->
+                            <div fxFlex="auto">
+                                <i class="fa fa-check-circle m-r-5" aria-hidden="true"></i>
+                                {{formType.name}}
+                            </div>
+                            <!-- </div>  -->
+                            <!-- <mat-icon fxFlex="30px">info</mat-icon>               -->
+                        </div>
+                    </div>
+                </mat-list-item>
+            </mat-nav-list>
+        </mat-card>
+    </div>
+</div>
+</mat-card>

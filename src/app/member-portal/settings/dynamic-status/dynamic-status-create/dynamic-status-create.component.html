@@ -1,0 +1,246 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{formHeading}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="client-create-dialog" fxLayout="column">
+        <div class="hcc-page-wrapper p-x-24" fxLayout="row" fxLayoutGap="15px">
+            <div fxFlex="100">
+                <div fxLayout="column">
+                    <div class="hcc-form hcc-form-custom1 transactions-grid m-b-20" [formGroup]="employeeStatusForm"
+                        fxLayout="row wrap">
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-r-15">
+                            <mat-form-field appearance="outline" class="w-100pcnt">
+                                <mat-label>{{'App.Dashboard.DynamicStatus.Create.StatusName' | translate}}</mat-label>
+                                <input (keypress)="omit_special_char($event)" matInput formControlName="name">
+                                <mat-error
+                                    *ngIf="(employeeStatusForm.get('name').touched && employeeStatusForm.get('name').invalid)">{{'Shared.CommonErrorMessage.Required'
+                                    | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 0px)" fxLayout="row wrap" class="m-r-0 p-r-0 m-b-10">
+                            <mat-form-field appearance="outline" class="w-100pcnt">
+                                <mat-label>
+                                    {{'App.Dashboard.DynamicStatus.Create.StatusTypeName' | translate}}
+                                </mat-label>
+                                <mat-select formControlName="statusId" name="statusId" id="statusId">
+                                    <mat-option [value]="0">
+                                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                    </mat-option>
+                                    <mat-option *ngFor="let option of statuses" [value]="option.id * 1">
+                                        {{option.name}}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error
+                                    *ngIf="employeeStatusForm.get('statusId').touched && employeeStatusForm.get('statusId').invalid">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="100" fxLayout="row wrap" class="date-form-field-custom ">
+                            <mat-label class="m-t-0">{{'App.Dashboard.DynamicStatus.Create.AuthorizedStatus' |
+                                translate}}</mat-label>
+                            <kendo-multiselect #multiselect [data]="existingOtherStatus"
+                                formControlName="authorizedEmployeeStatus" [textField]="'name'" [valueField]="'id'"
+                                [filterable]="true" [autoClose]="false" fxFlex="calc(100% - 250px)" fxFlex.xs="100"
+                                class="p-r-0" [virtual]="{itemHeight: 40}">
+                                <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                                    <input type="checkbox" class="k-checkbox" [checked]="isItemSelected(dataItem.id)">
+                                    <label class="k-checkbox-label option" title="{{ dataItem.name }}">{{ dataItem.name }}</label>
+                                </ng-template>
+                            </kendo-multiselect>
+                        </div>
+                        <div class="m-t-30 m-b-10" fxFlex="100" fxLayout="row wrap"
+                            fxLayoutAlign="space-between center">
+                            <h4 class="m-b-0">{{'App.Dashboard.DynamicStatus.Create.UserGroups' | translate}}</h4>
+                            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                                (click)="assignUserGroups()" mat-flat-button type="button" *ngIf="!isViewMode">
+                                {{'App.Dashboard.DynamicStatus.Create.AssignUserGroups' | translate }}
+                            </button>
+                        </div>
+                        <kendo-grid class="grid-height1 grid-new-theme" [data]="gridData" [pageSize]="state.take"
+                            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                            [columnMenu]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                info: paginationConfig.info,
+                                previousNext : paginationConfig.previousNext,
+                                type: paginationConfig.type,
+                                pageSizes: paginationConfig.pageSizes}">
+                            <kendo-grid-column field="name"
+                                title="{{'App.Dashboard.DynamicStatus.Create.UserGroupNameLabel' | translate}}"
+                                width="250">
+                            </kendo-grid-column>
+                            <kendo-grid-column *ngIf="!isViewMode" width="40" field="Action"
+                                title="{{'Shared.Grid.Actions' | translate }}" class="d-flex">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <button class="grid-icon" (click)="removeUserGroup(dataItem)"
+                                        [matTooltip]="'App.Dashboard.DynamicStatus.Create.DeleteUserGroup' | translate"><img
+                                            src="../../../../../assets/images/grid-delete-icon.svg" alt=""></button>
+                                </ng-template>
+                            </kendo-grid-column>
+                        </kendo-grid>
+
+                        <!-- Item Grid -->
+
+                        <div class="m-t-30 m-b-10" fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">
+                            <h4 class="m-b-0">{{'App.Dashboard.DynamicStatus.Create.Items' | translate}}</h4>
+                            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                                (click)="assignItem()" mat-flat-button type="button" *ngIf="!isViewMode">
+                                {{'App.Dashboard.DynamicStatus.Create.AssignItems' | translate }}
+                            </button>
+                        </div>
+
+                        <kendo-grid class="grid-height1 grid-new-theme" [data]="gridDataItems"
+                            [pageSize]="itemState.take" [skip]="itemState.skip" [sort]="itemState.sort"
+                            [filter]="itemState.filter" [sortable]="true" [columnMenu]="true"
+                            (dataStateChange)="dataStateChangeItem($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                info: paginationConfig.info,
+                                previousNext : paginationConfig.previousNext,
+                                type: paginationConfig.type,
+                                pageSizes: paginationConfig.pageSizes}">
+                            <kendo-grid-column field="name"
+                                title="{{'App.Dashboard.DynamicStatus.Create.ItemGrid.ItemName' | translate}}"
+                                width="120px">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="itemType.name"
+                                title="{{'App.Dashboard.DynamicStatus.Create.ItemGrid.ItemType' | translate}}"
+                                width="90px">
+                            </kendo-grid-column>
+                            <!--<kendo-grid-column field="itemStatus" title="{{'App.Dashboard.DynamicStatus.Create.ItemGrid.ItemStatus' | translate}}" width="90px">
+                        </kendo-grid-column>-->
+                            <kendo-grid-column
+                                title="{{'App.Dashboard.DynamicStatus.Create.ItemGrid.AutoIssue' | translate}}"
+                                width="90px" field="AutoIssue">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <mat-slide-toggle [checked]="dataItem.isAutoIssue" [disabled]="true">
+                                    </mat-slide-toggle>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="isMandatory"
+                                title="{{'App.Dashboard.DynamicStatus.Create.ItemGrid.IsMandatory' | translate}}"
+                                width="90px">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <mat-slide-toggle [checked]="dataItem.isMandatory" [disabled]="true">
+                                    </mat-slide-toggle>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column *ngIf="!isViewMode" width="60" title="{{'Shared.Grid.Actions' | translate }}" field="Action" class="d-flex">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <button class="grid-icon" (click)="removeItem(dataItem)"
+                                        [matTooltip]="'App.Dashboard.DynamicStatus.Create.ItemGrid.Delete' | translate"><img src="../../../../../assets/images/grid-delete-icon.svg" alt=""></button>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <ng-template kendoGridDetailTemplate let-dataItem>
+
+                                <kendo-grid class="grid-height1 grid-new-theme" [data]="dataItem.secondaryList">
+                                    <kendo-grid-column field="fieldName"
+                                        title="{{'App.Dashboard.DynamicStatus.Create.ItemGrid.SecondaryGrid.SecondaryFieldName' | translate}}"
+                                        width="200">
+                                    </kendo-grid-column>
+                                    <kendo-grid-column field="isMandatory"
+                                        title="{{'App.Dashboard.DynamicStatus.Create.ItemGrid.SecondaryGrid.IsMandatory' | translate}}"
+                                        width="150">
+                                        <ng-template kendoGridCellTemplate let-dataItem>
+                                            <mat-slide-toggle [checked]="dataItem.isMandatory" [disabled]="true">
+                                            </mat-slide-toggle>
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <ng-template kendoGridDetailTemplate let-dataItem>
+
+                                        <kendo-grid class="grid-height1 grid-new-theme"
+                                            [data]="dataItem.teritoraryList">
+                                            <kendo-grid-column field="fieldName"
+                                                title="{{'App.Dashboard.DynamicStatus.Create.ItemGrid.TeritoraryGrid.TeritoraryFieldName' | translate}}"
+                                                width="200">
+                                            </kendo-grid-column>
+                                            <kendo-grid-column field="isMandatory"
+                                                title="{{'App.Dashboard.DynamicStatus.Create.ItemGrid.TeritoraryGrid.IsMandatory' | translate}}"
+                                                width="150">
+                                                <ng-template kendoGridCellTemplate let-dataItem>
+                                                    <mat-slide-toggle [checked]="dataItem.isMandatory"
+                                                        [disabled]="true">
+                                                    </mat-slide-toggle>
+                                                </ng-template>
+                                            </kendo-grid-column>
+                                        </kendo-grid>
+
+                                    </ng-template>
+                                </kendo-grid>
+
+                            </ng-template>
+                        </kendo-grid>
+
+                        <!-- RFI Grid -->
+
+                        <div class="m-t-30 m-b-10" fxFlex="100" fxLayout="row wrap"
+                            fxLayoutAlign="space-between center">
+                            <h4 class="m-b-0">{{'App.Dashboard.DynamicStatus.Create.rfiForms' | translate}}</h4>
+                            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                                (click)="assignRFIForm()" mat-flat-button type="button" *ngIf="!isViewMode">
+                                {{'App.Dashboard.DynamicStatus.Create.AssignRFI' | translate }}
+                            </button>
+                        </div>
+                        <kendo-grid class="grid-height1 grid-new-theme" [data]="gridDataRFI" [pageSize]="stateRFI.take"
+                            [skip]="stateRFI.skip" [sort]="stateRFI.sort" [filter]="stateRFI.filter" [sortable]="true"
+                            [columnMenu]="true" (dataStateChange)="dataStateChangeRFI($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                info: paginationConfig.info,
+                                previousNext : paginationConfig.previousNext,
+                                type: paginationConfig.type,
+                                pageSizes: paginationConfig.pageSizes}">
+                            <kendo-grid-column field="name"
+                                title="{{'App.Dashboard.DynamicStatus.Create.RFIGrid.RFIName' | translate}}"
+                                width="140px">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="isAutoIssue"
+                                title="{{'App.Dashboard.DynamicStatus.Create.RFIGrid.AutoIssue' | translate}}"
+                                width="90px">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <mat-slide-toggle [checked]="dataItem.isAutoIssue" [disabled]="true">
+                                    </mat-slide-toggle>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="isMandatory"
+                                title="{{'App.Dashboard.DynamicStatus.Create.RFIGrid.IsMandatory' | translate}}"
+                                width="90px">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <mat-slide-toggle [checked]="dataItem.isMandatory" [disabled]="true">
+                                    </mat-slide-toggle>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column *ngIf="!isViewMode" width="50" field="Action" title="{{'Shared.Grid.Actions' | translate }}" class="d-flex">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <button class="grid-icon" (click)="removeRFIForm(dataItem)"
+                                        [matTooltip]="'App.Dashboard.DynamicStatus.Create.RFIGrid.Delete' | translate"><img src="../../../../../assets/images/grid-delete-icon.svg" alt=""></button>
+                                </ng-template>
+                            </kendo-grid-column>
+                        </kendo-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <div>
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button
+                    type="button" mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' |
+                    translate}}
+                </button>
+            </div>
+            <div fxLayout="row wrap">
+                <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    (click)="saveEmployeeStatusDetails()" mat-flat-button type="button" *ngIf="!isViewMode">
+                    {{'Shared.FormButtons.Save' | translate }}
+                </button>
+                <button *ngIf="isViewMode"
+                    class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    (click)="isViewMode = false; changeFormViewMode()" mat-flat-button
+                    name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Edit' | translate}}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</div>

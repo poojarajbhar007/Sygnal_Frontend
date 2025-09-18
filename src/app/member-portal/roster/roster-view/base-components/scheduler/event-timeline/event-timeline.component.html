@@ -1,0 +1,338 @@
+<div class="timeline-container" fxLayoutAlign="center center" *ngIf="!isTimelineVisible">
+    <button mat-flat-button class="btn-new-theme bg-color-blue-new-theme" (click)="getTimeline()"
+        style="margin-top :45px;">
+        <span class="m-r-15"> {{('App.Dashboard.Roster.ViewShiftTimeline' | translate) }}
+        </span>
+    </button>
+</div>
+<div *ngIf="isTimelineVisible && eventId > 0">
+    <div class="timeline-track" fxLayout="row" fxLayoutAlign="start center" fxFlexFill class="m-t-20">
+        <div fxLayoutAlign="end center">
+            <span class="filter-btn" *ngIf="isTimelineVisible" (click)="getTimeline()"><mat-icon
+                    class="sync-btn" style="position: absolute;right: 10px;top: 10px;">sync</mat-icon></span>
+        </div>
+        <div class="timeline-item">
+            <div class="content-timeline m-b-15" fxFlex>
+                <div class="details">
+                    <p class="title">{{ 'App.Dashboard.Roster.Publish' | translate }}</p>
+                    <div class="time">
+                        <ng-container *ngIf="hasPublishStatus; else noPublish">
+                            <p class="text-muted" style="position:relative;margin-left:25px;"><span class="icon"><img
+                                        src="../../../../../../assets/images/roster-created-date.svg"
+                                        style="position:absolute;left: -25px;"></span>{{
+                                publishStatusDate | dateTimeFormat }}
+                            </p>
+                        </ng-container>
+                        <ng-template #noPublish>
+                            <p class="text-muted">N/A</p>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-step">
+            <div class="timeline-circle" [ngClass]="{'completed': hasPublishStatus}">
+                <mat-icon *ngIf="hasPublishStatus" fontSet="material-icons" class="small-check-icon">check</mat-icon>
+            </div>
+            <div class="timeline-line" [ngClass]="{'active': hasPublishStatus}"></div>
+        </div>
+
+        <div class="timeline-item" *ngIf="!isBillableShift">
+            <div class="content-timeline m-b-15" fxFlex>
+                <div class="details">
+                    <p class="title">{{ 'App.Dashboard.Roster.ResourceStatus' | translate }}</p>
+                    <div class="time">
+                        <ng-container *ngIf="timelineDetails?.resourceData?.length === 1; else multipleResources">
+                            <ng-container
+                                *ngIf="timelineDetails.resourceData[0].statusDetails?.length > 0; else noResourceData">
+                                <ng-container *ngFor="let status of timelineDetails.resourceData[0].statusDetails">
+                                    <div class="d-block"
+                                        *ngIf="status.statusId === eventScheduleStatusCodes.shiftResourceAllocationAccept || status.statusId === eventScheduleStatusCodes.shiftResourceAllocationReject; else review"
+                                        style="margin-top:15px !important">
+                                        <p *ngIf="status.statusId === eventScheduleStatusCodes.shiftResourceAllocationAccept"
+                                            class="text-success"
+                                            style="margin-top:0px !important;margin-bottom: 0px !important;"><b>Status
+                                                :</b> Accept</p>
+                                        <p *ngIf="status.statusId === eventScheduleStatusCodes.shiftResourceAllocationReject"
+                                            class="text-danger" style="margin-bottom: 0px !important;"><b>Status :</b>
+                                            Reject
+                                        </p>
+                                        <b> {{ status.statusId ===
+                                            eventScheduleStatusCodes.shiftResourceAllocationAccept ? 'Accepted On' :
+                                            'Rejected On'
+                                            }}</b>
+                                        :
+                                        <p class="text-muted"
+                                            style="margin-top:0px !important;position:relative;margin-left:0px;">
+                                            <span class="icon" style="margin-left:25px;"><img
+                                                    src="../../../../../../assets/images/roster-created-date.svg"
+                                                    style="position:absolute;left: 0px;"></span>
+                                                    {{ (status.deviceDateTime | dateTimeFormat) }}
+                                        </p>
+                                    </div>
+                                    <div #review>
+                                        <p *ngIf="status.statusId === eventScheduleStatusCodes.shiftResourceAllocationReview && !hasResourceStatus()"
+                                            class="text-info" style="margin-bottom: 0px !important;">
+                                            <b>Status :</b> Review
+                                        </p>
+                                    </div>
+                                </ng-container>
+                            </ng-container>
+                        </ng-container>
+                        <ng-template #multipleResources>
+                            <ng-container *ngIf="timelineDetails?.resourceData?.length > 1; else noResourceData">
+                                <div class="m-t-20">
+                                    <div *ngFor="let resource of timelineDetails.resourceData" class="m-b-5">
+                                        <div class="pl-2">
+                                            <ng-container *ngIf="getAcceptOrRejectStatus(resource) as status; else reviewBlock">
+                                                <span><b>Status :</b></span>
+                                                <p *ngIf="status.statusId === eventScheduleStatusCodes.shiftResourceAllocationAccept"
+                                                    class="text-success" style="margin-top:0px !important;margin-bottom: 0px !important;">
+                                                    {{ resource.name }} - Accept
+                                                </p>
+                                                <p *ngIf="status.statusId === eventScheduleStatusCodes.shiftResourceAllocationReject"
+                                                    class="text-danger" style="margin-bottom: 0px !important;">
+                                                    {{ resource.name }} - Reject
+                                                </p>
+                                                <b>
+                                                    {{ status.statusId === eventScheduleStatusCodes.shiftResourceAllocationAccept
+                                                    ? 'Accepted On' : 'Rejected On' }}
+                                                </b> :
+                                                <p class="text-muted" style="margin-top:0px !important;position:relative;margin-left: 0px;">
+                                                    <span class="icon" style="margin-left:25px;">
+                                                        <img src="../../../../../../assets/images/roster-created-date.svg"
+                                                            style="position:absolute;left: 0px;">
+                                                    </span>
+                                                    {{ (status.deviceDateTime | dateTimeFormat) }}
+                                                </p>
+                                            </ng-container>
+
+                                            <ng-template #reviewBlock>
+                                                <ng-container *ngIf="hasReviewStatus(resource)">
+                                                    <b>Status :</b>
+                                                    <p class="text-info" style="margin-top:0px !important;margin-bottom: 0px !important;">
+                                                         {{ resource.name }} - Review
+                                                    </p>
+                                                </ng-container>
+                                            </ng-template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </ng-template>
+
+                        <ng-template #noResourceData>
+                            <p class="text-muted">N/A</p>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-step" *ngIf="!isBillableShift">
+            <div class="timeline-circle" [ngClass]="{'completed': hasResourceStatus()}">
+                <mat-icon *ngIf="hasResourceStatus()" fontSet="material-icons" class="small-check-icon">check</mat-icon>
+            </div>
+            <div class="timeline-line" [ngClass]="{'active': hasResourceStatus()}"></div>
+        </div>
+
+        <div class="timeline-item" *ngIf="!resourcePayrollCancelled() && !hasDeletedStatus && !isBillableShift">
+            <ng-container *ngIf="isMultiResource; else singleResource">
+                <div class="content-timeline m-b-15" fxFlex>
+                    <p class="title">{{ 'App.Dashboard.Roster.ClockInOut' | translate }}</p>
+                    <div *ngFor="let resource of resourceClockTimes | keyvalue">
+                        <div class="details">
+                            <p><b>Staff -</b>{{ resource.key }}<br></p>
+                            <b>Clocked In On :</b>
+                            <div class="time">
+                                <p *ngIf="resource.value.clockIn; else noClockInMulti" class="text-muted"
+                                    style="margin-bottom:0px !important;margin-top:0px !important;position:relative;margin-left:0px;">
+                                    <span class="icon" style="margin-left:24px;"><img
+                                            src="../../../../../../assets/images/roster-created-date.svg"
+                                            style="position:absolute;left: 0px;"></span>{{
+                                    resource.value.clockIn | date: 'dd/MM/yyyy, hh:mm a' }}
+                                </p>
+                                <ng-template #noClockInMulti>
+                                    <span class="text-muted" style="margin-bottom:0px !important;">
+                                        N/A
+                                    </span>
+                                </ng-template>
+                                <br>
+                                <b>Clocked Out On :</b>
+                                <p *ngIf="resource.value.clockOut; else noClockOutMulti" class="text-muted"
+                                    style="margin-top:0px !important;margin-bottom:0px !important;position:relative;margin-left:0px;">
+                                    <span class="icon" style="margin-left:26px;"><img
+                                            src="../../../../../../assets/images/roster-created-date.svg"
+                                            style="position:absolute;left: 0px;"></span>{{
+                                    resource.value.clockOut | date: 'dd/MM/yyyy, hh:mm a' }}
+                                </p>
+                                <ng-template #noClockOutMulti>
+                                    <p class="text-muted" style="margin-top:0px !important;">
+                                        - N/A
+                                    </p>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+
+            <ng-template #singleResource>
+                <div class="content-timeline m-b-15" fxFlex>
+                    <div class="details">
+                        <p class="title">{{ 'App.Dashboard.Roster.ClockInOut' | translate }}</p>
+                        <div class="time">
+                            <div *ngIf="clockInDate; else noClockIn">
+                                <p style="margin-bottom:0px !important;"><b>Clocked In On :</b></p>
+                                <p class="text-muted"
+                                    style="margin-top:0px !important;margin-bottom:0px !important;position:relative;margin-left:0px;">
+                                    <span class="icon" style="margin-left:24px;"><img
+                                            src="../../../../../../assets/images/roster-created-date.svg"
+                                            style="position:absolute;left: 0px;"></span>{{ clockInDate | date:
+                                    'dd/MM/yyyy, hh:mm a' }}
+                                </p>
+                            </div>
+                            <ng-template #noClockIn>
+                                <p class="text-muted" style="margin-bottom:0px !important;">
+                                    <b>Clocked In On :</b> N/A
+                                </p>
+                            </ng-template>
+                            <div *ngIf="clockOutDate; else noClockOut">
+                                <b>Clocked Out On :</b>
+                                <p class="text-muted"
+                                    style="margin-top:0px !important;position:relative;margin-left:0px;">
+                                    <span class="icon" style="margin-left:26px;"><img
+                                            src="../../../../../../assets/images/roster-created-date.svg"
+                                            style="position:absolute;left: 0px;"></span>{{ clockOutDate | date:
+                                    'dd/MM/yyyy, hh:mm a' }}
+                                </p>
+                            </div>
+                            <ng-template #noClockOut>
+                                <p class="text-muted" style="margin-top:0px !important;">
+                                    <b>Clocked Out On :</b> N/A
+                                </p>
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+
+
+        <div class="timeline-step" *ngIf="!resourcePayrollCancelled() && !hasDeletedStatus && !isBillableShift">
+            <div class="timeline-circle"
+                [ngClass]="{ 'completed': (allResourcesClockedInAndOut || (clockInDate && clockOutDate) || resourcePayrollApproved()) }">
+                <mat-icon
+                    *ngIf="(allResourcesClockedInAndOut || (clockInDate && clockOutDate) || resourcePayrollApproved())"
+                    fontSet="material-icons" class="small-check-icon">check</mat-icon>
+            </div>
+            <div class="timeline-line"
+                [ngClass]="{ 'active': (allResourcesClockedInAndOut || (clockInDate && clockOutDate) || resourcePayrollApproved()) }">
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="content-timeline m-b-15" fxFlex>
+                <div class="details">
+                    <p class="title">
+                        {{ hasDeletedStatus ? ('App.Dashboard.Roster.Deleted' | translate) :
+                        hasCancelledStatus ? ('App.Dashboard.Roster.Cancelled' | translate) :
+                        ('App.Dashboard.Roster.Approved' | translate) }}
+                    </p>
+                    <div class="time">
+                        <div *ngIf="hasCancelledStatus">{{cancelStatusText}}</div>
+                        <p class="text-muted" style="position: relative; margin-left: 25px;"
+                            *ngIf="(deletedStatusDate || cancelledStatusDate || approvedStatusDate); else notApproved">
+                            <span class="icon">
+                                <img src="../../../../../../assets/images/roster-created-date.svg"
+                                    style="position: absolute; left: -25px;">
+                            </span>
+                            {{
+                            hasDeletedStatus
+                            ? (deletedStatusDate | dateTimeFormat)
+                            : hasCancelledStatus
+                            ? (cancelledStatusDate | dateTimeFormat)
+                            : (approvedStatusDate ? (approvedStatusDate | dateTimeFormat) : 'N/A')
+                            }}
+                        </p>
+
+                        <ng-template #notApproved>
+                            <p>N/A</p>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-step">
+            <div class="timeline-circle"
+                [ngClass]="{'completed': hasApprovedStatus || hasCancelledStatus || hasDeletedStatus}">
+                <mat-icon *ngIf="hasApprovedStatus || hasCancelledStatus || hasDeletedStatus" fontSet="material-icons"
+                    class="small-check-icon">check</mat-icon>
+            </div>
+            <div *ngIf="!hasDeletedStatus && clientTypeId != clientTypes.nonBillable && !cancelledWithoutBilling" class="timeline-line"
+                [ngClass]="{'active': hasApprovedStatus || hasCancelledStatus || hasDeletedStatus}"></div>
+        </div>
+
+        <div class="timeline-item" *ngIf="!hasDeletedStatus && clientTypeId != clientTypes.nonBillable && !cancelledWithoutBilling">
+            <div class="content-timeline m-b-15" fxFlex>
+                <div class="details">
+                    <p class="title">{{ 'App.Dashboard.Roster.Invoiced' | translate }}</p>
+                    <div class="time">
+                        <p *ngIf="invoicedDate; else noInvoice" class="text-muted"
+                            style="margin-left:25px;position:relative;">
+                            <span class="icon"><img src="../../../../../../assets/images/roster-created-date.svg"
+                                    style="position:absolute;left: -25px;"></span>
+                            {{ invoicedDate | dateTimeFormat }}
+                        </p>
+                        <ng-template #noInvoice>
+                            <p class="text-muted"> N/A</p>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-step" *ngIf="!hasDeletedStatus && clientTypeId != clientTypes.nonBillable && !cancelledWithoutBilling">
+            <div class="timeline-circle" [ngClass]="{'completed': invoicedDate}">
+                <mat-icon *ngIf="invoicedDate" fontSet="material-icons" class="small-check-icon">check</mat-icon>
+            </div>
+        </div>
+    </div>
+
+    <kendo-grid class="grid-new-theme m-t-20" [data]="gridData" filterable="true" [selectable]="true"
+        [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+        [resizable]="true" [columnMenu]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                info: paginationConfig.info, 
+                previousNext : paginationConfig.previousNext, 
+                type: paginationConfig.type,
+                pageSizes: paginationConfig.pageSizes}">
+        <kendo-grid-column field="createdDate" title="{{'App.Dashboard.Report.Audit.ActionDate' | translate}}"
+            width="53" format="{0:dd/MM/yyyy}">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.createdDate | dateTimeFormat}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="actionData" title="{{'App.Dashboard.Report.Audit.ActionData' | translate}}"
+            width="125">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <div class="action-data-wrapper">
+                    <span>
+                        {{
+                        dataItem.showFull || dataItem.actionData.length <= 65 ? dataItem.actionData :
+                            (dataItem.actionData | slice: 0:57) }} </span>
+
+                            <a *ngIf="dataItem.actionData.length > 65" href="javascript:void(0)"
+                                (click)="toggleView(dataItem)" class="view-toggle-link">
+                                {{ dataItem.showFull ? 'See Less' : 'See More' }}
+                            </a>
+                </div>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="actionUser" title="{{'App.Dashboard.Report.Audit.ActionUser' | translate}}"
+            width="44">
+        </kendo-grid-column>
+        <kendo-grid-column field="action" title="{{'App.Dashboard.Report.Audit.Action' | translate}}" width="55">
+        </kendo-grid-column>
+    </kendo-grid>
+</div>

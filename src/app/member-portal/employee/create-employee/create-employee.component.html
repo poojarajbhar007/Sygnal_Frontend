@@ -1,0 +1,445 @@
+<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{ data.title | translate }}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <div class="client-create-dialog">
+        <mat-stepper #stepper (selectionChange)="goForward($event)">
+            <mat-step label="General Info">
+                <div fxFlex="100" fxLayout="column" class="p-y-24">
+                    <div class="create-client-forms modal-forms m-t-15" fxFlex="100" fxLayout="column">
+                        <div fxFlex="100" fxLayout="column" [formGroup]="employeeGeneralInfoForm">
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                <mat-form-field fxFlex="calc(50% - 15px)" class="m-r-15" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.FirstName' | translate}}</mat-label>
+                                    <input matInput type="text"
+                                        placeholder="{{'App.Dashboard.ClientManage.FirstName' | translate}}"
+                                        formControlName="firstName">
+                                    <mat-error *ngIf="employeeGeneralInfoForm?.controls?.firstName?.errors?.required">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="employeeGeneralInfoForm?.controls?.firstName?.errors?.maxlength">
+                                        {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="employeeGeneralInfoForm?.controls?.firstName?.errors?.pattern">
+                                        {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                                <mat-form-field fxFlex="calc(50% - 0px)" class="m-r-0" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.LastName' | translate}}</mat-label>
+                                    <input matInput type="text"
+                                        placeholder="{{'App.Dashboard.ClientManage.LastName' | translate}}"
+                                        formControlName="lastName">
+                                    <mat-error *ngIf="employeeGeneralInfoForm?.controls?.lastName?.errors?.required">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="employeeGeneralInfoForm?.controls?.lastName?.errors?.maxlength">
+                                        {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="employeeGeneralInfoForm?.controls?.lastName?.errors?.pattern">
+                                        {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                <div fxFlex="calc(50% - 15px)" class="m-r-15" fxLayout="column">
+                                    <div class="date-form-field-custom" appearance="outline">
+                                        <mat-label>{{'App.Dashboard.Employee.DateOfBirth' | translate}}</mat-label>
+                                        <kendo-datepicker class="w-100pcnt h-50" name="dob" format="dd/MM/yyyy"
+                                            formControlName="dob" [max]="maxDate">
+                                        </kendo-datepicker>
+                                        <mat-error *ngIf="employeeGeneralInfoForm?.controls?.dob?.value > maxDate">
+                                            {{'Shared.CommonErrorMessage.FutureDateIsNotAllowed' | translate }}
+                                        </mat-error>
+                                    </div>
+                                </div>
+                                <mat-form-field fxFlex="calc(50% - 0px)" class="m-r-0" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Email' | translate}}</mat-label>
+                                    <input matInput type="text"
+                                        placeholder="{{'App.Dashboard.ClientManage.Email' | translate}}"
+                                        formControlName="email">
+                                    <mat-error *ngIf="employeeGeneralInfoForm?.controls?.email?.errors?.required">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                    <mat-error class="email-field-validation" *ngIf="employeeGeneralInfoForm?.controls?.email?.errors?.email">
+                                        {{'Shared.CommonErrorMessage.InvalidEmailValidation' | translate }}
+
+                                    </mat-error>
+
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                <mat-form-field fxFlex="calc(50% - 15px)" class="m-r-15" appearance="outline">
+                                    <mat-label>{{'Shared.CommonFormFields.ContactNo' | translate}}</mat-label>
+                                    <input matInput type="text" (keypress)="numberOnly($event)"
+                                        placeholder="{{'Shared.CommonFormFields.ContactNo' | translate}}"
+                                        formControlName="mobile">
+                                    <mat-error
+                                        *ngIf="(employeeGeneralInfoForm?.controls?.mobile?.errors?.maxlength || employeeGeneralInfoForm?.controls?.mobile?.errors?.minlength) && !employeeGeneralInfoForm?.controls?.mobile?.errors?.pattern">
+                                        {{'Shared.CommonErrorMessage.InvalidLength10digits' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="employeeGeneralInfoForm?.controls?.mobile?.errors?.pattern">
+                                        {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                                <div fxFlex="calc( 50% - 0px)" fxFlex.sm="100" fxLayout="column"
+                                    class="date-form-field-custom multiselect-input multiselect m-r-0" appearance="outline">
+                                    <mat-label
+                                        [ngClass]="employeeGeneralInfoForm?.controls?.subsidiary?.touched && employeeGeneralInfoForm?.controls?.subsidiary?.errors?.required ? 'textcolor-red' : ''">{{'App.Dashboard.ClientManage.Subsidiary'
+                                        | translate}} *</mat-label>
+                                    <custom-multi-select fxFlex="100" fxLayout="column" [parentFormControl]="employeeGeneralInfoForm.get('subsidiary')" [textName]="'name'" [valueName]="'value'" [data] = "subsidiaries"></custom-multi-select>
+                                    <mat-error class="k-custom-error"
+                                        *ngIf="(employeeGeneralInfoForm?.controls?.subsidiary?.touched && employeeGeneralInfoForm?.controls?.subsidiary?.errors?.required) || (employeeGeneralInfoForm?.controls?.subsidiary?.touched && employeeGeneralInfoForm?.controls?.subsidiary?.value <= 0)">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                <mat-form-field fxFlex="calc(70% - 15px)" class="m-r-15" appearance="outline">
+                                    <mat-label>{{'Shared.CommonFormFields.Address' | translate}}</mat-label>
+                                    <input matInput type="text" class="address-input" [readonly]="true"
+                                        placeholder="{{'Shared.CommonFormFields.Address' | translate}}"
+                                        formControlName="address">
+                                    <span class="search-address-icon"
+                                        (click)="toggleAddressForm()"><mat-icon>search</mat-icon></span>
+                                    <mat-error *ngIf="employeeGeneralInfoForm?.controls?.address?.errors?.required && employeeGeneralInfoForm?.controls?.address?.touched">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                                <div fxFlex="calc( 30% - 0px)" fxFlex.sm="100" class="date-form-field-custom m-r-0"
+                                    appearance="outline">
+                                    <mat-label [ngClass]="(employeeGeneralInfoForm?.controls?.genderStatus?.touched && employeeGeneralInfoForm?.controls?.genderStatus?.errors?.required) || (employeeGeneralInfoForm?.controls?.genderStatus?.touched && employeeGeneralInfoForm?.controls?.genderStatus?.value <= 0) ? 'textcolor-red' : ''">{{'App.Dashboard.ClientManage.Gender'| translate}} *</mat-label>
+                                    <kendo-dropdownlist [data]="genderStatuses" formControlName="genderStatus"
+                                        [textField]="'name'" [valueField]="'value'" isRequired="true"
+                                        [valuePrimitive]="true" [defaultItem]="defaultGenderStatus">
+                                        <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                            <div class="custom-label-wrapper">
+                                                <label class="k-custom-label">{{ dataItem.name }}</label>
+                                            </div>
+                                        </ng-template>
+                                    </kendo-dropdownlist>
+                                    <mat-error class="k-custom-error"
+                                        *ngIf="(employeeGeneralInfoForm?.controls?.genderStatus?.touched && employeeGeneralInfoForm?.controls?.genderStatus?.errors?.required) || (employeeGeneralInfoForm?.controls?.genderStatus?.touched && employeeGeneralInfoForm?.controls?.genderStatus?.value <= 0)">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <h3 class="m-t-0">{{'App.Dashboard.ClientManage.ProfileImage' | translate}}</h3>
+                            <div fxFlex="100" class="upload-image-wrapper m-b-20" fxLayout="row">
+                                <div fxFlex="25" class="upload-pic-div p-x-15">
+                                    <img *ngIf="imageUrl" src="{{imageUrl}}" class="uploaded-pic" />
+                                </div>
+                                <div fxFlex="75" fxLayout="column" class="p-l-15 upload-details">
+                                    <div class="upload-line" fxLayout="row">
+                                        <img class="m-r-15 doc-icon"
+                                            src="../../../../assets/images/icon-open-document.svg" />
+                                        Click on <span class="upload-btn m-x-5" (click)="fileInput.click()">Upload</span> to
+                                        upload files
+                                    </div>
+                                    <input #fileInput type="file" (change)="uploadFile($event)"
+                                        accept="{{imageRestrictions}}" style="display:none;" />
+                                    <div class="restrictions-line m-t-10">
+                                        {{'App.Dashboard.ClientManage.AcceptanceCriteria' | translate}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                                <div>
+                                    <ng-container *ngIf="data.employeeId > 0 && data.employeeId; then updateCase; else createCase">
+                                    </ng-container>
+                                    <ng-template #updateCase>
+                                        <button (click)="updateEmployeeDetails(1)" *ngIf="isFormValid()"
+                                            class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button type="button">
+                                            {{'Shared.FormButtons.Update' | translate }}
+                                        </button>
+                                    </ng-template>
+                                    <ng-template #createCase>
+                                        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                                            mat-dialog-close>
+                                            {{'Shared.FormButtons.Cancel' |
+                                            translate}}
+                                        </button>
+                                    </ng-template>
+                                </div>
+                                <div>
+                                    <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                                        (click)="goForward(stepper)">
+                                        {{'Shared.FormButtons.Next' | translate }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-step>
+            <mat-step label="Work Info">
+                <div fxFlex="100" fxLayout="column" class="p-y-24">
+                    <div class="create-client-forms m-t-15 modal-forms" fxFlex="100" fxLayout="column">
+                        <div fxFlex="100" fxLayout="column" [formGroup]="employeeWorkInfoForm">
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                    <mat-form-field fxFlex="calc( 70% - 15px)" class="m-r-15" appearance="outline">
+                                        <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.WorkLocation' |
+                                            translate}}</mat-label>
+                                        <input matInput type="text" class="address-input" [readonly]="true"
+                                            placeholder="{{'App.Dashboard.Employee.CreateTeamMembers.WorkLocation' | translate}}"
+                                            formControlName="workLocation">
+                                        <span class="search-address-icon"
+                                            (click)="toggleAddressFormForWorkLocation()"><mat-icon>search</mat-icon></span>
+                                        <mat-error *ngIf="employeeWorkInfoForm?.controls?.workLocation?.errors?.required && employeeWorkInfoForm?.controls?.workLocation?.touched">
+                                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                                        </mat-error>
+                                    </mat-form-field>
+                                    <div fxFlex="calc( 30% - 0px)" fxFlex.sm="100" class="date-form-field-custom m-r-0"
+                                        appearance="outline">
+                                        <mat-label [ngClass]="employeeWorkInfoForm?.controls?.teamMemberType?.touched && employeeWorkInfoForm?.controls?.teamMemberType?.errors?.required 
+                                            || (employeeWorkInfoForm?.controls?.teamMemberType?.touched && employeeWorkInfoForm?.controls?.teamMemberType?.value <= 0) ? 'textcolor-red' : ''">{{'App.Dashboard.Employee.CreateTeamMembers.TeamMemberType'|
+                                            translate}} *</mat-label>
+                                        <kendo-dropdownlist [data]="teamMemberType" [textField]="'name'"
+                                            [valueField]="'value'" isRequired="true" [valuePrimitive]="true"
+                                            [defaultItem]="defaultTeamMemberTypes" formControlName="teamMemberType">
+                                            <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                                <div class="custom-label-wrapper">
+                                                    <label class="k-custom-label">{{ dataItem.name }}</label>
+                                                </div>
+                                            </ng-template>
+                                        </kendo-dropdownlist>
+                                        <mat-error class="k-custom-error"
+                                            *ngIf="(employeeWorkInfoForm?.controls?.teamMemberType?.touched && employeeWorkInfoForm?.controls?.teamMemberType?.errors?.required) || (employeeWorkInfoForm?.controls?.teamMemberType?.touched && employeeWorkInfoForm?.controls?.teamMemberType?.value <= 0)">
+                                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                                        </mat-error>
+                                    </div>
+                                </div>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                <div fxFlex="calc(50% - 15px)" class="m-r-15" fxLayout="column">
+                                    <div class="date-form-field-custom m-b-15" appearance="outline">
+                                        <mat-label [ngClass]="employeeWorkInfoForm?.controls?.serviceStartDate?.touched && employeeWorkInfoForm?.controls?.serviceStartDate?.errors?.required ? 'textcolor-red' : ''">{{'App.Dashboard.Employee.CreateTeamMembers.ServiceStartDate' |
+                                            translate}} *</mat-label>
+                                        <kendo-datepicker class="w-100pcnt h-50" name="serviceStartDate" format="dd/MM/yyyy"
+                                            formControlName="serviceStartDate">
+                                        </kendo-datepicker>
+                                        <mat-error
+                                            *ngIf="employeeWorkInfoForm?.controls?.serviceStartDate?.touched && employeeWorkInfoForm?.controls?.serviceStartDate?.errors?.required">
+                                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                                        </mat-error>
+                                    </div>
+                                </div>
+                                <div fxFlex="calc(50% - 0px)" class="m-r-0 m-b-15" fxLayout="column">
+                                    <div class="date-form-field-custom m-b-15" appearance="outline">
+                                        <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.ServiceEndDate' |
+                                            translate}}</mat-label>
+                                        <kendo-datepicker class="w-100pcnt h-50" name="serviceEndDate"
+                                            [disabled]="!this.employeeWorkInfoForm?.controls?.serviceStartDate?.value"
+                                            [min]="this.employeeWorkInfoForm?.controls?.serviceStartDate?.value"
+                                            format="dd/MM/yyyy" formControlName="serviceEndDate">
+                                        </kendo-datepicker>
+                                        <mat-error
+                                            *ngIf="employeeWorkInfoForm?.controls?.serviceEndDate?.value && employeeWorkInfoForm?.controls?.serviceEndDate?.value < employeeWorkInfoForm?.controls?.serviceStartDate?.value">
+                                            End Date should be greater than Start Date
+                                        </mat-error>
+                                    </div>
+                                </div>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15"
+                                    appearance="outline">
+                                    <mat-label [ngClass]="(employeeWorkInfoForm?.controls?.employmentType.touched && employeeWorkInfoForm?.controls?.employmentType?.errors?.required) || (employeeWorkInfoForm?.controls?.employmentType?.touched && employeeWorkInfoForm?.controls?.employmentType?.value <= 0) ? 'textcolor-red' : ''">{{'App.Dashboard.Employee.CreateTeamMembers.EmploymentType'|
+                                        translate}} *</mat-label>
+                                    <kendo-dropdownlist [data]="employmentType" [textField]="'name'" [valueField]="'value'"
+                                        [valuePrimitive]="true" [defaultItem]="defaultEmploymentStatus"
+                                        formControlName="employmentType">
+                                        <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                            <div class="custom-label-wrapper">
+                                                <label class="k-custom-label">{{ dataItem.name }}</label>
+                                            </div>
+                                        </ng-template>
+                                    </kendo-dropdownlist>
+                                    <mat-error *ngIf="(employeeWorkInfoForm?.controls?.employmentType.touched && employeeWorkInfoForm?.controls?.employmentType?.errors?.required) || (employeeWorkInfoForm?.controls?.employmentType?.touched && employeeWorkInfoForm?.controls?.employmentType?.value <= 0)">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </div>
+                                <mat-form-field fxFlex="calc( 50% - 0px)" class="m-r-0" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.ExternalId' |
+                                        translate}}</mat-label>
+                                    <input matInput type="text"
+                                        placeholder="{{'App.Dashboard.Employee.CreateTeamMembers.ExternalId' | translate}}"
+                                        formControlName="externalId">
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between baseline">
+                                <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                                    <mat-slide-toggle (change)="overTimeToggle($event)" class="m-r-15"
+                                        formControlName="overTimeAllowed"></mat-slide-toggle>
+                                    <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.OvertimeAllowed' |
+                                        translate}}</mat-label>
+                                </div>
+                                <mat-form-field fxFlex="calc(50% - 0px)" class="m-r-0" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.MaxHoursFortnightAllowed' |
+                                        translate}}</mat-label>
+                                    <input matInput type="text" (keypress)="numberOnly($event)"
+                                        placeholder="{{'App.Dashboard.Employee.CreateTeamMembers.MaxHoursFortnightAllowed' | translate}}"
+                                        formControlName="maxhrsAllowed">
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between baseline">
+                                <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                                    <mat-slide-toggle formControlName="isAusCitizen" (change)="isAusCitizenToggle($event)"
+                                        class="m-r-15"
+                                        [checked]="employeeWorkInfoForm.controls.isAusCitizen.value"></mat-slide-toggle>
+                                    <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.AustralianCitizenResident' |
+                                        translate}}</mat-label>
+                                </div>
+                                <div fxFlex="calc( 50% - 0px)" fxFlex.sm="100" class="date-form-field-custom m-r-0"
+                                    appearance="outline">
+                                    <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.Country'|
+                                        translate}}</mat-label>
+                                    <kendo-dropdownlist [data]="countryData" [textField]="'name'" [valueField]="'value'"
+                                        [valuePrimitive]="true" [defaultItem]="defaultCountry" formControlName="country"
+                                        [disabled]="employeeWorkInfoForm?.controls?.isAusCitizen.value" (selectionChange)="countryChange($event)">
+                                        <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                            <div class="custom-label-wrapper">
+                                                <label class="k-custom-label">{{ dataItem.name }}</label>
+                                            </div>
+                                        </ng-template>
+                                    </kendo-dropdownlist>
+                                </div>
+                            </div>
+                            <h3 class="m-t-0">{{'App.Dashboard.Employee.CreateTeamMembers.Rates' | translate}}</h3>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                <mat-form-field fxFlex="calc( 50% - 15px)" class="m-r-15" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.SleepOverRate' |
+                                        translate}}</mat-label>
+                                    <input matInput type="text"
+                                        placeholder="{{'App.Dashboard.Employee.CreateTeamMembers.SleepOverRate' | translate}}"
+                                        formControlName="sleepOverRate"
+                                        (input)="onInput($event.target.value, 'sleepOverRate')">
+                                </mat-form-field>
+                                <mat-form-field fxFlex="calc( 50% - 0px)" class="m-r-0" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.WeekendRate' |
+                                        translate}}</mat-label>
+                                    <input matInput type="text"
+                                        placeholder="{{'App.Dashboard.Employee.CreateTeamMembers.WeekendRate' | translate}}"
+                                        formControlName="weekendRate"
+                                        (input)="onInput($event.target.value, 'weekendRate')">
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                <mat-form-field fxFlex="calc( 50% - 15px)" class="m-r-15" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.PublicHolidayRate' |
+                                        translate}}</mat-label>
+                                    <input matInput type="text"
+                                        placeholder="{{'App.Dashboard.Employee.CreateTeamMembers.PublicHolidayRate' | translate}}"
+                                        formControlName="publicHolidayRate"
+                                        (input)="onInput($event.target.value, 'publicHolidayRate')">
+                                </mat-form-field>
+                                <mat-form-field fxFlex="calc( 50% - 0px)" class="m-r-0" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.HourlyRate' |
+                                        translate}}</mat-label>
+                                    <input matInput type="text"
+                                        placeholder="{{'App.Dashboard.Employee.CreateTeamMembers.HourlyRate' | translate}}"
+                                        formControlName="hourlyRate"
+                                        (input)="onInput($event.target.value, 'hourlyRate')">
+                                </mat-form-field>
+                            </div>
+                            <h3 class="m-t-0">{{'App.Dashboard.Employee.CreateTeamMembers.Visa' | translate}}</h3>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                                <div fxFlex="calc(50% - 15px)" class="m-r-15" fxLayout="column">
+                                    <div class="date-form-field-custom m-b-15" appearance="outline">
+                                        <mat-label [ngClass]="employeeWorkInfoForm?.controls.country.value && employeeWorkInfoForm?.controls?.visaValidFromDate?.touched && employeeWorkInfoForm?.controls?.visaValidFromDate?.errors?.required ? 'textcolor-red' : ''">{{'App.Dashboard.Employee.CreateTeamMembers.ValidityFromDate' |
+                                            translate}} *</mat-label>
+                                        <kendo-datepicker class="w-100pcnt h-50" name="visaValidFromDate"
+                                            format="dd/MM/yyyy" formControlName="visaValidFromDate">
+                                        </kendo-datepicker>
+                                        <mat-error
+                                            *ngIf="employeeWorkInfoForm?.controls.country.value && employeeWorkInfoForm?.controls?.visaValidFromDate?.touched && employeeWorkInfoForm?.controls?.visaValidFromDate?.errors?.required">
+                                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                                        </mat-error>
+                                    </div>
+                                </div>
+                                <div fxFlex="calc(50% - 0px)" class="m-r-0 m-b-15" fxLayout="column">
+                                    <div class="date-form-field-custom m-b-15" appearance="outline">
+                                        <mat-label>{{'App.Dashboard.Employee.CreateTeamMembers.ValidityToDate' |
+                                            translate}}</mat-label>
+                                        <kendo-datepicker class="w-100pcnt h-50" name="visaValidEndDate"
+                                            [min]="this.employeeWorkInfoForm?.controls?.visaValidFromDate?.value"
+                                            format="dd/MM/yyyy" formControlName="visaValidEndDate">
+                                        </kendo-datepicker>
+                                        <mat-error
+                                            *ngIf="employeeWorkInfoForm?.controls?.visaValidEndDate?.value && employeeWorkInfoForm?.controls?.visaValidEndDate?.value < employeeWorkInfoForm?.controls?.visaValidFromDate?.value">
+                                            End Date should be greater than Start Date
+                                        </mat-error>
+                                        <mat-error
+                                            *ngIf="employeeWorkInfoForm?.controls?.visaValidFromDate?.value && employeeWorkInfoForm?.controls?.visaValidEndDate?.touched && employeeWorkInfoForm?.controls?.visaValidEndDate?.errors?.required">
+                                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                                        </mat-error>
+                                    </div>
+                                </div>
+                            </div>
+                            <div fxFlex="100" class="upload-image-wrapper m-b-20" fxLayout="column">
+                                <div fxFlex="25" class="upload-pic-div p-x-15">
+                                    <img *ngIf="fileUrl" src="{{fileUrl}}" class="uploaded-pic" />
+                                </div>
+                                <div class="upload-line" fxLayout="row">
+                                    <img class="m-r-15 doc-icon" src="../../../../assets/images/icon-open-document.svg" />
+                                    Click on <span [ngClass]="employeeWorkInfoForm?.controls?.isAusCitizen?.value ? 'disable-btn m-x-5' : 'upload-btn m-x-5'" (click)="fileInputDoc.click()">Upload</span>
+                                    to
+                                    upload
+                                    files
+                                </div>
+                                <input #fileInputDoc type="file" (change)="uploadDocFile($event)"
+                                    accept="{{imageRestrictions}}" style="display:none;" [disabled]="employeeWorkInfoForm.controls.isAusCitizen.value" />
+                                <div class="restrictions-line m-t-10">
+                                    {{'App.Dashboard.ClientManage.AcceptanceCriteriaDoc' | translate}}
+                                </div>
+                            </div>
+                            <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                                <div>
+                                    <ng-container
+                                        *ngIf="data.employeeId > 0 && data.employeeId; then updateCases; else createCase">
+                                    </ng-container>
+                                    <ng-template #updateCases>
+                                        <button (click)="updateEmployeeDetails(2)" *ngIf="isFormValid()"
+                                            class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button
+                                            type="button">
+                                            {{'Shared.FormButtons.Update' | translate }}
+                                        </button>
+                                    </ng-template>
+                                    <ng-template #createCase>
+                                        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn"
+                                            mat-flat-button type="button" mat-dialog-close>
+                                            {{'Shared.FormButtons.Cancel' |
+                                            translate}}
+                                        </button>
+                                    </ng-template>
+                                </div>
+                                <div>
+                                    <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button
+                                        type="button" (click)="goForward(stepper)">
+                                        {{'Shared.FormButtons.Next' | translate }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-step>
+            <mat-step label="Other">
+                <div *ngIf="formHeaderId || formHeaderAnswersId" class="m-t-15 client-dynamic-form">
+                    <form-view-directive [id]="formHeaderAnswersId" [formHeaderId]="formHeaderId"
+                        [inputParams]="{isViewMode: false, referenceId : null, userType: 1}" [formGroup]="clientDynamicForm"
+                        [isFormSubmitted]="isFormSubmitted" [isClientForm]="true"></form-view-directive>
+                </div>
+                <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center" class="m-t-30 p-b-30">
+                    <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                        mat-dialog-close>
+                        {{'Shared.FormButtons.Cancel' |
+                        translate}}
+                    </button>
+                    <button class="bg-color-primary dialog-btn" type="button" fxFlex="nogrow"
+                        (click)="goForward(stepper,true)">{{'App.Dashboard.ClientManage.Save' | translate}}</button>
+                </div>
+            </mat-step>
+        </mat-stepper>
+    </div>
+</div>

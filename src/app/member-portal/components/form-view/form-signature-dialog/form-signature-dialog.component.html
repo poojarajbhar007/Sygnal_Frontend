@@ -1,0 +1,57 @@
+﻿<h2 mat-dialog-title>{{'App.Dashboard.DynamicFormBuilder.FormSignatureDialog.Title' | translate}}</h2>
+<mat-dialog-content [formGroup]="signatureForm" class="signature-dialog-view">
+    <div cdkDropList [cdkDropListData]="model.formHeaderAnswerUserSectionComponents" class="example-list signature-draggable-row" (cdkDropListDropped)="drop($event)" fxLayout="row wrap">
+        <div formArrayName="formHeaderAnswerUserSectionComponents" class="example-box" *ngFor="let component of formHeaderAnswerUserSectionComponents.controls;let i = index;" cdkDrag [cdkDragDisabled]="isView" fxFlex="100" fxLayout="row">
+            <div [formGroupName]="i" fxFlex="100" fxLayout="row" fxLayoutAlign="space-around" fxLayoutGap="20px" class="drag-component">
+                <div fxFlex="2" fxFlexAlign="center"><i class="fa fa-th icon-drag" aria-hidden="true"></i></div>
+                <div fxFlex="5" fxFlexAlign="center">{{i+1}}</div>
+                <div fxFlex="20" fxFlexAlign="center">{{component.value.sectionName}} {{component.value.componentName}}</div>
+                <div fxFlex="25" fxFlexAlign="center">
+                    <kendo-dropdownlist [data]="users" fxFlex="100"
+                                        formControlName="hccTUserId"
+                                        [textField]="'displayName'"
+                                        [valueField]="'id'"
+                                        isRequired="true"
+                                        [filterable]="true"
+                                        [valuePrimitive]="true"
+                                        (filterChange)="filterChange($event)">
+                    </kendo-dropdownlist>
+                </div>
+                <div fxFlex="38" fxFlexAlign="center">
+                    <kendo-multiselect [data]="sectionList"
+                                       formControlName="sections"
+                                       [textField]="'name'"
+                                       [valueField]="'id'"
+                                       [filterable]="true"
+                                       [autoClose]="false"
+                                       fxFlex="100"
+                                       [virtual]="{itemHeight: 40}">
+                        <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                            <input type="checkbox" class="k-checkbox"
+                                   [checked]="isSectionSelected(dataItem.id ,component)">
+                            <label class="k-checkbox-label option-text" title="{{dataItem.name}}">{{dataItem.name}}</label>
+                        </ng-template>
+                    </kendo-multiselect>
+                    <mat-error *ngIf="component.get('sections').touched && component.get('sections').hasError('required')">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </div>
+                <div fxFlex="10" fxFlexAlign="center">
+                    <div *ngIf="component.value.isSigned == false" fxFlex="100" class="pending-signature-label pending">
+                        <span class="icon">
+                            <i class="fa fa-check-circle m-r-10" aria-hidden="true"></i>Pending
+                        </span>
+                    </div>
+                    <div *ngIf="component.value.isSigned == true" fxFlex="100" class="pending-signature-label completed">
+                        <span class="icon">
+                            <i class="fa fa-check-circle m-r-10" aria-hidden="true"></i>Completed
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-l-15" mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial><mat-icon class="m-r-10">lock_open</mat-icon>{{'Shared.FormButtons.Cancel' | translate}}</button>
+    <button *ngIf="!isView" mat-flat-button class="bgcolor-blue fntcolor-white m-l-15" (click)="save()" cdkFocusInitial><mat-icon class="m-r-10">lock</mat-icon>{{'Shared.FormButtons.Submit' | translate}}</button>
+</mat-dialog-actions>

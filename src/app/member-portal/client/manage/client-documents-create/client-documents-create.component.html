@@ -1,0 +1,77 @@
+<div class="landing-page-new-theme">
+    <div fxLayout="column">
+        <div fxLayout="row wrap" fxFlex="100" fxLayoutAlign="space-between center">
+            <div>
+                <h2>{{ 'App.Dashboard.ClientManage.ClientDocuments.CreateClientDocument' | translate }}</h2>
+            </div>
+            <div>
+                <mat-chip-set fxFlex.lt-md="100" fxLayoutAlign.lt-md="end center">
+                    <mat-chip [ngClass]="{'status-label submit': 'true'}"
+                        style="border: none !important;color:white !important">
+                        <span style="color:black"> {{formStatus}}</span>
+                    </mat-chip>
+                </mat-chip-set>
+            </div>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="start center" style="margin-top: 10px;">
+            <button type="button" class="btn-new-theme bg-color-blue-new-theme" mat-flat-button
+                (click)="navigateToPreviousStage()">
+                {{ 'App.Dashboard.ClientManage.ClientDocuments.GoBack' | translate }}
+            </button>
+        </div>
+        <div class="hcc-form hcc-form-custom1" [formGroup]="documentForm" fxLayout="row wrap">
+            <div fxFlex="100" fxLayout="row wrap">
+                <form-view-directive *ngIf="primaryFormId" [id]="id" [formHeaderId]="primaryFormId"
+                    [inputParams]="{isViewMode: isViewMode}" [formGroup]="clientDocumentPrimaryForm"
+                    [isFormSubmitted]="isViewMode"></form-view-directive>
+            </div>
+        </div>
+        <div fxFlex="30" class="m-t-15">
+            <div fxFlex="calc(30% - 15px)" fxFlex.sm="100" class="date-form-field-custom outer-div" appearance="outline"
+                style="position:relative" class="m-l-15" [formGroup]="formGroup">
+                <mat-label>
+                    <span
+                        [ngClass]="formGroup.get('reviewerActionDueDate')?.errors?.required && formGroup.get('reviewerActionDueDate')?.touched ? 'textcolor-red' : ''">
+                        {{'App.Dashboard.ClientManage.ClientDocuments.ReviewerActionDueDate' | translate}} *
+                    </span>
+                </mat-label>
+                <mat-label>{{'App.Dashboard.ClientManage.ClientDocuments.ReviewerActionDueDate' | translate}} </mat-label>
+                <kendo-datepicker class="w-100pcnt h-50" name="reviewerActionDueDate" format="dd/MM/yyyy"
+                    formControlName="reviewerActionDueDate" [min]="todayDate">
+                </kendo-datepicker>
+                <mat-error
+                    *ngIf="formGroup.get('reviewerActionDueDate')?.errors?.required && formGroup.get('reviewerActionDueDate')?.touched">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+                <mat-error *ngIf="formGroup.hasError('offBoardingInvalid')">
+                    {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                </mat-error>
+            </div>
+            <div fxFlex="70" fxLayoutAlign="flex-end center" class="m-t-15" *ngxPermissionsOnly="['ManageDocument']">
+                <div>
+                    <button
+                        *ngIf="isViewMode && documentId && changeStatusAllowed && documentHeaderStatusId != documentStatus.Retired"
+                        class="btn-new-theme bg-color-blue-new-theme" (click)="changeStatus()" mat-flat-button type="button"
+                        fxFlex="nogrow">
+                        {{'App.Dashboard.Incidents.Create.ChangeStatus' | translate}}
+                    </button>
+                </div>
+        
+                <button *ngIf="!isClosed && isViewMode && id > 0 && documentHeaderStatusId == documentStatus.UnderReview"
+                    class="btn-new-theme bg-color-blue-new-theme m-l-15" (click)="isViewMode = false; changeFormEnableStatus()"
+                    mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Edit' | translate}}
+                </button>
+            </div>
+            <button *ngIf="!isViewMode && documentId > 0" class="bgcolor-grey2 fntcolor-white btn-new-theme m-r-15 m-l-15 m-t-15"
+                (click)="isViewMode = true; changeFormEnableStatus()" mat-flat-button type="button" fxFlex="nogrow">
+                {{'Shared.FormButtons.Cancel' | translate}}
+            </button>
+        
+            <button *ngIf="!isViewMode" class="btn-new-theme bg-color-blue-new-theme m-t-15" (click)="showConfirmationDialog(false)"
+                mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                {{'Shared.FormButtons.Save' | translate}}
+            </button>
+        </div>
+    </div>
+</div>

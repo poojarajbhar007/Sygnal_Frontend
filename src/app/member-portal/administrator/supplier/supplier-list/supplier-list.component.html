@@ -1,0 +1,116 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="column">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">
+        <h2 class="m-b-0" fxFlex="100">{{'App.Dashboard.Settings.Supplier.LandingTitle' |
+            translate }}</h2>
+    </div>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20 m-t-10">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput [(ngModel)]="search"
+                (input)="searchTextChanged($event.target.value)" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+        </div>
+        <div *ngxPermissionsOnly="['ManageSupplier']" fxLayoutAlign="space-between end">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter"
+                    aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+            <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button name="account-info-add"
+                type="button" (click)="openCreateDialog()">Create</button>
+        </div>
+        <div class="modal-container" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterForm">
+                <div class="close-btn m-b-10" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                <mat-form-field appearance="outline">
+                    <mat-label>{{'App.Dashboard.Settings.Supplier.Name' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Settings.Supplier.Name' | translate}}"
+                        formControlName="name">
+                </mat-form-field>
+                <div class="date-form-field-custom multiselect m-b-15">
+                    <mat-label>{{'App.Dashboard.Settings.Supplier.SubsidiaryName' | translate}}</mat-label>
+                <custom-multi-select fxFlex="100" fxLayout="column" [parentFormControl]="filterForm.get('subsidiaries')" [textName]="'name'" [valueName]="'value'" [data] = "subsidiaryList" [isEnableSelectAll]="true"></custom-multi-select>
+                </div>
+                <mat-form-field appearance="outline">
+                    <mat-label>{{'App.Dashboard.Settings.Supplier.CreatedBy' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Settings.Supplier.CreatedBy' | translate}}"
+                        formControlName="createdByName">
+                </mat-form-field>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="resetFilters()"
+                        class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="applyFilters()"
+                        class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn ">{{'Shared.FormButtons.Apply'
+                        |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100">
+        <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [resizable]="true"
+            [columnMenu]="{filter:'true'}" (cellClick)="onCellClick($event.dataItem)"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="id" title="{{'App.Dashboard.Settings.Supplier.SupplierId' | translate}}"
+                width="40">
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Settings.Supplier.Name' | translate}}" width="60" field="name">
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Settings.Supplier.ContactPerson' | translate}}" width="60"
+                field="contactPerson">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.contactPerson ? dataItem.contactPerson : 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Settings.Supplier.PhoneNumber' | translate}}" width="50"
+                field="phoneNumber">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.phoneNumber ? dataItem.phoneNumber : 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Settings.Supplier.SubsidiaryName' | translate}}" width="70"
+                field="subsidiaries">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.subsidiaryList.length > 0 ? dataItem.subsidiaryList[0] : 'N/A' }}
+                    <span class="split-records" *ngIf="dataItem.subsidiaryList.length > 1"
+                        matTooltip="{{dataItem.subsidiaries.split(',').slice(1)}}" matTooltipPosition="below" matTooltipClass="multiline-tooltip">
+                        +{{dataItem.subsidiaryList.length - 1}}
+                    </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Settings.Supplier.CreatedBy' | translate}}" width="60"
+                field="createdByName">
+            </kendo-grid-column>
+            <kendo-grid-column field="updatedDate" width="40"
+                title="{{'App.Dashboard.Settings.Supplier.UpdatedDate' | translate}}" filter="date"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.updatedDate ? (dataItem.updatedDate | dateFormat) : 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Settings.Supplier.UpdatedBy' | translate}}" width="60"
+                field="updatedByName">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.updatedByName == ' ' ? 'N/A' : dataItem.updatedByName}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Settings.Supplier.Status' | translate}}" width="40"
+                field="isActive">
+                <!-- <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ (dataItem.isActive? 'App.Dashboard.Settings.Supplier.Active' : 'App.Dashboard.Settings.Supplier.InActive') | translate}}
+                </ng-template> -->
+                <ng-template kendoGridCellTemplate let-dataItem>
+
+                    <span
+                        [ngClass]="{'textcolor-red': dataItem.isActive == false,'textcolor-green': dataItem.isActive == true }">
+                        {{ (dataItem.isActive? 'App.Dashboard.Settings.Supplier.Active' :
+                        'App.Dashboard.Settings.Supplier.InActive') | translate}}
+                    </span>
+
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

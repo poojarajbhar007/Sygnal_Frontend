@@ -1,0 +1,29 @@
+﻿<div class="hcc-page-wrapper" fxLayout="column" fxLayoutGap="15px">
+    <h2 mat-dialog-title>{{'App.Dashboard.Roster.ShiftAdjustments.OriginalView.Title' | translate}}</h2>
+    <div class="header-area sticky-header" fxLayout="row wrap" fxLayoutAlign="space-between center" fxLayoutGap="15px">
+        <div>
+        <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateBack()" mat-flat-button
+            type="button">
+            <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate }}
+        </button>
+    </div>
+        <div fxLayout="row wrap">
+        <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15 m-r-10" *ngIf="isAdjusted"
+            (click)="redirectToAdjustmentLogView()" mat-flat-button type="button">
+            <mat-icon class="slider-icon m-r-5">tune</mat-icon> {{'App.Dashboard.Roster.ShiftAdjustments.AuditLog.AuditLogNavigationBtnLabel' | translate }}
+        </button>
+        <div *ngxPermissionsOnly="['CreateAdjustments']">
+        <button class="bgcolor-blue fntcolor-white" *ngIf="clientTypeId == 1 || clientTypeId == 4" mat-flat-button type="button" 
+        (click)="navigateToShiftAdjustmentCreation()">
+        {{'App.Dashboard.Roster.ShiftAdjustments.AuditLog.CreateshiftAdjustmentBtnLabel' | translate }}
+    </button>
+</div>
+    </div>
+    </div>
+        <!--adjustment creation btn-->
+        <!--Load Shift Nested Elements-->
+        <shift-breakdown-view [shiftId]="shiftId" [shiftAdjustmentId]="shiftAdjustmentId" [isShiftOriginalView]="true"
+            (isShiftAdjusted)="isShiftAdjusted($event)" [isAdjustment]="false" [isContainerized]="true"
+            [isViewMode]="true">
+        </shift-breakdown-view>
+</div>

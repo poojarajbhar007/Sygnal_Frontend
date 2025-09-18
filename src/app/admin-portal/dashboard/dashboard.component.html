@@ -1,0 +1,60 @@
+<div fxLayout="column" fxFlex="100">
+    <div fxFlex="100" class="header-section-block">
+        <h3 class="m-b-10 m-t-0" fxFlex="100">
+            {{'App.AdminPortal.Dashboard.Welcome' | translate}}
+        </h3>
+    </div>
+    <div fxLayout="row wrap" fxFlex="100" class="dashboard-container">
+        <div fxFlex="100">
+            <h2>{{'App.AdminPortal.Dashboard.Tenants' | translate}}</h2>
+        </div>
+        <div class="stat-values" fxLayout="row" fxLayoutAlign="start">
+
+            <div fxFlex="100" fxFlex.md="100" fxFlex.sm="100" fxFlex.xs="100" fxLayout="column" fxLayoutAlign="start">
+                <div class="items-approval" class="m-b-15" fxFlex="100">
+                    <div class="grid" fxLayout="row wrap">
+                        <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true"
+                            [pageSize]="state.take" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                        info: paginationConfig.info,
+                                        previousNext : paginationConfig.previousNext,
+                                        type: paginationConfig.type,
+                                        pageSizes: paginationConfig.pageSizes}" [skip]="state.skip" [sort]="state.sort"
+                            [sortable]="true" [columnMenu]="true" (dataStateChange)="dataStateChange($event)"
+                            [ngStyle.lt-lg]="{'max-width':'100'}" [ngStyle.lg]="{'max-width':'100'}"
+                            [ngStyle]="{'max-width':'100','width':'100%'}" [loading]="isLoading">
+                            <kendo-grid-column field="name"
+                                title="{{'App.AdminPortal.Dashboard.TenantName' | translate}}">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="code"
+                                title="{{'App.AdminPortal.Dashboard.TenantCode' | translate}}">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="createdDate"
+                                title="{{'App.AdminPortal.Dashboard.CreatedDate' | translate}}" format="{0:dd/MM/yyyy}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.createdDate | dateFormat}}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="isActive"
+                                title="{{'App.AdminPortal.Dashboard.IsActive' | translate}}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+
+                                    <span
+                                        [ngClass]="{'textcolor-red': dataItem.isActive == false , 'textcolor-green': dataItem.isActive == true }">
+                                        {{(dataItem.isActive == true) ? 'Yes': 'No'}}
+                                    </span>
+
+                                </ng-template>
+                            </kendo-grid-column>
+                            <ng-template kendoGridLoadingTemplate>
+                                <div class="loading-container">
+                                    <mat-spinner></mat-spinner>
+                                </div>
+                            </ng-template>
+
+                        </kendo-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

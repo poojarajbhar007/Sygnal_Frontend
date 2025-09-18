@@ -1,0 +1,86 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <div>
+            <h2 mat-dialog-title *ngIf="registrationGroupId && isEditView" class="m-b-0">
+                {{'App.Dashboard.Settings.RegistrationGroup.EditRegistrationGroup' | translate }}
+                <!-- <span class="grey-text">({{currentRegistrationGroup.name}})</span> -->
+            </h2>
+            <h2 mat-dialog-title *ngIf="registrationGroupId && !isEditView" class="m-b-0">
+                {{'App.Dashboard.Settings.RegistrationGroup.ViewRegistrationGroup' | translate }}
+                <!-- <span class="grey-text"> ({{currentRegistrationGroup.name}})</span> -->
+            </h2>
+            <h2 mat-dialog-title *ngIf="!registrationGroupId" class="m-b-0">
+                {{'App.Dashboard.Settings.RegistrationGroup.CreateRegistrationGroup' | translate}}
+            </h2>
+        </div>
+        <div><a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a></div>
+    </div>
+    <mat-dialog-content class="client-create-dialog" fxLayout="column">
+        <div class="hcc-page-wrapper p-l-24 pr-24" fxLayout="row">
+            <div fxFlex="100">
+                <div fxLayout="column">
+                    <div class="hcc-form hcc-form-custom1" [formGroup]="registrationGroupForm" fxLayout="row wrap">
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                            <mat-form-field appearance="outline">
+                                <mat-label>{{'App.Dashboard.Settings.RegistrationGroup.Name' |
+                                    translate}}</mat-label>
+                                <input matInput formControlName="name">
+                                <mat-error *ngIf="(registrationGroupForm.get('name').touched && registrationGroupForm.get('name').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>                                
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 0px)" fxLayout="column" class="m-r-0">
+                            <mat-form-field appearance="outline">
+                                <mat-label>{{'App.Dashboard.Settings.RegistrationGroup.SupportCategory' |
+                                    translate}}
+                                </mat-label>
+                                <mat-select class="drop-down-font-family" formControlName="supportCategoryId" name="supportCategoryId"
+                                    id="supportCategoryId">
+                                    <mat-option [value]="0">
+                                        {{'App.Dashboard.Settings.RegistrationGroup.SupportCategory' | translate}}
+                                    </mat-option>
+                                    <mat-option class="drop-down-font-family" *ngFor="let option of supportCategories" [value]="option.value * 1">
+                                        {{option.name}}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error
+                                    *ngIf="registrationGroupForm.get('supportCategoryId').touched && registrationGroupForm.get('supportCategoryId').invalid">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="100">
+                            <mat-label class="m-r-10">{{'App.Dashboard.Settings.RegistrationGroup.Status' |
+                                translate}}</mat-label>
+                            <mat-slide-toggle formControlName="isActive"></mat-slide-toggle>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayoutAlign="space-between center" fxFlex="100">
+            <div>
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                    mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' |
+                    translate}}
+                </button>
+            </div>
+            <div *ngxPermissionsOnly="['RegistrationGroupEdit']">
+                <button *ngIf="!registrationGroupId || isEditView"
+                    class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    (click)="saveRegistrationGroup()" mat-flat-button name="account-info-add" id="account-info-add"
+                    type="button" fxFlex="nogrow">
+                    {{(registrationGroupId > 0 ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate}}
+                </button>
+                <button *ngIf="registrationGroupId && !isEditView"
+                    class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" (click)="editView(true)"
+                    mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Edit' | translate}}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>

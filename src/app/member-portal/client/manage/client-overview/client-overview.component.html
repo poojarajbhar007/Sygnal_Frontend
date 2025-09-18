@@ -1,0 +1,212 @@
+<div fxFlex="100" class="m-t-15">
+    <div class="transactions-grid landing-page-new-theme" fxFlex="{{clientType === 4 ? 75 : 100}}">
+        <div class="search-panel-sec search-revamp m-b-15">
+            <div class="grip-upper">
+                <div class="search-filter">
+                    <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email"
+                        [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right"
+                        (input)="searchFilter($event.target.value)">
+                </div>
+                <div class="search-section">
+                    <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+                </div>
+            </div>
+            <div class="modal-container modal-revamp" *ngIf="isOpened">
+                <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms modal-revamp" fxFlex="100" fxLayout="column"
+                     [formGroup]="filterFormGroup">
+                    <div class="close-btn m-b-15" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                    <div fxFlex="100" fxLayout="row">
+                        <mat-form-field fxFlex="calc(33% - 15px)" appearance="outline" class="m-r-15 m-t-5">
+                            <mat-label>{{'App.Dashboard.ClientManage.Transactions.TransactionID' | translate}}</mat-label>
+                            <input matInput type="number"
+                                   placeholder="{{'App.Dashboard.ClientManage.Transactions.TransactionID' | translate}}"
+                                   formControlName="transactionId">
+                        </mat-form-field>
+                        <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-b-10 m-r-15" appearance="outline">
+                            <mat-label>{{'App.Dashboard.ClientManage.Transactions.Date' | translate}}</mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="date" format="dd/MM/yyyy" [(value)]="date"
+                                              formControlName="date"></kendo-datepicker>
+                        </div>
+                        <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-b-10 multiselect" appearance="outline">
+                            <mat-label>{{'App.Dashboard.ClientManage.Transactions.TransactionType' | translate}}</mat-label>
+                            <custom-multi-select fxFlex="100" fxLayout="column"
+                                [parentFormControl]="filterFormGroup.get('transactionType')" [textName]="'name'"
+                                [valueName]="'name'" [data]="transactionTypesArray"></custom-multi-select>
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxFlex="100">
+                        <mat-form-field fxFlex="{{clientType === clientTypes.private ? '50' : 'calc(50% - 15px)'}}" appearance="outline" class="m-r-15">
+                            <mat-label>{{'App.Dashboard.ClientManage.Transactions.Amount' | translate}}</mat-label>
+                            <input matInput type="number"
+                                   placeholder="{{'App.Dashboard.ClientManage.Transactions.Amount' | translate}}"
+                                   formControlName="amount">
+                        </mat-form-field>
+                        <mat-form-field *ngIf="clientType !== clientTypes.private" fxFlex="calc(50% - 15px)" appearance="outline">
+                            <mat-label>{{'App.Dashboard.ClientManage.Transactions.RemainingFunds' | translate}}</mat-label>
+                            <input matInput type="number"
+                                   placeholder="{{'App.Dashboard.ClientManage.Transactions.RemainingFunds' | translate}}"
+                                   formControlName="remainingFunds">
+                        </mat-form-field>
+                    </div>
+                    <div class="btn-pane">
+                        <button mat-flat-button (click)="resetFilter()" class="btn-new-theme bg-color-white-new-theme m-b-10">
+                            {{'Shared.FormButtons.Clear' | translate}}
+                        </button>
+                        <button mat-flat-button (click)="applyFilter()" class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                            {{'Shared.FormButtons.Apply' | translate}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                    [filterable]="false" [columnMenu]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                info: paginationConfig.info,
+                previousNext : paginationConfig.previousNext,
+                type: paginationConfig.type,
+                pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+            <kendo-grid-column field="transactionId" title="{{'App.Dashboard.ClientManage.Transactions.TransactionID' | translate}}" width="60" filter="numeric" format="{0:0}">
+            </kendo-grid-column>
+            <kendo-grid-column field="dateTime" title="{{'App.Dashboard.ClientManage.Transactions.DateTime' | translate}}" width="70">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.dateTime | utcDateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="referenceId" title="{{'App.Dashboard.ClientManage.Transactions.ReferenceId' | translate}}" width="80">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.referenceId || 'N/A' }}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="transactionType" title="{{'App.Dashboard.ClientManage.Transactions.TransactionType' | translate}}" width="100">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.transactionType || 'N/A' }}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="description" title="{{'App.Dashboard.ClientManage.Transactions.Description' | translate}}" width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [matTooltip]="dataItem.description">{{dataItem.description || 'N/A' }}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="amount" title="{{'App.Dashboard.ClientManage.Transactions.Amount' | translate}}" width="90" class="text-right">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [ngClass]="dataItem.type ? 'textcolor-green' : 'textcolor-red'">{{dataItem.type ? '+' + (dataItem.amount | currency) : '-' + (dataItem.amount | currency)}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column *ngIf="clientType !== clientTypes.private" field="remaningFunds" title="{{'App.Dashboard.ClientManage.Transactions.RemainingFunds' | translate}}" width="70" class="text-right">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.remaningFunds < 0 ? '-' + ((dataItem.remaningFunds * (-1)) | currency) : (dataItem.remaningFunds | currency)}}
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+    <div class="transactions-summary" fxFlex="25" fxFlex.sm="100" *ngIf="clientType === 4">
+        <mat-card fxLayout="column">
+            <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+                <h4>{{'App.Dashboard.ClientManage.Subsidies' | translate}}</h4>
+                <!-- <i class="fa fa-edit"></i> -->
+            </div>
+            <div class="light-blue-card" fxLayout="column" fxFlex="100">
+                <p>{{'App.Dashboard.ClientManage.HomeCareSubsidy' | translate}}</p>
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <mat-chip>{{clientSubsidiaryDetails?.subsidyLevel || 'N/A'}}</mat-chip>
+                    <p><strong>{{(clientSubsidiaryDetails?.subsidyRate | currency) || '0' }}</strong></p>
+                </div>
+            </div>
+            <div class="budget-container">
+                <div class="budget-section">
+                    <div class="section-header">
+                        <div class="icon-box"></div>
+                        <div class="section-title">Assistive Technology</div>
+                    </div>
+                    <div class="budget-row">
+                        <span>Allocated AT Budget</span>
+                        <span>$15,000</span>
+                    </div>
+                    <div class="budget-row">
+                        <span>Committed AT Budget</span>
+                        <span>$5,000</span>
+                    </div>
+                    <div class="budget-row">
+                        <span>Used AT Budget</span>
+                        <span>$3,000</span>
+                    </div>
+                </div>
+            
+                <div class="budget-section">
+                    <div class="section-header">
+                        <div class="icon-box"></div>
+                        <div class="section-title">Home Modifications</div>
+                    </div>
+                    <div class="budget-row">
+                        <span>Allocated HM Budget</span>
+                        <span>$15,000</span>
+                    </div>
+                    <div class="budget-row">
+                        <span>Committed HM Budget</span>
+                        <span>$7,000</span>
+                    </div>
+                    <div class="budget-row">
+                        <span>Used HM Budget</span>
+                        <span>$2,000</span>
+                    </div>
+                </div>
+            </div>
+            <h4>{{'App.Dashboard.ClientManage.Supplements' | translate}}</h4>
+            <div class="light-blue-card" fxLayout="column" fxFlex="100">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.ClientManage.Dementia' | translate}}</p>
+                    <p><strong>{{(clientSubsidiaryDetails?.dementia  | currency) || '0'}}</strong></p>
+                </div>
+            </div>
+            <div class="light-blue-card" fxLayout="column" fxFlex="100">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.ClientManage.Cognition' | translate}}</p>
+                    <p><strong>{{(clientSubsidiaryDetails?.cognition  | currency) || '0'}}</strong></p>
+                </div>
+            </div>
+            <div class="light-blue-card" fxLayout="column" fxFlex="100">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.ClientManage.Veterans' | translate}}</p>
+                    <p><strong>{{(clientSubsidiaryDetails?.veterans | currency) || '0'}}</strong></p>
+                </div>
+            </div>
+            <div class="light-blue-card" fxLayout="column" fxFlex="100">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.ClientManage.EACHD' | translate}}</p>
+                    <p><strong>{{(clientSubsidiaryDetails?.eachd | currency) || '0'}}</strong></p>
+                </div>
+                <span>{{'App.Dashboard.ClientManage.EACHDSubText' | translate}}</span>
+            </div>
+            <div class="light-blue-card" fxLayout="column" fxFlex="100">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.ClientManage.Oxygen' | translate}}</p>
+                    <p><strong>{{(clientSubsidiaryDetails?.oxygen | currency) || '0'}}</strong></p>
+                </div>
+            </div>
+            <div class="light-blue-card" fxLayout="column" fxFlex="100">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.ClientManage.EnteralFeedingBolus' | translate}}</p>
+                    <p><strong>{{(clientSubsidiaryDetails?.enternalFeedingBolus | currency)  || '0'}}</strong></p>
+                </div>
+            </div>
+            <div class="light-blue-card" fxLayout="column" fxFlex="100">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.ClientManage.EnteralFeedingNonBolus' | translate}}</p>
+                    <p><strong>{{(clientSubsidiaryDetails?.enternalFeedingNonBolus | currency) || '0'}}</strong></p>
+                </div>
+            </div>
+            <div *ngIf="clientSubsidiaryDetails?.mmmClassificationName" class="light-blue-card" fxLayout="column" fxFlex="100">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{clientSubsidiaryDetails?.mmmClassificationName}}</p>
+                    <p><strong>{{(clientSubsidiaryDetails?.mmmClassificationRate | currency) || '0'}}</strong></p>
+                </div>
+            </div>
+            <div *ngIf="clientSubsidiaryDetails?.subsidySupplimentItem" class="light-blue-card" fxLayout="column" fxFlex="100">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{clientSubsidiaryDetails?.subsidySupplimentItem}}</p>
+                    <p><strong>{{(clientSubsidiaryDetails?.subsidySupplimentRate | currency) || '0'}}</strong></p>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+</div>

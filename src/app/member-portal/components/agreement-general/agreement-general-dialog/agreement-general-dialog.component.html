@@ -1,0 +1,80 @@
+<h2 mat-dialog-title>{{'App.Dashboard.AgreementList.GeneralDetail' | translate}}</h2>
+<mat-dialog-content class="hcc-page-wrapper">
+
+    <div class="hcc-form" [formGroup]="generalDetailForm" fxLayout="row wrap">
+        <div fxFlex.gt-sm="50" fxFlex="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.DayOfWeek' | translate}}</mat-label>
+                <mat-select multiple formControlName="daysOfWeek">
+                    <mat-option *ngFor="let option of daysOfWeek" [value]="option">{{option}}</mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="generalDetailForm.get('daysOfWeek').touched && generalDetailForm.get('daysOfWeek').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex.gt-sm="50" fxFlex="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.Description' | translate}}</mat-label>
+                <input matInput formControlName="descrpitopn">
+                <mat-error
+                    *ngIf="generalDetailForm.get('descrpitopn').touched && generalDetailForm.get('descrpitopn').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex.gt-sm="50" fxFlex="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.NoOfStaff' | translate}}</mat-label>
+                <input matInput formControlName="numberOfStaff" type="number">
+                <mat-error
+                    *ngIf="generalDetailForm.get('numberOfStaff').touched && generalDetailForm.get('numberOfStaff').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+        <div [ngClass]="(generalDetailForm.get('anticipatedStartTime').touched && generalDetailForm.get('anticipatedStartTime').invalid) ? 'kendodatepicker-required' : ''" fxFlex.gt-sm="50" fxFlex="100" fxLayout="row wrap">
+            <!-- <mat-label class="hcc-label-sm"fxFlex="100">{{'App.Dashboard.AgreementList.AnticipatedStartTime' | translate}}</mat-label> -->
+            <kendo-timepicker formControlName="anticipatedStartTime" [format]="'hh:mm a'"
+                placeholder="{{'App.Dashboard.AgreementList.AnticipatedStartTime' | translate}}" fxFlex="100"
+                matTooltip="{{'App.Dashboard.AgreementList.AnticipatedStartTime' | translate}}"></kendo-timepicker>
+            <mat-error
+                *ngIf="generalDetailForm.get('anticipatedStartTime').touched && generalDetailForm.get('anticipatedStartTime').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </div>
+        <div fxFlex.gt-sm="50" fxFlex="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.LengthOfService' | translate}}</mat-label>
+                <input matInput formControlName="legnthOfService" type="number">
+                <mat-error
+                    *ngIf="generalDetailForm.get('legnthOfService').touched && generalDetailForm.get('legnthOfService').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex.gt-sm="50" fxFlex="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.BudgetedCost' | translate}}</mat-label>
+                <input matInput formControlName="budgetedCost" type="number">
+                <mat-error
+                    *ngIf="generalDetailForm.get('budgetedCost').touched && generalDetailForm.get('budgetedCost').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex.gt-sm="50" fxFlex="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.AgreementList.Comments' | translate}}</mat-label>
+                <input matInput formControlName="comments">
+                <mat-error
+                    *ngIf="generalDetailForm.get('comments').touched && generalDetailForm.get('comments').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+    </div>
+
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button class="bgcolor-blue fntcolor-white m-r-0" *ngIf="isNew"
+        (click)="saveItem()">{{'Shared.FormButtons.Add' | translate}}</button>
+    <button mat-button class="bgcolor-blue fntcolor-white m-r-0" *ngIf="!isNew"
+        (click)="saveItem()">{{'Shared.FormButtons.Save' | translate}}</button>
+    <button mat-button class="bgcolor-grey2 fntcolor-white m-l-15" mat-dialog-close [mat-dialog-close]="true"
+        cdkFocusInitial>{{'Shared.FormButtons.Cancel' | translate}}</button>
+</mat-dialog-actions>

@@ -1,0 +1,21 @@
+﻿<!--<button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToBack()" mat-flat-button type="button">
+    <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate }}
+</button>-->
+<span class="status-label" *ngIf="autoSaveEnabled"> {{'Shared.FormButtons.LastUpdate' | translate}} : {{ lastModifiedDateTime | dateTimeFormat}}</span>
+<span *ngIf="formHeaderView.isShowFormStatus" class="status-label submit m-l-15 m-r-15">{{formHeaderView.statusDescription}}</span>
+<span fxFlex></span>
+<span *ngFor="let action of formHeaderView.formHeaderViewActions;">
+    <button *ngIf="isView && action.id == 6" class="bgcolor-blue fntcolor-white m-r-15" (click)="edit()" mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Edit' | translate}}
+    </button>
+    <button *ngIf="id > 0 && action.id == 5" class="bgcolor-blue fntcolor-white m-r-15" (click)="openFormSignatureDialog(true)" mat-flat-button type="button">{{ 'Shared.FormButtons.ViewApproval' | translate }}</button>
+    <button *ngIf="id > 0 && action.id == 4  && !isView" class="bgcolor-blue fntcolor-white m-r-15" (click)="openFormSignatureDialog()" mat-flat-button type="button">{{'Shared.FormButtons.SendForApproval'| translate }}</button>
+    <button *ngIf="id > 0 && action.id == 3" class="btn-new-theme bgcolor-blue fntcolor-white m-r-15" (click)="openTemplateDialog()" mat-flat-button type="button">{{'Shared.FormButtons.Print' | translate }}</button>
+    <button *ngIf="id > 0 && action.id == 2" class="bgcolor-grey2 fntcolor-white m-r-15" (click)="cancel()" mat-flat-button type="button">{{'Shared.FormButtons.Cancel' | translate }}</button>
+    <button *ngIf="id > 0 && action.id == 1 && !isView" class="bgcolor-blue fntcolor-white m-r-15" (click)="submit()" mat-flat-button type="button">{{'Shared.FormButtons.Submit' | translate }}</button>
+    <button *ngIf="action.id == 8 && !isView" class="bgcolor-blue fntcolor-white m-r-15" (click)="save()" mat-flat-button type="button">{{'Shared.FormButtons.Save' | translate }}</button>
+    <button *ngIf="id > 0 && action.id == 7 && isView" class="bgcolor-blue fntcolor-white m-r-15" (click)="review()" mat-flat-button name="account-info-add" type="button" fxFlex="nogrow">
+       
+        {{'Shared.FormButtons.Review' | translate}}
+    </button>
+</span>

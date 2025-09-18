@@ -1,0 +1,52 @@
+﻿<div fxFlex="100" class="m-t-15">
+    <div class="transactions-grid landing-page-new-theme" fxFlex="100" fxLayout="row wrap">
+        <div class="m-b-15" fxFlex="100" fxLayout="row" fxLayoutAlign="end center">
+            <button mat-flat-button class="btn-new-theme bg-color-blue-new-theme" [disabled]="!clientData.clientStatus" (click)="openDialog()">
+                {{'App.Dashboard.ClientSearch.Create' | translate}}
+            </button>
+        </div>
+        <div fxFlex="100" fxLayout="row">
+            <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+                        [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="false"
+                        [columnMenu]="{ filter: true }" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                            info: paginationConfig.info,
+                            previousNext : paginationConfig.previousNext,
+                            type: paginationConfig.type,
+                            pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+                <kendo-grid-column field="isFavourite" title="" width="15" [columnMenu]="false">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <mat-label *ngIf="dataItem.isFavourite">
+                            <span class="fa fa-star m-r-10 checked"
+                                  [matTooltip]="'App.Dashboard.ClientManage.ClientAddress.Dialog.DefaultLocation' | translate"></span>
+                        </mat-label>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="locationName"
+                                   title="{{'App.Dashboard.ClientManage.ClientLocations.LocationName' | translate}}" width="200">
+                </kendo-grid-column>
+                <kendo-grid-column field="addressDetails.address" title="{{'App.Dashboard.ClientManage.ClientLocations.Address' | translate}}" width="300">
+                </kendo-grid-column>
+                <kendo-grid-column field="isActive" title="{{'App.Dashboard.ClientManage.ClientLocations.Status' | translate}}"
+                                   width="60">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [ngClass]="{'textcolor-red': dataItem.isActive == false, 'textcolor-green': dataItem.isActive == true }">
+                            {{ dataItem.statusName}}
+                        </span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="isActive" title="{{'App.Dashboard.ClientManage.ClientLocations.Actions' | translate}}" width="60">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span *ngIf="dataItem.isActive" class="d-flex" fxLayoutAlign="center">
+                            <button *ngxPermissionsOnly="['ManipulateClientLocation']" [disabled]="!clientData.clientStatus" kendoGridEditCommand class="grid-icon m-r-10" (click)="openDialog(dataItem)" [matTooltip]="'Shared.Grid.TooltipEdit' | translate">
+                                <img src="../../../../../../assets/images/grid-edit-icon.svg" alt="">
+                            </button>
+                            <span *ngxPermissionsOnly="['ManipulateClientLocation']" [disabled]="!clientData.clientStatus" kendoGridEditCommand class="grid-icon" (click)="removeConfirmation(dataItem)" [matTooltip]="'Retire'">
+                                <img src="../../../../../../assets/images/grid-delete-icon.svg" alt="">
+                            </span>
+                        </span>
+                    </ng-template>
+                </kendo-grid-column>
+            </kendo-grid>
+        </div>
+    </div>
+</div>

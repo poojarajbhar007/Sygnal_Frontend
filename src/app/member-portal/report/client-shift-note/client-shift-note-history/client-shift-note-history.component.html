@@ -1,0 +1,130 @@
+<div class="landing-page" fxLayout="row wrap">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">
+        <h2 class="m-b-10 m-t-0" fxFlex="100">{{'App.Dashboard.Report.ClientShiftNote.ClientShiftNoteHistory' | translate }}</h2>
+    </div>
+
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput [(ngModel)]="search" (input)="searchTextChanged($event)"
+            [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+        </div>
+        <div class="row" fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter"
+                    aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+            <button class="bgcolor-blue fntcolor-white" (click)="clearFilters()" *ngIf="downloadId > 0" mat-flat-button
+                name="account-info-add" type="button">{{'App.Dashboard.Roster.RosterDownloadHistory.ViewAll' |
+                translate }}</button>
+            <button *ngxPermissionsOnly="['GenerateClientShiftNotesReport']" class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button
+                name="account-info-add" type="button" (click)="openDialogClientShiftNoteCreateReport()">Create</button>
+        </div>
+        <div class="modal-container modal-revamp" *ngIf="isOpened" fxLayout="column">
+            <div class="create-client-forms modal-forms" [formGroup]="filterForm" (ngSubmit)="filterFormSubmit()" fxFlex="100" fxLayout="column">
+                <div class="close-btn" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                <div fxFlex="100" fxLayout="row">
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-r-15">
+                        <mat-label>{{'App.Dashboard.Report.ClientShiftNote.StartDate' |translate}}</mat-label>
+                        <kendo-datepicker formControlName="fromDate" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom">
+                        <mat-label>{{'App.Dashboard.Report.ClientShiftNote.ToDate' | translate}}</mat-label>
+                        <kendo-datepicker formControlName="toDate" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>                        
+                </div>
+                <div fxFlex="100" fxLayout="row">
+                    <mat-form-field fxFlex="calc(33% - 15px)" class="filter-createdBy" appearance="outline" class="m-r-15">
+                        <mat-label>{{'App.Dashboard.Roster.ShiftDetailsHistory.Subsidiary' | translate}}</mat-label>
+                        <mat-select formControlName="subsidiary" name="subsidiary" id="subsidiary">
+                            <mat-option [value]="''">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of subsidiryList" [value]="option.name">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc(33% - 15px)" class="filter-createdBy" appearance="outline">
+                        <mat-label>{{'App.Dashboard.Roster.DebtorBillingExport.CreatedBy' |
+                            translate}}</mat-label>
+                        <mat-select formControlName="createdByName" name="createdByName" id="createdByName">
+                            <mat-option [value]="''">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of filterCreatedbyList" [value]="option.value">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row">
+                    <div fxFlex="49" class="m-b-20 date-form-field-custom">
+                        <mat-label>{{'App.Dashboard.Report.ClientExpenseExport.CreatedDate' |
+                            translate}}</mat-label>
+                        <kendo-datepicker formControlName="createdDate" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-pane">
+                <button mat-flat-button (click)="filterFormReset()" class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+                    {{'Shared.FormButtons.Clear' | translate}}
+                </button>
+                <button mat-flat-button (click)="filterFormSubmit()" class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn">
+                    {{'Shared.FormButtons.Apply' | translate}}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div fxFlex="100">
+        <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take" [resizable]="true"
+            [skip]="state.skip" [sort]="state.sort" filterable="true" [filter]="state.filter" [sortable]="true" [columnMenu]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="subsidiary" title="{{'App.Dashboard.Roster.ShiftDetailsHistory.Subsidiary' | translate}}" [width]="140">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.subsidiary ? dataItem.subsidiary.split(',')[0] : 'N/A'}}
+                    <span class="split-records"
+                        *ngIf="dataItem.subsidiary && dataItem.subsidiary.split(',').length > 1"
+                        matTooltip="{{(dataItem.subsidiary.split(',').slice(1)).join(', ')}}" matTooltipPosition="before"
+                        matTooltipClass="multiline-tooltip">
+                        +{{dataItem.subsidiary.split(',').length - 1}}
+                    </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="fromDate"
+                title="{{'App.Dashboard.Report.ClientShiftNote.StartDate' | translate}}" 
+                format="{0:dd/MM/yyyy}" width="130">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.fromDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="toDate"
+                title="{{'App.Dashboard.Report.ClientShiftNote.ToDate' | translate}}" width="130" 
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.toDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdDate"
+                title="{{'App.Dashboard.Roster.ShiftDetailsHistory.CreatedDate' | translate}}" width="150"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdByName"
+                title="{{'App.Dashboard.Roster.ShiftDetailsHistory.CreatedBy' | translate}}" width="200">
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate }}" width="80" field="actions" class="d-flex">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon" [ngClass]="{'status-label-report': dataItem.blobUrl}" (click)="downloadFile(dataItem.blobUrl)"
+                        [matTooltip]="(dataItem.blobUrl? 'App.Dashboard.Roster.DebtorBillingExport.Download' : 
+                                'App.Dashboard.Report.ClientExpenseExport.Pending') | translate">
+                        <img [src]="getDownloadImage(dataItem.blobUrl)" alt="">
+                </button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>

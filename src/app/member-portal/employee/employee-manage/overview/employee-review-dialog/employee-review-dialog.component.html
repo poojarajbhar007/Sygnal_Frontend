@@ -1,0 +1,27 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.EmployeeReview.Header' | translate }}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <div class="grid-area m-b-15" fxLayout="row wrap" fxFlex="100" [formGroup]="employeeReviewForm">
+        <div fxFlex="100" fxFlex.xs="100">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.EmployeeReview.Status' | translate}}</mat-label>
+                <mat-select formControlName="reviewStatusId" name="reviewStatusId">
+                    <mat-option *ngFor="let option of employeeReviewStatusList" [value]="option.value * 1">
+                        {{option.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error *ngIf="employeeReviewForm.get('reviewStatusId').touched && employeeReviewForm.get('reviewStatusId').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="100" fxFlex.xs="100">
+            <button class="bgcolor-blue fntcolor-white" (click)="reviewEmployee()"
+                    mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    <mat-icon class="m-r-10">save</mat-icon>{{'Shared.FormButtons.Save' | translate}}
+            </button>
+        </div>
+    </div>
+</mat-dialog-content>

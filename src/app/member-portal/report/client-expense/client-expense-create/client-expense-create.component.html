@@ -1,0 +1,85 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{data?.title ? data?.title :
+            ('App.Dashboard.Report.ClientExpenseExport.ClientExpenseExport' |
+            translate)}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="client-create-dialog" fxLayout="column">
+        <div class="hcc-page-wrapper roster-view p-l-24 p-r-24" fxLayout="column">
+            <div class="m-b-10">
+                <div fxLayout="column">
+                    <div class="hcc-form hcc-form-custom1 p-t-15" [formGroup]="filtrationFormGroup" fxLayout="row wrap"
+                        fxFlex="100" fxLayoutGap="15px">
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15 date-form-field-custom">
+                            <mat-label class="m-t-0 m-b-5">
+                                {{'App.Dashboard.Report.ClientExpenseExport.FromDate' | translate}}
+                                <span
+                                    [ngClass]="filtrationFormGroup.get('fromDate').touched && filtrationFormGroup.get('fromDate').invalid ? 'textcolor-red' : ''">*
+                                </span>
+                            </mat-label>
+                            <kendo-datepicker class="h-50" name="fromDate" [format]="'dd/MM/yyyy'" [max]="maxDate"
+                                formControlName="fromDate"></kendo-datepicker>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('fromDate').touched && filtrationFormGroup.get('fromDate')?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15 m-b-30 date-form-field-custom">
+                            <mat-label class="m-t-0 m-b-5">
+                                {{'App.Dashboard.Report.ClientExpenseExport.ToDate' | translate}}
+                                <span
+                                    [ngClass]="filtrationFormGroup.get('toDate').touched && filtrationFormGroup.get('toDate').invalid ? 'textcolor-red' : ''">*
+                                </span>
+                            </mat-label>
+                            <kendo-datepicker class="w-100pcnt m-r-15 h-50" name="toDate" [format]="'dd/MM/yyyy'"
+                                [min]="minDate" formControlName="toDate"></kendo-datepicker>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('toDate').touched && filtrationFormGroup.get('toDate')?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('toDate').value && filtrationFormGroup.get('toDate').touched && filtrationFormGroup.get('toDate').invalid)">
+                                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                            </mat-error>
+                        </div>
+                        <div fxFlex="50">
+                            <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-b-30 m-r-15">
+                                <mat-label class="p-r-0 m-t-0">
+                                    {{'App.Dashboard.Report.ClientExpenseExport.Subsidiary' | translate}}
+                                    <span
+                                        [ngClass]="filtrationFormGroup.get('subsidiaries').touched && filtrationFormGroup.get('subsidiaries').invalid ? 'textcolor-red' : ''">*
+                                    </span>
+                                </mat-label>
+                                <custom-multi-select fxFlex="100" fxLayout="column"
+                                    [parentFormControl]="filtrationFormGroup.get('subsidiaries')"
+                                    [textName]="'referenceName'" [valueName]="'referenceId'"
+                                    [data]="subsidiryList"  [isEnableSelectAll]="true"></custom-multi-select>
+                                <mat-error
+                                    *ngIf="(filtrationFormGroup.get('subsidiaries').touched && filtrationFormGroup.get('subsidiaries').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="m-t-15">
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' |
+                translate}}
+            </button>
+            <button mat-flat-button (click)="download()"
+                class="bgcolor-blue fntcolor-white m-b-0 btn-bdr-radius new-theme-btn">{{
+                'Shared.FormButtons.Download' |
+                translate
+                }}
+            </button>
+        </div>
+    </mat-dialog-actions>
+</div>

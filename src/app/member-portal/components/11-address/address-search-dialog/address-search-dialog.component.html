@@ -1,0 +1,59 @@
+﻿
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.DynamicFormBuilder.Components.Address.SearchAddress' | translate}}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap" fxFlex="100">
+    <div class="hcc-form" fxFlex="100" [formGroup]="addressSearchForm" fxLayout="row wrap">
+        <div fxFlex="100">
+            <mat-form-field fxFlex="100" fxFlex.xs="100" appearance="outline">
+                <mat-icon matPrefix class="fntcolor-grey2">place</mat-icon>
+                <input matInput maxlength="400" type="text"
+                       #addresstext placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.SearchAddress' | translate}}" formControlName="address">
+            </mat-form-field>
+        </div>
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="flex-start center">
+            <mat-form-field fxFlex="calc(20% - 15px)" class="m-r-15" appearance="outline">
+                <input matInput type="text"
+                    placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.Subpremise' | translate}}"
+                    formControlName="subpremise">
+            </mat-form-field>
+            <mat-form-field fxFlex="calc(60% - 15px)" class="m-r-15" appearance="outline">
+                <input matInput type="text"
+                    placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.Street' | translate}}"
+                    formControlName="street">
+            </mat-form-field>
+            <mat-form-field fxFlex="calc(20% - 15px)" appearance="outline">
+                <input matInput type="text"
+                    placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.Nr' | translate}}" formControlName="nr">
+            </mat-form-field>
+        </div>
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="flex-start center">
+            <mat-form-field fxFlex="calc(80% - 15px)" class="m-r-15" appearance="outline">
+                <input matInput type="text"
+                    placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.PLZ' | translate}}"
+                    formControlName="plz">
+            </mat-form-field>
+            <mat-form-field fxFlex="calc(20% - 15px)" appearance="outline">
+                <input matInput type="text"
+                    placeholder="{{'App.Dashboard.DynamicFormBuilder.Components.Address.Locality' | translate}}"
+                    formControlName="locality">
+            </mat-form-field>
+        </div>
+    </div>
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+        <div>
+            <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn">
+                {{'Shared.FormButtons.Clear' | translate}}
+            </button>
+        </div>
+        <div>
+            <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn"
+            (click)="AddAddress()" mat-flat-button type="button">
+            {{'Shared.FormButtons.AddLabel' | translate}}
+            </button>
+        </div>
+    </div>
+</mat-dialog-content>
+</div>

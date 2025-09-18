@@ -1,0 +1,142 @@
+<div fxFlex="100" class="m-t-15">
+    <div class="transactions-grid landing-page-new-theme" fxFlex="100">
+        <div fxLayout="column">
+            <div class="transactions-grid" fxFlex="100" fxLayout="column">
+                <div class="search-panel-sec search-revamp m-b-15" fxLayout="column">
+                    <div class="grip-upper">
+                        <div class="search-filter">                      
+                        </div>
+                        <div class="search-section">
+                            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter"
+                                    aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle"
+                                    aria-hidden="true"></i></span>
+                        </div>
+                    </div>
+                    <div class="modal-container modal-revamp" *ngIf="isOpened">
+                        <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" fxFlex="100"
+                            fxLayout="column" [formGroup]="filterForm">
+                            <div class="close-btn m-b-15" (click)="toggleFilterModal()">
+                                <mat-icon>close</mat-icon>
+                            </div>
+
+                            <div fxFlex="100" fxLayout="row">
+                                <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-b-15 m-r-15"
+                                    appearance="outline">
+                                    <mat-label class="m-t-0">
+                                        {{ 'App.Dashboard.ClientManage.Shifts.FromDate' | translate }}
+                                    </mat-label>
+                                    <kendo-datepicker class="w-100pcnt h-50" name="startDate" format="dd/MM/yyyy"
+                                        formControlName="startDate">
+                                    </kendo-datepicker>
+                                </div>
+
+                                <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-b-15 m-r-15"
+                                    appearance="outline">
+                                    <mat-label class="m-t-0">
+                                        {{ 'App.Dashboard.ClientManage.Shifts.EndDate' | translate }}
+                                    </mat-label>
+                                    <kendo-datepicker class="w-100pcnt h-50" name="endDate" format="dd/MM/yyyy"
+                                        formControlName="endDate">
+                                    </kendo-datepicker>
+                                </div>
+                            </div>
+
+                            <div fxFlex="100" fxLayout="row">
+                                <div class="date-form-field-custom multiselect m-b-15 m-r-15" appearance="outline"
+                                    fxFlex="calc(50% - 15px)">
+                                    <mat-label>
+                                        {{ 'App.Dashboard.ClientManage.Shifts.ShiftType' | translate }}
+                                    </mat-label>
+                                    <kendo-dropdownlist class="w-100pcnt h-50" placeholder="Select Shift Type"
+                                        formControlName="shiftType" [textField]="'name'"
+                                        [valueField]="'value'" [valuePrimitive]="true" [defaultItem]="defaultType" [data]="shiftTypeList">
+                                    </kendo-dropdownlist>
+                                </div>
+                                <div class="date-form-field-custom multiselect m-b-15 m-r-15" appearance="outline"
+                                    fxFlex="calc(50% - 15px)">
+                                    <mat-label>
+                                        {{ 'App.Dashboard.ClientManage.Shifts.Status' | translate }}
+                                    </mat-label>
+                                    <kendo-dropdownlist class="w-100pcnt h-50" placeholder="Select Status"
+                                        formControlName="statusId" [textField]="'name'"
+                                        [valueField]="'value'" [valuePrimitive]="true" [defaultItem]="defaultType"  [data]="shiftStatusList">
+                                    </kendo-dropdownlist>                              
+                                </div>                       
+                            </div>
+                            <div class="btn-pane">
+                                <button (click)="resetFilter()" mat-flat-button
+                                    class="btn-new-theme bg-color-white-new-theme m-b-10">
+                                    {{ 'Shared.FormButtons.Clear' | translate }}
+                                </button>
+                                <button (click)="applyFilter()" mat-flat-button
+                                    class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                                    {{ 'Shared.FormButtons.Apply' | translate }}
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap" class="m-t-20">
+                        <kendo-grid class="grid-height2 grid-new-theme shift-grid-custom" [data]="gridData"
+                            [selectable]="true" [pageSize]="state.take" [skip]="state.skip" 
+                            [filter]="state.filter" [sortable]="false" [columnMenu]="true" [pageable]="{
+                          buttonCount: paginationConfig.buttonCount,
+                          info: paginationConfig.info,
+                          previousNext: paginationConfig.previousNext,
+                          type: paginationConfig.type,
+                          pageSizes: paginationConfig.pageSizes
+                        }" [resizable]="true" (dataStateChange)="dataStateChange($event)">
+                            <kendo-grid-column field="shiftId"
+                                title="{{ 'App.Dashboard.ClientManage.Shifts.ShiftID' | translate }}" width="100"
+                                [filterable]="true">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <span class="grid-val-link"
+                                        matTooltip="{{ 'App.Dashboard.Roster.ReviewApprovalView.ShiftIdTooltipMsg' | translate }}"
+                                        (click)="openRosterViewByResource(dataItem.shiftId)">
+                                        {{ dataItem.shiftId }}
+                                    </span>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="startDate"
+                                title="{{ 'App.Dashboard.ClientManage.Shifts.RosterStartDate' | translate }}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.startDate | dateTimeFormat}}
+                                </ng-template>   
+                            </kendo-grid-column>
+
+                            <kendo-grid-column field="endDate"
+                                title="{{ 'App.Dashboard.ClientManage.Shifts.RosterEndDate' | translate }}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.endDate | dateTimeFormat}}
+                                </ng-template>  
+                            </kendo-grid-column>
+
+                            <kendo-grid-column field="shiftType"
+                                title="{{ 'App.Dashboard.ClientManage.Shifts.ShiftType' | translate }}">
+                            </kendo-grid-column>
+
+                            <kendo-grid-column field="resource"
+                                title="{{ 'App.Dashboard.ClientManage.Shifts.Resource' | translate }}">
+                            </kendo-grid-column>
+
+                            <kendo-grid-column field="status" title="{{ 'App.Dashboard.ClientManage.Shifts.Status' | translate }}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <span [ngClass]="{'textcolor-invoiced': dataItem.statusId == shiftStatus.approved && dataItem.status == 'Invoiced' ,
+                                                                                            'textcolor-green': dataItem.statusId == shiftStatus.approved && dataItem.status != 'Invoiced', 
+                                                                                            'textcolor-red': dataItem.status == 'Rejected' || dataItem.statusId == shiftStatus.cancelled,   
+                                                                                            'textcolor-draft': dataItem.statusId == shiftStatus.draft,
+                                                                                            'textcolor-published':dataItem.statusId == shiftStatus.published,
+                                                                                            'textcolor-unpublished':dataItem.statusId == shiftStatus.unpublished,                                        
+                                                                                            'textcolor-orange': dataItem.statusId != shiftStatus.approved}">
+                                        {{(dataItem.status)}}
+                                    </span>
+                                </ng-template>
+                            </kendo-grid-column>
+                        </kendo-grid>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+<mat-card>
+    <div class="p-y-15" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="15px">
+        <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToRoute()" mat-flat-button
+                type="button">
+            <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate}}
+        </button><span fxFlex></span>
+        <!--<button *ngIf="!isViewMode" class="bgcolor-grey2 fntcolor-white m-r-15" (click)="isViewMode = true; changeFormEnableStatus()"
+            mat-flat-button type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Cancel' | translate}}
+    </button>
+    <button *ngIf="!isViewMode && !isFormSubmitted && modificationAllowed" class="bgcolor-blue fntcolor-white" (click)="saveHrFormDetails(false)"
+            mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Save' | translate}}
+    </button>
+    <button *ngIf="!isViewMode && !isFormSubmitted && modificationAllowed" class="bgcolor-green fntcolor-white" (click)="saveHrFormDetails(true)"
+            mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Submit' | translate}}
+    </button>
+    <button *ngIf="!isFormSubmitted && isViewMode && modificationAllowed"
+            class="bgcolor-blue fntcolor-white" (click)="isViewMode = false; changeFormEnableStatus()" mat-flat-button name="account-info-add"
+            id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Edit' | translate}}
+    </button>-->
+    <div *ngIf="currentHrFormHeader && currentHrFormHeader.formHeaderId != 0 && currentHrFormHeader.formHeaderAnswersId">
+        <form-view-action-directive [id]="currentHrFormHeader.formHeaderAnswersId" [formHeaderId]="currentHrFormHeader.formHeaderId" [inputParams]="{isViewMode: isViewMode, referenceId : currentUserId, userType: 3}" [formGroup]="formGroup"
+                                    (saveClick)="saveHrFormDetails(false)" (cancelClick)="cancel()" (submitClick)="saveHrFormDetails(true)" (editClick)="edit()">
+        </form-view-action-directive>
+    </div>
+    </div>
+
+    <div fxLayout="row wrap" class="hcc-page-wrapper" *ngIf="currentHrFormHeader && currentHrFormHeader.formHeaderId != 0 && currentHrFormHeader.formHeaderAnswersId">      
+        <form-view-directive [id]="currentHrFormHeader.formHeaderAnswersId" [formHeaderId]="currentHrFormHeader.formHeaderId" [inputParams]="{isViewMode: isViewMode, referenceId : currentUserId, userType: 3}" [formGroup]="formGroup" [isFormSubmitted]="isSaveClicked" *ngIf="true"></form-view-directive>
+    </div>
+</mat-card>

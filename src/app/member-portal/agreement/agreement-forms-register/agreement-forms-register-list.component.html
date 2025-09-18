@@ -1,0 +1,145 @@
+<mat-card class="landing-page">
+    <div fxLayout="column">
+        <h2 class="m-b-0" fxFlex="100">{{'App.Dashboard.AgreementAddForm.Header' | translate}}</h2>
+        <div class="header-area sticky-header" fxLayout="row wrap" fxFlex="100" fxLayoutGap="15px">
+            <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToPreviousStage()" mat-flat-button
+                type="button">
+                <mat-icon>chevron_left</mat-icon>{{'App.Dashboard.AgreementAddForm.Back' | translate}}
+            </button><span fxFlex></span>
+            <button class="bgcolor-blue fntcolor-white" (click)="openAgreementFormsDialog()" mat-flat-button type="button">
+                <i class="fa fa-plus m-r-10" aria-hidden="true"></i>
+                {{'App.Dashboard.AgreementAddForm.AddForm' | translate}}
+            </button>
+        </div>
+    <client-basic-header-directive [userId]="userId"></client-basic-header-directive>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height2 grid-agreement-forms-register" [data]="gridData" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+                        <kendo-grid-command-column width="120">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <button kendoGridEditCommand class="k-primary"
+                                    (click)="navigateToLink(dataItem.formHeaderId,dataItem.agreementFormHeaderId,dataItem.uniqueId, dataItem.formAnswerDetailsId)"
+                                    [matTooltip]="'App.Dashboard.AgreementAddForm.ViewAgreementForm' | translate">
+                                    <mat-icon>visibility</mat-icon>
+                                </button>
+                            </ng-template>
+                        </kendo-grid-command-column>
+            <kendo-grid-column field="formAnswerDetailsId" title="{{'App.Dashboard.AgreementAddForm.Id' | translate}}"
+                width="150">
+            </kendo-grid-column>
+            <kendo-grid-column field="formType" title="{{'App.Dashboard.AgreementAddForm.FormType' | translate}}"
+                width="150">
+            </kendo-grid-column>
+            <kendo-grid-column field="status" title="{{'App.Dashboard.AgreementAddForm.Status' | translate}}"
+                width="150">
+            </kendo-grid-column>
+            <kendo-grid-column field="createdBy" title="{{'App.Dashboard.AgreementAddForm.CreatedBy' | translate}}"
+                width="150">
+            </kendo-grid-column>
+            <kendo-grid-column field="createDate" title="{{'App.Dashboard.AgreementAddForm.CreatedDate' | translate}}"
+                width="150px" filter="date">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="completedBy" title="{{'App.Dashboard.AgreementAddForm.CompletedBy' | translate}}"
+                width="150">
+            </kendo-grid-column>
+            <kendo-grid-column field="completedDate"
+                title="{{'App.Dashboard.AgreementAddForm.CompletedDate' | translate}}" width="150" filter="date"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.completedDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="reviewStatus"
+                title="{{'App.Dashboard.AgreementAddForm.ReviewStatus' | translate}}" width="250">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter" [data]="reviewStatusTypes" textField="name"
+                        valueField="reviewStatus">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <mat-chip-set>
+                        <mat-chip
+                            [ngClass]="{'bgcolor-orange': dataItem.reviewStatus == 0, 'fntcolor-white': true, 'bgcolor-grey2': dataItem.reviewStatus == 3, 'bgcolor-green2': dataItem.reviewStatus == 1 }">
+                            {{reviewStatus[dataItem.reviewStatus]}}
+                        </mat-chip>
+                    </mat-chip-set>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="originalFormReviewDueDate"
+                title="{{'App.Dashboard.AgreementAddForm.ReviewDueDate' | translate}}" width="150" filter="date"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.originalFormReviewDueDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+
+            <!--Revision Details-->
+            <ng-template kendoGridDetailTemplate [kendoGridDetailTemplateShowIf]="conditionalReviewTemplateDisplay"
+                let-dataItem>
+                <section>
+                    <kendo-grid class="grid-height1" [data]="dataItem.agreementFormReviewDetails">
+                        <kendo-grid-column field="reviewedFormHeaderAnswerId"
+                            title="{{'App.Dashboard.AgreementAddForm.Id' | translate}}" width="150">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="reviewedBy"
+                            title="{{'App.Dashboard.AgreementAddForm.ReviewedBy' | translate}}" width="200">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="reviewedDate"
+                            title="{{'App.Dashboard.AgreementAddForm.ReviewedDate' | translate}}" width="200">
+                            <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+                                <kendo-grid-string-filter-cell [column]="column" [filter]="filter"
+                                    [showOperators]="false" operator="contains">
+                                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                                </kendo-grid-string-filter-cell>
+                            </ng-template>
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                {{dataItem.reviewedDate | dateTimeFormat}}
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column field="reviewDueDate"
+                            title="{{'App.Dashboard.AgreementAddForm.ReviewDueDate' | translate}}" width="250">
+                            <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+                                <kendo-grid-string-filter-cell [column]="column" [filter]="filter"
+                                    [showOperators]="false" operator="contains">
+                                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                                </kendo-grid-string-filter-cell>
+                            </ng-template>
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                {{dataItem.reviewDueDate | dateFormat }}
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column field="reviewStatus"
+                            title="{{'App.Dashboard.AgreementAddForm.ReviewStatus' | translate}}" width="150">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <mat-chip-set>
+                                    <mat-chip
+                                        [ngClass]="{'bgcolor-red': dataItem.reviewStatus == 0 , 'fntcolor-white': dataItem.reviewStatus == 2, 'bgcolor-green2': dataItem.reviewStatus == 1 }">
+                                        {{reviewStatus[dataItem.reviewStatus]}}
+                                    </mat-chip>
+                                </mat-chip-set>
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-command-column width="200">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <button kendoGridEditCommand class="k-primary"
+                                    (click)="navigateToLink(dataItem.reviewedFormId,dataItem.originalAgreementFormHeaderId,dataItem.reveiwedAgreementFormUniqueId, dataItem.reviewedFormHeaderAnswerId)"
+                                    [matTooltip]="'App.Dashboard.AgreementAddForm.ViewAgreementForm' | translate">
+                                    <mat-icon>visibility</mat-icon>
+                                </button>
+                            </ng-template>
+                        </kendo-grid-command-column>
+                    </kendo-grid>
+                </section>
+            </ng-template>
+        </kendo-grid>
+    </div>
+</div>
+</mat-card>

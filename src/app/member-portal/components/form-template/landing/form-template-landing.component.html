@@ -1,0 +1,40 @@
+﻿<div class="landing-page-new-theme transactions-grid dynamic-forms-main" fxLayout="row wrap">
+    <h2 fxFlex="100">{{'App.Dashboard.DynamicFormBuilder.FormTemplate.Landing.Title' | translate}} - {{formHeaderName}}</h2>
+    <div class="header-area" fxLayout="row wrap" fxLayoutAlign="end center" fxLayoutGap="15px" fxFlex="100">
+        <button class="bgcolor-blue fntcolor-white dialog-btn" (click)="navigate()" mat-flat-button name="account-info-add" type="button">{{'Shared.FormButtons.Create' | translate }}</button>
+    </div>
+
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height2 grid-new-theme"
+                    [data]="gridData"
+                    [selectable]="true"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [columnMenu]="true"
+                    [sort]="state.sort"
+                    [filter]="state.filter"
+                    [sortable]="true"
+                    filterable="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="templateName" title="{{'App.Dashboard.DynamicFormBuilder.FormTemplate.Landing.Grid.TemplateName' | translate}}" width="400">
+            </kendo-grid-column>
+            <kendo-grid-column field="status" title="{{'App.Dashboard.DynamicFormBuilder.FormTemplate.Landing.Grid.IsDefault' | translate}}" width="100">
+            </kendo-grid-column>
+            <kendo-grid-column width="50" class="d-flex" field="Action" title="{{'App.Dashboard.User.Actions' | translate}}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button kendoGridEditCommand class="grid-icon" (click)="navigate(dataItem.id,false)" [matTooltip]="'Shared.Grid.TooltipEdit' | translate">
+                        <img src="../../../../../assets/images/grid-edit-icon.svg" alt="">
+                    </button>
+                    <button kendoGridEditCommand class="grid-icon m-l-0" (click)="setDefault(dataItem)" [matTooltip]="'Shared.Grid.TooltipMarkAsDefault' | translate" *ngIf="dataItem.status != 'Default'">
+                        <img src="../../../../../assets/images/grid-markasdefault-icon.svg" alt="">
+                    </button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

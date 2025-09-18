@@ -1,0 +1,70 @@
+﻿<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div class="header-text">
+        <h2>{{'App.Dashboard.DynamicFormBuilder.FormBuilderSignature.FormBuilderSignatureLanding.Title' | translate}}</h2>
+    </div>
+    <div fxFlex="100">
+        <kendo-grid class="grid-height2 grid-new-theme"
+                    [data]="gridData"
+                    [selectable]="true"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [sort]="state.sort"
+                    [filter]="state.filter"
+                    [sortable]="true"
+                    [filterable]="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="formHeaderAnswerId" title="{{'App.Dashboard.DynamicFormBuilder.FormBuilderSignature.FormBuilderSignatureLanding.Grid.Id' | translate}}" width="200">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="formHeaderName" title="{{'App.Dashboard.DynamicFormBuilder.FormBuilderSignature.FormBuilderSignatureLanding.Grid.Name' | translate}}" width="200">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="formCategoryId" title="{{'App.Dashboard.DynamicFormBuilder.FormBuilderSignature.FormBuilderSignatureLanding.Grid.FormCategory' | translate}}" width="240">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter"
+                                            [data]="formCategoryListDropDown"
+                                            textField="formCategoryName"
+                                            valueField="formCategoryId">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span>{{ dataItem.formCategoryName }}</span>
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="versionDisplay" title="{{'App.Dashboard.DynamicFormBuilder.FormBuilderSignature.FormBuilderSignatureLanding.Grid.Version' | translate}}" width="110">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="formHeaderAnswerCreatedDate" title="{{'App.Dashboard.DynamicFormBuilder.FormBuilderSignature.FormBuilderSignatureLanding.Grid.CreatedDate' | translate}}" width="180">
+
+                <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+                    <kendo-grid-string-filter-cell [column]="column" [filter]="filter" [showOperators]="false" operator="contains">
+                        <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                    </kendo-grid-string-filter-cell>
+                </ng-template>
+
+                <!--<ng-template kendoGridCellTemplate let-dataItem>
+                    <div>{{ dataItem.formHeaderAnswerCreatedDate | date:'dd/MM/yyyy hh:mm:ss a' }}</div>
+                </ng-template>-->
+
+            </kendo-grid-column>
+
+            <kendo-grid-command-column width="250">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button kendoGridEditCommand class="k-primary" (click)="navigate(dataItem.formHeaderAnswerId,dataItem.formHeaderId ,dataItem.userId)"
+                            [matTooltip]="'App.Dashboard.DynamicFormBuilder.FormBuilderSignature.FormBuilderSignatureLanding.Grid.TooltipView'| translate">
+                            <mat-icon>visibility</mat-icon>
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+</div>
+
+
+

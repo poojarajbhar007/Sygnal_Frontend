@@ -1,0 +1,169 @@
+<div fxLayout="column" class="transactions-grid landing-page-new-theme">
+    <div class="header-text">
+        <h2>{{'App.Dashboard.ClientManage.ExpensePane.ExpenseApproval' | translate }}</h2>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="space-between center" class="search-panel-sec">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email" (input)="searchFilter($event.target.value)" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="onFilterClicked()">
+                <i class="fa fa-filter" aria-hidden="true"></i>
+                <i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i>
+            </span>
+            <button mat-flat-button class="btn-new-theme bg-color-blue-new-theme m-r-10"
+                *ngxPermissionsOnly="['ViewAllClientExpenseReportExports']"
+                routerLink="/dashboard/report/client-expense-export">{{'Shared.FormButtons.Export' | translate }}</button>
+            <button mat-flat-button class="btn-new-theme bg-color-blue-new-theme" *ngxPermissionsOnly="['ManageExpensesApprovals']"
+                (click)="bulkPayClick()">{{'Shared.FormButtons.MarkAsPaid' | translate }}</button>
+        </div>
+        <div class="modal-container" *ngIf="showFilterSection">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="formGrp">
+                <div class="close-btn m-b-15 m-t-10" (click)="onFilterClicked()"><mat-icon>close</mat-icon></div>
+                <div class="date-form-field-custom m-b-15" appearance="outline">
+                    <mat-label class="m-t-0">
+                        {{'App.Dashboard.ClientManage.ExpensePane.Filter.StartDate' | translate}}
+                    </mat-label>
+                    <kendo-datepicker class="w-100pcnt h-50" name="jobDate" [format]="'dd/MM/yyyy'" [max]="maxDate"
+                        formControlName="startDate"></kendo-datepicker>
+                </div>
+                <div class="date-form-field-custom m-b-15" appearance="outline">
+                    <mat-label class="m-t-0">{{'App.Dashboard.ClientManage.ExpensePane.Filter.EndDate' | translate}}</mat-label>
+                    <kendo-datepicker class="w-100pcnt m-r-15 h-50" name="jobDate" [format]="'dd/MM/yyyy'" [min]="minDate"
+                        formControlName="endDate"></kendo-datepicker>
+                </div>
+        
+                <div class="date-form-field-custom m-b-5 multiselect" appearance="outline">
+                    <mat-label class="p-r-0">
+                        {{'App.Dashboard.ClientManage.ExpensePane.Filter.Subsidiary' | translate}}
+                    </mat-label>
+                    <kendo-multiselect class="p-r-0" [data]="subsidiaryList" textField="name" [valuePrimitive]="true"
+                        valueField="value" formControlName="subsidiaryIds" [placeholder]="'Select Subsidiaries'"
+                        [autoClose]="false" [virtual]="{itemHeight: 40}">
+                    </kendo-multiselect>
+                </div>
+                <div class="date-form-field-custom m-b-5 multiselect" appearance="outline">
+                    <mat-label>{{'App.Dashboard.ClientManage.ExpensePane.Filter.Client' | translate}}</mat-label>
+                    <kendo-multiselect [data]="filteredClientList" textField="clientName" valueField="clientId"
+                        formControlName="clientDetails" [valuePrimitive]="true" [autoClose]="false" [placeholder]="'Select Clients'" [virtual]="{itemHeight: 40}">
+                    </kendo-multiselect>
+                </div>
+                <div class="date-form-field-custom multiselect" appearance="outline">
+                    <mat-label>
+                        {{'App.Dashboard.Roster.ReviewApprovalView.StatusFilterLabel' | translate}}
+                    </mat-label>
+                    <kendo-multiselect [data]="statusList" textField="name" valueField="id" formControlName="statusDetails"
+                        [valuePrimitive]="true" [placeholder]="'Select Status'" [virtual]="{itemHeight: 40}">
+                    </kendo-multiselect>
+                </div>
+        
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="resetFiltrationParams()" class="btn-new-theme bg-color-white-new-theme m-b-10">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="getFilterData()" class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                        {{'Shared.FormButtons.Apply' | translate}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid-new-theme k-grid m-t-15" fxFlex="100">
+        <kendo-grid class="grid-height2" [data]="gridData" [selectable]="true" [pageSize]="state.take" fxFlex="100"
+        [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" filterable="true"
+        [selectable]="selectableSettings" [columnMenu]="true" (dataStateChange)="dataStateChange($event)" 
+        (cellClick)="onCellClick($event)"
+        [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+            info: paginationConfig.info, 
+            previousNext : paginationConfig.previousNext, 
+            type: paginationConfig.type,
+            pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+            <kendo-grid-column field="isSelected" title="" width="50">
+                <ng-template kendoGridHeaderTemplate let-column let-columnIndex="columnIndex">
+                    <input type="checkbox" class="k-checkbox" (change)="selectAllFields($event)">
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <input type="checkbox" [(ngModel)]="dataItem.isSelected" *ngIf="dataItem.status == 'Approved'" />
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="uniqueExpenseId" width="100"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.ExpenseID' | translate }}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.uniqueExpenseId}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="clientName" width="200"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.ClientName' | translate }}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.clientName ? dataItem.clientName : 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="subsidiaries" width="200"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.Subsidiary' | translate }}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.subsidiaries ? dataItem.subsidiaries.split(',')[0] : 'N/A'}}    
+                    <span class="subsidiary-count" *ngIf="dataItem.subsidiaries && dataItem.subsidiaries?.split(',').length > 1" 
+                        matTooltip="{{dataItem.subsidiaries.split(',').slice(1)}}">
+                            +{{dataItem.subsidiaries.split(',').length - 1}}
+                    </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="dateOfExpenseWithoutTime" width="110" format="{0:dd/MM/yyyy}"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.DateofExpenses' | translate }}">
+            </kendo-grid-column>
+            <kendo-grid-column field="invoiceNo" width="120"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.InvoiceNumber' | translate }}">
+            </kendo-grid-column>
+            <kendo-grid-column field="fundType" title="{{'App.Dashboard.ClientManage.ExpensePane.FundType' | translate }}" width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [matTooltip]="dataItem.fundType">{{(dataItem.fundType ? dataItem.fundType :'N/A' )}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="expenseType" width="150"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.ExpenseType' | translate }}">
+            </kendo-grid-column>
+            <kendo-grid-column field="amount" width="110" class="text-right"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.Amount' | translate }}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.amount | kendoNumber:'c'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdBy" width="170"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.CreatedBy' | translate }}">
+            </kendo-grid-column>
+            <kendo-grid-column field="createdDateWithoutTime" width="160"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.CreatedDate' | translate }}" filter="date"
+                format="{0:dd/MM/yyyy}">
+            </kendo-grid-column>
+            <kendo-grid-column field="status" width="120"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.Status' | translate }}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                        <span
+                            [ngClass]="{'textcolor-orange': dataItem.status == 'Pending' , 'textcolor-green': dataItem.status == 'Approved' , 'textcolor-red': dataItem.status == 'Rejected', 'textcolor-blue': dataItem.status == 'Paid'}">
+                            {{dataItem.status}}
+                </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="approvedDateWithoutTime" width="200"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.StatusUpdateDate' | translate }}" filter="date"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{(dataItem.approvedDateWithoutTime | dateFormat) || 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="approvedBy" width="150"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.ApprovedBy' | translate }}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.approvedBy || 'N/A'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="expenseDueDateWithoutTime" width="180"
+                title="{{'App.Dashboard.ClientManage.ExpensePane.DueDate' | translate }}" filter="date"
+                format="{0:dd/MM/yyyy}">
+            </kendo-grid-column>
+            
+        </kendo-grid>
+    </div>
+
+</div>

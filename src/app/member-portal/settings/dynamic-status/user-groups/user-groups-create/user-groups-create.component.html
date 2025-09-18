@@ -1,0 +1,71 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{formHeading}}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content fxLayout="column">
+        <div class="hcc-page-wrapper create-client-forms modal-forms" [formGroup]="userGroupForm" fxLayout="row wrap">
+            <div fxLayoutAlign="end center" fxFlex="100">
+                <button class="bgcolor-blue fntcolor-white m-b-15" (click)="assignUsers()" mat-flat-button type="button"
+                    *ngIf="!isViewMode">
+                    {{'App.Dashboard.UserGroups.Create.AssignUsers' | translate }}
+                </button>
+            </div>
+            <div fxFlex="100">
+            <div fxFlex="50" fxLayout="column" fxLayoutAlign="flex-start center">
+                <mat-form-field appearance="outline" class="w-100pcnt">
+                    <mat-label>{{'App.Dashboard.UserGroups.Create.UserGroupName' | translate}}</mat-label>
+                    <input matInput formControlName="name">
+                    <mat-error
+                        *ngIf="(userGroupForm.get('name').touched && userGroupForm.get('name').invalid)">{{'Shared.CommonErrorMessage.Required'
+                        | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+            <kendo-grid *ngIf="selectedUsers.length > 0" class="grid-height1 grid-new-theme" [data]="gridData"
+                [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter"
+                [sortable]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column field="name" title="{{'App.Dashboard.UserGroups.Create.UserName' | translate}}"
+                    width="200">
+                </kendo-grid-column>
+                <kendo-grid-column field="email" title="{{'App.Dashboard.UserGroups.Create.Email' | translate}}"
+                    width="300">
+                </kendo-grid-column>
+                <kendo-grid-column *ngIf="!isViewMode" width="50" field="Action"
+                    title="{{'Shared.Grid.Actions' | translate }}" class="d-flex">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <button class="grid-icon" kendoGridEditCommand (click)="removeUser(dataItem)"
+                            [matTooltip]="'App.Dashboard.UserGroups.Create.DeleteUser' | translate"><img
+                                src="../../../../../../assets/images/grid-delete-icon.svg" alt=""></button>
+                    </ng-template>
+                </kendo-grid-column>
+            </kendo-grid>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxFlex="100" fxLayoutAlign="space-between center">
+        <div>
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' |
+                translate}}
+            </button>
+        </div>
+        <div *ngxPermissionsOnly="['UserGroupEdit']" >
+            <button *ngIf="isViewMode" class="bgcolor-blue fntcolor-white"
+                (click)="isViewMode = false; changeFormViewMode()" mat-flat-button name="account-info-add"
+                id="account-info-add" type="button" fxFlex="nogrow">{{'Shared.FormButtons.Edit' | translate}}
+            </button>
+            <button class="bgcolor-blue fntcolor-white" (click)="saveUserGroupDetails()" mat-flat-button
+                type="button" *ngIf="!isViewMode">
+                {{'Shared.FormButtons.Save' | translate }}
+            </button>
+        </div>
+
+    </div>
+    </mat-dialog-actions>
+</div>

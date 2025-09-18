@@ -1,0 +1,302 @@
+﻿<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{ clientExpenseId == 0 ? ('App.Dashboard.ClientManage.ExpensePane.CreateExpense'
+        | translate ):
+        'App.Dashboard.ClientManage.ExpensePane.EditExpense' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content [formGroup]="expenseForm" class="expenses-creation create-client-forms">
+    <div class="m-b-30 m-t-5" fxLayout="column">
+        <div fxFlex="100" fxLayout="column">
+            <h3 class="m-t-0">{{'App.Dashboard.ClientManage.ExpensePane.Expenses' | translate}}</h3>
+            <div fxFlex="100" fxLayout="row wrap">
+                <div class="p-r-15" fxFlex="calc(30% - 15px)" fxLayout="column">
+                    <mat-form-field appearance="outline" class="p-r-0">
+                        <mat-label>{{'App.Dashboard.ClientManage.ExpensePane.InvoiceNumber' | translate}}</mat-label>
+                        <input matInput formControlName="invoiceNo" maxlength="20">
+                        <mat-error
+                            *ngIf="(expenseForm.get('invoiceNo').touched && expenseForm.get('invoiceNo').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error> </mat-form-field>
+                </div>
+                <div class="p-r-15" fxFlex="calc(35% - 15px)" fxLayout="column">
+                    <mat-form-field appearance="outline" class="p-r-0">
+                        <mat-label>
+                            {{'App.Dashboard.ClientManage.ExpensePane.ExpenseType' | translate}}
+                        </mat-label>
+                        <mat-select name="expenseTypeId" id="expenseTypeId" formControlName="expenseTypeId">
+                            <mat-option [value]="0">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of clientExpenseTypes" [value]="option.value * 1">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error
+                            *ngIf="(expenseForm.get('expenseTypeId').touched && expenseForm.get('expenseTypeId').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="date-form-field-custom" fxFlex="calc(35% - 0px)" fxLayout="column">
+                    <mat-label>
+                        {{'App.Dashboard.ClientManage.ExpensePane.DateofExpenses' | translate}}
+                    </mat-label>
+                    <kendo-datepicker class="w-100pcnt h-50" [format]="'dd/MM/yyyy'"
+                        formControlName="dateOfExpense"></kendo-datepicker>
+                    <mat-error
+                        *ngIf="(expenseForm.get('dateOfExpense').touched && expenseForm.get('dateOfExpense').invalid)">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </div>
+            </div>
+            <div fxFlex="100" fxLayout="row wrap" *ngIf="this.data.clientTypeId === clientTypes.AgedCare">
+                <div class="date-form-field-custom" fxFlex="calc(33% - 0px)" fxLayout="column">
+                    <mat-label>
+                        {{'App.Dashboard.ClientManage.ExpensePane.FundType' | translate}}
+                    </mat-label>
+                    <kendo-dropdownlist [data]="fundType" formControlName="fundTypeId" [textField]="'name'" [valueField]="'value'"
+                        isRequired="true" [valuePrimitive]="true" [defaultItem]="defaultFundType" style="max-width:calc(33% - 40px)">
+                        <ng-template kendoDropDownListItemTemplate let-dataItem>
+                            <div class="custom-label-wrapper">
+                                <label class="k-custom-label">{{ dataItem.name }}</label>
+                            </div>
+                        </ng-template>
+                    </kendo-dropdownlist>
+                    <mat-error class="k-custom-error"
+                        *ngIf="(expenseForm?.controls?.fundTypeId?.touched && expenseForm?.controls?.fundTypeId?.errors?.required) || (expenseForm?.controls?.fundTypeId?.touched && expenseForm?.controls?.fundTypeId?.value <= 0)">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </div>
+            </div>
+            <div fxFlex="100" fxLayout="row wrap" class="m-t-15">
+                <mat-checkbox class="example-margin"
+                    formControlName="isClientApproved">{{'App.Dashboard.ClientManage.ExpensePane.ClientApproval' |
+                    translate}}</mat-checkbox>
+            </div>
+            <div class="m-t-15">
+                <label class="custom-file-upload" *ngIf="!isViewMode">
+                    <input type="file" multiple (change)="fileSelectionChanged(0,$event)"
+                        accept="{{imagePdfUploadRestrictions}}">
+
+                    {{'App.Dashboard.ClientManage.ExpensePane.UploadInvoice' |
+                    translate}}
+                </label>
+                <mat-error
+                    *ngIf="expenseUploadDetails.length < 1 && formSubmitted && !isViewMode">{{'Shared.CommonErrorMessage.Required'
+                    | translate}}</mat-error>
+                <small *ngIf="!isViewMode" class="d-block">{{'App.Dashboard.ClientManage.ExpensePane.UploadInforType' |
+                    translate}} | {{'App.Dashboard.ClientManage.ExpensePane.UploadInforSize' |
+                    translate}}</small>
+                <ul class="attachments-list clearfix">
+                    <li *ngFor="let selected of expenseUploadDetails;let index = index">
+                        <div>
+                            <p *ngIf="!selected.isDeleted" class="image-link" fxLayout="row"
+                                fxLayoutAlign="flex-start center">
+                                <mat-icon>attach_file</mat-icon>{{selected.documentName}} <button mat-icon-button
+                                    (click)="removeSelectedFile(selected, index)" *ngIf="!isViewMode"><span
+                                        class="k-icon k-i-trash"></span></button>
+                            </p>
+
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="line-items" fxLayout="column">
+            <div class="landing-page-new-theme transactions-grid m-t-0 m-b-0" fxFlex="100">
+                <kendo-grid class="grid-height2 grid-new-theme" [data]="expenseItemDetails" [sortable]="true"
+                    [columnMenu]="true" [filterable]="false" (edit)="editHandler($event)"
+                    (cancel)="cancelHandler($event)" (save)="saveHandler($event)" (remove)="removeHandler($event)"
+                    (add)="addHandler($event)">
+                    <ng-template kendoGridToolbarTemplate>
+                        <button *ngIf="!isViewMode" class="bgcolor-blue fntcolor-white btn-right" kendoGridAddCommand>
+                            {{'App.Dashboard.ClientManage.ExpensePane.AddItems' | translate}}
+                        </button>
+                    </ng-template>
+                    <kendo-grid-column field="name" width="110"
+                        title="{{'App.Dashboard.ClientManage.ExpensePane.ItemName' | translate }}">
+                        <ng-template kendoGridEditTemplate let-dataItem let-formGroup="formGroup" let-column="column">
+                            <input type="text" class="k-textbox" [formControl]="formGroup.get(column.field)"
+                                [value]="dataItem.name" maxlength="100">
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="description" width="150"
+                        title="{{'App.Dashboard.ClientManage.ExpensePane.ItemDescription' | translate }}">
+                        <ng-template kendoGridEditTemplate let-dataItem let-formGroup="formGroup" let-column="column">
+                            <input type="text" class="k-textbox" [formControl]="formGroup.get(column.field)"
+                                [value]="dataItem.description" maxlength="200">
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="unitPrice" width="110"
+                        title="{{'App.Dashboard.ClientManage.ExpensePane.Price' | translate }}">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.unitPrice | kendoNumber:'c'}}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem let-formGroup="formGroup" let-column="column">
+                            <kendo-numerictextbox [formControl]="formGroup.get(column.field)"
+                                (valueChange)="onEditChange($event)" [value]="dataItem.unitPrice" [min]="0">
+                            </kendo-numerictextbox>
+                            <mat-error class="grid-mat-error"
+                                [matTooltip]="(('Shared.CommonErrorMessage.DigitsExceedWithDecimal' | translate).replace('{0}', '9')).replace('{1}', '2')"
+                                *ngIf="formGroup.get(column.field)?.errors?.pattern">
+                                {{(('Shared.CommonErrorMessage.DigitsExceedWithDecimal' | translate).replace('{0}',
+                                '9')).replace('{1}', '2') }}
+                            </mat-error>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="quantity" width="60"
+                        title="{{'App.Dashboard.ClientManage.ExpensePane.Qty' | translate }}">
+                        <ng-template kendoGridEditTemplate let-dataItem let-formGroup="formGroup" let-column="column">
+                            <kendo-numerictextbox [formControl]="formGroup.get(column.field)"
+                                (valueChange)="onEditChange($event)" [value]="dataItem.quantity" [min]="0">
+                            </kendo-numerictextbox>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="amount" width="110"
+                        title="{{'App.Dashboard.ClientManage.ExpensePane.Amount' | translate }}">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.amount | kendoNumber:'c'}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column width="70" title="{{'Shared.Grid.Actions' | translate}}" class="d-flex"
+                        field="Action">
+                        <ng-template kendoGridCellTemplate let-isNew="isNew" let-dataItem fxFlex="100" fxLayout="row"
+                            *ngIf="!isViewMode">
+                            <button class="grid-icon" kendoGridEditCommand matTooltip="edit">
+                                <img src="../../../../../../../assets/images/grid-edit-icon.svg" alt="">
+                            </button>
+                            <button class="grid-icon" kendoGridRemoveCommand matTooltip="remove">
+                                <img src="../../../../../../../assets/images/grid-delete-icon.svg" alt="">
+                            </button>
+                            <button class="grid-icon" kendoGridSaveCommand [disabled]="inlineFormGroup?.invalid"
+                                [ngClass]="{'bgcolor-grey5':inlineFormGroup?.invalid,'fntcolor-grey2':inlineFormGroup?.invalid}"
+                                matTooltip="save">
+                                <img src="../../../../../../../assets/images/grid-save-icon.svg" alt="">
+                            </button>
+                            <button class="grid-icon" kendoGridCancelCommand matTooltip="cancel">
+                                <img src="../../../../../../../assets/images/grid-cancel-icon.svg" alt="">
+                            </button>
+                        </ng-template>
+                    </kendo-grid-column>
+                </kendo-grid>
+                <mat-error *ngIf="formSubmitted && expenseItemDetails.length == 0">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </div>
+        </div>
+    </div>
+    <div>
+        <div fxFlex="100" fxLayout="column">
+            <div fxLayout="row wrap">
+                <h3 class="m-t-0 m-r-15">{{'App.Dashboard.ClientManage.ExpensePane.Payments' | translate}}</h3>
+            </div>
+            <div fxLayout="row wrap" class="m-b-20">
+                <mat-label class="m-r-15">{{'App.Dashboard.ClientManage.ExpensePane.PaidByCustomer' | translate}}</mat-label>
+                <mat-slide-toggle formControlName="isPaidByCustomer" (change)="isPaidByCustomerChange($event)"></mat-slide-toggle>
+            </div>
+            <div fxFlex="100" fxLayout="row wrap">
+                <div fxFlex="56.5" fxLayout="column" class="m-b-10">
+                    <mat-form-field appearance="outline" class="p-r-0">
+                        <mat-label>{{'App.Dashboard.ClientManage.ExpensePane.SupplierPayee' | translate}}</mat-label>
+
+                        <input matInput formControlName="payeeName" maxlength="150"
+                            *ngIf="expenseForm.get('isPaidByCustomer').value">
+
+                        <mat-select name="supplierId" id="supplierId" formControlName="supplierId"
+                            *ngIf="!expenseForm.get('isPaidByCustomer').value"
+                            (selectionChange)="supplierIdSelectChange($event)">
+                            <mat-option value="">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of supplierList" [value]="option.value * 1">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+
+                        <mat-error *ngIf="( (expenseForm.get('payeeName').touched && expenseForm.get('payeeName').invalid) || 
+                            (expenseForm.get('supplierId').touched && expenseForm.get('supplierId').invalid)) ">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error> </mat-form-field>
+                </div>
+            </div>
+            <div fxFlex="100" fxLayout="row wrap">
+                <div class="p-r-15" fxFlex="calc(60% - 15px)" fxLayout="column">
+                    <mat-form-field appearance="outline" class="p-r-0">
+                        <mat-label>{{'App.Dashboard.ClientManage.ExpensePane.Email' | translate}}</mat-label>
+                        <input matInput formControlName="payeeEmail" maxlength="200">
+                        <mat-error *ngIf="expenseForm?.controls?.payeeEmail?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error class="email-field-validation"
+                            *ngIf="expenseForm?.controls?.payeeEmail?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.InvalidEmailValidation' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="calc(40% - 0px)" fxLayout="column">
+                    <mat-form-field appearance="outline" class="p-r-0">
+                        <mat-label>{{'App.Dashboard.ClientManage.ExpensePane.MobileNumber' | translate}}</mat-label>
+                        <input matInput formControlName="payeeMobileNo" maxlength="15">
+                        <mat-error
+                            *ngIf="(expenseForm.get('payeeMobileNo').touched && expenseForm.get('payeeMobileNo')?.errors?.required)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error
+                            *ngIf="(expenseForm.get('payeeMobileNo').errors?.maxlength || expenseForm.get('payeeMobileNo').errors?.minlength) && !expenseForm.get('payeeMobileNo').errors?.pattern">
+                            {{'Shared.CommonErrorMessage.InvalidLength10' | translate }}
+                        </mat-error>
+                        <mat-error
+                            *ngIf="expenseForm.get('payeeMobileNo').errors?.pattern && expenseForm.get('payeeMobileNo').touched">
+                            {{'Shared.CommonErrorMessage.Invalid' | translate}}
+
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="client-acc-infor" fxFlex="100" fxLayout="column">
+                <h4 class="m-b-5">{{'App.Dashboard.ClientManage.ExpensePane.ClientAccountInformation' | translate}}</h4>
+                <div fxLayout="row wrap" class="m-b-10">
+                    <div *ngFor="let billPaymentType of billPaymentTypes; let idx = index" class="radio-selection">
+                        <label class="m-r-5">{{ billPaymentType.name }}</label>
+                        <input class="m-r-20" type="radio" kendoRadioButton [value]="billPaymentType.value"
+                            name="billPaymentTypeId" (change)="billPaymentTypeChange($event)"
+                            formControlName="billPaymentTypeId" />
+                    </div>
+                </div>
+                <div fxLayout="row wrap" class="radio-selection-text" fxLayoutAlign="flex-end end">
+
+                    <div class="p-r-15" fxFlex="calc(50% - 15px)" fxLayout="column">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{ getBillPaymentTypeText() }}</mat-label>
+                            <input matInput formControlName="bsb" maxlength="15">
+                            <mat-error *ngIf="(expenseForm.get('bsb').touched && expenseForm.get('bsb').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error> </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 0px)">
+                        <div fxLayout="column" *ngIf="(this.expenseForm.get('billPaymentTypeId').value == 1)">
+                            <mat-form-field appearance="outline" class="p-r-0">
+                                <mat-label>{{'App.Dashboard.ClientManage.ExpensePane.AccountNumber' |
+                                    translate}}</mat-label>
+                                <input matInput formControlName="accountNumber" maxlength="15">
+                                <mat-error
+                                    *ngIf="(expenseForm.get('accountNumber').touched && expenseForm.get('accountNumber').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error> </mat-form-field>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div class="w-100pcnt" fxLayout="row" fxLayoutAlign="space-between center">
+        <button mat-flat-button class="bg-color-secondary btn-bdr-radius dialog-btn" mat-dialog-close [mat-dialog-close]="true">
+            {{'Shared.FormButtons.Cancel' | translate}}
+        </button>
+        <button *ngIf="!isViewMode" mat-flat-button class="bg-color-primary btn-bdr-radius dialog-btn" (click)="saveExpense()">
+            {{ (clientExpenseId > 0 ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate}}</button>
+    </div>
+</mat-dialog-actions>

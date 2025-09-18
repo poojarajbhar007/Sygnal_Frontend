@@ -1,0 +1,191 @@
+﻿<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div class="header-text">
+        <h2 fxFlex="100">{{'App.Dashboard.Incidents.Landing.IncidentsTitle' | translate}}</h2>
+    </div>
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20" fxFlex="100">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input matInput formControlName="email" #searchField
+                [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right"
+                (input)="searchFilter($event.target.value)">
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i
+                    *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+            <button *ngxPermissionsOnly="['IncidentAdd']" class="btn-new-theme bg-color-blue-new-theme"
+                (click)="openPrimaryFormAddDialog()" mat-flat-button name="account-info-add"
+                type="button">{{'Shared.FormButtons.Create' | translate }}</button>
+        </div>
+        <div class="modal-container" *ngIf="isOpened">
+            <div class="close-btn m-b-15 m-t-10" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+            <div fxLayout="column" class="create-client-forms modal-forms" [formGroup]="searchForm">
+                <div fxFlex="100" fxLayout="row">
+                    <div fxFlex="calc(33% -15px)" class="date-form-field-custom m-b-15 m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.DynamicFilterForm.FromDate' | translate }}</mat-label>
+                        <kendo-datepicker name="fromDate" class="w-100pcnt h-50" [format]="'dd/MM/yyyy'"
+                            k-min="configService.configFileObject.KendoDatePickerConfig.MinDate"
+                            k-max="configService.configFileObject.KendoDatePickerConfig.MaxDate"
+                            [formControlName]="'fromDate'" (valueChange)="onChangeFromDate($event)">
+                        </kendo-datepicker>
+                        <mat-error *ngIf="(searchForm.get('fromDate').touched && searchForm.get('fromDate').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                    <div fxFlex="calc(33% -15px)" class="date-form-field-custom m-b-15 m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.DynamicFilterForm.ToDate' | translate }}</mat-label>
+                        <kendo-datepicker name="toDate" class="w-100pcnt h-50" [format]="'dd/MM/yyyy'"
+                            k-min="configService.configFileObject.KendoDatePickerConfig.MinDate"
+                            k-max="configService.configFileObject.KendoDatePickerConfig.MaxDate"
+                            [formControlName]="'toDate'" (valueChange)="onChangeToDate($event)">
+                        </kendo-datepicker>
+                        <mat-error *ngIf="(searchForm.get('toDate').touched && searchForm.get('toDate').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="(searchForm.get('toDate').touched && searchForm.get('toDate').valid && searchForm.get('toDate').value < searchForm.get('fromDate').value)">
+                            {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }} *
+                        </mat-error>
+                    </div>
+                    <div fxFlex="calc(33% -15px)" class="date-form-field-custom m-b-15">
+                        <mat-label>{{'App.Dashboard.DynamicFilterForm.FormSelect' | translate }}</mat-label>
+                        <kendo-dropdownlist fxFlex="100" [disabled]="isDisabledForms" class="w-100pcnt h-50"
+                            [data]="dataForm" [value]="selectedForm" [textField]="'formName'" [valueField]="'formName'"
+                            (valueChange)="handleFormChange($event)" [filterable]="true"
+                            (filterChange)="handleFilterForm($event)" formControlName="formHeader"
+                            [defaultItem]="defaultFormSelect">
+                        </kendo-dropdownlist>
+                        <mat-error *ngIf="(searchForm.get('formHeader').touched && searchForm.get('formHeader').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row">
+                    <div fxFlex="33" class="date-form-field-custom m-b-15 m-r-15">
+                        <mat-label>{{'App.Dashboard.DynamicFilterForm.ComponentSelect' | translate }}</mat-label>
+                        <kendo-dropdownlist fxFlex="100" [disabled]="isDisabledComponents" class="w-100pcnt h-50"
+                            [data]="groupedData" [value]="selectedComponent" [textField]="'question'"
+                            [valueField]="'question'" (selectionChange)="handleComponentChange($event)" [filterable]="true"
+                            (filterChange)="handleFilterComponent($event)" formControlName="sectionComponent"
+                            [defaultItem]="defaultComponentSelect">
+                        </kendo-dropdownlist>
+                    </div>
+                    <div fxFlex="33" *ngIf="textComponet">
+                        <mat-form-field appearance="outline">
+                            <mat-label>{{'App.Dashboard.DynamicFilterForm.SearchText' | translate }}</mat-label>
+                            <input matInput type="text" formControlName="searchText" />
+                            <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="33" *ngIf="textAreaComponent">
+                        <mat-form-field appearance="outline">
+                            <mat-label>{{'App.Dashboard.DynamicFilterForm.SearchText' | translate }}</mat-label>
+                            <textarea matInput type="text" formControlName="searchTextArea"></textarea>
+                            <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="33" class="date-form-field-custom m-b-15" *ngIf="datePicker">
+                        <mat-label>{{'App.Dashboard.DynamicFilterForm.SearchDate' | translate }}</mat-label>
+                        <kendo-datepicker name="jobDate" class="w-100pcnt h-50" [format]="'dd/MM/yyyy'"
+                            k-min="configService.configFileObject.KendoDatePickerConfig.MinDate"
+                            k-max="configService.configFileObject.KendoDatePickerConfig.MaxDate"
+                            formControlName="searchDate">
+                        </kendo-datepicker>
+                        <mat-error *ngIf="(searchForm.get('searchDate').touched && searchForm.get('searchDate').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                    <div fxFlex="33" *ngIf="singleChoice">
+                        <mat-form-field appearance="outline">
+                            <mat-label>{{'App.Dashboard.DynamicFilterForm.SearchSc' | translate }}</mat-label>
+                            <mat-select formControlName="scOptionId">
+                                <mat-option *ngFor="let option of dataOptions" [value]="option.optionName">
+                                    {{option.optionName}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="33" class="date-form-field-custom m-b-15 multiselect-form multiselect" appearance="outline"
+                        *ngIf="multiChoice">
+                        <mat-label>{{'App.Dashboard.DynamicFilterForm.SearchMc' | translate }}</mat-label>
+                        <kendo-multiselect [data]="dataOptions" class="w-100pcnt h-50" textField="optionName"
+                            valueField="optionName" formControlName="mcOption">
+                        </kendo-multiselect>
+                        <mat-error *ngIf="(searchForm.get('mcOption').touched && searchForm.get('mcOption').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="resetFilter()" class="btn-new-theme bg-color-white-new-theme m-b-10">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="applyFilters()" class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                        {{'Shared.FormButtons.Search' | translate }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [resizable]="true"
+                    [columnMenu]="true" (dataStateChange)="dataStateChange($event)" (cellClick)="navigateToLink($event.dataItem.incidentId)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}"
+                    [loading]="isLoading">
+            <kendo-grid-column field="incidentCode" title="{{'App.Dashboard.Incidents.Landing.IncidentCode' | translate}}" width="100">
+            </kendo-grid-column>
+            <!--<kendo-grid-column field="incidentType" title="{{'App.Dashboard.Incidents.Landing.IncidentType' | translate}}" width="90">
+            </kendo-grid-column>-->
+            <kendo-grid-column field="incidentStatus" title="{{'App.Dashboard.Incidents.Landing.IncidentStatus' | translate}}" width="100">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [ngClass]="{'textcolor-red': dataItem.incidentStatus == 'Open' , 'textcolor-green': dataItem.incidentStatus == 'Closed' }">
+                            {{dataItem.incidentStatus}}
+                        </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="rasiedBy" title="{{'App.Dashboard.Incidents.Landing.IncidentRaiedBy' | translate}}" width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [matTooltip]="dataItem.rasiedBy">{{dataItem.rasiedBy}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="formName" title="{{'App.Dashboard.Incidents.Landing.IncidentFormName' | translate}}" width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [matTooltip]="dataItem.formName">{{dataItem.formName}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="associatedEntity" title="{{'App.Dashboard.Incidents.Landing.IncidentAssociatedEntity' | translate}}" width="230">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div>
+                        {{ dataItem.associatedEntity ? dataItem.associatedEntity.split(',')[0] : 'N/A' }}
+                        <span class="split-records"
+                            *ngIf="dataItem.associatedEntity && dataItem.associatedEntity.split(',').length > 1"
+                            matTooltip="{{ dataItem.associatedEntity.split(',').slice(1).join(', ') }}">
+                            +{{ dataItem.associatedEntity.split(',').length - 1 }}
+                        </span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdDate" title="{{'App.Dashboard.Incidents.Landing.IncidentCreatedBy' | translate}}" width="90" [filterable]="false">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Incidents.Landing.Actions' | translate}}" width="60" field="actions">
+                <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div class="cell-container">
+                        <button kendoGridEditCommand class="grid-icon" (click)="navigateToSecondaryForms(dataItem.incidentId)"
+                            [matTooltip]="'App.Dashboard.Incidents.ToolTips.ViewSecondaryForms' | translate">
+                            <img src="../../../../assets/images/grid-comment-icon.svg" alt="">
+                        </button>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <ng-template kendoGridLoadingTemplate>
+                <div class="loading-container">
+                    <mat-spinner [diameter]="50"></mat-spinner>
+                </div>
+            </ng-template>
+        </kendo-grid>
+    </div>
+</div>

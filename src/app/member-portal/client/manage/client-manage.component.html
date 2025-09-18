@@ -1,0 +1,94 @@
+﻿<div class="client-manage-custom">
+    <div fxFlex="100">
+        <div fxFlex="100" fxLayout="column">
+            <app-client-header #clientHeader [clientId]="clientId" (getClientTypeId)="getClientTypeId($event)"
+                (clientEdited)="clientEdited($event)" (objectEmitted)="receivedObject($event)"></app-client-header>
+
+            <kendo-tabstrip class="client-tabs m-t-10" [scrollable]="settings" [style.width.%]="tabstripWidth" (tabSelect)="onSelect($event)">
+                <kendo-tabstrip-tab [title]="'Overview'" *ngxPermissionsOnly="['ViewAllClient','ViewAllInSubsidiaries','ViewSpecificClients','ViewAsCaseManager']" [selected]="tabIndex == 6 || tabIndex == 7 ? false : true"  [class]="{'my-additional-class':true}">
+                    <ng-template kendoTabContent>
+                        <app-client-overview #overviewRef [clientType]="clientType"></app-client-overview>
+                    </ng-template>
+                </kendo-tabstrip-tab>
+                <kendo-tabstrip-tab *ngxPermissionsOnly="['DebtorList','ManageSelfDebtor']" [title]="'Billing Configuration'" [class]="{'my-additional-class':true}">
+                    <ng-template kendoTabContent>
+                        <client-debtor-landing-component [debtorTypes]="debtorTypes" [clientType]="clientType"
+                            [clientData]="clientData"
+                            (isClientEdited)="isClientEdited($event)"></client-debtor-landing-component>
+                    </ng-template>
+                </kendo-tabstrip-tab>
+                <ng-container *ngxPermissionsOnly="['ViewShifts']">
+                    <kendo-tabstrip-tab [title]="'Shifts'" [class]="{'my-additional-class':true}">
+                        <ng-template kendoTabContent>
+                            <app-client-shifts></app-client-shifts>
+                        </ng-template>
+                    </kendo-tabstrip-tab>
+                </ng-container>
+                <kendo-tabstrip-tab *ngxPermissionsOnly="['ViewExpenses']" [title]="'Expenses'"
+                    [class]="{'my-additional-class':true}">
+                    <ng-template kendoTabContent>
+                        <app-client-expense-landing [clientData]="clientData"></app-client-expense-landing>
+                    </ng-template>
+                </kendo-tabstrip-tab>
+                <kendo-tabstrip-tab *ngxPermissionsOnly="['ViewShiftNotes','ManageShiftNotes','EditClientNote']"
+                    [title]="'Notes'" [class]="{'my-additional-class':true}">
+                    <ng-template kendoTabContent>
+                        <app-client-notes [clientData]="clientData"></app-client-notes>
+                    </ng-template>
+                </kendo-tabstrip-tab>
+                <kendo-tabstrip-tab *ngxPermissionsOnly="['ViewClientLocation']" [title]="'Locations'"
+                    [class]="{'my-additional-class':true}">
+                    <ng-template kendoTabContent>
+                        <client-address-landing-component [clientData]="clientData"></client-address-landing-component>
+                    </ng-template>
+                </kendo-tabstrip-tab>
+                <kendo-tabstrip-tab *ngxPermissionsOnly="['ViewClientFile']" [title]="'Files'"
+                    [class]="{'my-additional-class':true}">
+                    <ng-template kendoTabContent>
+                        <client-files-landing-component [clientData]="clientData"></client-files-landing-component>
+                    </ng-template>
+                </kendo-tabstrip-tab>
+                <kendo-tabstrip-tab *ngxPermissionsOnly="['ViewClientDocument']" [title]="'Documents'" [selected]="tabIndex == 7 ? true : false"
+                    [class]="{'my-additional-class':true}">
+                    <ng-template kendoTabContent>
+                        <app-client-documents [clientData]="clientData" [clientId]="clientId"
+                            (isClientEdited)="isClientEdited($event)"></app-client-documents>
+                    </ng-template>
+                </kendo-tabstrip-tab>
+                <ng-container>
+                    <kendo-tabstrip-tab *ngxPermissionsOnly="['ViewAdjustments']" [title]="'Adjustments'"
+                        [class]="{'my-additional-class':true}">
+                        <ng-template kendoTabContent>
+                            <app-client-adjustments-landing [clientTypeId]="clientType" [clientData]="clientData"
+                                (clientEdited)="clientEdited($event)"></app-client-adjustments-landing>
+                        </ng-template>
+                    </kendo-tabstrip-tab>
+                </ng-container>
+                <ng-container *ngIf="clientType === 4">
+                    <kendo-tabstrip-tab *ngxPermissionsOnly="['ViewCDCStatement']" [title]="'CDC Statement'"
+                        [class]="{'my-additional-class':true}">
+                        <ng-template kendoTabContent>
+                            <app-client-statements-landing [clientData]="clientData"></app-client-statements-landing>
+                        </ng-template>
+                    </kendo-tabstrip-tab>
+                </ng-container>
+                <ng-container *ngxPermissionsOnly="['ViewClientAgreement']">
+                    <kendo-tabstrip-tab [title]="'Agreements'" [class]="{'my-additional-class':true}"
+                        [selected]="tabIndex == 6 ? true : false">
+                        <ng-template kendoTabContent>
+                            <app-client-agreements *ngIf="clientData" [clientData]="clientData"
+                                (isClientEdited)="isClientEdited($event)"></app-client-agreements>
+                        </ng-template>
+                    </kendo-tabstrip-tab>
+                </ng-container>
+                <ng-container *ngxPermissionsOnly="['ViewFavoriteServices','ViewRestrictedStaff','ViewClientAlert']">
+                    <kendo-tabstrip-tab [title]="'Settings'" [class]="{'my-additional-class':true}">
+                        <ng-template kendoTabContent>
+                            <app-client-settings *ngIf="clientData" [clientData]="clientData"></app-client-settings>
+                        </ng-template>
+                    </kendo-tabstrip-tab>
+                </ng-container>
+            </kendo-tabstrip>
+        </div>
+    </div>
+</div>

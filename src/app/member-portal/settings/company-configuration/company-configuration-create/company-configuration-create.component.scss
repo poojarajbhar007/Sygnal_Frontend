@@ -1,0 +1,88 @@
+.tab-header h3, .upload-image-wrapper h3 {
+    font-family: "Mulish", sans-serif !important;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.tab-header p {
+    font-family: "Mulish", sans-serif !important;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.upload-pic-div {
+    width: 35%;
+    img {
+        width: 100%;
+    }
+}
+
+.upload-logo-text {
+    font-family: "Mulish", sans-serif !important;
+    font-size: 16px;
+    span {
+        color: #3D559D;
+        text-decoration: underline;
+        font-weight: 700;
+        cursor: pointer;
+    }
+}
+
+.dotted-block {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #A9A9A9;
+    padding: 30px 15px;
+}
+
+.profile-img-preview {
+    display: flex;
+    padding: 30px 15px;
+    img {
+        width: 100%;
+    }
+}
+
+.top-tab-header {
+    width: 100%;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #A9A9A9;
+    margin-bottom: 25px;
+}
+
+.logo-wrapper {
+    height: fit-content !important;
+
+    .upload-clogo img {
+        width: 100%;
+    }
+}
+
+.upload-clogo {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .upload-icon {
+        width: 70px;
+        img {
+            width: 100%;
+        }
+    }
+
+    &.uploaded-image {
+        padding: 5px;
+        max-width: 200px;
+    }
+}
+
+.restrictions-line-clogo {
+    max-width: 80% !important;
+}
+
+.bg-clogo {
+    background-color: #8EB9E0;
+}

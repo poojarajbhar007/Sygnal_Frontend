@@ -1,0 +1,49 @@
+﻿.signature-draggable-row {
+    .drag-component {
+        border: 1px dashed #ddd;
+        padding:10px;
+        cursor: move;
+        .icon-drag{
+            display: none;
+        }
+        &:hover {
+            background-color: aliceblue;
+            .icon-drag{
+                display: block;
+            } 
+        }
+    }
+
+    .cdk-drag {
+        margin-bottom: 30px !important;
+    }
+
+    .pending-signature-label {
+        span {
+            text-transform: uppercase;
+            font-size: 12px;
+            border-radius: 20px;
+            padding: 0px 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &.pending {
+            background-color: #f3de98;
+            color: #c29604;
+            height: 25px;
+            border-radius: 20px;
+        }
+
+        &.completed {
+            background-color: rgb(181, 247, 181);
+            color: green;
+            height: 25px;
+            border-radius: 20px;
+        }
+    }
+}
+
+

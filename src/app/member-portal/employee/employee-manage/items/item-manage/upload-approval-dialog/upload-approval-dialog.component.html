@@ -1,0 +1,33 @@
+<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Employee.Approval' | translate }}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="hcc-dialog create-client-forms" fxLayout="row wrap">
+        <div class="grid-area" fxLayout="row wrap" fxFlex="100" [formGroup]="approvalForm">
+
+            <div fxFlex="100" fxFlex.xs="100">
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>{{'App.Dashboard.Employee.Comment' | translate}}</mat-label>
+                    <input matInput formControlName="comment">
+                    <mat-error *ngIf="approvalForm.get('comment').touched && approvalForm.get('comment').invalid">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+        </div>
+
+    </mat-dialog-content>
+    <mat-dialog-actions align="end" fxLayoutAlign="space-between flex-start">
+        <div>
+            <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-dialog-close
+                [mat-dialog-close]="true">Cancel</button>
+        </div>
+        <div>
+            <button mat-flat-button class="bgcolor-red fntcolor-white dialog-btn btn-bdr-radius new-theme-btn m-r-0"
+                *ngIf="employeeItem.employeeItemStatusId != 4" (click)="reject()">Reject</button>
+            <button mat-flat-button class="bgcolor-green fntcolor-white dialog-btn btn-bdr-radius new-theme-btn m-r-0"
+                *ngIf="employeeItem.employeeItemStatusId != 3" (click)="approve()">Approve</button>
+        </div>
+    </mat-dialog-actions>

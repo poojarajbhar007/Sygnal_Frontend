@@ -1,0 +1,25 @@
+﻿<mat-sidenav-container id="dashboard" class="multi-tenant" fullscreen>
+    <div id="page-content" fxLayout="column">
+        <div fxLayout="row wrap">
+            <img class="profile-mini" src="../../assets/images/user-profile.jpg" height="100px" width="100px" />
+            </div>
+        <div fxLayout="row wrap" class="user-company-infor">
+            <h1>Welcome! <span class="text-primary">{{userName}}</span></h1>
+            <h4 class="m-b-15" fxFlex="100">{{'Please select an organisation'}}</h4>
+            <div fxLayout="row wrap" fxLayoutGap="15px" fxLayoutGap.xs="0" fxFlex="100" class="company-list"> 
+                <mat-card class="organization-card mat-elevation-z1" [ngClass]="{ 'company-disabled': !company.isActive }" *ngFor="let company of companyList"
+                        (click)="company.isActive ? switchCompany(company.code) : null;" fxFlex="25">
+                        <mat-card-header>
+                            <!-- <div class="logo" mat-card-avatar [ngStyle]="{'background-image':'url(../../assets/images/logo/logo-inner.png)'}"></div> -->
+                            <mat-card-title class="m-t-5 m-b-0">{{company.name}}</mat-card-title>
+                        </mat-card-header>
+                </mat-card>
+            </div>
+            <div fxFlex="100" fxLayoutAlign="center center" class="m-t-30">
+                <button aria-label="icon-button" class="link-button" (click)="signout()">
+                  Log Out
+                </button>
+            </div>
+        </div>
+    </div>
+</mat-sidenav-container> 

@@ -1,0 +1,40 @@
+@import "../../../../../styles/theme.scss";
+.mat-icon {
+    cursor: pointer;
+}
+
+.mat-tab-label {
+    background-color: #FFFFFF;
+    color: #000000;  
+}
+
+.mat-tab-label-active {
+    background-color: $primary-color !important;
+    color: #FFFFFF !important;
+}
+
+.c-dialog-wrapper {
+    position: relative;
+
+    .mat-icon {
+        cursor: pointer;
+    }
+    
+    .mat-tab-label {
+        background-color: #FFFFFF;
+        color: #000000;  
+    }
+    
+    .mat-tab-label-active {
+        background-color: #0D6EF9 !important;
+        color: #FFFFFF !important;
+    }
+}
+
+.client-error-msg {
+    padding: 36px !important;
+
+    h3 {
+        word-break: break-word !important;
+    }
+}

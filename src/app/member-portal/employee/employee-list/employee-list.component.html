@@ -1,0 +1,128 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <h2 fxFlex="100">{{'App.Dashboard.Employee.TeamMembers' | translate }}</h2>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput (input)="searchFilter($event.target.value)"
+                formControlName="email" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder"
+                matTooltipPosition="right">
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter"
+                    aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+            <button class="bgcolor-blue fntcolor-white m-r-15 btn-bdr-radius new-theme-btn"
+                *ngxPermissionsOnly="['EmployeeDownload']" (click)="promptFormFields()" mat-flat-button
+                name="account-info-add" type="button">{{'App.Dashboard.Employee.DownloadEmployeeDetails' | translate
+                }}</button>
+            <button *ngxPermissionsOnly="['EmployeeAdd']"
+                class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" (click)="openDialogCreateEmployee()"
+                mat-flat-button name="account-info-add" type="button">{{'App.Dashboard.Employee.CreateEmployeeRecord' |
+                translate }}</button>
+        </div>
+        <div class="modal-container" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup">
+                <div class="close-btn m-b-15 m-t-10" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                <div class="date-form-field-custom m-b-15 multiselect" appearance="outline">
+                    <mat-label>Vendors</mat-label>
+                    <custom-multi-select fxFlex="100" fxLayout="column"
+                        [parentFormControl]="filterFormGroup.get('vendor')" [textName]="'name'" [valueName]="'name'"
+                        [data]="filterVendorList" [placeHolder]="vendorPlaceholder"></custom-multi-select>
+                </div>
+                <div class="date-form-field-custom m-b-15 multiselect" appearance="outline">
+                    <mat-label>Subsidiary</mat-label>
+                    <custom-multi-select fxFlex="100" fxLayout="column"
+                        [parentFormControl]="filterFormGroup.get('subsidiary')" [textName]="'name'" [valueName]="'name'"
+                        [data]="subsidiaries" [placeHolder]="subsidiaryPlaceholder"></custom-multi-select>
+                </div>
+                <div class="date-form-field-custom m-b-15 multiselect" appearance="outline">
+                    <mat-label>Work Location</mat-label>
+                    <custom-multi-select fxFlex="100" fxLayout="column"
+                        [parentFormControl]="filterFormGroup.get('workLocation')" [textName]="'name'"
+                        [valueName]="'name'" [data]="filterWorkLocationList" [placeHolder]="workLocationPlaceholder"></custom-multi-select>
+                </div>
+                <div class="btn-pane">
+                    <button (click)="resetFilterFormGroup()" mat-flat-button
+                        class="btn-new-theme bg-color-white-new-theme m-b-10">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="applyFilter()"
+                        class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn">{{'Shared.FormButtons.Apply'
+                        |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <ng-template #template let-anchor>
+            <span>{{ anchor.nativeElement.innerText }}</span>
+        </ng-template>
+        <div kendoTooltip #tooltip="kendoTooltip" showOn="none" [tooltipTemplate]="template" filter=".k-grid th"
+            (mouseover)="showTooltip($event, tooltip)">
+                <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+                [loading]="isLoading" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                [columnMenu]="true" [resizable]="true" (dataStateChange)="dataStateChange($event)"
+                (cellClick)="navigateToLink($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column field="id" title="{{'App.Dashboard.Employee.EmployeeCode' | translate}}" [width]="50">
+                </kendo-grid-column>
+                <kendo-grid-column field="fullName" title="{{'App.Dashboard.Employee.EmployeeName' | translate}}"
+                [width]="100">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [matTooltip]="dataItem.fullName">{{dataItem.fullName}}</span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="email" title="Email" [width]="100">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [matTooltip]="dataItem.email">{{dataItem.email ? dataItem.email : 'N/A'}}</span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="phoneNumber" title="Contact" [width]="80">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.phoneNumber ? dataItem.phoneNumber : 'N/A'}}
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column title="Vendors" field="vendor" [width]="100">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.vendor ? dataItem.vendor.split(',')[0] : 'N/A'}}
+                        <span class="split-records" *ngIf="dataItem.vendor && dataItem.vendor.split(',').length > 1"
+                            matTooltip="{{(dataItem.vendor.split(',').slice(1)).join(', ')}}">
+                            +{{dataItem.vendor.split(',').length - 1}}
+                        </span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="subsidiary" title="Subsidiary" [width]="100">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.subsidiary ? dataItem.subsidiary.split(',')[0] : 'N/A'}}
+                        <span class="split-records"
+                            *ngIf="dataItem.subsidiary && dataItem.subsidiary.split(',').length > 1"
+                            matTooltip="{{(dataItem.subsidiary.split(',').slice(1)).join(', ')}}" matTooltipPosition="before"
+                            matTooltipClass="multiline-tooltip">
+                            +{{dataItem.subsidiary.split(',').length - 1}}
+                        </span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="workLocation" title="Work Location" [width]="100">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.workLocation ? dataItem.workLocation : 'N/A'}}
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="id" title="{{'App.Dashboard.Employee.Status' | translate}}" [width]="40"
+                    [sortable]="false" [columnMenu]="false">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <div fxFlex.md="50" fxFlex.sm="40">
+                            <mat-slide-toggle [disabled]="!dataItem.isAllowToChangeStatus" class="m-t-0 opaque" [checked]="dataItem.employeeStatusId" (change)="showConfirmationDialog($event, dataItem)"></mat-slide-toggle>
+                        </div>
+                    </ng-template>
+                </kendo-grid-column>
+                <ng-template kendoGridLoadingTemplate>
+                    <div class="loading-container">
+                        <mat-spinner [diameter]="50"></mat-spinner>
+                    </div>
+                </ng-template>
+            </kendo-grid>
+            </div>
+        </div>
+</div>

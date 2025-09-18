@@ -1,0 +1,32 @@
+﻿<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <h2 fxFlex="100" class="m-b-0">{{'App.Dashboard.Incidents.SecondaryForms.Landing.FormTitle' | translate}}</h2>
+    <div class="header-area sticky-header" fxLayout="row wrap" fxLayoutAlign="end center" fxFlex="100">
+        <button class="btn-new-theme bg-color-blue-new-theme" (click)="openSecondaryFormAddDialog()" mat-flat-button name="account-info-add" type="button">{{'Shared.FormButtons.Create' | translate }}</button>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height1 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [resizable]="true"
+                    [columnMenu]="true" (dataStateChange)="dataStateChange($event)" (cellClick)="navigateToLink($event.dataItem.secondaryFormId, $event.dataItem.incidentFormId)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="secondaryFormName" title="{{'App.Dashboard.Incidents.SecondaryForms.Landing.FormType' | translate}}" width="90">
+            </kendo-grid-column>
+            <kendo-grid-column field="status" title="{{'App.Dashboard.Incidents.SecondaryForms.Landing.FormSubmissionStatus' | translate}}" width="90">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [ngClass]="{'textcolor-red': dataItem.status == 'Pending' , 'textcolor-green': dataItem.status == 'Submitted' }">
+                            {{dataItem.status}}
+                        </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdDate" title="{{'App.Dashboard.Incidents.SecondaryForms.Landing.CreatedDate' | translate}}" width="90">
+            </kendo-grid-column>
+            <kendo-grid-column field="createdBy" title="{{'App.Dashboard.Incidents.SecondaryForms.Landing.CreatedBy' | translate}}" width="90">
+            </kendo-grid-column>
+            <kendo-grid-column field="submittedDate" title="{{'App.Dashboard.Incidents.SecondaryForms.Landing.SubmittedDate' | translate}}" width="90">
+            </kendo-grid-column>
+            <kendo-grid-column field="submittedBy" title="{{'App.Dashboard.Incidents.SecondaryForms.Landing.SubmittedBy' | translate}}" width="90">
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

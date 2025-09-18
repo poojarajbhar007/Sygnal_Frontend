@@ -1,0 +1,95 @@
+.custom-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 4;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  margin: -1px 0 0 0;
+  position: relative;
+
+  &:focus {
+    border-color: #0066cc;
+    z-index: 1;
+  }
+
+  &::placeholder {
+    color: #999;
+  }
+}
+
+.setup-app-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.confirm-button {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.custom-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  margin: -1px 0 0 0;
+  position: relative;
+
+  &:focus {
+    border-color: #0066cc;
+    z-index: 1;
+  }
+
+  &::placeholder {
+    color: #999;
+  }
+}
+
+.image-style {
+  margin-top: 4vh;
+  height: auto;
+  width: 30%;
+}
+
+.inner-div-authenticator{
+  width: 55%;
+  margin: 0px auto;
+}
+
+.auth-box {
+  width: 650px;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 16px;
+  text-align: center;
+}
+
+.custom-input::-webkit-outer-spin-button,
+.custom-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.custom-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.step-header{
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.bgcolor-grey {
+  background-color: grey !important;
+  color: white !important;
+  opacity: 1 !important; 
+}

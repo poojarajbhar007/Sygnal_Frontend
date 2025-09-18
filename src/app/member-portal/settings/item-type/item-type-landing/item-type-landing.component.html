@@ -1,0 +1,72 @@
+﻿<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div fxLayout="column">
+        <h2 fxFlex="100" class="m-b-15">{{'App.Dashboard.ItemType.ItemTypes' | translate}}</h2>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20">
+            <div class="search-filter search-filter-landing">
+                <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+            </div>
+            <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+                <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+                <div *ngIf="isItemTypeCreateAllowed" fxLayoutAlign="flex-start center">
+                    <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" (click)="openDialogCreateItemType(false)" mat-flat-button
+                        name="account-info-add" type="button">{{'Shared.FormButtons.Create' | translate }}</button>
+                </div>
+            </div>
+            <div class="modal-container" *ngIf="isOpened">
+                <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup">
+                    <div class="close-btn m-b-10" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                    <div class="date-form-field-custom m-b-15 multiselect">
+                        <mat-label>{{'App.Dashboard.FormBuilder.Status' | translate}}</mat-label>
+                        <kendo-multiselect class="w-100pcnt h-50" [data]="statusTypesarray" textField="name" [placeholder]="'Select Status'"
+                            valueField="value" [valuePrimitive]="true" formControlName="isActive" [virtual]="{itemHeight: 40}">
+                        </kendo-multiselect>
+                    </div>
+                    <mat-form-field appearance="outline">
+                        <mat-label class="m-t-0">{{'App.Dashboard.ItemType.ItemName' | translate}}</mat-label>
+                        <input matInput type="text" placeholder="{{'App.Dashboard.ItemType.ItemName' | translate}}"
+                            formControlName="name">
+                    </mat-form-field>
+                    <div class="btn-pane">
+                        <button mat-flat-button (click)="resetFilterFormGroup()"
+                            class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+    
+                            {{'Shared.FormButtons.Clear' | translate}}
+                        </button>
+                        <button mat-flat-button (click)="applyFilters()"
+                            class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn ">{{'Shared.FormButtons.Apply'
+                            |
+                            translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div fxFlex="100">
+            <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+                [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true"                
+                (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                            info: paginationConfig.info,
+                            previousNext : paginationConfig.previousNext,
+                            type: paginationConfig.type,
+                            pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column field="name" title="{{'App.Dashboard.ItemType.ItemName' | translate}}" width="500">
+                </kendo-grid-column>
+                <kendo-grid-column field="isRetired" title="{{'App.Dashboard.FormBuilder.Status' | translate}}"
+                    width="80">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [ngClass]="{'textcolor-red': dataItem.isActive == false, 'textcolor-green': dataItem.isActive == true }">
+                            {{(dataItem.isActive == true) ? 'Active': 'Inactive'}}
+                        </span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column title="{{'Shared.Grid.Actions' | translate}}" width="60" field="Action" class="d-flex" [sortable]="false" [columnMenu]="false">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <button class="grid-icon"
+                            (click)="openDialogCreateItemType(false, dataItem)"
+                            [matTooltip]="'App.Dashboard.ItemType.ToolTips.EditItemType' | translate"><img src="../../../../../assets/images/grid-edit-icon.svg" alt=""></button>
+                    </ng-template>
+                </kendo-grid-column>
+            </kendo-grid>
+        </div>
+    </div>
+</div>

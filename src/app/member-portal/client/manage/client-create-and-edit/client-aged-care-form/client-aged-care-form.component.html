@@ -1,0 +1,814 @@
+<div fxFlex="100" fxLayout="row" class="create-client-forms">
+    <mat-stepper #stepper (selectionChange)="goForward($event)">
+        <mat-step label="General">
+            <h3>{{'App.Dashboard.ClientManage.ClientInfo' | translate}}</h3>
+            <div fxFlex="100" fxLayout="column" [formGroup]="clientInfoForm">
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.FirstName' | translate}}</mat-label>
+                        <input matInput type="text" placeholder="{{'App.Dashboard.ClientManage.FirstName' | translate}}"
+                            formControlName="firstName">
+                        <mat-error
+                            *ngIf="clientInfoForm?.controls?.firstName?.errors?.required && clientInfoForm?.controls?.firstName?.touched">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="clientInfoForm?.controls?.firstName?.errors?.maxlength">
+                            {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.LastName' | translate}}</mat-label>
+                        <input matInput type="text" placeholder="{{'App.Dashboard.ClientManage.LastName' | translate}}"
+                            formControlName="lastName">
+                        <mat-error
+                            *ngIf="clientInfoForm?.controls?.lastName?.errors?.required && clientInfoForm?.controls?.lastName?.touched">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="clientInfoForm?.controls?.lastName?.errors?.maxlength">
+                            {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-t-5 m-r-15"
+                        appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.DOB' | translate}}</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="dob" format="dd/MM/yyyy" formControlName="dob"
+                            [max]="maxDate"></kendo-datepicker>
+                        <mat-error *ngIf="(clientInfoForm?.controls?.dob?.value > maxDate)">
+                            {{'App.Dashboard.ClientManage.FutureDateWarning' | translate }}
+                        </mat-error>
+                    </div>
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.Email' | translate}}</mat-label>
+                        <input matInput type="text" placeholder="{{'App.Dashboard.ClientManage.Email' | translate}}"
+                            formControlName="email">
+                        <mat-error class="email-field-validation"
+                            *ngIf="clientInfoForm?.controls?.email?.errors?.email">
+                            {{'Shared.CommonErrorMessage.InvalidEmailValidation' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.Mobile' | translate}}</mat-label>
+                        <input matInput type="text" (keypress)="numberOnly($event)"
+                            placeholder="{{'App.Dashboard.ClientManage.Mobile' | translate}}" formControlName="mobile">
+                        <mat-error
+                            *ngIf="(clientInfoForm?.controls?.mobile?.errors?.maxlength || clientInfoForm?.controls?.mobile?.errors?.minlength) && !clientInfoForm?.controls?.mobile?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.InvalidLength10digits' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="clientInfoForm?.controls?.mobile?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                        <mat-label
+                            [ngClass]="clientInfoForm?.controls?.genderStatus?.touched && clientInfoForm?.controls?.genderStatus?.errors?.required ? 'textcolor-red' : ''">{{'App.Dashboard.ClientManage.Gender'|
+                            translate}} *</mat-label>
+                        <kendo-dropdownlist [data]="genderStatuses" formControlName="genderStatus" [textField]="'name'"
+                            [valueField]="'value'" isRequired="true" [valuePrimitive]="true"
+                            [defaultItem]="defaultGenderStatus">
+                            <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                <div class="custom-label-wrapper">
+                                    <label class="k-custom-label">{{ dataItem.name }}</label>
+                                </div>
+                            </ng-template>
+                        </kendo-dropdownlist>
+                        <mat-error class="k-custom-error"
+                            *ngIf="(clientInfoForm?.controls?.genderStatus?.touched && clientInfoForm?.controls?.genderStatus?.errors?.required) || (clientInfoForm?.controls?.genderStatus?.touched && clientInfoForm?.controls?.genderStatus?.value <= 0)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <div fxFlex="49" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.MaritalStatus' | translate}}</mat-label>
+                        <kendo-dropdownlist [data]="maritalStatuses" formControlName="maritalStatus"
+                            [textField]="'name'" [valueField]="'value'" [valuePrimitive]="true"
+                            [defaultItem]="defaultMaritalStatus">
+                            <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                <div class="custom-label-wrapper">
+                                    <label class="k-custom-label">{{ dataItem.name }}</label>
+                                </div>
+                            </ng-template>
+                        </kendo-dropdownlist>
+                    </div>
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-l-15"
+                        appearance="outline">
+                        <mat-label
+                            [ngClass]="clientInfoForm?.controls?.subsidiary?.touched && clientInfoForm?.controls?.subsidiary?.errors?.required ? 'textcolor-red' : ''">{{'App.Dashboard.ClientManage.Subsidiary'
+                            | translate}} *</mat-label>
+                        <kendo-dropdownlist [data]="subsidiaries" formControlName="subsidiary" [textField]="'name'"
+                            [valueField]="'value'" isRequired="true" [valuePrimitive]="true"
+                            [defaultItem]="defaultSubsidiary" (valueChange)="onSubsidiaryChange($event)"
+                            filterable="true" (filterChange)="handleFilterSubsidiary($event)">
+                            <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                <div class="custom-label-wrapper">
+                                    <label class="k-custom-label">{{ dataItem.name }}</label>
+                                </div>
+                            </ng-template>
+                        </kendo-dropdownlist>
+                        <mat-error class="k-custom-error"
+                            *ngIf="(clientInfoForm?.controls?.subsidiary?.touched && clientInfoForm?.controls?.subsidiary?.errors?.required) || (clientInfoForm?.controls?.subsidiary?.touched && clientInfoForm?.controls?.subsidiary?.value <= 0)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <div fxFlex="49" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.OnBoardingDate'
+                            | translate}} *</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="OnBoardingDate" format="dd/MM/yyyy"
+                            formControlName="onboardingDate" [max]="todayDate">
+                        </kendo-datepicker>
+                        <mat-error *ngIf="clientInfoForm.get('onboardingDate')?.hasError('futureDateNotAllowed')">
+                            {{'App.Dashboard.ClientManage.FutureDateErrorMsg'
+                            | translate}}
+                        </mat-error>
+                    </div>
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-l-15"
+                        appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.OffBoardingDate'
+                            | translate}}</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="OffBoardingDate" format="dd/MM/yyyy"
+                            [min]="clientInfoForm.get('onboardingDate')?.value" formControlName="offboardingDate">
+                        </kendo-datepicker>
+                        <mat-error
+                            *ngIf="clientInfoForm.get('offboardingDate')?.hasError('offboardingBeforeOnboarding') && clientInfoForm.get('offboardingDate')?.touched">
+                            {{'App.Dashboard.ClientManage.OffBoardingDateErrMsg' | translate}}
+                        </mat-error>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.CDCNumber' | translate}}</mat-label>
+                        <input matInput type="text" placeholder="{{'App.Dashboard.ClientManage.CDCNumber' | translate}}"
+                            formControlName="cdcNumber">
+                        <mat-error
+                            *ngIf="clientInfoForm?.controls?.cdcNumber?.errors?.required && clientInfoForm?.controls?.cdcNumber?.touched">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="clientInfoForm?.controls?.cdcNumber?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                        </mat-error>
+                        <mat-error
+                            *ngIf="(clientInfoForm?.controls?.cdcNumber?.errors?.maxlength) && !(clientInfoForm?.controls?.cdcNumber?.errors?.pattern)">
+                            {{'Shared.CommonErrorMessage.InvalidLength15' | translate }}
+                        </mat-error>
+                        <mat-error
+                            *ngIf="(clientInfoForm?.controls?.cdcNumber?.errors?.minlength) && !(clientInfoForm?.controls?.cdcNumber?.errors?.pattern)">
+                            {{'Shared.CommonErrorMessage.InvalidLength10' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                        <mat-label
+                            [ngClass]="clientInfoForm?.controls?.subsidiary?.touched && !selectedCaseManager ? 'textcolor-red' : ''">{{'App.Dashboard.ClientManage.CommonHeader.CaseManager'
+                            | translate}} *</mat-label>
+                        <kendo-autocomplete class="auto-fill-dropdown" formControlName="caseManager"
+                            [data]="filteredCaseManagers" valueField="text" placeholder="Search with user name"
+                            [disabled]="userList.length==0" [filterable]="true"
+                            (filterChange)="caseMangerFilter($event)" (valueChange)="selectCaseManager($event)">
+                            <ng-template kendoAutoCompleteItemTemplate let-dataItem>
+                                <span class="user-name">
+                                    {{ dataItem.text}}
+                                    <div class="user-email-div">{{ dataItem.email}}</div>
+                                </span>
+                            </ng-template>
+                        </kendo-autocomplete>
+                        <mat-label class="selected-email"
+                            *ngIf="selectedCaseManager">{{selectedCaseManager.email}}</mat-label>
+                        <mat-error *ngIf="clientInfoForm?.controls?.subsidiary?.touched && !selectedCaseManager">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+            </div>
+            <h3 class="m-t-0">{{'App.Dashboard.ClientManage.ProfileImage' | translate}}</h3>
+            <div fxFlex="100" class="upload-image-wrapper m-b-10" fxLayout="row wrap">
+                <div *ngIf="imageUrl" class="m-b-15 upload-pic-div" fxFlex="25" fxLayout="row" fxLayoutAlign="center">
+                    <img class="uploaded-pic" src="{{imageUrl}}" alt="">
+                </div>
+                <div fxFlex="{{imageUrl ? '75' : '100'}}" fxLayout="column"
+                    fxLayoutAlign="center {{imageUrl ? 'start' : 'center'}}" class="p-l-15">
+                    <div class="upload-line" fxLayout="row" fxLayoutAlign="center flex-end">
+                        <img class="m-r-15 doc-icon" src="../../../../../../assets/images/icon-open-document.svg" />
+                        Click on <span class="upload-btn m-x-5" (click)="fileInput.click()">Upload</span> to upload
+                        files
+                    </div>
+                    <input #fileInput type="file" (change)="uploadFile($event)" accept="{{imageRestrictions}}"
+                        style="display:none;" />
+                    <div class="restrictions-line m-t-10">{{'App.Dashboard.ClientManage.AcceptanceCriteria' |
+                        translate}}</div>
+                </div>
+            </div>
+            <div fxFlex="100" fxLayout="row"
+                fxLayoutAlign="{{clientDetails?.clientSupplementDetails?.length !== 0 ? 'space-between center': 'end center'}}"
+                class="m-t-30">
+                <ng-container *ngIf="clientId > 0 && clientId; then updateCase; else createCase">
+                </ng-container>
+                <ng-template #updateCase>
+                    <button *ngIf="clientDetails?.clientSupplementDetails?.length !== 0"
+                        class="bg-color-primary dialog-btn" type="button" fxFlex="nogrow"
+                        (click)="updateClientDetails(1)">{{'Shared.FormButtons.Update' |
+                        translate}}</button>
+                </ng-template>
+                <ng-template #createCase>
+                    <button class="bg-color-secondary dialog-btn" type="button" fxFlex="nogrow"
+                        (click)="clearForms()">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Clear' |
+                        translate}}</button>
+                </ng-template>
+                <button class="bg-color-primary dialog-btn" type="button" fxFlex="nogrow"
+                    (click)="goForward(stepper)">{{'App.Dashboard.ClientManage.Next' | translate}}</button>
+            </div>
+        </mat-step>
+        <mat-step label="Subsidy & Supplement">
+            <div fxFlex="100" fxLayout="column" class="m-t-15" [formGroup]="subsidyAndSupplementForm">
+
+                <h3 class="m-t-0">{{'App.Dashboard.ClientManage.HomeCareSubsidy' | translate}}</h3>
+                <div fxFlex="100" fxLayout="column">
+                    <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                        <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15"
+                            appearance="outline">
+                            <mat-label
+                                [ngClass]="(subsidyAndSupplementForm?.controls?.subsidyLevel?.touched && 
+                                subsidyAndSupplementForm?.controls?.subsidyLevel?.errors?.required) || 
+                                (subsidyAndSupplementForm?.controls?.subsidyLevel?.touched && subsidyAndSupplementForm?.controls?.subsidyLevel?.value <= 0) ? 'textcolor-red' : ''">
+                                {{'App.Dashboard.ClientManage.SubsidiyLevel' | translate}} *
+                            </mat-label>
+                            <kendo-dropdownlist [data]="referenceDataList.homeCareSubsidyRatesLevel"
+                                formControlName="subsidyLevel" [textField]="'name'" [valueField]="'value'"
+                                isRequired="true" [valuePrimitive]="true" [defaultItem]="subsidyLevelDefault"
+                                (valueChange)="clientEffectiveDateToggle($event)">
+                                <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                    <div class="custom-label-wrapper">
+                                        <label class="k-custom-label">{{ dataItem.name }}</label>
+                                    </div>
+                                </ng-template>
+                            </kendo-dropdownlist>
+                            <mat-error class="k-custom-error"
+                                *ngIf="(subsidyAndSupplementForm?.controls?.subsidyLevel?.touched && subsidyAndSupplementForm?.controls?.subsidyLevel?.errors?.required) || (subsidyAndSupplementForm?.controls?.subsidyLevel?.touched && subsidyAndSupplementForm?.controls?.subsidyLevel?.value <= 0)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                        <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom"
+                            appearance="outline">
+                            <mat-label
+                                [ngClass]="(subsidyAndSupplementForm?.controls?.clientLevelEffectiveDate?.touched && 
+                                subsidyAndSupplementForm?.controls?.clientLevelEffectiveDate?.errors?.required)
+                                || (subsidyAndSupplementForm?.controls?.clientLevelEffectiveDate?.value && 
+                                (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.clientLevelEffectiveDate?.value < minSuppEffectiveDate)) ? 'textcolor-red' : ''">
+                                {{'App.Dashboard.ClientManage.SystemEffectiveDate' | translate}} *
+                            </mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="clientLevelEffectiveDate" format="dd/MM/yyyy"
+                                formControlName="clientLevelEffectiveDate" [min]="todayDate">
+                            </kendo-datepicker>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.clientLevelEffectiveDate?.touched && subsidyAndSupplementForm?.controls?.clientLevelEffectiveDate?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.clientLevelEffectiveDate?.value && (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.clientLevelEffectiveDate?.value < minSuppEffectiveDate) && !(subsidyAndSupplementForm?.controls?.clientLevelEffectiveDate?.status === 'DISABLED'))">
+                                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>{{'App.Dashboard.ClientManage.HomeCareSupplements' | translate}}</h3>
+                <div fxFlex="100" fxLayout="column">
+                    <div fxFlex="100" fxLayout="row" class="client-form-subheading m-b-5">
+                        {{'App.Dashboard.ClientManage.HomeCareSupplementLevel' | translate}}
+                    </div>
+                    <div fxFlex="100" fxLayout="row" class="m-b-5">
+                        <mat-checkbox [checked]="isDCVSupplementChecked"
+                            [disabled]="clientId > 0 && clientDetails?.clientSupplementDetails?.length !== 0"
+                            (change)="dcvToggle($event)">{{'App.Dashboard.ClientManage.DementiaCognitionVeteransSupplement'
+                            | translate}}</mat-checkbox>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between start" class="m-b-15">
+                        <div fxFlex="49" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                            <mat-label
+                                [ngClass]="(subsidyAndSupplementForm?.controls?.dcvSupplementEffectiveDate?.touched && 
+                                subsidyAndSupplementForm?.controls?.dcvSupplementEffectiveDate?.errors?.required)
+                                || (subsidyAndSupplementForm?.controls?.dcvSupplementEffectiveDate?.value && 
+                                (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.dcvSupplementEffectiveDate?.value < minSuppEffectiveDate)) ? 'textcolor-red' : ''">
+                                {{'App.Dashboard.ClientManage.SystemEffectiveDate' | translate}} *
+                            </mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="dcvSupplementEffectiveDate"
+                                format="dd/MM/yyyy" formControlName="dcvSupplementEffectiveDate"
+                                [min]="this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value">
+                            </kendo-datepicker>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.dcvSupplementEffectiveDate?.touched && subsidyAndSupplementForm?.controls?.dcvSupplementEffectiveDate?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.dcvSupplementEffectiveDate?.value && (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.dcvSupplementEffectiveDate?.value < this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value) && !(subsidyAndSupplementForm?.controls?.dcvSupplementEffectiveDate?.status === 'DISABLED'))">
+                                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }} *
+                            </mat-error>
+                        </div>
+                    </div>
+
+                    <div fxFlex="100" fxLayout="row" class="client-form-subheading m-b-5">
+                        {{'App.Dashboard.ClientManage.EACHDTopUpSupplement' | translate}}
+                    </div>
+                    <div fxFlex="100" fxLayout="column" class="m-b-15">
+                        <mat-checkbox [checked]="isEACHDSupplementChecked"
+                            [disabled]="clientId > 0 && clientDetails?.clientSupplementDetails?.length !== 0"
+                            (change)="eachdToggle($event)">{{'App.Dashboard.ClientManage.EACHD' |
+                            translate}}</mat-checkbox>
+                        <span class="sub-text">{{'App.Dashboard.ClientManage.EACHDSubText' | translate}}</span>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between start" class="m-b-15">
+                        <div fxFlex="49" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                            <mat-label
+                                [ngClass]="(subsidyAndSupplementForm?.controls?.eachadEffectiveDate?.touched && 
+                                subsidyAndSupplementForm?.controls?.eachadEffectiveDate?.errors?.required)
+                                || (subsidyAndSupplementForm?.controls?.eachadEffectiveDate?.value && 
+                                (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.eachadEffectiveDate?.value < minSuppEffectiveDate)) ? 'textcolor-red' : ''">
+                                {{'App.Dashboard.ClientManage.SystemEffectiveDate' | translate}} *
+                            </mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="eachadEffectiveDate" format="dd/MM/yyyy"
+                                formControlName="eachadEffectiveDate"
+                                [min]="this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value">
+                            </kendo-datepicker>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.eachadEffectiveDate?.touched && subsidyAndSupplementForm?.controls?.eachadEffectiveDate?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.eachadEffectiveDate?.value && (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.eachadEffectiveDate?.value < this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value) && !(subsidyAndSupplementForm?.controls?.eachadEffectiveDate?.status === 'DISABLED'))">
+                                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+
+                    <div fxFlex="100" fxLayout="row" class="client-form-subheading m-b-5">
+                        {{'App.Dashboard.ClientManage.OxygenAndEnternalFeedingSupplements' | translate}}
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap" class="m-b-15">
+                        <mat-checkbox fxFlex="50" fxFlex.sm="100" [checked]="isOxygenSupplementChecked"
+                            [disabled]="clientId > 0 && clientDetails?.clientSupplementDetails?.length !== 0"
+                            (change)="oxygenSupplementToggle($event)">{{'App.Dashboard.ClientManage.OxygenSupplement' |
+                            translate}}</mat-checkbox>
+                        <mat-checkbox fxFlex="50" fxFlex.sm="100" [checked]="isEnternalFeedingBolusSupplementChecked"
+                            [disabled]="clientId > 0 && clientDetails?.clientSupplementDetails?.length !== 0"
+                            (change)="enternalFeedingBolusToggle($event)">{{'App.Dashboard.ClientManage.EnternalFeedingSupplement-Bolus'
+                            | translate}}</mat-checkbox>
+                        <mat-checkbox fxFlex="50" fxFlex.sm="100" [checked]="isEnternalFeedingNonBolusSupplementChecked"
+                            [disabled]="clientId > 0 && clientDetails?.clientSupplementDetails?.length !== 0"
+                            class="m-t-15"
+                            (change)="enternalFeedingNonBolusToggle($event)">{{'App.Dashboard.ClientManage.EnternalFeedingSupplement-Non-Bolus'
+                            | translate}}</mat-checkbox>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between start" class="m-b-15">
+                        <div fxFlex="49" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                            <mat-label
+                                [ngClass]="(subsidyAndSupplementForm?.controls?.oaefSupplementsEffectiveDate?.touched && 
+                                subsidyAndSupplementForm?.controls?.oaefSupplementsEffectiveDate?.errors?.required)
+                                || (subsidyAndSupplementForm?.controls?.oaefSupplementsEffectiveDate?.value && 
+                                (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.oaefSupplementsEffectiveDate?.value < minSuppEffectiveDate)) ? 'textcolor-red' : ''">
+                                {{'App.Dashboard.ClientManage.SystemEffectiveDate' | translate}} *
+                            </mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="oaefSupplementsEffectiveDate"
+                                format="dd/MM/yyyy" formControlName="oaefSupplementsEffectiveDate"
+                                [min]="this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value">
+                            </kendo-datepicker>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.oaefSupplementsEffectiveDate?.touched && subsidyAndSupplementForm?.controls?.oaefSupplementsEffectiveDate?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.oaefSupplementsEffectiveDate?.value && (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.oaefSupplementsEffectiveDate?.value < this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value) && !(subsidyAndSupplementForm?.controls?.oaefSupplementsEffectiveDate?.status === 'DISABLED'))">
+                                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="m-t-5">{{'App.Dashboard.ClientManage.HomeCareViabilitySupplements' | translate}}</h3>
+                <div fxFlex="100" fxLayout="column">
+                    <div fxFlex="100" fxLayout="row" class="m-b-15" fxLayoutAlign="space-between start">
+                        <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15"
+                            appearance="outline">
+                            <mat-label>{{'App.Dashboard.ClientManage.MMMClassification' | translate}}</mat-label>
+                            <kendo-dropdownlist [data]="referenceDataList.homeCareViabilitySupplement"
+                                formControlName="mmmClassification" [textField]="'name'" [valueField]="'value'"
+                                isRequired="true" [valuePrimitive]="true" [defaultItem]="mmmClassificationDefault"
+                                (valueChange)="mmmClassificationSelectionChange($event)">
+                                <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                    <div class="custom-label-wrapper">
+                                        <label class="k-custom-label">{{ dataItem.name }}</label>
+                                    </div>
+                                </ng-template>
+                            </kendo-dropdownlist>
+                        </div>
+                        <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom"
+                            appearance="outline">
+                            <mat-label
+                                [ngClass]="(subsidyAndSupplementForm?.controls?.mmmClassificationEffectiveDate?.touched && 
+                                subsidyAndSupplementForm?.controls?.mmmClassificationEffectiveDate?.errors?.required)
+                                || (subsidyAndSupplementForm?.controls?.mmmClassificationEffectiveDate?.value && 
+                                (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.mmmClassificationEffectiveDate?.value < minSuppEffectiveDate)) ? 'textcolor-red' : ''">
+                                {{'App.Dashboard.ClientManage.SystemEffectiveDate' | translate}} *
+                            </mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="mmmClassificationEffectiveDate"
+                                format="dd/MM/yyyy" formControlName="mmmClassificationEffectiveDate"
+                                [min]="this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value">
+                            </kendo-datepicker>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.mmmClassificationEffectiveDate?.touched && subsidyAndSupplementForm?.controls?.mmmClassificationEffectiveDate?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.mmmClassificationEffectiveDate?.value && (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.mmmClassificationEffectiveDate?.value < this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value) && !(subsidyAndSupplementForm?.controls?.mmmClassificationEffectiveDate?.status === 'DISABLED'))">
+                                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start" class="m-b-15">
+                        <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15"
+                            appearance="outline">
+                            <mat-label>{{'App.Dashboard.ClientManage.ARIARates' | translate}}</mat-label>
+                            <kendo-dropdownlist [data]="referenceDataList.ariaRates" formControlName="ariaRates"
+                                [textField]="'name'" [valueField]="'value'" isRequired="true" [valuePrimitive]="true"
+                                [defaultItem]="ariaRatesDefault" (valueChange)="ariaRatesSelectionChange($event)">
+                                <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                    <div class="custom-label-wrapper">
+                                        <label class="k-custom-label">{{ dataItem.name }}</label>
+                                    </div>
+                                </ng-template>
+                            </kendo-dropdownlist>
+                        </div>
+                        <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom"
+                            appearance="outline">
+                            <mat-label
+                                [ngClass]="(subsidyAndSupplementForm?.controls?.ariaRatesEffectiveDate?.touched && 
+                                subsidyAndSupplementForm?.controls?.ariaRatesEffectiveDate?.errors?.required) || 
+                                (subsidyAndSupplementForm?.controls?.ariaRatesEffectiveDate?.value && 
+                                (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.ariaRatesEffectiveDate?.value < minSuppEffectiveDate) && 
+                                !(subsidyAndSupplementForm?.controls?.ariaRatesEffectiveDate?.status === 'DISABLED')) ? 'textcolor-red' : ''">
+                                {{'App.Dashboard.ClientManage.SystemEffectiveDate' | translate}} *
+                            </mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="ariaRatesEffectiveDate" format="dd/MM/yyyy"
+                                formControlName="ariaRatesEffectiveDate"
+                                [min]="this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value">
+                            </kendo-datepicker>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.ariaRatesEffectiveDate?.touched && subsidyAndSupplementForm?.controls?.ariaRatesEffectiveDate?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(subsidyAndSupplementForm?.controls?.ariaRatesEffectiveDate?.value && (clientSupplementAndIdCheck() && subsidyAndSupplementForm?.controls?.ariaRatesEffectiveDate?.value < this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value) && !(subsidyAndSupplementForm?.controls?.ariaRatesEffectiveDate?.status === 'DISABLED'))">
+                                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div fxFlex="100" fxLayout="row"
+                fxLayoutAlign="{{clientDetails?.clientSupplementDetails?.length !== 0 ? 'space-between center': 'end center'}}"
+                class="m-t-30">
+                <ng-container *ngIf="clientId > 0 && clientId; then updateCase; else createCase">
+                </ng-container>
+                <ng-template #updateCase>
+                    <button class="bg-color-primary dialog-btn" type="button" fxFlex="nogrow"
+                        (click)="updateClientDetails(2)">{{'Shared.FormButtons.Update' |
+                        translate}}</button>
+                </ng-template>
+                <ng-template #createCase>
+                    <button class="bg-color-secondary dialog-btn" type="button" fxFlex="nogrow"
+                        (click)="clearForms()">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Clear' |
+                        translate}}</button>
+                </ng-template>
+                <button class="bg-color-primary dialog-btn" type="button" fxFlex="nogrow"
+                    (click)="goForward(stepper)">{{'App.Dashboard.ClientManage.Next' | translate}}</button>
+            </div>
+        </mat-step>
+        <mat-step label="Funding & Fees">
+            <div fxFlex="100" class="m-t-15" fxLayout="column" [formGroup]="otherInfoForm">
+                <div fxFlex="100" fxLayout="row" class="m-b-10 error-msg-margin" fxLayoutAlign="space-between start">
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.GovernmentFunds' | translate}}</mat-label>
+                        <input class="dollar-icon-req" matInput type="number"
+                            placeholder="{{'App.Dashboard.ClientManage.GovernmentFunds' | translate}}"
+                            formControlName="governmentFunds" step=".01" (keypress)="numberOnly($event)">
+                        <mat-error *ngIf="otherInfoForm?.controls?.governmentFunds?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.governmentFunds?.errors?.max">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.governmentFunds?.errors?.min">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.governmentFunds?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.ProviderFunds' | translate}}</mat-label>
+                        <input class="dollar-icon-req" matInput type="number"
+                            placeholder="{{'App.Dashboard.ClientManage.ProviderFunds' | translate}}"
+                            formControlName="providerFunds" step=".01" (keypress)="numberOnly($event)">
+                        <mat-error *ngIf="otherInfoForm?.controls?.providerFunds?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.providerFunds?.errors?.max">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.providerFunds?.errors?.min">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.providerFunds?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10 error-msg-margin" fxLayoutAlign="space-between start">
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.AssistiveTechnologyFund' | translate}}</mat-label>
+                        <input class="dollar-icon-req" matInput type="number"
+                            placeholder="{{'App.Dashboard.ClientManage.AssistiveTechnologyFund' | translate}}"
+                            formControlName="assistiveTechnologyFund" step=".01" (keypress)="numberOnly($event)">
+                        <mat-error *ngIf="otherInfoForm?.controls?.assistiveTechnologyFund?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.assistiveTechnologyFund?.errors?.max">
+                            {{'App.Dashboard.ClientManage.ExceededMaxLimit' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.assistiveTechnologyFund?.errors?.min">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.assistiveTechnologyFund?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.HomeModificationFund' | translate}}</mat-label>
+                        <input class="dollar-icon-req" matInput type="number"
+                            placeholder="{{'App.Dashboard.ClientManage.HomeModificationFund' | translate}}"
+                            formControlName="homeModificationFund" step=".01" (keypress)="numberOnly($event)">
+                        <mat-error *ngIf="otherInfoForm?.controls?.homeModificationFund?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.homeModificationFund?.errors?.max">
+                            {{'App.Dashboard.ClientManage.ExceededMaxLimit' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.homeModificationFund?.errors?.min">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.homeModificationFund?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10 error-msg-margin" fxLayoutAlign="space-between start">
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15"
+                        appearance="outline">
+                        <mat-label
+                            [ngClass]="(otherInfoForm?.controls?.participantContributionCategory?.touched && 
+                                otherInfoForm?.controls?.participantContributionCategory?.errors?.required) || 
+                                (otherInfoForm?.controls?.participantContributionCategory?.touched && otherInfoForm?.controls?.participantContributionCategory?.value <= 0) ? 'textcolor-red' : ''">
+                            {{'App.Dashboard.ClientManage.ParticipantContributionCategory' | translate}} *
+                        </mat-label>
+                        <kendo-dropdownlist [data]="participatioContributionCategory"
+                            formControlName="participantContributionCategory" [textField]="'name'"
+                            [valueField]="'value'" isRequired="true" [valuePrimitive]="true"
+                            [defaultItem]="subsidyLevelDefault">
+                            <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                <div class="custom-label-wrapper">
+                                    <label class="k-custom-label">{{ dataItem.name }}</label>
+                                </div>
+                            </ng-template>
+                        </kendo-dropdownlist>
+                        <mat-error class="k-custom-error"
+                            *ngIf="(otherInfoForm?.controls?.participantContributionCategory?.touched && otherInfoForm?.controls?.participantContributionCategory?.errors?.required) || (otherInfoForm?.controls?.participantContributionCategory?.touched && otherInfoForm?.controls?.participantContributionCategory?.value <= 0)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                        <mat-label
+                            [ngClass]="(otherInfoForm?.controls?.participantContributionCategoryUpdatedDate?.touched && otherInfoForm?.controls?.participantContributionCategoryUpdatedDate?.errors?.required) || (otherInfoForm?.controls?.participantContributionCategoryUpdatedDate?.value && 
+                        otherInfoForm?.controls?.participantContributionCategoryUpdatedDate?.value < minSuppEffectiveDate && 
+                        !(otherInfoForm?.controls?.participantContributionCategoryUpdatedDate?.status === 'DISABLED')) ? 'textcolor-red' : ''">{{'App.Dashboard.ClientManage.SystemEffectiveDate'
+                            | translate}} *</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="participantContributionCategoryUpdatedDate"
+                            format="dd/MM/yyyy"
+                            formControlName="participantContributionCategoryUpdatedDate"></kendo-datepicker>
+                        <mat-error
+                            *ngIf="(otherInfoForm?.controls?.participantContributionCategoryUpdatedDate?.touched && otherInfoForm?.controls?.participantContributionCategoryUpdatedDate?.errors?.required)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10 error-msg-margin" fxLayoutAlign="space-between start">
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.DailyContributionRate' | translate}}</mat-label>
+                        <input class="dollar-icon-req" matInput type="number"
+                            placeholder="{{'App.Dashboard.ClientManage.DailyContributionRate' | translate}}"
+                            formControlName="dailyContributionRate" step=".01" (keypress)="numberOnly($event)">
+                        <mat-error *ngIf="otherInfoForm?.controls?.dailyContributionRate?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.dailyContributionRate?.errors?.max">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.dailyContributionRate?.errors?.min">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.dailyContributionRate?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.CoContributionCap' | translate}}</mat-label>
+                        <input class="dollar-icon-req" matInput type="number"
+                            placeholder="{{'App.Dashboard.ClientManage.CoContributionCap' | translate}}"
+                            formControlName="coContributionCap" step=".01" (keypress)="numberOnly($event)">
+                        <mat-error *ngIf="otherInfoForm?.controls?.coContributionCap?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.coContributionCap?.errors?.max">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.coContributionCap?.errors?.min">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.coContributionCap?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10 error-msg-margin" fxLayoutAlign="space-between start">
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.ManagementFee' | translate}}</mat-label>
+                        <input matInput type="number" (keypress)="numberOnly($event)"
+                            placeholder="{{'App.Dashboard.ClientManage.ManagementFee' | translate}}"
+                            formControlName="managementFee" max="100" min="0" step=".01"
+                            (blur)="textFieldChange($event, 'managementFeeEffectiveDate')">
+                        <mat-error *ngIf="otherInfoForm?.controls?.managementFee?.errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.managementFee?.errors?.max">
+                            {{'Shared.CommonErrorMessage.PercentageExceed' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.managementFee?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                        <mat-label
+                            [ngClass]="(otherInfoForm?.controls?.managementFeeEffectiveDate?.touched && otherInfoForm?.controls?.managementFeeEffectiveDate?.errors?.required) || (otherInfoForm?.controls?.managementFeeEffectiveDate?.value && 
+                        otherInfoForm?.controls?.managementFeeEffectiveDate?.value < minSuppEffectiveDate && 
+                        !(otherInfoForm?.controls?.managementFeeEffectiveDate?.status === 'DISABLED')) ? 'textcolor-red' : ''">{{'App.Dashboard.ClientManage.SystemEffectiveDate'
+                            | translate}} *</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="managementFeeEffectiveDate" format="dd/MM/yyyy"
+                            formControlName="managementFeeEffectiveDate"
+                            [min]="this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value ? this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value : todayDate"></kendo-datepicker>
+                        <mat-error
+                            *ngIf="(otherInfoForm?.controls?.managementFeeEffectiveDate?.touched && otherInfoForm?.controls?.managementFeeEffectiveDate?.errors?.required)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="(otherInfoForm?.controls?.managementFeeEffectiveDate?.value && 
+                                otherInfoForm?.controls?.managementFeeEffectiveDate?.value < (this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value ? this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value : minSuppEffectiveDate) && 
+                                !(otherInfoForm?.controls?.managementFeeEffectiveDate?.status === 'DISABLED'))">
+                            {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10 error-msg-margin" fxLayoutAlign="space-between start">
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.ITFDeductions' | translate}}</mat-label>
+                        <input matInput type="number" (keypress)="numberOnly($event)"
+                            placeholder="{{'App.Dashboard.ClientManage.ITFDeductions' | translate}}"
+                            formControlName="itfDeductions" step=".01"
+                            (blur)="textFieldChange($event, 'itfDeductionsEffectiveDate')">
+                        <mat-error *ngIf="otherInfoForm?.controls?.itfDeductions?.errors?.max">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.itfDeductions?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                        <mat-label
+                            [ngClass]="(otherInfoForm?.controls?.itfDeductions?.value && otherInfoForm?.controls?.itfDeductionsEffectiveDate?.touched && otherInfoForm?.controls?.itfDeductionsEffectiveDate?.errors?.required) || (otherInfoForm?.controls?.itfDeductionsEffectiveDate?.value &&
+                          otherInfoForm?.controls?.itfDeductionsEffectiveDate?.value < minSuppEffectiveDate && 
+                          !(otherInfoForm?.controls?.itfDeductionsEffectiveDate?.status === 'DISABLED')) ? 'textcolor-red' : ''">{{'App.Dashboard.ClientManage.SystemEffectiveDate'
+                            | translate}} *</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="itfDeductionsEffectiveDate" format="dd/MM/yyyy"
+                            formControlName="itfDeductionsEffectiveDate"
+                            [min]="this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value ? this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value : todayDate"></kendo-datepicker>
+                        <mat-error
+                            *ngIf="(otherInfoForm?.controls?.itfDeductions?.value && otherInfoForm?.controls?.itfDeductionsEffectiveDate?.touched && otherInfoForm?.controls?.itfDeductionsEffectiveDate?.errors?.required)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="(otherInfoForm?.controls?.itfDeductionsEffectiveDate?.value && otherInfoForm?.controls?.itfDeductionsEffectiveDate?.value < (this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value ? this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value : minSuppEffectiveDate)
+                            && !(otherInfoForm?.controls?.itfDeductionsEffectiveDate?.status === 'DISABLED'))">
+                            {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10 error-msg-margin" fxLayoutAlign="space-between start">
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.SubsidyReduction' | translate}}</mat-label>
+                        <input matInput type="number" (keypress)="numberOnly($event)"
+                            placeholder="{{'App.Dashboard.ClientManage.SubsidyReduction' | translate}}"
+                            formControlName="subsidyReduction" step=".01"
+                            (blur)="textFieldChange($event, 'subsidyReductionEffectiveDate')">
+                        <mat-error *ngIf="otherInfoForm?.controls?.subsidyReduction?.errors?.max">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '5') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.subsidyReduction?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                        <mat-label
+                            [ngClass]="(otherInfoForm?.controls?.subsidyReduction?.value && otherInfoForm?.controls?.subsidyReductionEffectiveDate?.touched && otherInfoForm?.controls?.subsidyReductionEffectiveDate?.errors?.required) || (otherInfoForm?.controls?.subsidyReduction?.value && otherInfoForm?.controls?.subsidyReductionEffectiveDate?.value &&
+                          otherInfoForm?.controls?.subsidyReductionEffectiveDate?.value < minSuppEffectiveDate && 
+                          !(otherInfoForm?.controls?.subsidyReductionEffectiveDate?.status === 'DISABLED')) ? 'textcolor-red' : ''">{{'App.Dashboard.ClientManage.SubsidyReductionEffectiveDate'
+                            | translate}} *</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="subsidyReductionEffectiveDate"
+                            format="dd/MM/yyyy" formControlName="subsidyReductionEffectiveDate"
+                            [min]="this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value ? this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value : todayDate"></kendo-datepicker>
+                        <mat-error
+                            *ngIf="(otherInfoForm?.controls?.subsidyReduction?.value && otherInfoForm?.controls?.subsidyReductionEffectiveDate?.touched && otherInfoForm?.controls?.subsidyReductionEffectiveDate?.errors?.required)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="(otherInfoForm?.controls?.subsidyReduction?.value && otherInfoForm?.controls?.subsidyReductionEffectiveDate?.value && otherInfoForm?.controls?.subsidyReductionEffectiveDate?.value < (this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value ? this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value : minSuppEffectiveDate)
+                            && !(otherInfoForm?.controls?.subsidyReductionEffectiveDate?.status === 'DISABLED'))">
+                            {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10 error-msg-margin" fxLayoutAlign="space-between start">
+                    <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.ITFReduction' | translate}}</mat-label>
+                        <input matInput type="number" (keypress)="numberOnly($event)"
+                            placeholder="{{'App.Dashboard.ClientManage.ITFReduction' | translate}}"
+                            formControlName="itfReduction" step=".01"
+                            (blur)="textFieldChange($event, 'itfReductionEffectiveDate')">
+                        <mat-error *ngIf="otherInfoForm?.controls?.itfReduction?.errors?.max">
+                            {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '5') }}
+                        </mat-error>
+                        <mat-error *ngIf="otherInfoForm?.controls?.itfReduction?.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                    <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                        <mat-label
+                            [ngClass]="(otherInfoForm?.controls?.itfReduction?.value && otherInfoForm?.controls?.itfReductionEffectiveDate?.touched && otherInfoForm?.controls?.itfReductionEffectiveDate?.errors?.required) || (otherInfoForm?.controls?.itfReduction?.value && otherInfoForm?.controls?.itfReductionEffectiveDate?.value &&
+                          otherInfoForm?.controls?.itfReductionEffectiveDate?.value < minSuppEffectiveDate && 
+                          !(otherInfoForm?.controls?.itfReductionEffectiveDate?.status === 'DISABLED')) ? 'textcolor-red' : ''">{{'App.Dashboard.ClientManage.ITFReductionEffectiveDate'
+                            | translate}} *</mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" name="itfReductionEffectiveDate" format="dd/MM/yyyy"
+                            formControlName="itfReductionEffectiveDate"
+                            [min]="this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value ? this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value : todayDate"></kendo-datepicker>
+                        <mat-error
+                            *ngIf="(otherInfoForm?.controls?.itfReduction?.value && otherInfoForm?.controls?.itfReductionEffectiveDate?.touched && otherInfoForm?.controls?.itfReductionEffectiveDate?.errors?.required)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error *ngIf="(otherInfoForm?.controls?.itfReduction?.value && otherInfoForm?.controls?.itfReductionEffectiveDate?.value && otherInfoForm?.controls?.itfReductionEffectiveDate?.value < (this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value ? this.subsidyAndSupplementForm.controls.clientLevelEffectiveDate.value : minSuppEffectiveDate)
+                            && !(otherInfoForm?.controls?.itfReductionEffectiveDate?.status === 'DISABLED'))">
+                            {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+            </div>
+            <div fxFlex="100" fxLayout="row"
+                fxLayoutAlign="{{clientDetails?.clientSupplementDetails?.length !== 0 ? 'space-between center': 'end center'}}"
+                class="m-t-30">
+                <ng-container *ngIf="clientId > 0 && clientId; then updateCase; else createCase">
+                </ng-container>
+                <ng-template #updateCase>
+                    <button class="bg-color-primary dialog-btn" type="button" fxFlex="nogrow"
+                        (click)="updateClientDetails(2)">{{'Shared.FormButtons.Update' |
+                        translate}}</button>
+                </ng-template>
+                <ng-template #createCase>
+                    <button class="bg-color-secondary dialog-btn" type="button" fxFlex="nogrow"
+                        (click)="clearForms()">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Clear' |
+                        translate}}</button>
+                </ng-template>
+                <button class="bg-color-primary dialog-btn" type="button" fxFlex="nogrow"
+                    (click)="goForward(stepper)">{{'App.Dashboard.ClientManage.Next' | translate}}</button>
+            </div>
+        </mat-step>
+        <mat-step label="Other" *ngIf="formHeaderAnswersId || formHeaderId">
+            <div class="m-t-15 client-dynamic-form" *ngIf="tabIndex === 0 || clientId > 0">
+                <form-view-directive [id]="formHeaderAnswersId" [formHeaderId]="formHeaderId"
+                    [inputParams]="{isViewMode: false, referenceId : null, userType: 1}" [formGroup]="clientDynamicForm"
+                    [isFormSubmitted]="isFormSubmitted" [isClientForm]="true"></form-view-directive>
+            </div>
+            <div fxFlex="100" fxLayout="row" fxLayoutAlign="end center" class="m-t-30" *ngIf="formHeaderId > 0">
+                <!-- <button class="bg-color-secondary dialog-btn" type="button" fxFlex="nogrow"
+                    (click)="clearForms()">Clear</button> -->
+                <button class="bg-color-primary dialog-btn" type="button" fxFlex="nogrow"
+                    (click)="goForward(stepper, true)">{{'App.Dashboard.ClientManage.Save' | translate}}</button>
+            </div>
+        </mat-step>
+    </mat-stepper>
+</div>

@@ -1,0 +1,84 @@
+﻿<div class="landing-page-new-theme landing-page" fxLayout="column">
+    <h2 fxFlex="100">{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Title' | translate}}</h2>
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-15" fxFlex="100">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+        </div>
+        <div>
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+        </div>
+        <div class="modal-container" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup">
+                <div class="close-btn m-b-10" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                <mat-form-field appearance="outline">
+                    <mat-label>{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Grid.Code' | translate }}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Grid.Code' | translate }}"
+                    formControlName="code">
+                </mat-form-field>
+                <div class="date-form-field-custom multiselect">
+                    <mat-label>{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Grid.UploadedOn' | translate
+                        }}</mat-label>
+                    <kendo-datepicker class="w-100pcnt h-50" name="date" format="dd/MM/yyyy" [(value)]="date" formControlName="updatedOn"></kendo-datepicker>
+                </div>
+                <div class="date-form-field-custom multiselect">
+                    <mat-label>{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Grid.Status' | translate
+                        }}</mat-label>
+                    <kendo-multiselect [data]="statusTypesarray" textField="status" [placeholder]="'Select Status'"
+                    valueField="isActive" [valuePrimitive]="true" formControlName="status" [virtual]="{itemHeight: 40}">
+                    </kendo-multiselect>
+                </div>
+                <mat-form-field appearance="outline">
+                    <mat-label>{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Grid.Name' | translate }}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Grid.Name' | translate }}"
+                    formControlName="userName">
+                </mat-form-field>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="resetFilterFormGroup()" class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="applyFilters()"
+                        class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn ">{{'Shared.FormButtons.Apply'
+                        |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100">
+        <kendo-grid class="grid-new-theme"
+                    [data]="gridData"
+                    [selectable]="true"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [sort]="state.sort"
+                    [filter]="state.filter"
+                    [sortable]="true"
+                    [resizable]="true"
+                    [columnMenu]="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="code" title="{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Grid.Code' | translate }}" width="100">
+            </kendo-grid-column>
+            <kendo-grid-column field="userName" title="{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Grid.Name' | translate }}" width="180">
+            </kendo-grid-column>
+            <kendo-grid-column field="updatedOn" title="{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Grid.UploadedOn' | translate }}" width="180">
+            </kendo-grid-column>
+            <kendo-grid-column field="status" title="{{'App.Dashboard.Employee.UserProfilePictureStatus.History.Grid.Status' | translate }}" width="140">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                  <span class="textcolor-orange">{{dataItem.status}}</span> 
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate }}" width="50" field="actions" class="d-flex" [sortable]="false" [columnMenu]="false">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon" (click)="openDialog(dataItem.id)" [matTooltip]="'Shared.Grid.TooltipView' | translate">
+                        <img src="../../../../assets/images/grid-vieew-icon.svg" alt="">
+                    </button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

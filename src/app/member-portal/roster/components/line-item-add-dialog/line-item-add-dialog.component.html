@@ -1,0 +1,148 @@
+﻿<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{ (shiftTypeId !== shiftTypes.travel? 'App.Dashboard.Roster.EventCreateFormLabels.AddLineItem':'App.Dashboard.Roster.EventCreateFormLabels.AddTravelLineItem') | translate}}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>           
+        <mat-dialog-content fxLayout="column">
+            <div fxLayout="row" class="toggle-position">
+                <mat-slide-toggle [checked]="isActivePriceLineItem" (change)="togglePriceListStatus($event)"></mat-slide-toggle>
+                <div class="slider-label">{{ "App.Dashboard.Roster.ClientAmendmentRequest.ActivePriceLineItems" | translate}}
+                </div>
+            </div>
+            <mat-tab-group *ngxPermissionsOnly="['ManageAllPriceList']" (selectedTabChange)="tabClick($event)">
+                <mat-tab label="Favorites">
+                    <div class="transactions-grid">
+                        <div fxFlex="100" class="search-panel-sec m-b-20">
+                            <div class="search-filter m-t-5 w-50pnt">
+                                <span><mat-icon>search</mat-icon></span><input #searchInputFav matInput
+                                    [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder"
+                                    matTooltipPosition="right" (input)="onSearchText($event)">
+                            </div>
+                        </div>
+                    </div>
+                    <kendo-grid class="grid-height1 line-item-search-grid grid-new-theme" [data]="gridData"
+                        [columnMenu]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort"
+                        [filter]="state.filter" [sortable]="true" filterable="true"
+                        (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                info: paginationConfig.info,
+                                previousNext : paginationConfig.previousNext,
+                                type: paginationConfig.type,
+                                pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+                        <kendo-grid-column width="30" [columnMenu]="false">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <input type="checkbox" *ngIf="dataItem.isActive" [ngModel]="dataItem?.isSelected"
+                                    class="k-checkbox" (change)="selectLineItem($event, dataItem)">
+
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column *ngIf="clientTypes.ndis == clientTypeId" field="ratio"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.Ratio' | translate}}" width="75">
+                        </kendo-grid-column>
+                        <kendo-grid-column *ngIf="clientTypes.ndis == clientTypeId" field="itemNumber"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.ItemNumber' | translate}}" width="90">
+                        </kendo-grid-column>
+                        <kendo-grid-column *ngIf="clientTypes.ndis == clientTypeId" field="itemDescription"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.ItemDescription' | translate}}" width="160">
+                        </kendo-grid-column>
+                        <kendo-grid-column
+                            *ngIf="clientTypes.cdc == clientTypeId || clientTypeId == clientTypes.icare || clientTypeId == clientTypes.private"
+                            field="lineItemName"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.AgedCare.ItemName' | translate}}"
+                            width="120px">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="shiftType"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.ShiftType' | translate}}" width="100">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="baseRate"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.Rate' | translate}}" width="70">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                {{dataItem.baseRate | number : '1.2-2'}}
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column field="status" title="{{'App.Dashboard.ClientManage.Settings.Actions' | translate}}" width="100"
+                            [filterable]="false" [sortable]="false" *ngxPermissionsOnly="['ManageFavoriteServices']">
+                            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                <div class="action-icons">
+                                    <button kendoGridRemoveCommand class="grid-icon m-l-10"
+                                        [matTooltip]="'App.Dashboard.ClientManage.Settings.Delete' | translate"
+                                        (click)="showRemoveFavConfirmMsg(dataItem.favoriteId)"><img
+                                            src="../../../../../../assets/images/grid-delete-icon.svg"></button>
+                                </div>
+                            </ng-template>
+                        </kendo-grid-column>
+                        <ng-template kendoGridNoRecordsTemplate>No favorite price line items selected for the
+                            client.</ng-template>
+                    </kendo-grid>
+                </mat-tab>
+                <mat-tab label="Price Line Item">
+                    <div class="transactions-grid" fxFlex="100" fxLayoutAlign="space-between baseline">
+                        <div fxFlex="calc(60% - 15px)" class="search-panel-sec m-b-20">
+                            <div class="search-filter m-t-5 w-50pnt">
+                                <span><mat-icon>search</mat-icon></span><input #searchInput matInput [placeholder]="globalSearchPlaceholder" 
+                                    [matTooltip]="globalSearchPlaceholder" (input)="onSearchText($event)">
+                            </div>
+                        </div>                        
+                    </div>
+                    <kendo-grid class="grid-height1 line-item-search-grid grid-new-theme" [data]="gridData"
+                        [columnMenu]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort"
+                        [filter]="state.filter" [sortable]="true" filterable="true"
+                        (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                        info: paginationConfig.info,
+                                        previousNext : paginationConfig.previousNext,
+                                        type: paginationConfig.type,
+                                        pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+                        <kendo-grid-column width="30" [columnMenu]="false">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <input type="checkbox" *ngIf="dataItem.isActive" [ngModel]="dataItem?.isSelected"
+                                    class="k-checkbox" (change)="selectLineItem($event, dataItem)">
+
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column *ngIf="clientTypes.ndis == clientTypeId" field="ratio"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.Ratio' | translate}}" width="75">
+                        </kendo-grid-column>
+                        <kendo-grid-column *ngIf="clientTypes.ndis == clientTypeId" field="itemNumber"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.ItemNumber' | translate}}" width="90">
+                        </kendo-grid-column>
+                        <kendo-grid-column *ngIf="clientTypes.ndis == clientTypeId" field="itemDescription"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.ItemDescription' | translate}}" width="160">
+                        </kendo-grid-column>
+                        <kendo-grid-column
+                            *ngIf="clientTypes.cdc == clientTypeId || clientTypeId == clientTypes.icare || clientTypeId == clientTypes.private"
+                            field="lineItemName"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.AgedCare.ItemName' | translate}}"
+                            width="110px">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="shiftType"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.ShiftType' | translate}}" width="100">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="baseRate"
+                            title="{{'App.Dashboard.Roster.LineItemSearch.Rate' | translate}}" width="70">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                {{dataItem.baseRate | number : '1.2-2'}}
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column field="action" title="Set as Favorite" width="140" [filterable]="false" [sortable]="false"
+                            *ngxPermissionsOnly="['ManageFavoriteServices']">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+                                    <mat-icon style="cursor: pointer; color: black;" (click)="markAsFav(dataItem)">
+                                        {{ dataItem.isInFavorite ? 'star' : 'star_border' }}
+                                    </mat-icon>
+                                </div>
+                            </ng-template>
+                        </kendo-grid-column>
+                    </kendo-grid>
+                </mat-tab>                
+            </mat-tab-group>
+        </mat-dialog-content>    
+    <mat-dialog-actions>
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center" class="m-t-30">
+            <button mat-flat-button class="btn-new-theme bg-color-white-new-theme" mat-dialog-close
+                [mat-dialog-close]="true" cdkFocusInitial>{{'Shared.FormButtons.Cancel' | translate}}</button>
+            <button class="bg-color-blue-new-theme btn-new-theme" mat-flat-button type="button" fxFlex="nogrow"
+                (click)="addLineItems()">{{'Shared.FormButtons.AddLabel'
+                | translate}}</button>
+        </div>
+    </mat-dialog-actions>
+</div>

@@ -1,0 +1,56 @@
+@import '../../../../../../../styles/theme.scss';
+
+.line-items, .client-acc-infor{
+    &::before{
+    content: '';
+    border: 1px dashed #ddd;
+    width: 100%;
+    margin-top: 20px;
+    }
+}
+
+.expenses-creation{
+    .attachments-list{
+        padding-left: 0px;
+        li{
+            list-style-type: none;
+            p{
+                margin: 0px;
+            }
+        }
+    }
+    
+    .image-link{
+        font-size: 14px;
+        margin-bottom: 5px;
+        .mat-icon{
+            font-size: 18px;
+        }
+        .k-i-trash{
+            color: red;
+        }
+        button{
+            height: auto;
+        }
+    }
+    
+    input[type="file"] {
+        display: none;
+    }
+    
+    .custom-file-upload {
+        background: $primary-color;
+        color: #fff;
+        display: inline-block;
+        padding: 6px 12px;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .grid-mat-error {
+        margin-left: 0 !important;
+    }
+}
+

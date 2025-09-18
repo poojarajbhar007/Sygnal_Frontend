@@ -1,0 +1,77 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{ formHeading }}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div class="hcc-page-wrapper" fxLayout="row">
+            <div fxFlex="auto">
+                <div class="hcc-form hcc-form-custom1 roles-wrapper" [formGroup]="rolePermissionForm" fxLayout="row wrap">
+                    <div fxFlex="100" fxLayout="row wrap">
+                        <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                            <mat-form-field appearance="outline" class="p-r-0 m-b-2 w-100pcnt">
+                                <mat-label>{{'App.Dashboard.UserRoles.RoleName' | translate}}</mat-label>
+                                <input matInput formControlName="name" required>
+                                <mat-error
+                                    *ngIf="(rolePermissionForm.get('name').touched && rolePermissionForm.get('name').invalid)">{{'Shared.CommonErrorMessage.Required'
+                                    | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 0px)" class="m-r-0">
+                            <mat-form-field appearance="outline" class="p-r-0 w-100pcnt">
+                                <mat-label>{{'App.Dashboard.UserRoles.Description' | translate}}</mat-label>
+                                <input matInput formControlName="description" required>
+                                <mat-error
+                                    *ngIf="(rolePermissionForm.get('description').touched && rolePermissionForm.get('description').invalid)">{{'Shared.CommonErrorMessage.Required'
+                                    | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div fxFlex="100">
+                        <mat-label class="m-r-10">{{'App.Dashboard.UserRoles.Status' | translate}}</mat-label>
+                        <mat-slide-toggle formControlName="status"></mat-slide-toggle>
+                    </div>
+                    <div class="m-y-15 expansion-panel-area" fxFlex="100" fxLayout="column">
+                        <ng-container *ngIf="modules; let itemCount;" formArrayName="modules">
+                            <mat-expansion-panel [expanded]="collapseSts"
+                                *ngFor="let module of moduleList; let moduleIndex = index;" fxFlex="100">
+                                <mat-expansion-panel-header>
+                                    <mat-panel-title>
+                                        {{module.name}}
+                                    </mat-panel-title>
+                                </mat-expansion-panel-header>
+
+                                <mat-list-item
+                                    *ngFor="let permission of module.permissions; let permissionIndex = index"
+                                    fxLayout="row">
+                                    <div fxFlex="100" fxLayout="row" fxLayoutAlign="start center">
+                                        <mat-checkbox class="m-r-15" [formControlName]="permission.index"
+                                            id="{{permission.id}}" name="{{permission.id}}"></mat-checkbox>
+                                        <span fxFlex="82">
+                                            {{permission.name}}
+                                        </span>
+                                    </div>
+                                </mat-list-item>
+                            </mat-expansion-panel>
+                        </ng-container>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' |
+                translate}}
+            </button>
+            <div *ngxPermissionsOnly="'RlEdit','RLAdd'">
+                <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" *ngIf="!isViewMode"
+                    (click)="saveRolePermissions()" mat-flat-button type="button">
+                    {{ (roleId && roleId > 0 ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate }}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</div>

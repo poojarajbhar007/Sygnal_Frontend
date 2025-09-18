@@ -1,0 +1,19 @@
+<div fxLayout="column" fxLayoutAlign="center center" class="step-content">
+    <div class="auth-box auth-stepper-main">
+        <h2 class="step-title m-b-20"><strong>{{ 'App.Auth.MFA.SetupComplete' | translate }}</strong></h2>
+        <div fxLayout="row" fxLayoutAlign="center center" fxLayoutGap="16px" class="auth-app-icons m-b-20">
+            <img src="../../../../assets/images/setup-complete.svg" alt="mfa" class="image-style">
+        </div>
+        <div class="inner-div-authenticator m-t-30 m-b-30">
+        <p class="auth-box-description m-b-20">
+            {{ 'App.Auth.MFA.NextTimeYouLogInYoullNeedToOpenYourAuthenticatorApp' | translate }}
+        </p>
+        <div fxLayout="row" fxLayoutAlign="center center" class="m-t-20">
+            <button (click)="complete()" type="button" mat-flat-button class="bgcolor-blue fntcolor-white" type="button"
+                mat-flat-button fxFlex="200px">
+                {{ 'App.Auth.MFA.Continue' | translate }}
+            </button>
+        </div>
+    </div>
+    </div>
+</div>

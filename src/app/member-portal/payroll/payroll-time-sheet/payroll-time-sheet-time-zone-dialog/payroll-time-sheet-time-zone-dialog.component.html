@@ -1,0 +1,24 @@
+﻿<h2 mat-dialog-title>{{'App.Dashboard.PayRoll.TimeSheet.DownloadDialog.Title' | translate}}</h2>
+<mat-dialog-content>
+    <div fxFlex="100" [formGroup]="formGroup">
+        <mat-form-field fxFlex="auto" appearance="outline">
+            <mat-label>{{'App.Dashboard.PayRoll.TimeSheet.DownloadDialog.TimeZone' | translate}}</mat-label>
+            <mat-select formControlName="timeZoneId">
+                <mat-option *ngFor="let option of timeZones" [value]="option.value">
+                    {{option.name}}
+                </mat-option>
+            </mat-select>
+            <mat-error *ngIf="formGroup.get('timeZoneId').touched && formGroup.get('timeZoneId').hasError('required')">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </mat-form-field>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-l-15"  mat-dialog-close  (click)="close()" cdkFocusInitial>
+        <mat-icon class="m-r-10">lock_open</mat-icon>
+        {{'Shared.FormButtons.Close' | translate}}
+    </button>
+    <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" fxFlex="nogrow" (click)="download()">
+        <i class="fa fa-plus m-r-10" aria-hidden="true"></i>
+        {{'Shared.FormButtons.Download' | translate}}
+    </button>
+</mat-dialog-actions>

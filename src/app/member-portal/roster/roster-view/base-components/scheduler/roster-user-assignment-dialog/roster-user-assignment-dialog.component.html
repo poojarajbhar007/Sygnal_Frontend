@@ -1,0 +1,70 @@
+﻿<h2 mat-dialog-title>{{getDialogTitle()}}</h2>
+
+<mat-dialog-content>
+    <kendo-grid class="grid-height1" [data]="gridData" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                [filterable]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+        <kendo-grid-column *ngIf="isMultiSelect" width="30">
+            <ng-template kendoGridHeaderTemplate
+                         let-column
+                         let-columnIndex="columnIndex">
+                <input type="checkbox"
+                       [(ngModel)]="isAllChecked" (change)="selectAllFields($event)" >
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <input type="checkbox" [(ngModel)]="dataItem.isSelected" [disabled]="!dataItem.isAvailable && isResourceData">
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column *ngIf="!isMultiSelect" width="30">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <input type="checkbox" [ngModel]="dataItem.isSelected" (change)="selectLineItem(dataItem)" >
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="userName" title="{{'App.Dashboard.Roster.UserAddDialog.UserName' | translate}}" width="200">
+            <ng-template class="reason-tooltip" kendoGridCellTemplate let-dataItem>
+                <span  [matTooltip]="dataItem.reason ? dataItem.reason : null">
+                    {{ dataItem.userName }}
+                </span>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field = "maxWorkHour" title="{{'App.Dashboard.Roster.UserAddDialog.MaximumWorkingHrs' | translate}}" width="200" [hidden]="isClientData">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{ dataItem.maxWorkHour === 0 ? ('App.Dashboard.Roster.UserAddDialog.NotUpdated' | translate) : dataItem.maxWorkHour }}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column  field = "utilizedHours"  title="{{'App.Dashboard.Roster.UserAddDialog.UtilizedHrs' | translate}}" width="200" [hidden]="isClientData">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <span [ngClass]="{'text-color-green': dataItem.percentUtilized < 80,
+                    'text-color-amber': dataItem.percentUtilized >= 80 && dataItem.percentUtilized < 100,
+                    'text-color-red': dataItem.percentUtilized >= 100
+                  }">
+                    {{ dataItem.utilizedHours }}
+                  </span>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field = "remainingHours"  title="{{'App.Dashboard.Roster.UserAddDialog.RemainingHrs' | translate}}" width="200" [hidden]="isClientData">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.remainingHours}}
+            </ng-template>
+        </kendo-grid-column>
+        <!--<kendo-grid-command-column width="150">
+        <ng-template kendoGridCellTemplate let-dataItem>
+            <button [ngClass]="{'bgcolor-blue':!dataItem.isSelected,
+                                'fntcolor-white':!dataItem.isSelected,
+                                'bgcolor-white':dataItem.isSelected,
+                                'fntcolor-blue':dataItem.isSelected}"
+                    (click)="selectUser(dataItem)" [ngStyle]="{'width':'150px'}"
+                    mat-flat-button name="account-info-add" id="account-info-add" type="button">
+                {{ dataItem.isSelected | itemSelectionLabelValue }}
+            </button>
+        </ng-template>
+    </kendo-grid-command-column>-->
+    </kendo-grid>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-l-15" mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial><mat-icon class="m-r-10">lock_open</mat-icon>{{'Shared.FormButtons.Cancel' | translate}}</button>
+    <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" fxFlex="nogrow" (click)="addUsers()"><i class="fa fa-plus m-r-10" aria-hidden="true"></i>{{'Shared.FormButtons.AddLabel' | translate}}</button>
+</mat-dialog-actions>

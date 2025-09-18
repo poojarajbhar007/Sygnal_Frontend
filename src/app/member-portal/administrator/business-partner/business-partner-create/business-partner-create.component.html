@@ -1,0 +1,47 @@
+<div class="hcc-page-wrapper">
+    <mat-card>
+        <h2 class="m-b-0">{{'App.Dashboard.BusinessPartner.Create.Title' | translate}}</h2>
+        <div class="header-area" fxLayout="row wrap" fxLayoutAlign="end center" fxLayoutGap="15px">
+            <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToRoute()" mat-flat-button type="button">
+                <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate }}
+            </button>
+            <span fxFlex></span>
+            <button class="bgcolor-blue fntcolor-white" *ngIf="!isViewMode" (click)="save()" mat-flat-button type="button">
+                <mat-icon class="m-r-10">save</mat-icon>{{'Shared.FormButtons.Save' | translate }}
+            </button>
+            <button *ngIf="isViewMode" class="bgcolor-blue fntcolor-white" (click)="edit()"
+                    mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    <i class="fa fa-pencil m-r-10" aria-hidden="true"></i>{{'Shared.FormButtons.Edit' | translate}}
+            </button>
+        </div>
+        <div class="hcc-form hcc-form-custom1" [formGroup]="form" fxLayout="row wrap">
+            <div fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="250px">{{'App.Dashboard.BusinessPartner.Create.Name' | translate}}</mat-label>
+                <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline" class="p-r-0">
+                    <input matInput formControlName="name">
+                    <mat-error *ngIf="(form.get('name').touched && form.get('name').invalid)">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="250px">{{'App.Dashboard.BusinessPartner.Create.Subsidiary' | translate}}</mat-label>
+                <kendo-multiselect #multiselect
+                                   [data]="subsidiaryList"
+                                   formControlName="subsidiaries"
+                                   [textField]="'name'"
+                                   [valueField]="'subsidiaryId'"
+                                   [filterable]="true"
+                                   [virtual]="{itemHeight: 40}"
+                                   [autoClose]="false" fxFlex="calc(100% - 250px)" fxFlex.xs="100">
+                    <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                        <input type="checkbox" class="k-checkbox"
+                               [checked]="isSubsidiarySelected(dataItem.subsidiaryId)">
+                        <label class="k-checkbox-label option-text" title="{{ dataItem.name  }}" >{{ dataItem.name }}</label>
+                    </ng-template>
+                </kendo-multiselect>
+                <mat-error fxFlexOffset="250px" fxFlexOffset.xs="0" fxFlex="calc(100% - 250px)" *ngIf="(form.get('subsidiaries').touched && form.get('subsidiaries').invalid)" fxFlex.xs="100">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </div>
+        </div>
+    </mat-card>
+</div>

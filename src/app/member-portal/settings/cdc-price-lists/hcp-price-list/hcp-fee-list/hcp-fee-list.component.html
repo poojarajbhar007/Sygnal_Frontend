@@ -1,0 +1,48 @@
+<div class="landing-page" fxLayout="row wrap" *ngIf="!showHcpFeeManageView">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">
+        <h2 class="m-b-0" fxFlex="100">{{'App.Dashboard.Settings.CDCPriceLists.Fees' | translate }}</h2>
+        <div class="p-y-15" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="15px" fxFlex="100">
+            <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15 m-r-15" (click)="navigateToPreviousStage()"
+                mat-flat-button type="button" fxFlex="nogrow">
+                <mat-icon>chevron_left</mat-icon>{{'App.Dashboard.Settings.CDCPriceLists.HCPGrid' | translate }}
+            </button>
+            <button class="bgcolor-blue fntcolor-white" (click)="navigateToLink(0)" mat-flat-button
+                name="account-info-add" type="button">{{'App.Dashboard.Settings.CDCPriceLists.CreateRecord' | translate
+                }}</button>
+        </div>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip"
+            [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                        info: paginationConfig.info, 
+                        previousNext : paginationConfig.previousNext, 
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="feeStartDay"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.EffectiveDate' | translate}}" width="200" filter="date"
+                width="200" format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.feeStartDay | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdDate"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.CreatedDate' | translate}}" filter="date" width="200"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-command-column width="200">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button kendoGridEditCommand class="k-primary" (click)="navigateToLink(dataItem.id)"
+                        matTooltip="{{'App.Dashboard.Settings.CDCPriceLists.ViewFees' | translate}}">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+</div>
+<app-hcp-fee-manage *ngIf="showHcpFeeManageView" (showHcpFeeManageView)="onHcpFeeBackAction($event)"
+    [hcpHeaderId]="hcpHeaderId" [hcpFeeId]="currentHcpFeeId"></app-hcp-fee-manage>

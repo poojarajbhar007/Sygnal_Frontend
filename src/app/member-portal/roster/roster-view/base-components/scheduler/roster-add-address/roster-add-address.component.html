@@ -1,0 +1,76 @@
+<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0" *ngIf="data == 'Add New'; else savedmodal">{{'App.Dashboard.Roster.EventCreateFormLabels.AddAddress' | translate}}</h2>
+        <ng-template #savedmodal>
+            <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Roster.EventCreateFormLabels.AddClientLocations' | translate}}</h2>
+        </ng-template>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <div fxFlex="100" fxLayout="row" class="create-client-forms">
+        <div *ngIf="data == 'Add New'; else savedModalData" fxFlex="100" fxLayout="column" class="add-adress-form">
+            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.CloseLocation' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'New Title'}}">
+                </mat-form-field>
+                <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.StreetLaneBlock' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'New Title'}}">
+                </mat-form-field>
+            </div>
+            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.AreaDistrict' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'New Title'}}">
+                </mat-form-field>
+                <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.Pincode' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'New Title'}}">
+                </mat-form-field>
+            </div>
+            <div fxFlex="100" fxLayout="row" class="m-b-30" fxLayoutAlign="space-between start">
+                <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.City' | translate}}</mat-label>
+                    <kendo-dropdownlist>
+                    </kendo-dropdownlist>
+                </div>
+                <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.State' | translate}}</mat-label>
+                    <kendo-dropdownlist>
+                    </kendo-dropdownlist>
+                </div>
+            </div>
+            <div fxFlex="100" fxLayout="row" class="btn-outter-pane">
+                <div class="btn-pane roster-new-theme-btn" fxFlex="50">
+                    <button class="cancel-btn cmn-btn m-r-15" mat-flat-button type="button">{{'App.Dashboard.Roster.EventCreateFormLabels.Cancel' | translate}}</button>
+                    <button class="save-btn cmn-btn" mat-flat-button type="button">{{'App.Dashboard.Roster.EventCreateFormLabels.Save' | translate}}</button>
+                </div>
+            </div>
+        </div>
+
+        <ng-template fxFlex="100" #savedModalData>
+            <div fxFlex="100" fxLayout="column" class="add-adress-form">
+                <div fxFlex="100" fxLayout="column" *ngFor="let item of selectedClients" class="client-info m-b-30">
+                    <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="flex-start center">
+                        <div class="client-image" fxFlex="10">
+                            <img class="client-image"
+                                src="http://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/nebula_blue.s2014.png">
+                        </div>
+                        <div fxFlex="90" class="client-name">{{item.name}}</div>
+                    </div>
+                    <div class="m-b-10" fxFlex="100" fxLayout="row" *ngFor="let elm of item.address" fxLayoutAlign="flex-start center">
+                        <mat-checkbox class="m-r-15"></mat-checkbox>
+                        <div class="address-type m-r-15">{{elm.addressType}}</div>
+                        <div>{{elm.addressString}}</div>
+                    </div>
+                </div>
+                <div fxFlex="100" flex="row" class="btn-outter-pane">
+                    <div class="btn-pane roster-new-theme-btn" fxFlex="50">
+                        <button class="cancel-btn cmn-btn m-r-15" mat-flat-button type="button">{{'App.Dashboard.Roster.EventCreateFormLabels.Cancel' | translate}}</button>
+                        <button class="save-btn cmn-btn" mat-flat-button type="button">{{'App.Dashboard.Roster.EventCreateFormLabels.Save' | translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+.shift-day-selection{
+    margin-left: 250px;
+    margin-top: 20px;
+}
+
+.mat-checked ~ .weekly{
+    font-weight: 600;
+}
+
+.search-address-icon {
+    position: absolute;
+    right: -12px;
+    top: 4px;
+    background-color: #3d559d !important;
+    padding: 8px 7px !important;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+    mat-icon {
+        color: #fff !important;
+    }
+}

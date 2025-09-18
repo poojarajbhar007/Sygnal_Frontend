@@ -1,0 +1,41 @@
+<div class="p-y-15" fxLayout="row" fxLayoutAlign="end center">
+    <h3 class="m-y-0" *ngIf="supplierId && isEditView" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.EditSupplier' | translate }}
+        ({{currentSupplier.name}})
+    </h3>
+    <h3 class="m-y-0" *ngIf="supplierId && !isEditView" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.ViewSupplier' | translate }}
+        ({{currentSupplier.name}})
+    </h3>
+    <h3 class="m-y-0" *ngIf="!supplierId" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.CreateSupplierRecord' | translate}}
+    </h3>
+    <button *ngIf="isEditView" class="bgcolor-grey2 fntcolor-white m-r-15"
+            (click)="navigateToPreviousStage()" mat-flat-button type="button">
+        {{'Shared.FormButtons.Cancel' | translate}}
+    </button>
+    <button *ngIf="!supplierId || !isEditView" class="back-btn bgcolor-white fntcolor-grey3 p-l-15 m-r-15"
+        (click)="navigateToPreviousStage()" mat-flat-button type="button" fxFlex="nogrow">
+        <mat-icon>chevron_left</mat-icon>Supplier Grid
+    </button>
+    <button *ngIf="!supplierId || isEditView" class="bgcolor-blue fntcolor-white" (click)="saveSupplier()"
+            mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Save' | translate}}
+    </button>
+    <button *ngIf="supplierId && !isEditView" class="bgcolor-blue fntcolor-white" (click)="editView(true)" mat-flat-button
+            name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Edit' | translate}}
+    </button>
+</div>
+<div class="hcc-form" [formGroup]="supplierFormGroup" fxLayout="row wrap">
+
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.Name' | translate}}</mat-label>
+            <input matInput formControlName="name">
+            <mat-error *ngIf="supplierFormGroup.get('name').touched && supplierFormGroup.get('name').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+</div>

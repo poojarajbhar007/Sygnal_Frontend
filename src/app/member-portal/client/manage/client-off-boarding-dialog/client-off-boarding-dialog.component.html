@@ -1,0 +1,55 @@
+<div class="page-container">
+    <div class="container-text create-client-forms" [formGroup]="filterFormGroup">
+        <h2 class="center-text">
+            <img src="../../../../../assets/images/confirmation-image.svg" alt="" class="confirmation-img"> {{
+            "App.Dashboard.ClientManage.CommonHeader.ClientOffBoardingConfirmation" | translate}}
+        </h2>
+
+        <div class="full-width outer-div m-b-10 name-div">
+            <span class="fnt-weight-600 primary-text">
+                <img src="{{imageUrl}}" alt="" class="profile-img-common">
+                <span class="m-l-50">{{ filterFormGroup.get('clientName')?.value }}</span>
+            </span>
+        </div>
+        <div class="full-width outer-div m-b-10">
+            <span class="bold">
+                {{ 'App.Dashboard.ClientManage.SelectOffboardingDate' | translate }}
+            </span>
+        </div>
+        <div class="full-width m-t-10">
+            <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom outer-div"
+                appearance="outline">
+                <mat-label>
+                    <span
+                        [ngClass]="filterFormGroup.get('offBoardingDate')?.touched && filterFormGroup.get('offBoardingDate')?.errors ? 'textcolor-red' : ''">
+                        {{'App.Dashboard.ClientManage.OffBoardingDate' | translate}} *
+                    </span>
+                </mat-label>
+                <mat-label>{{'App.Dashboard.ClientManage.OffBoardingDate' | translate}} </mat-label>
+                <kendo-datepicker class="w-100pcnt h-50" name="offBoardingDate" format="dd/MM/yyyy"
+                    formControlName="offBoardingDate" [min]="onBoardingDate">
+                </kendo-datepicker>
+                <mat-error
+                    *ngIf="filterFormGroup.get('offBoardingDate')?.errors?.required && filterFormGroup.get('offBoardingDate')?.touched">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+                <mat-error *ngIf="filterFormGroup.hasError('offBoardingInvalid')">
+                    {{'App.Dashboard.ClientManage.OffBoardingDateErrMsg' | translate}}
+                </mat-error>
+            </div>
+        </div>
+        <div class="full-width outer-div m-b-10 confirmMsg">
+            <span>
+                {{ 'App.Dashboard.ClientManage.ConfirmMsg' | translate }}
+            </span>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="center center" class="full-width">
+            <button class="bgcolor-grey fntcolor-white m-r-10" (click)="closeDialog()" mat-flat-button type="button">
+                {{'Shared.FormButtons.Cancel' | translate }}
+            </button>
+            <button class="bgcolor-blue fntcolor-white" (click)="save()" mat-flat-button type="button">
+                {{'App.Dashboard.ClientManage.Save&Confirm' | translate }}
+            </button>
+        </div>
+    </div>
+</div>

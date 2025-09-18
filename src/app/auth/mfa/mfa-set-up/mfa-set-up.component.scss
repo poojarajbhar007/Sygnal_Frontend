@@ -1,0 +1,43 @@
+.tab-column {
+    padding: 0 10px;
+}
+
+.mat-dialog-header {
+    padding: 20px;
+}
+
+.mat-mdc-tab-header {
+    display: none !important;
+}
+
+.mat-dialog-header {
+    background-color: white !important;
+}
+
+.mat-dialog-content {
+    padding: 0px !important;
+}
+
+span.mdc-tab__text-label {
+    color: grey !important;
+}
+
+.dialog-content-wrapper {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    max-width: 80%;
+}
+
+.image-style {
+    margin-top: 4vh;
+    height: auto;
+    width: 30%;
+}
+
+::ng-deep .mat-step-label.mat-step-label-selected .mat-step-text-label span {
+    color: #3d559d !important;
+    font-weight: bold;
+}

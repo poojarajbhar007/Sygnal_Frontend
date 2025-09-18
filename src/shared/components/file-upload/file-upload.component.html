@@ -1,0 +1,8 @@
+﻿<div [formGroup]="formGroup" fxLayout="row wrap">
+
+    <kendo-fileselect fxFlex="100" [formControlName]="formControl"
+                      (select)="valueChange($event)"
+                      (remove)="removeEventHandler($event)">
+    </kendo-fileselect>
+
+</div>

@@ -1,0 +1,75 @@
+<div fxLayout="row wrap">
+    <h3 class="component-title" fxFlex="100">General Details</h3>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="m-b-15" [data]="generalGridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip"
+            [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                        info: paginationConfig.info, 
+                        previousNext : paginationConfig.previousNext, 
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}" (dataStateChange)="dataStateChange($event)"
+            (cancel)="cancelHandler($event)" (remove)="removeGeneralDetailHandler($event)"
+            (add)="addGeneralDetailHandler($event)" (edit)="editGeneralDetailHandler($event)">
+            <ng-template kendoGridToolbarTemplate *ngIf="isEditView">
+                <button kendoGridAddCommand class="k-primary">Add new</button>
+            </ng-template>
+            <kendo-grid-command-column width="150" *ngIf="isEditView">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button kendoGridSaveCommand class="bgcolor-blue fntcolor-white">
+                        <mat-icon>save</mat-icon>
+                    </button>
+                    <button kendoGridCancelCommand class="bgcolor-grey2 fntcolor-white">
+                        <mat-icon>cancel</mat-icon>
+                    </button>
+                    <button kendoGridEditCommand [primary]="true" class="bgcolor-blue fntcolor-white">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button kendoGridRemoveCommand class="bgcolor-red fntcolor-white">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+            <kendo-grid-column field="daysOfWeek" title="{{'App.Dashboard.AgreementList.DayOfWeek' | translate}}"
+                width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.daysOfWeek}}
+                </ng-template>
+                <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-column="column" let-formGroup="formGroup">
+                    <kendo-multiselect [data]="daysOfWeek" [(ngModel)]="daysOfWeekValues" [virtual]="{itemHeight: 40}"></kendo-multiselect>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="descrpitopn" title="{{'App.Dashboard.AgreementList.Description' | translate}}"
+                width="200">
+            </kendo-grid-column>
+            <kendo-grid-column field="numberOfStaff" title="{{'App.Dashboard.AgreementList.NoOfStaff' | translate}}"
+                width="100" editor="numeric">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.numberOfStaff}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="anticipatedStartTime"
+                title="{{'App.Dashboard.AgreementList.AnticipatedStartTime' | translate}}" width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.anticipatedStartTime | time}}
+                </ng-template>
+                <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-column="column" let-formGroup="formGroup">
+                    <kendo-timepicker [(value)]="anticipatedStartDate"></kendo-timepicker>
+                </ng-template>
+
+            </kendo-grid-column>
+            <kendo-grid-column field="legnthOfService" title="{{'App.Dashboard.AgreementList.LengthOfService' | translate}}"
+                width="120" editor="numeric">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.legnthOfService}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="budgetedCost" title="{{'App.Dashboard.AgreementList.BudgetedCost' | translate}}"
+                width="120" editor="numeric">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.budgetedCost | kendoNumber:'c'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="comments" title="{{'App.Dashboard.AgreementList.Comments' | translate}}" width="200">
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

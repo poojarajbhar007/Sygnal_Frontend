@@ -1,0 +1,130 @@
+<h2 mat-dialog-title *ngIf="!showRecurrenceSelection" class="m-b-0 shift-recur-title">
+    {{'App.Dashboard.Roster.EventCreateFormLabels.Recurrence' | translate}}
+</h2>
+<div *ngIf="showRecurrenceSelection">
+    <h2 mat-dialog-title class="txt-center m-b-0 shift-recur-title">
+        {{'App.Dashboard.Roster.EventCreateFormLabels.RecurrenceSelection' | translate}}
+    </h2>
+    <h2 mat-dialog-title class="txt-center m-b-0">
+        <strong>
+            {{'App.Dashboard.Roster.EventCreateFormLabels.RecurrenceSelection_sub'| translate}}
+        </strong>
+    </h2>
+</div>
+
+
+<mat-dialog-content>
+
+    <div fxLayout="row" *ngIf="!showRecurrenceSelection" [formGroup]="recurrenceFormGroup" class="recurence-pattern">
+        <div fxFlex="100" fxLayout="row wrap">
+            <div fxFlex="65" fxLayout="column">
+                <label class="m-t-0 p-t-0 m-b-15">
+                    <strong> {{'App.Dashboard.Roster.EventCreateFormLabels.RecurrencePattern' | translate }}</strong>
+                </label>
+                <mat-radio-group aria-label="Recurrence pattern" formControlName="recurrenceOption"
+                                 (change)="recurrencePatternChange($event)">
+                    <mat-radio-button value="1" checked="true">Weekly</mat-radio-button>
+                    <mat-radio-button value="2" class="m-l-20">Monthly</mat-radio-button>
+                </mat-radio-group>
+
+                <div class="k-form-field m-t-30" fxLayoutAlign="left center" fxFlex="100" fxLayout="row wrap">
+                    <label fxFlex="15">{{'App.Dashboard.Roster.EventCreateFormLabels.RecurEvery' | translate}}</label>
+                    <div fxFlex="20" fxLayout="column">
+                        <input fxFlex="100" type="number" min="1" [formControl]="recurrenceFormGroup.get('recurrenceFrequency')" (change)="recurEveryChange($event)"
+                               class="k-textbox p-l-5 m-r-5">
+                        <mat-error fxFlex="100" class="m-b-15"
+                                   *ngIf="(recurrenceFormGroup.get('recurrenceFrequency').touched && recurrenceFormGroup.get('recurrenceFrequency').invalid) &&  recurrenceFormGroup.get('recurrenceFrequency').errors.required">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        <mat-error fxFlex="100" class="m-b-15"
+                                   *ngIf="(recurrenceFormGroup.get('recurrenceFrequency').touched && recurrenceFormGroup.get('recurrenceFrequency').invalid) &&  !recurrenceFormGroup.get('recurrenceFrequency').errors.required">{{'App.Dashboard.Roster.RecurrenceDialog.MinimumValueErrorMessage' | translate }}</mat-error>
+                    </div>
+                    <div fxFlex="15"><label *ngIf="isWeekly && !isStaturdayOrSunday">{{'App.Dashboard.Roster.EventCreateFormLabels.WeeksOn' | translate}}</label><label *ngIf="!isWeekly">{{'App.Dashboard.Roster.EventCreateFormLabels.Months' | translate}}</label></div>
+                    <div *ngIf="isWeekly && !isStaturdayOrSunday" fxFlex="50">
+                        <mat-button-toggle-group [disabled]="isEdit" #group="matButtonToggleGroup" name="days" aria-label="days" multiple>
+                            <ng-container *ngFor="let day of weekDays; index as i">
+                                <mat-button-toggle value="i" [checked]="setToggleValue(day.id)" (click)="daySelection(day.id)" *ngIf="!day.isOvernightToWeekend">
+                                    {{getNameFromString(day.name)}}                              
+                                  </mat-button-toggle>
+                            </ng-container>
+                        </mat-button-toggle-group>
+                        <mat-error *ngIf="selectedWeekDays.length == 0">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap" class="create-client-forms">
+                    <label fxFlex="100" class="m-b-15 m-t-30"> <strong>{{'App.Dashboard.Roster.EventCreateFormLabels.RangeOfRecurrences' | translate}}</strong></label>
+
+                    <div class="k-form-field k-datetime-picker-wrapper date-form-field-custom" fxFlex="50" fxLayout="column" fxLayoutAlign="start start">
+                        <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.Start' | translate}}</mat-label>
+                        <kendo-datepicker class="m-r-15" [formControl]="recurrenceFormGroup.get('startDate')" format="dd/MM/yyyy">
+                        </kendo-datepicker>
+                        <mat-error class="m-b-15"
+                                   *ngIf="(recurrenceFormGroup.get('startDate').touched && recurrenceFormGroup.get('startDate').invalid)"
+                                   fxFlex="100">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </div>
+                    <div class="k-form-field k-datetime-picker-wrapper date-form-field-custom" fxFlex="50" fxLayout="row wrap" fxLayoutAlign="start start">
+                        <mat-label>{{'App.Dashboard.Roster.EventCreateFormLabels.End' | translate}}</mat-label>
+                        <kendo-datepicker [formControl]="recurrenceFormGroup.get('endDate')" format="dd/MM/yyyy"
+                            [min]="minDate" [max]="maxDate">
+                        </kendo-datepicker>
+                        <mat-error class="m-b-15"
+                            *ngIf="(recurrenceFormGroup.get('endDate').touched && recurrenceFormGroup.get('endDate').errors?.required)"
+                            fxFlex="100">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                        <mat-error class="m-b-15"
+                            *ngIf="(recurrenceFormGroup.get('endDate').touched && !recurrenceFormGroup.get('endDate').errors?.required && recurrenceFormGroup.get('endDate').invalid)"
+                            fxFlex="100">{{ errorMsg }}</mat-error>
+                    </div>
+                </div>
+
+            </div>
+            <div fxFlex="35" fxLayout="column" fxLayoutAlign="center center" class="seperator-left">
+                <label><strong>{{'App.Dashboard.Roster.EventCreateFormLabels.ShiftRecurs' | translate}}</strong></label>
+                <label class="txt-center">{{ shiftRecursMessege | translate}}</label>
+            </div>
+        </div>
+
+
+
+    </div>
+    <div fxLayout="row" fxLayout="row wrap" *ngIf="showRecurrenceSelection" class="recurrence-selection">
+        <div fxFlex="100" fxLayout="row wrap" class="recurrence-selection">
+            <div fxFlex="30">
+                <button mat-flat-button (click)="recurrenceSelection(1)" class="btn-publish">
+                    <img src="../../assets/images/open-shift.svg" alt="">{{'App.Dashboard.Roster.EventCreateFormLabels.OpenThisShift' |  translate }}
+                </button>
+            </div>
+            <div fxFlex="30">
+                <button mat-flat-button (click)="recurrenceSelection(2)" class="btn-publish">
+                    <img src="../../assets/images/shift-all-remaiing.svg" alt="">{{'App.Dashboard.Roster.EventCreateFormLabels.OpenThisShiftAndRemaining' |translate }}
+                </button>
+            </div>
+            <div fxFlex="30">
+                <button mat-flat-button (click)="recurrenceSelection(3)" class=" btn-publish">
+                    <img src="../../assets/images/open-entire-recurrence.svg" alt="">{{'App.Dashboard.Roster.EventCreateFormLabels.OpenEntireRecurrenceChain' | translate }}
+                </button>
+            </div>
+        </div>
+        <label fxFlex="100" class="txt-center m-t-30 m-b-15 recurrence-text" [innerHTML]="warningMessage"></label>
+
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" *ngIf="!showRecurrenceSelection">
+    <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn m-l-15" mat-dialog-close [mat-dialog-close]="true"
+            cdkFocusInitial>
+        {{'Shared.FormButtons.Cancel' | translate}}
+    </button>
+    <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" fxFlex="nogrow"
+            *ngIf="!showRecurrenceSelection" (click)="addRecurrence()">
+        {{( isEdit ? 'Shared.FormButtons.Update' :  'Shared.FormButtons.Add') | translate }}
+    </button>
+</mat-dialog-actions>
+
+<mat-dialog-actions align="center" *ngIf="showRecurrenceSelection">
+    <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn m-l-15" mat-dialog-close [mat-dialog-close]="true"
+            cdkFocusInitial>
+        {{'Shared.FormButtons.Cancel' | translate}}
+    </button>
+    <button mat-flat-button class="bgcolor-blue fntcolor-white dialog-btn m-l-15" mat-dialog-close [mat-dialog-close]="true"
+            cdkFocusInitial>
+        {{'Shared.FormButtons.Generate' | translate}}
+    </button>
+</mat-dialog-actions>

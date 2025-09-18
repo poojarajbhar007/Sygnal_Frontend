@@ -1,0 +1,46 @@
+.heading-position{
+    position: absolute;
+}
+
+.profile-image-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f4f47e;
+    border: 2px dashed #ddd;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    .profile-image{
+        img{
+            width: 150px;
+            height: 150px;
+        }
+    }
+}
+
+.teammember-rates{
+    .light-blue-card{
+        background-color: #F7FAFF;
+        padding: 25px 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        p{
+            margin: 0px;
+            font-size: 1rem;
+            font-weight: 700;
+            max-width: 150px;
+        }
+    }
+    
+    h4{      
+            font-size: 1.25rem;
+            font-weight: 700;
+    }
+
+}
+.modal-revamp{
+    width:60%
+}
+.search-panel-sec{
+width:100%
+}

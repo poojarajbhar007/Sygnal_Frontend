@@ -1,0 +1,123 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0"> {{'App.Dashboard.Roster.RosterDownload' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content>
+    <div [formGroup]="formGroup" fxLayout="row wrap">
+
+        <div fxFlex="100" fxLayout="row wrap">
+            <div fxFlex="100" fxLayout="row wrap" class="m-t-5 m-b-10">
+                <mat-label class="m-t-0 m-b-15">{{'App.Dashboard.Roster.RosterDownloadHistory.DownloadType' |
+                    translate}}</mat-label>
+                <mat-radio-group formControlName="RoasterDownloadType" (change)="downloadTypeChange($event)"
+                    class="m-l-20">
+                    <mat-radio-button checked="true" [value]="resourceRoasterDownloadType"
+                        class="m-r-10">{{'App.Dashboard.Roster.RosterDownloadHistory.Resources' |
+                        translate}}</mat-radio-button>
+                    <mat-radio-button
+                        [value]="clientRoasterDownloadType">{{'App.Dashboard.Roster.RosterDownloadHistory.Client' |
+                        translate}}</mat-radio-button>
+                </mat-radio-group>
+            </div>
+
+
+
+            <div fxFlex="calc(50% - 15px)" class="m-r-15" *ngIf="dialogType == resourceRoasterDownloadType">
+                <div class="date-form-field-custom" fxLayout="row wrap">
+                    <mat-label class="p-r-0">
+                        {{'App.Dashboard.Roster.ResoucePlaceholder' | translate}}
+                        <span
+                            [ngClass]="formGroup.get('resource').touched && formGroup.get('resource').invalid ? 'textcolor-red' : ''">*
+                        </span>
+                    </mat-label>
+                    <custom-multi-select class="p-r-0" fxFlex="100" fxLayout="column"
+                        [parentFormControl]="formGroup.get('resource')" [textName]="'userName'" [valueName]="'userId'"
+                        [data]="resourceList"></custom-multi-select>
+                    <mat-error *ngIf="formGroup.get('resource').touched && formGroup.get('resource').invalid">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </div>
+            </div>
+
+
+            <div fxFlex="calc(50% - 15px)" class="m-r-15" *ngIf="dialogType == clientRoasterDownloadType">
+                <div class="date-form-field-custom" fxLayout="row wrap">
+                    <mat-label class="p-r-0">
+                        {{'App.Dashboard.Roster.ClientPlaceholder' | translate}}
+                        <span
+                            [ngClass]="formGroup.get('resource').touched && formGroup.get('resource').invalid ? 'textcolor-red' : ''">*
+                        </span>
+                    </mat-label>
+                    <custom-multi-select class="p-r-0" fxFlex="100" fxLayout="column"
+                        [parentFormControl]="formGroup.get('resource')" [textName]="'userName'" [valueName]="'userId'"
+                        [data]="clientList"></custom-multi-select>
+                    <mat-error fxFlex="100"
+                        *ngIf="formGroup.get('resource').touched && formGroup.get('resource').invalid">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </div>
+            </div>
+
+
+            <div fxFlex="calc(50% - 0px)" class="m-r-0" fxLayout="row wrap">
+                <mat-form-field appearance="outline" class="w-100pcnt">
+                    <mat-label>{{'App.Dashboard.Roster.TemplatePlaceholder' | translate}}</mat-label>
+                    <mat-select formControlName="template" name="resource">
+                        <mat-option *ngFor="let template of templateList; index as i" [value]="template.id">
+                            {{template.name}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-error fxFlex="100" *ngIf="formGroup.get('template').touched && formGroup.get('template').invalid">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </div>
+
+            <div fxFlex="100" fxLayout="row wrap">
+                <div class="m-b-15 m-r-15 date-form-field-custom date-start" fxFlex="calc(50% - 15px)"
+                    fxLayout="column">
+                    <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.DownloadDialog.FromDate' | translate}}
+                        <span
+                            [ngClass]="formGroup.get('StartDate').touched && formGroup.get('StartDate')?.errors?.required ? 'textcolor-red' : ''">*
+                        </span>
+                    </mat-label>
+                    <kendo-datepicker class="w-100pcnt h-50" name="StartDate" formControlName="StartDate"
+                        [format]="'dd/MM/yyyy'"
+                        placeholder="{{'App.Dashboard.PayRoll.TimeSheet.DownloadDialog.FromDate' | translate }}"
+                        fxFlex="100" fxFlex.xs="100"></kendo-datepicker>
+                    <mat-error fxFlex="100"
+                        *ngIf="formGroup.get('StartDate').touched && formGroup.get('StartDate')?.errors?.required">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </div>
+                <div class="m-b-15 m-r-0 date-form-field-custom date-end" fxFlex="calc(50% - 0px)" fxLayout="column">
+                    <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.DownloadDialog.ToDate' |
+                        translate}}
+                        <span
+                            [ngClass]="formGroup.get('EndDate').touched && formGroup.get('EndDate').errors?.required ? 'textcolor-red' : ''">*
+                        </span>
+                    </mat-label>
+                    <kendo-datepicker class="w-100pcnt h-50" name="EndDate" formControlName="EndDate"
+                        [format]="'dd/MM/yyyy'" [max]="maxDate" [min]="minDate"
+                        placeholder="{{'App.Dashboard.PayRoll.TimeSheet.DownloadDialog.ToDate' | translate }}"
+                        fxFlex="100" fxFlex.xs="100"></kendo-datepicker>
+                    <mat-error fxFlex="100"
+                        *ngIf="formGroup.get('EndDate').value && formGroup.get('EndDate').touched && formGroup.get('EndDate').invalid">
+                        {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}</mat-error>
+                    <mat-error fxFlex="100"
+                        *ngIf="formGroup.get('EndDate').touched && formGroup.get('EndDate').errors?.required">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </div>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+            mat-dialog-close>
+            {{'Shared.FormButtons.Cancel' |
+            translate}}
+        </button>
+        <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+            fxFlex="nogrow" (click)="download()">
+            {{'Shared.FormButtons.Generate' | translate}}
+        </button>
+    </div>
+</mat-dialog-actions>

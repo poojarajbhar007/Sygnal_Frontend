@@ -1,0 +1,23 @@
+﻿<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Employee.UserProfilePictureStatus.Approval.Title' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content [formGroup]='formGroup'>
+    <div>
+        <img src="{{formGroup.value.imageUrl}}" alt="">
+        <div class="id">{{formGroup.value.code}}</div>
+        <div class="name">{{formGroup.value.userName}}</div>
+        <div class="updated-on">{{'App.Dashboard.Employee.UserProfilePictureStatus.Approval.UpdatedOn' | translate}} :  {{formGroup.value.updatedOn}}</div>
+        <div class="status"><span class="status-pending">{{formGroup.value.status}}</span></div>
+    </div>
+    <div *ngIf="isShowComment">
+        <mat-form-field fxFlex="auto" appearance="outline">
+            <textarea matInput maxlength="150" type="text" formControlName="comment" rows="6" cols="20"></textarea>
+            <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </mat-form-field>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions class="p-b-20" fxLayoutAlign="space-between center">
+    <button *ngIf="formGroup.value.statusId == profileImageStatus.Pending" class="bgcolor-red fntcolor-white" mat-flat-button type="button" fxFlex="nogrow" (click)="reject()">{{'App.Dashboard.Employee.UserProfilePictureStatus.Approval.BtnReject' | translate}}</button>
+    <button *ngIf="formGroup.value.statusId == profileImageStatus.Pending" class="bgcolor-green fntcolor-white" mat-flat-button type="button" fxFlex="nogrow" (click)="approve()">{{'App.Dashboard.Employee.UserProfilePictureStatus.Approval.BtnApprove' | translate}}</button>
+</mat-dialog-actions>

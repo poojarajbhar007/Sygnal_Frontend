@@ -1,0 +1,26 @@
+﻿<div fxLayout="column" class="landing-page-new-theme incident-create-outer">
+    <h2 fxFlex="100" class="m-b-0">{{'App.Dashboard.Incidents.SecondaryForms.Landing.FormTitle' | translate}}</h2>
+    <form-view-directive [id]="secondaryFormDetailId" [formHeaderId]="formId" [inputParams]="{isViewMode: isViewMode, referenceId : incidentId}" [formGroup]="secondaryForm" [isFormSubmitted]="isFormSubmitted" *ngIf="formId"></form-view-directive>
+    <div fxLayout="row" fxLayoutAlign="space-between center" fxFlex="100">
+        <div>
+            <button *ngIf="!isViewMode && secondaryFormDetailId" class="bgcolor-grey2 fntcolor-white btn-new-theme" (click)="isViewMode = true; changeFormEnableStatus()"
+            mat-flat-button type="button" fxFlex="nogrow">{{'Shared.FormButtons.Cancel' | translate}}
+        </button>
+        </div>
+        <div>
+            <button *ngIf="!isFormSubmitted && isViewMode"
+            class="btn-new-theme bg-color-blue-new-theme m-r-15" (click)="isViewMode = false; changeFormEnableStatus()" mat-flat-button name="account-info-add"
+            id="account-info-add" type="button" fxFlex="nogrow">
+            {{'Shared.FormButtons.Edit' | translate}}
+        </button>
+            <button *ngIf="!isViewMode" class="btn-new-theme bg-color-blue-new-theme m-r-15" (click)="saveIncidentSecondaryDetails(false)"
+            mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+            {{'Shared.FormButtons.Save' | translate}}
+        </button>
+        <button *ngIf="!isViewMode" class="bgcolor-green fntcolor-white btn-new-theme" (click)="saveIncidentSecondaryDetails(true)"
+            mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+            {{'Shared.FormButtons.Submit' | translate}}
+        </button>
+        </div>
+    </div>
+</div>

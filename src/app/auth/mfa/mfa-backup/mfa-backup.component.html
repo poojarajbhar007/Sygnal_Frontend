@@ -1,0 +1,214 @@
+<div class="step-content" fxLayout="column" fxLayoutAlign="center center" class="step-content">
+    <div class="auth-box">
+
+        <div *ngIf="!isEmailScreenOpened && !isEmailSent" class="security-container">
+            <h2 class="m-t-20 step-title m-b-10">{{ 'App.Auth.MFA.AddBackupSecurityQuestions' | translate }}</h2>
+
+            <form [formGroup]="securityForm" (ngSubmit)="onSubmit()">
+                <!-- Question 1 -->
+
+                <div class="question-group">
+                    <div fxFlex.sm="100" class="date-form-field-custom m-b-10" appearance="outline">
+                        <mat-label
+                            *ngIf="securityForm.controls.question1.errors?.required && securityForm.controls.question1.touched"
+                            class="textcolor-red">Question *</mat-label>
+                        <kendo-dropdownlist class="kendo-dropdownlist-style" [disabled]="false"
+                            [data]="getAvailableQuestions(1)" [defaultItem]="defaultQuestion" [textField]="'text'"
+                            formControlName="question1" [valueField]="'id'"
+                            (valueChange)="onQuestionChange('question1', $event)">
+                        </kendo-dropdownlist>
+                        <div class="error-container">
+                            <mat-error
+                                *ngIf="securityForm.controls.question1.errors?.required && securityForm.controls.question1.touched">
+                                {{ 'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                    <div fxFlex.sm="100" class="date-form-field-custom m-b-10" appearance="outline">
+                        <mat-label
+                            *ngIf="securityForm.controls.answer1.errors?.required && securityForm.controls.answer1.touched"
+                            class="textcolor-red">Answer*</mat-label>
+                        <input type="text" class="custom-input" formControlName="answer1"
+                            placeholder="Answer for first question">
+                        <div class="error-container m-t-15">
+                            <mat-error
+                                *ngIf="securityForm.controls.answer1.errors?.required && securityForm.controls.answer1.touched">
+                                {{ 'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                </div>
+                <!-- Question 2 -->
+                <div class="question-group">
+                    <div fxFlex.sm="100" class="date-form-field-custom m-b-10" appearance="outline">
+                        <mat-label
+                            *ngIf="securityForm.controls.question2.errors?.required && securityForm.controls.question2.touched"
+                            class="textcolor-red">Question *</mat-label>
+                        <kendo-dropdownlist class="kendo-dropdownlist-style" [disabled]="false"
+                            [data]="getAvailableQuestions(2)" [defaultItem]="defaultQuestion" [textField]="'text'"
+                            formControlName="question2" [valueField]="'id'"
+                            (valueChange)="onQuestionChange('question2', $event)">
+                        </kendo-dropdownlist>
+                        <div class="error-container">
+                            <mat-error
+                                *ngIf="securityForm.controls.question2.errors?.required && securityForm.controls.question2.touched">
+                                {{ 'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+
+                    <div fxFlex.sm="100" class="date-form-field-custom m-b-20" appearance="outline">
+                        <mat-label
+                            *ngIf="securityForm.controls.answer2.errors?.required && securityForm.controls.answer2.touched"
+                            class="textcolor-red">Answer *</mat-label>
+                        <input type="text" class="custom-input" formControlName="answer2"
+                            placeholder="Answer for second question">
+                        <div class="error-container m-t-15">
+                            <mat-error
+                                *ngIf="securityForm.controls.answer2.errors?.required && securityForm.controls.answer2.touched">
+                                {{ 'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-group">
+                    <div fxFlex.sm="100" class="date-form-field-custom m-b-10" appearance="outline">
+                        <mat-label
+                            *ngIf="securityForm.controls.question3.errors?.required && securityForm.controls.question3.touched"
+                            class="textcolor-red">Question *</mat-label>
+                        <kendo-dropdownlist class="kendo-dropdownlist-style" [disabled]="false"
+                            [data]="getAvailableQuestions(3)" [defaultItem]="defaultQuestion" [textField]="'text'"
+                            formControlName="question3" [valueField]="'id'"
+                            (valueChange)="onQuestionChange('question3', $event)">
+                        </kendo-dropdownlist>
+                        <div class="error-container">
+                            <mat-error
+                                *ngIf="securityForm.controls.question3.errors?.required && securityForm.controls.question3.touched">
+                                {{ 'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                    <div fxFlex.sm="100" class="date-form-field-custom m-b-20" appearance="outline">
+                        <mat-label
+                            *ngIf="securityForm.controls.answer3.errors?.required && securityForm.controls.answer3.touched"
+                            class="textcolor-red">Answer *</mat-label>
+                        <input type="text" class="custom-input" formControlName="answer3"
+                            placeholder="Answer for third question">
+                        <div class="error-container m-t-15">
+                            <mat-error
+                                *ngIf="securityForm.controls.answer3.errors?.required && securityForm.controls.answer3.touched">
+                                {{ 'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                </div>
+
+                <div fxLayout="row">
+                    <button mat-flat-button class="bgcolor-blue fntcolor-white" type="submit" mat-flat-button
+                        fxFlex="560px">
+                        {{ 'App.Auth.MFA.Submit' | translate }}
+                    </button>
+                </div>
+
+                <div class="additional-links">
+                    <a (click)="performNavigationAction(true)" class="link-default m-b-30" style="cursor: pointer;">{{
+                        'App.Auth.MFA.AddBackupEmailInstead' | translate }}</a>
+                    <a class="learn-link"
+                        href="https://help.sygnal.tech/hc/en-us/articles/42833977590041-Learn-about-security-questing"
+                        target="_blank">{{ 'App.Auth.MFA.LearnMoreAboutSecurityQuestions' | translate }}</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="isEmailScreenOpened && !isEmailSent" fxLayout="column" fxLayoutAlign="center center"
+    class="setup-app-container">
+    <!-- Title -->
+    <h2 class="auth-title step-title m-b-0 m-t-0">
+        {{ 'App.Auth.MFA.AddABackupEmail' | translate }}
+    </h2>
+    <div fxLayout="row" fxLayoutAlign="center center" class="auth-app-icons">
+        <img src="../../../../assets/images/backup-mail.svg" alt="Google Authenticator" class="image-style">
+    </div>
+
+    <p class="auth-box-description m-b-20 m-t-20">
+        {{ 'App.Auth.MFA.EmailOnlyUsedToLoginIntoYourAccount' | translate }}
+    </p>
+
+    <!-- Input Field -->
+    <div [formGroup]="backupEmailForm" style="width: 100%;">
+        <input matInput type="text" class="custom-input" placeholder="example@example.com"
+            formControlName="backupEmail" />
+        <div class="error-container">
+            <mat-error
+                *ngIf="backupEmailForm.controls.backupEmail.errors?.required && backupEmailForm.controls.backupEmail.touched">
+                {{ 'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+    </div>
+    <!-- </mat-form-field> -->
+
+    <!-- Confirm Button -->
+    <div fxLayout="row" class="m-t-20">
+        <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" mat-flat-button fxFlex="560px"
+            (click)="sendCode(true)">
+            {{ 'App.Auth.MFA.Confirm' | translate }}
+        </button>
+    </div>
+
+    <!-- Links -->
+    <div class="additional-links">
+        <a (click)="navigateToSecurityQuestionScreen()" class="auth-link link-default">{{
+            'App.Auth.MFA.AddBackupSecurityQuestionsInstead' | translate }}</a>
+    </div>
+</div>
+
+
+<div *ngIf="isEmailSent && !isEmailScreenOpened" fxLayout="column" fxLayoutAlign="center center"
+    class="setup-app-container">
+    <!-- Title -->
+    <h2 class="step-title">
+        {{ 'App.Auth.MFA.CheckYourBackupEmailAndEnterTheCode' | translate }}
+    </h2>
+    <div fxLayout="row" fxLayoutAlign="center center" class="auth-app-icons">
+        <img src="../../../../assets/images/backup-mail.svg" alt="Google Authenticator" class="image-style">
+    </div>
+    <div class="inner-div-authenticator">
+        <p class="auth-box-description">
+            {{('App.Auth.MFA.EnterCodeMessage' | translate).replace('{0}',
+            this.backupEmailForm.controls.backupEmail.value) }}
+        </p>
+
+        <input matInput type="text" type="number" class="custom-input" placeholder="Code" [(ngModel)]="otp" />
+
+        <div fxLayout="row">
+            <button mat-flat-button class="bgcolor-blue fntcolor-white m-t-20" type="button" mat-flat-button
+                (click)="verifyCode()" fxFlex="100" [disabled]="isButtonDisabled"
+                [ngClass]="{'bgcolor-blue': !isButtonDisabled, 'bgcolor-grey': isButtonDisabled}">
+                {{ 'App.Auth.MFA.ConfirmEmail' | translate }}
+            </button>
+        </div>
+        <div class="fntcolor-blue m-t-10" *ngIf="isButtonDisabled">
+            {{ 'App.Auth.MFA.DisableBtnMsg' | translate }}
+        </div>
+        <div fxLayout="row" style="justify-content: center;" *ngIf="!isButtonDisabled">
+            <div class="p-t-0 p-b-0 m-t-10" fxLayout="column" fxLayoutAlign="start center">
+                <p>
+                    <button mat-flat-button id="resend-otp" type="button" mat-flat-button
+                        [ngClass]="{'bgcolor-blue fntcolor-white': isResendEnable, 'bgcolor-grey': !isResendEnable}"
+                        (click)="sendCode(true)" fxFlex="100" [disabled]="!isResendEnable">
+                        {{ 'App.Auth.MFA.Resend' | translate }}
+                    </button>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="auth-links m-t-20">
+        <a (click)="performNavigationAction(true)" class="auth-link learn-link">{{
+            'App.Auth.MFA.EnteredTheWrongEmailAddress' | translate }}?</a>
+    </div>
+</div>

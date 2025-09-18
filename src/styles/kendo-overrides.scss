@@ -1,0 +1,810 @@
+@use 'hcc-pallet' as hcc;
+
+.k-grid {
+    font-family: 'Mulish', sans-serif !important;
+    border-radius: 5px;
+    overflow-y: hidden;
+    color: map-get(hcc.$hcc-palette, grey6 );
+    border: 1px solid whitesmoke;
+    th,td {
+        border-bottom: none;
+        font-size: 14px;
+    }
+    .k-grid-header {
+        th {
+            vertical-align: top;
+            white-space: normal;
+            word-break: break-word;
+            line-height: 20px;
+            font-weight: 600;
+            color: rgb(0 0 0 / 65%);
+            span {
+                white-space: normal;
+                word-break: break-word;
+            }    
+            &:hover {
+                color: rgb(0 0 0 / 87%)
+            }      
+        }
+        td {
+            .k-textbox, .k-input {
+                color: map-get(hcc.$hcc-palette,grey3);
+                font-size: 14px;
+                font-weight: 400;
+                border-radius: 2px;
+            }
+        }
+        tr:hover {
+            background-color: transparent;
+        }
+
+        .k-dropdown .k-dropdown-wrap {
+            background-image: none;
+            background-color: #fff;
+            padding-left: 4px;
+            border-radius: 0;
+        }
+        
+        .k-header>.k-link {
+            font-weight: 600;
+            color: rgb(0 0 0 / 65%);
+            &:hover {
+                color: rgb(0 0 0 / 87%);
+            }
+        }
+        thead tr:nth-child(2) td { padding-top: 0; }
+    }
+    .k-grid-footer {
+        padding: 0 !important;
+    }
+    .k-grid-pager {
+        background-color: #ffffff;
+        color: rgba(#000000,0.87);
+        border: none;
+        font-size: 12px;
+        .k-pager-numbers {
+                display: block !important;
+        }
+        .k-pager-numbers .k-link {
+            color: map-get(hcc.$hcc-palette,grey3);
+            border-radius: 5px;
+            &.k-state-selected {
+                background-color: rgba(map-get(hcc.$hcc-palette,grey3),0.05);
+                font-weight: 600;
+            }
+            &:focus {
+                box-shadow: none;
+            }
+            &:hover {
+                background-color: rgba(map-get(hcc.$hcc-palette,grey3),0.05);
+            }
+        }
+
+        .k-numerictextbox .k-numeric-wrap {
+            border-radius: 0;
+            background-color: #fff;
+        }
+
+        .k-pager-sizes .k-dropdown, .k-pager-sizes>select {
+            border-radius: 5px;
+        }
+
+        .k-pager-nav.k-link:hover,.k-pager-nav.k-link:focus {
+            border-radius: 5px;
+            box-shadow: none;
+        }
+        .k-pager-nav.k-link:hover, .k-pager-refresh:hover, .k-state-hover.k-pager-nav.k-link, .k-state-hover.k-pager-refresh {
+            color: rgb(0 0 0 / 87%);
+        }
+    }
+    .k-button {
+        border-radius: 5px; 
+        padding: 8px 10px;
+        background-image: none;
+    }
+    tr.k-state-selected {
+        background-color: transparent;
+    }
+    tr.k-detail-row {
+        background-color: map-get(hcc.$hcc-palette,grey1);
+    }
+    .k-grid-content {
+        overflow-y: auto;
+        tr {
+            td {
+                white-space: normal;
+                word-break: break-word;
+            }
+            &:nth-child(2n+1){
+                background-color: rgba(map-get(hcc.$hcc-palette, grey3),0.012);
+            }
+            &:nth-child(2n){
+                background-color: #ffffff;
+            }
+        }
+        .k-edit-cell>.k-textbox, .k-edit-cell>.k-textarea, .k-edit-cell>.k-widget, .k-grid-edit-row>td>.k-textbox, .k-grid-edit-row>td>.k-textarea, .k-grid-edit-row>td>.k-widget {
+            margin: 0;
+        }
+        .k-edit-cell .k-dateinput .k-dateinput-wrap, .k-edit-cell .k-dateinput .k-picker-wrap, .k-edit-cell .k-datepicker .k-dateinput-wrap, .k-edit-cell .k-datepicker .k-picker-wrap, .k-edit-cell .k-datetimepicker .k-dateinput-wrap, .k-edit-cell .k-datetimepicker .k-picker-wrap, .k-edit-cell .k-timepicker .k-dateinput-wrap, .k-edit-cell .k-timepicker .k-picker-wrap, .k-grid-edit-row .k-dateinput .k-dateinput-wrap, .k-grid-edit-row .k-dateinput .k-picker-wrap, .k-grid-edit-row .k-datepicker .k-dateinput-wrap, .k-grid-edit-row .k-datepicker .k-picker-wrap, .k-grid-edit-row .k-datetimepicker .k-dateinput-wrap, .k-grid-edit-row .k-datetimepicker .k-picker-wrap, .k-grid-edit-row .k-timepicker .k-dateinput-wrap, .k-grid-edit-row .k-timepicker .k-picker-wrap {
+            border-right: none;
+            border-top: none;
+            border-left: none;
+        }
+    }
+    .k-grid-content-locked td {
+        border-left-color: transparent;
+    }
+    .k-hierarchy-col {
+        max-width: 15px;
+        width: 15px;
+    }
+    &.custom-grid1,&.custom-grid2 {
+        th,td {
+            padding: 10px;
+            line-height: 16px;
+        }
+        .k-grid-content {
+            max-height: none;
+        }
+        .k-detail-row {            
+            background-color: #ffffff;
+            > .k-detail-cell {
+                padding: 0;
+                .k-grid {
+                    margin: 0;
+                    border-radius: 0;
+                    border-top: none;
+                    border-bottom: none;
+                    .k-grid-content {
+                        overflow-y: auto;
+                    }
+                    .k-grid-header {
+                        background-color: rgba(map-get(hcc.$hcc-palette,blue),0.05);
+                    }
+                    tr {
+                        background-color: rgba(map-get(hcc.$hcc-palette,blue),0.06);
+                    }
+                    .k-detail-row {            
+                        background-color: rgba(map-get(hcc.$hcc-palette,blue),0.015);
+                        > .k-detail-cell {
+                            .k-grid {
+                                margin: 0;
+                                border-radius: 0;
+                                border-top: none;
+                                border-bottom: none;
+                                max-height: 285px;
+                                .k-grid-header {
+                                    background-color: #e8f2f9;
+                                }
+                                tr {
+                                    background-color: rgba(map-get(hcc.$hcc-palette,darkblue),0.07);
+                                }
+                                .k-detail-row {            
+                                    background-color: rgba(map-get(hcc.$hcc-palette,blue),0.04);
+                                    > .k-detail-cell {
+                                        .k-grid {
+                                            margin: 0;
+                                            border-radius: 0;
+                                            border-top: none;
+                                            border-bottom: none;
+                                            max-height: 285px;
+                                            .k-grid-header {
+                                                background-color: #efeaff;
+                                            }
+                                            tr {
+                                                background-color: rgb(103,9,100,0.07);
+                                            }
+                                        }
+                                    }
+                                }     
+                            }
+                        }
+                    }                    
+                }
+            }            
+        }
+        .k-i-plus::before, .k-plus::before {
+            content: "\e015";
+        }
+        .k-i-minus::before, .k-minus::before {
+            content: "\e013";
+        }
+    }
+    &.custom-grid2 .k-grid-content {
+        max-height: 100%;
+    }
+    &.custom-compact-grid {
+        td {
+            padding: 2px;
+        }
+        .k-grid-header {
+            th {
+                padding: 5px 2px;
+            }
+            .k-header>.k-link {
+                padding: 0;
+                margin: 0;
+            }
+        }
+        .k-grid-edit-row td:not(.k-hierarchy-cell), .k-grid .k-command-cell, .k-grid .k-edit-cell {
+            padding: 2px;
+        }
+        .k-grid-content {
+            input, textarea, select, button {
+                padding: 2px 0;
+            }
+            .k-grid-edit-row td>.k-textbox, .k-grid-edit-row td>.k-widget:not(.k-switch), .k-edit-cell>.k-textbox, .k-edit-cell>.k-widget:not(.k-switch) {
+                width: 100%;
+            }
+        }
+        .third-level-grid {
+            .k-grid-header {
+                padding-right: 0 !important;
+            }
+        }
+    }
+}
+
+.k-grid table tr:hover, .k-grid table tr.k-state-hover, .k-grid table td.k-state-focused, .k-grid table th.k-state-focused {
+    background-color: transparent;
+    color: #000000;
+}
+
+.k-datepicker .k-picker-wrap {
+    background-color: #fff;
+    padding-left: 4px;
+    border: 1px solid;
+}
+
+.k-filtercell .k-filtercell-operator {
+    width: 0px !important;
+    display:none !important;
+}
+
+.k-filtercell {
+    .k-filtercell-wrapper {
+        .k-dateinput .k-dateinput-wrap, .k-dateinput .k-picker-wrap, .k-datepicker .k-dateinput-wrap, .k-datepicker .k-picker-wrap, .k-datetimepicker .k-dateinput-wrap, .k-datetimepicker .k-picker-wrap, .k-timepicker .k-dateinput-wrap, .k-timepicker .k-picker-wrap {
+            border-radius: 0 ;
+            border-color: #c5c5c5; 
+            border-top-color: transparent !important;
+            border-right-color: transparent !important;
+            border-left-color: transparent !important;    
+            background-color: transparent;   
+            &:focus {                
+                border-bottom-color:  map-get(hcc.$hcc-palette,blue);
+            }
+            &:hover {
+                border-bottom-color:  map-get(hcc.$hcc-palette, grey6) !important; 
+            }
+        }
+        > .k-textbox {
+            border-top-color: transparent !important;
+            border-right-color: transparent !important;
+            border-left-color: transparent !important;  
+            border-bottom: 2px solid #c5c5c5;
+            outline: none;
+            background-color: transparent;
+            &:focus {
+                border-bottom-color:  map-get(hcc.$hcc-palette,blue);
+                box-shadow:none;
+            }
+            &:hover {
+                border-bottom-color:  map-get(hcc.$hcc-palette, grey6) !important; 
+            }
+        }
+        .k-datepicker .k-picker-wrap, 
+        .k-datetimepicker .k-picker-wrap, 
+        .k-timepicker .k-picker-wrap {
+            border-top-color: transparent !important;
+            border-right-color: transparent !important;
+            border-left-color: transparent !important;    
+            background-color: transparent; 
+            &:focus {
+                border-bottom-color:  map-get(hcc.$hcc-palette,blue) !important;
+            }
+            &:hover {
+                border-bottom-color:  map-get(hcc.$hcc-palette, grey6) !important; 
+            }
+        }
+        .k-datepicker .k-picker-wrap.k-state-focused {
+            border-bottom-color:  map-get(hcc.$hcc-palette,blue) !important;
+        }        
+    }
+    .k-dropdown .k-dropdown-wrap {    
+        background-image: none;
+        border-top-color: transparent !important;
+        border-right-color: transparent !important;
+        border-left-color: transparent !important;  
+        border-bottom: 2px solid #c5c5c5;
+        background-color: transparent !important;
+        &:focus {
+            border-top-color: transparent !important;
+            border-bottom-color:  map-get(hcc.$hcc-palette,blue) !important;
+            box-shadow: none;
+        }
+        &:hover {
+            border-top-color: transparent !important;
+            border-bottom-color:  map-get(hcc.$hcc-palette, grey6) !important; 
+        }
+    }
+}
+
+.k-filtercell .k-filtercell-operator {
+    width: 0px !important;
+}
+
+.k-filtercell .k-datepicker .k-picker-wrap {
+    border-color: #e0e0e0;
+    border-bottom-width: 2px;
+    &.k-state-focused {
+        box-shadow: none;
+        border-bottom-color: map-get(hcc.$hcc-palette,blue);
+    }
+}
+
+.k-upload {
+    border: none;
+    padding-bottom: 15px;
+
+    kendo-upload-action-buttons {
+        .k-upload-selected {
+            background-color: map-get(hcc.$hcc-palette,blue) !important;
+            color: map-get(hcc.$hcc-palette,white) !important;
+            background-image: none !important;
+        }
+    }
+
+    kendo-upload-status-total {
+        color: #000 !important;
+        font-family: "Mulish", sans-serif !important;
+    }
+
+    .k-dropzone {
+        padding-left: 0;
+        padding-top: 0;
+        padding-bottom: 5px;
+        .k-dropzone-hint {
+            pointer-events: none;
+            display: none;
+        }
+        .k-upload-button {
+            background-color: map-get(hcc.$hcc-palette,blue);
+            color: map-get(hcc.$hcc-palette,white);
+            background-image: none;
+            font-family: "Mulish", sans-serif !important;
+            border-radius: 24px !important;
+        }
+    }
+    .k-upload-files {
+        border: none;
+        max-height: none;
+        .k-file {
+            padding: 0;
+            border: none;
+        }
+    }
+    .k-upload-status {
+        display: none;
+    }
+    .k-action-buttons {
+        display: none;
+    }
+}
+
+.k-editor>.k-toolbar {
+    box-shadow: none;
+    border-width: 0 0 1px 0;
+    border-bottom-style: solid;
+    border-bottom-color: #f5f5f5;
+    background-color: #fdfdfd;
+}
+
+.k-button:hover, .k-button.k-state-hover {
+    background-image: none;
+}
+.k-button {
+    text-transform: none;
+}
+
+.form-builder .k-dropdown-button button {   
+    border-radius: 4px;
+    padding: 11px 25px;
+    font-weight: 500;
+    font-size: 14px;
+    box-shadow: none;
+    font-weight: 600;
+}
+
+.k-timepicker {
+    height: 50px;
+    margin-top: 5px;
+    .k-picker-wrap {
+        border: 1px solid #00000026;
+        &.k-sate-focused, &:hover {
+            box-shadow: none;
+            .k-select {
+                background-color: transparent;
+                background-image: none;
+            }
+        }        
+        .k-dateinput-wrap input {
+            margin: auto;
+            padding-left: 8px;
+        }
+        .k-select {
+            background-color: #fbfbfb;
+            background-image: none;
+            padding-right: 8px;
+            padding-left: 8px;
+            border-left: 1px solid #dadada;
+            color: map-get(hcc.$hcc-palette,darkblue);
+            border-top-right-radius: 3px;
+            border-bottom-right-radius: 3px;
+        }
+    }    
+}
+
+.k-datepicker .k-picker-wrap, 
+.k-datetimepicker .k-picker-wrap, 
+.k-timepicker .k-picker-wrap {
+    background-color: #fff;
+    border: 1px solid #dcdcdc;
+    border-top-color: #dcdcdc !important;
+    &:hover {
+        border-color: rgba(0,0,0,0.87);
+        border-top-color: rgba(0,0,0,0.87) !important;
+    }
+    &:focus {
+        border-color: map-get(hcc.$hcc-palette, blue);
+        border-top-color: map-get(hcc.$hcc-palette, blue) !important;
+    }
+}
+
+.k-dateinput .k-dateinput-wrap .k-input, .k-dateinput .k-picker-wrap .k-input, .k-datepicker .k-dateinput-wrap .k-input, .k-datepicker .k-picker-wrap .k-input, .k-datetimepicker .k-dateinput-wrap .k-input, .k-datetimepicker .k-picker-wrap .k-input, .k-timepicker .k-dateinput-wrap .k-input, .k-timepicker .k-picker-wrap .k-input {
+    font-size: 14px;
+}
+
+.k-multiselect {
+    background-color: #ffffff;
+    .k-multiselect-wrap {
+        border-color: #dcdcdc !important;
+        border-top-width: 1px;
+        border-right-width: 1px;
+        border-bottom-width: 1px;
+        border-left-width: 1px;
+        padding-top: 10px;
+        padding-bottom: 4px;
+        &:hover {
+            border-color: rgba(0,0,0,0.87) !important;
+        }
+        .k-clear-value {
+            top: 16px;
+            right: 4px;
+        }
+    }
+}
+
+.k-dropdown .k-dropdown-wrap {    
+    background-image: none;
+    background-color: #fff;
+    border: 1px solid #dcdcdc;
+    border-top-color: #dcdcdc !important;
+    padding-top: 10px;
+    padding-bottom: 4px;
+    padding-left: 5px;
+    &:hover {
+        border-color: rgba(0,0,0,0.87);
+        border-top-color: rgba(0,0,0,0.87) !important;
+        background-image: none;
+        background-color: transparent;
+    }
+    &:focus {
+        border-color: map-get(hcc.$hcc-palette, blue);
+        border-top-color: map-get(hcc.$hcc-palette, blue) !important;
+    }
+    .k-input {
+        padding-left: 5px;
+    }
+}
+
+.k-dropdown.k-state-invalid>.k-dropdown-wrap, .k-dropdown.ng-invalid.ng-touched>.k-dropdown-wrap, .k-dropdown.ng-invalid.ng-dirty>.k-dropdown-wrap {
+    border-top-color: map-get(hcc.$hcc-palette, red) !important;
+}
+
+.hcc-page-wrapper {
+    .k-state-invalid>.k-dateinput-wrap, .k-state-invalid>.k-picker-wrap, .ng-invalid.ng-touched>.k-dateinput-wrap, .ng-invalid.ng-touched>.k-picker-wrap, .ng-invalid.ng-dirty>.k-dateinput-wrap, .ng-invalid.ng-dirty>.k-picker-wrap {
+        border-color: map-get(hcc.$hcc-palette, red);
+    }
+
+    .k-datepicker,.k-multiselect {
+        + .mat-error {
+            margin-left: 10px;
+        }
+    }
+}
+
+.k-animation-container .k-popup kendo-button-list ul {
+    max-height: 250px;
+    overflow: auto;
+}
+
+.k-dateinput.k-state-invalid .k-dateinput-wrap, .k-dateinput.k-state-invalid .k-picker-wrap, .k-dateinput.ng-invalid.ng-touched .k-dateinput-wrap, .k-dateinput.ng-invalid.ng-touched .k-picker-wrap, .k-dateinput.ng-invalid.ng-dirty .k-dateinput-wrap, .k-dateinput.ng-invalid.ng-dirty .k-picker-wrap, .k-datepicker.k-state-invalid .k-dateinput-wrap, .k-datepicker.k-state-invalid .k-picker-wrap, .k-datepicker.ng-invalid.ng-touched .k-dateinput-wrap, .k-datepicker.ng-invalid.ng-touched .k-picker-wrap, .k-datepicker.ng-invalid.ng-dirty .k-dateinput-wrap, .k-datepicker.ng-invalid.ng-dirty .k-picker-wrap, .k-datetimepicker.k-state-invalid .k-dateinput-wrap, .k-datetimepicker.k-state-invalid .k-picker-wrap, .k-datetimepicker.ng-invalid.ng-touched .k-dateinput-wrap, .k-datetimepicker.ng-invalid.ng-touched .k-picker-wrap, .k-datetimepicker.ng-invalid.ng-dirty .k-dateinput-wrap, .k-datetimepicker.ng-invalid.ng-dirty .k-picker-wrap, .k-timepicker.k-state-invalid .k-dateinput-wrap, .k-timepicker.k-state-invalid .k-picker-wrap, .k-timepicker.ng-invalid.ng-touched .k-dateinput-wrap, .k-timepicker.ng-invalid.ng-touched .k-picker-wrap, .k-timepicker.ng-invalid.ng-dirty .k-dateinput-wrap, .k-timepicker.ng-invalid.ng-dirty .k-picker-wrap {
+    border-color: map-get(hcc.$hcc-palette, red) !important;    
+    border-width: 2px;
+}
+
+.k-dateinput .k-picker-wrap.k-state-focused {
+    border-top-color: map-get(hcc.$hcc-palette,blue) !important;
+}
+
+//kendo scheduler
+
+.k-scheduler-toolbar,.k-scheduler-footer {
+     background-color: #fcfcfc;
+}   
+
+kendo-scheduler .k-event, .k-event {
+    padding-right: 4px;
+    padding-left: 8px;
+    border-radius: 0;
+    border-width: 1px;
+    box-shadow: none;
+    color: map-get(hcc.$hcc-palette, grey3);
+    // overflow-y: visible !important;
+    // display: table;
+}
+
+::ng-deep kendo-scheduler .k-event, .k-event {
+    overflow-y: visible !important;
+}
+
+.k-event.k-state-selected {
+    color: #000000;
+    box-shadow: 0px 0px 0px 2px rgb(0 0 0 / 20%), 0px 0px 1px 1px rgb(0 0 0 / 14%), 0px 4px 2px 1px rgb(0 0 0 / 12%);
+}
+
+.k-current-time.k-current-time-arrow-down {
+    border-top-color: map-get(hcc.$hcc-palette,blue);
+}
+
+.k-current-time {
+    background: map-get(hcc.$hcc-palette,blue);
+    width: 2px !important;
+}
+
+kendo-scheduler .k-event .k-event-actions .k-event-delete, .k-event .k-event-actions .k-event-delete {
+    opacity: 0.7;
+}
+
+.k-scheduler-header .k-scheduler-table {
+    > tr:nth-child(2) th {
+       color: map-get(hcc.$hcc-palette, grey3 );
+       font-size: 14px;
+       font-weight: 600px;
+    }
+    > tr:nth-child(3) th {
+        color: map-get(hcc.$hcc-palette, grey6 );
+        font-weight: 600;
+    }
+}
+
+kendo-scheduler .k-event .k-resize-e, .k-event .k-resize-e,
+kendo-scheduler .k-event .k-resize-w, .k-event .k-resize-w {
+    width: 1px;
+}
+
+.k-textbox {
+    border-width: 1px;
+    border-top-color: inherit !important;
+    background-color: transparent;
+    border-style: solid;
+    &:focus {
+        border-color: map-get(hcc.$hcc-palette,blue) !important; 
+        box-shadow: none;
+    }
+}
+
+.k-textbox.k-invalid, .k-textbox.k-state-invalid, .k-textbox.ng-invalid.ng-touched, .k-textbox.ng-invalid.ng-dirty {
+    border-color: map-get(hcc.$hcc-palette,red) !important
+}
+
+.k-textarea {
+    background-color: transparent;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 5px;
+    &:hover {
+        background-color: transparent;
+    }
+    &:focus {
+        box-shadow: none;
+    }
+}
+
+.k-scheduler-monthview .k-scheduler-table td {
+    height: 140px;
+}
+
+.k-datepicker .k-picker-wrap.k-state-focused, .k-datepicker .k-picker-wrap.k-state-active, .k-timepicker .k-picker-wrap.k-state-focused, .k-timepicker .k-picker-wrap.k-state-active, .k-datetimepicker .k-picker-wrap.k-state-focused, .k-datetimepicker .k-picker-wrap.k-state-active {
+    border-color: map-get(hcc.$hcc-palette,blue) !important; 
+    border: 1px solid;
+}
+
+.k-more-events.k-button {
+    position: absolute;
+    background-color: map-get(hcc.$hcc-palette, grey1);
+    z-index: 3 !important;
+}
+
+.k-more-events > .k-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+
+// kendo dialog 
+.k-dialog-titlebar {
+    color: map-get(hcc.$hcc-palette,grey3);
+    background-color: #ffffff;
+}
+
+.k-window-titlebar {
+    padding: 8px 24px;
+}
+
+.k-dialog-buttongroup {
+    padding: 8px 24px 24px 24px;
+}
+
+.k-form-inline .k-form-field>span:not(.k-widget) {
+    width: 150px;
+    text-align: left;
+}
+
+.k-dialog-button-layout-stretched .k-button:not(:hover):not(.k-state-hover):not(:active):not(.k-state-active) {
+    background-color: map-get(hcc.$hcc-palette, grey2 ) !important;
+    color: #ffffff !important;
+}
+
+.k-dialog-button-layout-stretched .k-primary:not(:hover):not(.k-state-hover):not(:active):not(.k-state-active) {
+    background-color: map-get(hcc.$hcc-palette, blue ) !important;
+    color: #ffffff !important;
+}
+
+.k-dialog-buttongroup .k-button, .k-dialog-buttongroup .k-button-secondary {
+    background-color: map-get(hcc.$hcc-palette, grey2 );
+    color: #ffffff;
+}
+
+.k-dialog-buttongroup .k-button {
+    flex: 0 0 auto;
+    padding: 11px 50px;
+    border-radius: 3px;
+    margin-left: 15px;
+}
+
+.k-dialog-button-layout-stretched .k-button ~ .k-button {
+    margin-left: 15px;
+}
+
+.k-grid-header th.k-grid-header-sticky, .k-grid-header .k-grid-header-sticky.k-sorted{
+    border-right-color: #ddd;
+    border-left-color: #ddd;
+    background-color: #F6F6F6 !important;
+}
+
+kendo-grid.k-grid .k-grid-content-sticky{
+    border-top-color: #ddd;
+    border-left-color: #ddd;
+    border-right-color: #ddd;
+}
+
+.k-grid-md .k-grid-header .k-grid-filter, .k-grid-md .k-grid-header .k-header-column-menu, .k-grid-md .k-grid-header .k-grid-header-menu {
+    width: calc(1.4285714286em + -15px);
+}
+
+.k-grid .k-grid-header .k-cell-inner > .k-link > .k-sort-icon {
+    margin-inline-start: 0 !important;
+}
+
+.k-input-md .k-input-values > .k-searchbar {
+    margin: unset !important;
+}
+
+kendo-menu {
+    position: fixed;
+    z-index: 1000;
+    height: 100vh;
+}
+
+.k-menu-vertical>.k-menu-item+.k-menu-item {
+    margin-top: 0px;
+}
+
+.k-menu-link {
+    color: #fff !important;
+}
+
+.k-menu-link:hover {
+    color: #3d559d !important;
+}
+
+kendo-popup {
+    z-index: 10002 !important;
+}
+
+td.k-table-td span.k-checkbox-wrap {
+    display: none;
+}
+
+kendo-popup
+{
+    .k-popup{
+        border-radius: 0.313rem !important;
+    }
+}
+
+.k-scheduler-monthview .k-scheduler-times .k-scheduler-table  th.k-slot-cell.k-heading-cell.k-empty-slot {
+    border-bottom-color: white !important;
+}
+
+.k-scheduler-monthview .k-scheduler-times .k-scheduler-table tr:first-child th.k-heading-cell.k-scheduler-cell{
+    padding-top: 3px !important;
+}
+
+.k-scheduler-monthview .k-scheduler-times .k-scheduler-table  tr:first-child .k-slot-cell.k-heading-cell.k-empty-slot {
+    border-top: none !important;
+  }
+  
+  .k-scheduler-monthview .k-scheduler-times .k-scheduler-table   tr:first-child .k-slot-cell.k-heading-cell.k-last-resource {
+    border-top: none !important;
+  }
+
+.k-scheduler-monthview .k-scheduler-times .k-scheduler-table  th.k-slot-cell.k-heading-cell.k-last-resource.ng-star-inserted {
+    border-top: 1px solid rgba(0, 0, 0, 0.12); 
+    border-bottom: none !important;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+    text-align: justify;
+    padding-right: 0px !important;
+}
+
+.k-scheduler-monthview .k-scheduler-times .k-scheduler-table  .k-slot-cell.k-heading-cell.k-last-resource + .k-slot-cell.k-heading-cell.k-empty-slot {
+    border-top: 1px solid rgba(0, 0, 0, 0.12) ; 
+}
+
+.k-scheduler-monthview .k-scheduler-times .k-scheduler-table tr.ng-star-inserted{
+    margin-top: 1px !important;
+}
+
+.k-scheduler-timeline-view .k-scheduler-content {
+    overflow-y: hidden !important;
+}
+
+.k-scheduler-timeline-week-view .k-scheduler-header-wrap .k-scheduler-table tbody tr:nth-child(2) th, .k-scheduler-timeline-week-view .k-scheduler-head td:first-child .k-scheduler-table tr:nth-child(2) {
+    display: none !important;
+}
+
+.k-button-solid-base.k-selected:hover{
+    color:white !important;
+}
+
+.k-scheduler-monthview .k-scheduler-times {
+    width: auto !important;
+    min-width: 150px;
+    max-width: 150px;
+}
+
+.k-multiselect-popup .k-virtual-list {      
+    .k-checkbox {
+        pointer-events: none !important;
+    }
+}
+
+.k-input-inner{
+    transform: translateZ(0);
+}

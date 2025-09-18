@@ -1,0 +1,66 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">Create Subsidiary
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content fxFlex="100" fxLayout="row wrap" class="create-client-forms"> 
+        <div fxFlex="100" class="m-b-15" fxLayout="row wrap">
+            <mat-radio-group aria-label="Select an option">
+                <mat-radio-button value="New Subsidiary">New Subsidiary</mat-radio-button>
+                <mat-radio-button value="Add Child for Existing Subsidiary" class="m-l-30">Add Child for Existing Subsidiary</mat-radio-button>
+              </mat-radio-group>
+        </div>
+        <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.SubsidiaryManagement.SubsidiaryName' | translate}}</mat-label>
+                <input matInput formControlName="serviceDetails">
+            </mat-form-field>
+        </div>
+        <div fxFlex="calc(50% - 0px)" fxLayout="column" class="m-r-0">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.SubsidiaryManagement.SubsidiaryCode' | translate}}</mat-label>
+                <input matInput formControlName="serviceDetails">
+            </mat-form-field> 
+        </div>
+        <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15 big-label">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.SubsidiaryManagement.RegistrationNumber' | translate}}</mat-label>
+                <input matInput formControlName="serviceDetails">
+            </mat-form-field>
+        </div>
+        <div fxFlex="calc(33.3% - 15px)" fxLayout="column" class="m-r-15">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.SubsidiaryManagement.GSTCode' | translate}}</mat-label>
+                <mat-select>
+                    <mat-option>
+    
+                    </mat-option>
+                </mat-select>
+            </mat-form-field> 
+        </div>
+        <div fxFlex="calc(33.3% - 0px)" fxLayout="column" class="m-r-0">
+            <mat-form-field appearance="outline">
+                <mat-label>{{'App.Dashboard.SubsidiaryManagement.TimeZone' | translate}}</mat-label>
+                <input matInput formControlName="serviceDetails">
+            </mat-form-field>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+            <div>
+                <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn"
+                type="button">
+                    {{'Shared.FormButtons.Clear' | translate}}
+                </button>
+            </div>
+            <div>
+                <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                     mat-flat-button name="account-info-add" id="account-info-add"
+                    type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Save' | translate}}
+                </button>
+            </div>
+        </div> 
+    </mat-dialog-actions>
+</div>

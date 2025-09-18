@@ -1,0 +1,47 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.ClientManage.Settings.AddStaff' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content>
+    <div class="hcc-form">
+        <div fxFlex="100" fxLayout="column">
+            <div fxFlex="100" class="m-t-10">
+                <div class="search-panel-sec search-revamp m-b-15">
+                    <div class="grip-upper">
+                        <div class="search-filter">
+                            <span><mat-icon>search</mat-icon></span><input matInput (input)="searchTextChanged($event.target.value)" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div fxFlex="100">
+                <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [sortable]="true" [pageSize]="state.take" [skip]="state.skip"
+                    [filterable]="false" [columnMenu]="true" [resizable]="true" [sort]="state.sort" [filter]="state.filter" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}" (dataStateChange)="dataStateChange($event)">
+                    <kendo-grid-column width="10" [columnMenu]="false">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <input type="checkbox" class="k-checkbox" [checked]="dataItem.isSelected"
+                                (change)="selectLineItem($event, dataItem)">
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="name"
+                        title="{{'App.Dashboard.ClientManage.Settings.StaffName' | translate}}" width="150">
+                    </kendo-grid-column>
+                </kendo-grid>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div fxFlex="100" fxLayoutAlign="space-between center" fxLayout="row wrap">
+        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+            mat-dialog-close>
+            {{'Shared.FormButtons.Cancel' |
+            translate}}
+        </button>
+        <button mat-flat-button class="bgcolor-blue btn-bdr-radius fntcolor-white" (click)="openConfirmationDialog()">{{'App.Dashboard.ClientManage.Settings.Add' | translate}}</button>
+    </div>
+</mat-dialog-actions>

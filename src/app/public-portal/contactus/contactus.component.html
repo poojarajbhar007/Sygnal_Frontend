@@ -1,0 +1,126 @@
+﻿<div fxLayout="column" fxFlex="100">
+<div fxFlex="100" fxLayout="row wrap" class="contact-us">
+    <div class="hcc-container">
+        <mat-card>
+        <div fxFlex="40" class="m-t-50 contact-infor" fxLayoutAlign="center center">
+            <div>
+            <h2 class="m-b-30">{{'App.PublicSite.ContactUs.Header' |
+                            translate }}</h2>
+            <h3 class="m-t-30 m-b-30">{{'App.PublicSite.ContactUs.FillForm' |
+                translate }}</h3>
+            <div>
+                <div class="email m-b-30" fxLayout="row wrap" fxLayoutAlign="flex-start center">
+                    <div class="m-r-30 icon">
+                        <mat-icon> email</mat-icon>
+                    </div>
+                    <div>
+                    <span class="small">{{'App.PublicSite.ContactUs.EmailAddress' |
+                        translate }}</span>
+                    <p><strong>info&#64;sygnal.tech</strong></p>
+                </div>
+                </div>
+                <div class="contact-number" fxLayout="row wrap" fxLayoutAlign="flex-start center">
+                   <div class="m-r-30 icon">
+                        <mat-icon> call</mat-icon>
+                    </div>
+                     <div>
+                        <span class="small">{{'App.PublicSite.ContactUs.ContactNumber' |
+                            translate }}</span>
+                        <p><strong>(02) 7253 8634</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div fxFlex="60" class="m-t-50 contact-form">          
+                <div class="bgcolor-white" fxLayout="row" fxLayoutAlign="center start">
+                    <div fxLayout="row wrap" [formGroup]="userForm">
+
+                        <div fxFlex="100" fxLayout="column">
+                            <mat-label>{{'App.PublicSite.ContactUs.FirstName' | translate }}
+                            </mat-label>
+                            <mat-form-field fxFlex.xs="100" appearance="outline">
+                                <input matInput formControlName="firstName">
+                                <mat-error *ngIf="(userForm.get('firstName').touched && userForm.get('firstName').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+    
+                        <div fxFlex="100" fxLayout="column">
+                            <mat-label>{{'App.PublicSite.ContactUs.LastName' | translate }}
+                            </mat-label>
+                            <mat-form-field fxFlex="calc(100% - 120px)" fxFlex.xs="100" appearance="outline">
+                                <input matInput formControlName="lastName">
+                                <mat-error *ngIf="(userForm.get('lastName').touched && userForm.get('lastName').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+    
+                        <div fxFlex="100" fxLayout="column">
+                            <mat-label>{{'App.PublicSite.ContactUs.Email' | translate }}
+                            </mat-label>
+                            <mat-form-field fxFlex="calc(100% - 120px)" fxFlex.xs="100" appearance="outline">
+                                <input matInput formControlName="email">
+                                <mat-error *ngIf="(userForm.get('email').touched && userForm.get('email').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+    
+                        <div fxFlex="100" fxLayout="column">
+                            <mat-label>{{'App.PublicSite.ContactUs.Phone' | translate }}
+                            </mat-label>
+                            <mat-form-field fxFlex="calc(100% - 120px)" fxFlex.xs="100" appearance="outline">
+                                <input type="number" matInput formControlName="phone">
+                                <mat-error *ngIf="(userForm.get('phone').touched && userForm.get('phone').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+    
+                        <div fxFlex="100" fxLayout="column">
+                            <mat-label>{{'App.PublicSite.ContactUs.Company' | translate }}
+                            </mat-label>
+                            <mat-form-field fxFlex="calc(100% - 120px)" fxFlex.xs="100" appearance="outline">
+                                <input matInput formControlName="company">
+                                <mat-error *ngIf="(userForm.get('company').touched && userForm.get('company').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+    
+                        <div fxFlex="100" fxLayout="column">
+                            <mat-label>{{'App.PublicSite.ContactUs.Questions' | translate }}
+                            </mat-label>
+                            <mat-form-field fxFlex="calc(100% - 120px)" fxFlex.xs="100" appearance="outline">
+                                <textarea matInput formControlName="questions"></textarea>
+                                <mat-error *ngIf="(userForm.get('questions').touched && userForm.get('questions').invalid)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div fxLayout="row" fxLayoutAlign="flex-end center" fxFlex="100">
+                            <button class="submit-btn bgcolor-blue fntcolor-white f-w-700 m-t-30 m-b-30"
+                                (click)="executeAction('contactus')" mat-flat-button type="button">
+                                {{'Shared.FormButtons.Submit' | translate }}
+                            </button>
+                        </div>
+    
+                    </div>
+                </div>           
+        </div>
+    </mat-card>
+    </div>
+</div>
+<div class="footer-bottom ">
+    <div class="hcc-container">
+        <div fxFlex="100" fxLayout="row wrap">
+            <div fxFlex="50" fxFlex.sm="100" fxFlex.xs="100" fxFlex.md="70" fxLayoutAlign="start center" fxLayoutAlign.xs="center center" fxLayoutAlign.sm="center center"><p class="copyright">Copyright 2021. All rights reserved.</p></div>
+            <div fxFlex="50" fxFlex.sm="100" fxFlex.xs="100" fxFlex.md="30" fxLayoutAlign="end center" fxLayoutAlign.xs="center center" fxLayoutAlign.sm="center center">
+                <ul class="clearfix m-b-0 txt-right">
+                    <li>
+                        <a href="../public/privacy-policy">Privacy Policy</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+ </div>
+</div>

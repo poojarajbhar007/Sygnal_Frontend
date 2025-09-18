@@ -1,0 +1,47 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Roster.ReviewApprovalView.CancelShiftDialog.CancelShift' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content>
+    <div class="cancel-shift-form" fxLayout="row wrap">
+        <div fxFlex="100" fxLayout="row wrap" [formGroup]="formGroup">
+            <div fxFlex="100" fxLayout="row wrap" class="m-y-15">
+                <mat-checkbox *ngIf="clientTypeId !== clientTypes.NotBillable" formControlName="chargeable" class="m-r-30">{{'App.Dashboard.Roster.ReviewApprovalView.CancelShiftDialog.BillableToClient' | translate}}</mat-checkbox>
+                <mat-checkbox *ngIf="!isBillableShift" formControlName="payable" class="">{{'App.Dashboard.Roster.ReviewApprovalView.CancelShiftDialog.PayableToStaff' | translate}}</mat-checkbox>
+            </div>
+            <div fxFlex="100" fxLayout="column">
+                <h3>{{'App.Dashboard.Roster.ReviewApprovalView.CancelShiftDialog.Reasonforcancellation' | translate}}</h3>
+                <mat-radio-group formControlName="reason" aria-label="Select an option" fxLayout="row wrap" (change)="reasonSelect($event.value)">
+                    <ng-container *ngFor="let reason of cancellationReasons">
+                        <mat-radio-button value="{{reason.value}}">{{reason.name}}</mat-radio-button>
+                    </ng-container>
+                </mat-radio-group>
+            </div>
+            <div fxFlex="100" fxLayout="column" *ngIf="isOtherFieldEnabled">
+                <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.CancelShiftDialog.Other' | translate}}
+                </mat-label>
+                <mat-form-field fxFlex="100" fxFlex.xs="100" appearance="outline">
+                    <textarea matInput formControlName="other" cols="10" rows="7"></textarea>
+                    <mat-error *ngIf="formGroup?.controls?.other?.errors?.required && formGroup.controls.other?.touched">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                    <mat-error *ngIf="formGroup.controls.other.hasError('maxlength')">
+                        {{('Shared.CommonErrorMessage.ExceedLimit' | translate).replace('{0}', '120') }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div fxFlex="100" fxLayoutAlign="space-between center" fxLayout="row wrap">
+        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+            mat-dialog-close>
+            {{'Shared.FormButtons.Cancel' |
+            translate}}
+        </button>
+        <button mat-flat-button class="bgcolor-blue fntcolor-white" (click)="cancelShiftConfirmation()">            
+            {{'Shared.FormButtons.Save' |
+            translate}}</button>
+    </div>
+</mat-dialog-actions>

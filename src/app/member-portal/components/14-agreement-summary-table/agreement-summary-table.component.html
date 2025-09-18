@@ -1,0 +1,39 @@
+<div fxLayout="row wrap">
+    <h3 class="m-b-15" fxFlex="100">{{'App.Dashboard.AgreementList.SummaryTable' | translate }}</h3>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid [data]="summaryTableModel" [sortable]="true" [filterable]="false" (edit)="editHandler($event)"
+            (cancel)="cancelHandler($event)" (save)="saveHandler($event)">
+            <kendo-grid-column field="goal" title="{{'App.Dashboard.AgreementList.Goal' | translate }}">
+            </kendo-grid-column>
+            <kendo-grid-column field="supportCategory.id"
+                title="{{'App.Dashboard.AgreementList.CategoryNumber' | translate }}"> </kendo-grid-column>
+            <kendo-grid-column field="supportCategory.name"
+                title="{{'App.Dashboard.AgreementList.CategoryName' | translate }}"> </kendo-grid-column>
+            <kendo-grid-column field="supportDescription"
+                title="{{'App.Dashboard.AgreementList.HowTheSupportWillBeProvided' | translate }}">
+            </kendo-grid-column>
+            <kendo-grid-column field="selfm" title="{{'App.Dashboard.AgreementList.SELFM/PM/NDIA' | translate }}">
+            </kendo-grid-column>
+            <kendo-grid-column field="total"
+                title="{{'App.Dashboard.AgreementList.Total' | translate }}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.total | kendoNumber:'c'}}
+                </ng-template>
+                <ng-template *ngIf="total['total']" kendoGridFooterTemplate let-column="column">
+                    {{'App.Dashboard.AgreementList.Total' | translate}}: {{total["total"].sum | kendoNumber:'c'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-command-column *ngIf="isEditView"
+                title="{{'App.Dashboard.DynamicFormBuilder.Components.Grid.ColumnAction' | translate }}" width="220">
+                <ng-template kendoGridCellTemplate let-isNew="isNew">
+                    <button class="bgcolor-blue fntcolor-white"
+                        kendoGridEditCommand matTooltip="edit"><mat-icon>edit</mat-icon></button>
+                    <button class="bgcolor-blue fntcolor-white" kendoGridSaveCommand
+                        [disabled]="summaryTableFormGroup?.invalid" matTooltip="save"><mat-icon>save</mat-icon></button>
+                    <button class="bgcolor-grey2 fntcolor-white"
+                        kendoGridCancelCommand matTooltip="cancel"><mat-icon>clear</mat-icon></button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+</div>

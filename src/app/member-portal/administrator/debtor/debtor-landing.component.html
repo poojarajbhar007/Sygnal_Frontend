@@ -1,0 +1,129 @@
+﻿<div class="landing-page-new-theme landing-page" fxLayout="row wrap">
+    <h2 fxFlex="100" class="m-b-0">{{'App.Dashboard.Settings.Debtor.Landing.Title' | translate}}</h2>
+
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-t-15 m-b-15">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event)">
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+            <button *ngxPermissionsOnly="['ManageDebtor']"
+                class="bgcolor-blue fntcolor-white  dialog-btn btn-bdr-radius new-theme-btn" (click)="openDialogCreateDebtor()"
+                mat-flat-button name="account-info-add" type="button">{{'Shared.FormButtons.Create' | translate
+                }}</button>
+
+        </div>
+        
+        <div class="modal-container" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup">
+                <div class="close-btn m-b-10" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                <mat-form-field appearance="outline">
+                    <mat-label>{{'App.Dashboard.Settings.CustomLevels.Name' |
+                        translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.Settings.CustomLevels.Name' | translate}}"
+                        formControlName="name">
+                </mat-form-field>
+                <div class="date-form-field-custom multiselect">
+                    <mat-label>{{'App.Dashboard.Settings.Debtor.Landing.Grid.Type' | translate}}</mat-label>
+                    <kendo-multiselect class="w-100pcnt h-50" [data]="debtorTypesName" textField="name" valueField="name" [virtual]="{itemHeight: 40}"
+                        [valuePrimitive]="true" formControlName="debtorTypeName" [placeholder]="'Select Debtor'">
+                    </kendo-multiselect>
+                </div>
+                <div class="date-form-field-custom multiselect">
+                    <mat-label>{{'App.Dashboard.Settings.Debtor.Landing.Grid.Status' | translate}}</mat-label>
+                    <kendo-multiselect class="w-100pcnt h-50" [data]="formStatus" textField="name" valueField="isActive"
+                        [valuePrimitive]="true" formControlName="isActive" [placeholder]="'Select Status'" [virtual]="{itemHeight: 40}">
+                    </kendo-multiselect>
+                </div>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="resetFilters()"
+                        class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="applyFilters()"
+                        class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn ">{{'Shared.FormButtons.Apply'
+                        |
+                        translate}}</button>
+                </div>
+        </div>
+    </div>
+    <div *ngxPermissionsOnly="['DebtorList']" fxFlex="100" class="m-t-15">
+        <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" filterable="true" [columnMenu]="true" [resizable]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="code" title="{{'App.Dashboard.Settings.Debtor.Landing.Grid.Code' | translate}}"
+                width="50">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.code || 'App.Dashboard.Settings.CustomLevels.NA' | translate }}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="name" title="{{'App.Dashboard.Settings.Debtor.Landing.Grid.Name' | translate}}"
+                width="180">                
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.name.trim() != '' ? dataItem.name : 'App.Dashboard.Settings.CustomLevels.NA' | translate }}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="debtorTypeId"
+                title="{{'App.Dashboard.Settings.Debtor.Landing.Grid.Type' | translate}}" width="100">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter" [data]="debtorTypes" textField="name"
+                        valueField="debtorTypeId">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span>{{ dataItem.debtorTypeName}}</span>
+                </ng-template>
+            </kendo-grid-column>
+
+
+
+            <kendo-grid-column field="email" title="{{'App.Dashboard.Settings.Debtor.Landing.Grid.Email' | translate}}"
+                width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.email || 'App.Dashboard.Settings.CustomLevels.NA' | translate }}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="mobileNo"
+                title="{{'App.Dashboard.Settings.Debtor.Landing.Grid.Mobile' | translate}}" width="80">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.mobileNo || 'App.Dashboard.Settings.CustomLevels.NA' | translate }}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="isActive"
+                title="{{'App.Dashboard.Settings.Debtor.Landing.Grid.Status' | translate}}" width="60">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter" [data]="formStatus" textField="name"
+                    valueField="isActive">
+                    </custom-dropdown-filter>
+                </ng-template>                
+                <ng-template kendoGridCellTemplate let-dataItem>
+
+                    <span
+                        [ngClass]="{'textcolor-red': dataItem.isActive == false,'textcolor-green': dataItem.isActive == true }">
+                        {{ dataItem.statusName}}
+                    </span>
+
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="actions" title="{{'Shared.Grid.Actions' | translate}}" width="50" *ngxPermissionsOnly="['ManageDebtor','DebtorView']"
+                [filterable]="false" [sortable]="false" [columnMenu]="false">
+                <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div *ngIf="dataItem.debtorTypeId == debtorTypeId" class="d-flex">
+                        <button class="grid-icon" *ngxPermissionsOnly="['DebtorView']"
+                            (click)="navigate(dataItem,true)"
+                            [matTooltip]="'Shared.Grid.TooltipView' | translate"><img src="../../../../assets/images/grid-vieew-icon.svg" alt="">
+                    </button>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

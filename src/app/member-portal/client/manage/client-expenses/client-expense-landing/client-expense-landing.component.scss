@@ -1,0 +1,34 @@
+.link-text{
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: 600;
+    &:hover{
+        text-decoration: underline;
+    }
+}
+
+.partial-para {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-panel-sec .modal-container {
+    max-width: 22rem !important;
+}
+
+.textcolor-highRed{
+    color: #ff0000;
+}
+
+.grid-icon {
+    padding-top: 6px;
+}
+
+.date-form-field-custom.m-r-0 {
+    margin-right: 0 !important;
+}
+
+.date-form-field-custom{
+    margin-top: 4px !important;
+}

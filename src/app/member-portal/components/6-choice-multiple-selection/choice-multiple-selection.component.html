@@ -1,0 +1,6 @@
+﻿<div fxFlex="100" class="multi-select-outer new-component p-b-15 multiselect" [formGroup]="component" fxLayout="{{isClientForm ? 'column' : 'row wrap'}}" [ngClass]="isClientForm ? 'date-form-field-custom' : ''">
+    <h3 *ngIf="!isClientForm" class="component-title" fxFlex="100">{{component.value.displayOrder + " . "}}  {{component.value.displayName}}</h3>
+    <mat-label *ngIf="isClientForm">{{component.value.displayName}}</mat-label>
+    <kendo-multiselect formControlName="{{component.value.formHeaderSectionComponentId}}" [data]="options" textField="optionDisplayName" valueField="formHeaderSectionComponentOptionId" (valueChange)="onChange()" [virtual]="{itemHeight: 40}"></kendo-multiselect>
+    <mat-error *ngIf="component.get([component.value.formHeaderSectionComponentId]).touched && component.get([component.value.formHeaderSectionComponentId]).hasError('required')">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+</div>

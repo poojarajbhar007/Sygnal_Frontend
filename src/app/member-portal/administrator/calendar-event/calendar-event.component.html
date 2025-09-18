@@ -1,0 +1,36 @@
+<div class="landing-page-new-theme transactions-grid create-client-forms" fxLayout="row wrap">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">
+        <h2 class="m-b-0" fxFlex="100">{{'App.Dashboard.Settings.Calendar.CalendarEvents' | translate }}</h2>
+
+        <div fxLayout="row wrap" fxFlex="100" fxLayoutAlign="space-between center" class="m-b-20 m-t-10">
+            <div [formGroup]="calenderViewFormGroup" fxLayout="row wrap" fxFlex="30">
+                <div class="date-form-field-custom" fxFlex="80" fxFlex.xs="80">
+                    <mat-label>{{'App.Dashboard.Settings.Calendar.States' | translate }}</mat-label>
+                    <kendo-dropdownlist class="w-100pcnt h-50" [data]="statesList" textField="name" valueField="value" (valueChange)="searchEventsByState($event)" formControlName="stateId">
+                    </kendo-dropdownlist>
+                </div>
+            </div>
+            <div>
+                <button *ngxPermissionsOnly="['CalendarEventManage']" class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    (click)=" openDialogCreateCalanderEvent({ id: 0})" mat-flat-button name="account-info-add"
+                    type="button">{{'App.Dashboard.Settings.Calendar.Create' | translate }}</button>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100">
+        <kendo-scheduler [kendoSchedulerBinding]="events" [selectedDate]="selectedDate" [editable]="true"
+            [eventStyles]="getEventStyles" (slotDblClick)="slotDblClickHandler($event)"
+            (eventDblClick)="eventDblClickHandler($event)" (remove)="removeHandler($event)"
+            (dateChange)="onDateChange($event)" scrollTime="08:00">
+
+
+            <kendo-scheduler-month-view [eventHeight]="20" >
+            </kendo-scheduler-month-view>
+
+
+            <kendo-scheduler-day-view>
+            </kendo-scheduler-day-view>
+
+        </kendo-scheduler>
+    </div>
+</div>

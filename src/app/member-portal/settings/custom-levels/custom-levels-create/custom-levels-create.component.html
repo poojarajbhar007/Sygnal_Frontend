@@ -1,0 +1,57 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{formHeading}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="client-create-dialog" fxLayout="column">
+        <div class="hcc-page-wrapper p-x-24" fxLayout="column" fxFlex="100">
+            <div>
+                <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="customLevelForm"
+                    fxLayout="row wrap">
+                    <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-r-15">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.CustomLevels.Name' | translate}}</mat-label>
+                            <input (keypress)="omit_special_char($event)" matInput formControlName="name" required maxlength="400">
+                            <mat-error
+                                *ngIf="(customLevelForm.get('name').touched && customLevelForm.get('name').invalid)">{{'Shared.CommonErrorMessage.Required'
+                                | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="row wrap"
+                        class="select-roles date-form-field-custom multiselect multi-hgt m-r-0">
+                        <mat-label>{{'App.Dashboard.Settings.CustomLevels.RolesLabel' |
+                            translate}}</mat-label>
+                        <custom-multi-select fxFlex="100" fxLayout="column" [parentFormControl]="customLevelForm.get('customLevelRoles')" [textName]="'roleName'" [valueName]="'roleId'" [data] = "roles" [placeHolder]="rolesPlaceholder"></custom-multi-select>
+                        <mat-error
+                            *ngIf="(customLevelForm.get('customLevelRoles').touched && customLevelForm.get('customLevelRoles').invalid)">{{'Shared.CommonErrorMessage.Required'
+                            | translate }}</mat-error>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+            <div>
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                    mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' |
+                    translate}}
+                </button>
+            </div>
+            <div>
+                <button *ngIf="!isViewMode" class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    (click)="saveCustomLevelDetails()" mat-flat-button name="account-info-add" id="account-info-add"
+                    type="button" fxFlex="nogrow">
+                    {{(data.id ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate}}
+                </button>
+                <button *ngIf="isViewMode" class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    (click)="isViewMode = false; changeFormEnableStatus()" mat-flat-button name="account-info-add"
+                    id="account-info-add" type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Edit' | translate}}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</div>

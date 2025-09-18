@@ -1,0 +1,139 @@
+<div fxFlex="100" fxLayout="row wrap">
+   
+    <div fxFlex="calc(80% - 15px)" fxLayoutAlign="start start" fxLayout="column" class="m-r-15">
+        <div class="search-panel-sec search-revamp m-b-15">
+            <div class="grip-upper">
+                <div class="search-section" fxLayoutAlign="space-between center" fxFlex="100">
+                    <div class="search-filter" fxFlex="25">
+                        <span><mat-icon>search</mat-icon></span>
+                        <input #searchField matInput formControlName="email" [placeholder]="globalSearchPlaceholder"
+                            [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+                    </div>
+                    <div>
+                        <span class="filter-btn p-x-20 m-r-15" (click)="toggleFilterModal()">
+                            <i class="fa fa-filter" aria-hidden="true"></i>
+                            <i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-container modal-revamp" *ngIf="isOpened">
+                <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" fxLayout="column" fxFlex="100" [formGroup]="filterFormGroup">
+                    <div class="close-btn" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                    <div fxFlex="100" fxLayout="row">
+                        <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-b-15 m-r-15" appearance="outline">
+                            <mat-label class="m-t-0">
+                                {{
+                                'App.Dashboard.Employee.OverviewTab.ShiftStartDateTime' |
+                                translate
+                                }}
+                            </mat-label>
+                            <kendo-datepicker [(value)]="startDate" class="w-100pcnt h-50"  formControlName="startDate" [format]="'dd/MM/yyyy'" ></kendo-datepicker>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-b-15 m-r-15" appearance="outline">
+                            <mat-label class="m-t-0">
+                                {{
+                                'App.Dashboard.Employee.OverviewTab.ShiftEndDateTime' |
+                                translate
+                                }}
+                            </mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50 endDate" [(value)]="endDate"  formControlName="endDate" [format]="'dd/MM/yyyy'" ></kendo-datepicker>
+                        </div>
+                     
+                    </div>
+        
+                    <div class="btn-pane">
+                        <button mat-flat-button class="btn-new-theme bg-color-white-new-theme m-b-10" (click)="resetFormGroup()">
+                            {{'Shared.FormButtons.Clear' | translate}}
+                        </button>
+                        <button mat-flat-button class="btn-new-theme bg-color-blue-new-theme m-b-10"  (click)="applyFilter()">
+                            {{'Shared.FormButtons.Apply' | translate}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true"  [columnMenu]="{filter: true}" [pageSize]="state.take" [skip]="state.skip" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+            info: paginationConfig.info,
+            previousNext : paginationConfig.previousNext,
+            type: paginationConfig.type,
+            pageSizes: paginationConfig.pageSizes}"
+                    [sort]="state.sort" [filter]="state.filter" [sortable]="true" (dataStateChange)="dataStateChange($event)" [resizable]="true">
+
+            <kendo-grid-column field="Id" title="{{'App.Dashboard.Employee.OverviewTab.ShiftId' | translate}}" width="70" [sticky]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.shiftId}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="actualStartDate" title="{{'App.Dashboard.Employee.OverviewTab.ShiftStartDateTime' | translate}}" width="70" [sticky]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.startDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="actualEndDate" title="{{'App.Dashboard.Employee.OverviewTab.ShiftEndDateTime' | translate}}" width="70" [sticky]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.endDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="clientName" title="{{'App.Dashboard.Employee.OverviewTab.Clients' | translate}}" width="70" [sticky]="true" [sortable]="false" >
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div>
+                        {{ dataItem.clientName[0] ? dataItem.clientName[0] : 'N/A'}}
+                        <span *ngIf="dataItem.clientName.length > 1" class="split-records" matTooltip="{{ dataItem.clientName.slice(1)}}">
+                            +{{ dataItem.clientName.length - 1 }}
+                        </span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="shiftTotalDuration" title="{{'App.Dashboard.Employee.OverviewTab.TotalShiftDuration' | translate}}" width="70" [sticky]="true" [sortable]="false" >
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ getScheduleDuration(dataItem.startDate,dataItem.endDate)}}
+                </ng-template>
+            </kendo-grid-column>
+            <!-- <kendo-grid-column field="ShiftTotalEarning"
+                title="{{'App.Dashboard.Employee.OverviewTab.ShiftTotalEarning' | translate}}" width="70"
+                [sticky]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.shiftTotalEarning}}
+                </ng-template>
+            </kendo-grid-column> -->
+        </kendo-grid>
+    </div>    
+    <div fxFlex="calc(20% - 15px)" fxLayout="column" class="teammember-rates">
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="w-100pcnt">
+            <h4 class="m-t-0 m-b-10">Rates</h4>
+        </div>
+        <div fxFlex="100" fxLayout="column">
+            <div class="light-blue-card w-100pcnt">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.Employee.OverviewTab.PublicHolidayRate' | translate}}</p>
+                    <p><strong>{{employeeRate.publicHolidayRate !== null ? '$' +
+                            employeeRate.publicHolidayRate : ''}}</strong></p>
+                </div>
+            </div>
+            <div class="light-blue-card w-100pcnt">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.Employee.OverviewTab.WeekendRate' | translate}}</p>
+                    <p><strong>{{employeeRate.weekendRate !== null ? '$' + employeeRate.weekendRate : ''
+                            }}</strong></p>
+                </div>
+            </div>
+            <div class="light-blue-card w-100pcnt">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.Employee.OverviewTab.SleepoverRate' | translate}}</p>
+                    <p><strong>{{employeeRate.sleepoverRate !== null ? '$' + employeeRate.sleepoverRate :
+                            ''}}</strong></p>
+                </div>
+            </div>
+            <div class="light-blue-card w-100pcnt">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <p>{{'App.Dashboard.Employee.OverviewTab.DailyRate' | translate}}</p>
+                    <p><strong>{{employeeRate.hourlyRate !== null ? '$' + employeeRate.hourlyRate :
+                            ''}}</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

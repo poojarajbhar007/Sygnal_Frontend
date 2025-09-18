@@ -1,0 +1,181 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">
+            {{getHeader()}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div fxLayout="column">
+            <div class="hcc-page-wrapper">
+                <div class="create-client-forms" [formGroup]="formGroup" fxLayout="column">
+                    <div fxFlex="100" fxLayout="row wrap" class="m-b-20 m-t-0">
+                        <mat-label>{{'App.Dashboard.Settings.Debtor.Create.Status' |
+                            translate}}</mat-label>
+                        <mat-slide-toggle class="m-l-15" formControlName="isActive" (change)="changeStatusToggle($event)"></mat-slide-toggle>
+                    </div>
+                    <div fxFlex="100" fxLayout="column" class="hide-row">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Debtor.Create.Type' |
+                                translate}}</mat-label>
+                            <mat-select formControlName="debtorTypeId" required [disabled]="true">
+                                <mat-option *ngFor="let item of debtorType" [value]="item.value * 1">
+                                    {{item.name}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error
+                                *ngIf="(formGroup.get('debtorTypeId').touched && formGroup.get('debtorTypeId').invalid)">{{'Shared.CommonErrorMessage.Required'
+                                | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="100" class="m-b-10" fxLayout="row" fxLayoutAlign="space-between start">
+                        <mat-form-field fxFlex="calc(50% - 15px)" appearance="outline" class="m-r-15">
+                            <mat-label>{{'App.Dashboard.Settings.Debtor.Create.CustomFlags' |
+                                translate}}</mat-label>
+                            <mat-select formControlName="customFlagsId" required>
+                                <mat-option *ngFor="let item of customFlags" [value]="item.value * 1">
+                                    {{item.name}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error
+                                *ngIf="(formGroup.get('customFlagsId').touched && formGroup.get('customFlagsId').invalid && formGroup.get('customFlagsId').errors?.required)">{{'Shared.CommonErrorMessage.Required'
+                                | translate }}</mat-error>
+                        </mat-form-field>
+                        <mat-form-field fxFlex="calc(50% - 0px)" appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Debtor.Create.Name' |
+                                translate}}</mat-label>
+                            <input matInput formControlName="name" required maxlength="50">
+                            <mat-error class="error-msg">{{'Shared.CommonErrorMessage.Required' | translate
+                                }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="m-b-10" *ngIf="debtorTypeId === 2" fxFlex="100" fxLayout="row" fxLayoutAlign="space-between start">
+                        <mat-form-field fxFlex="49" appearance="outline" class="m-r-15">
+                            <mat-label>{{'App.Dashboard.Settings.Debtor.Create.Code' |
+                                translate}}</mat-label>
+                            <input matInput formControlName="code" maxlength="100">
+                            <mat-error class="error-msg">{{'Shared.CommonErrorMessage.Required' | translate
+                                }}</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <h4 class="m-t-0">{{'App.Dashboard.Settings.Debtor.Create.ContactInfo' | translate}}</h4>
+                    <div class="m-b-10" fxFlex="100" fxLayout="row" fxLayoutAlign="space-betwen start">
+                        <mat-form-field fxFlex="calc(50% - 15px)" appearance="outline" class="m-r-15">
+                            <mat-label>{{'App.Dashboard.Settings.Debtor.Create.Email' |
+                                translate}}</mat-label>
+                            <input type="text" matInput formControlName="email" maxlength="100">
+                            <mat-error *ngIf="formGroup?.controls?.email?.errors?.required">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error class="email-field-validation" *ngIf="formGroup?.controls?.email?.errors?.email">
+                                {{'Shared.CommonErrorMessage.InvalidEmailValidation' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                        <mat-form-field fxFlex="calc(50% - 0px)" appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Debtor.Create.Mobile' |
+                                translate}}</mat-label>
+                            <input type="text"  (keypress)="numberOnly($event)" matInput formControlName="mobileNo">
+                            <mat-error *ngIf="formGroup?.controls?.mobileNo?.errors?.required">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(formGroup?.controls?.mobileNo?.errors?.maxlength || formGroup?.controls?.mobileNo?.errors?.minlength) && !formGroup?.controls?.mobileNo?.errors?.pattern">
+                                {{'Shared.CommonErrorMessage.InvalidLength10digits' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="m-b-10" fxFlex="100" fxLayout="row" fxLayoutAlign="space-betwen start">
+                        <mat-form-field fxFlex="calc(50% - 15px)" appearance="outline" class="m-r-15">
+                            <mat-label>{{'App.Dashboard.Settings.Debtor.Create.Phone' |
+                                translate}}</mat-label>
+                            <input type="text"  (keypress)="numberOnly($event)" matInput formControlName="phoneNo">
+                            <mat-error *ngIf="formGroup?.controls?.phoneNo?.errors?.required">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(formGroup?.controls?.phoneNo?.errors?.maxlength || formGroup?.controls?.phoneNo?.errors?.minlength) && !formGroup?.controls?.phoneNo?.errors?.pattern">
+                                {{'Shared.CommonErrorMessage.InvalidLength10digits' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                        <mat-form-field fxFlex="calc(50% - 0px)" appearance="outline">
+                            <mat-label>{{'Shared.CommonFormFields.Address' | translate}}</mat-label>
+                            <input matInput type="text" class="address-input" [readonly]="true"
+                                placeholder="{{'Shared.CommonFormFields.Address' | translate}}"
+                                formControlName="addressLine1">
+                            <span class="search-address-icon"
+                                (click)="toggleAddressForm()"><mat-icon>search</mat-icon></span>
+                                <mat-error class="error-msg">{{'Shared.CommonErrorMessage.Required' | translate
+                                }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <h4 class="m-t-0" *ngIf="debtorTypeId === 2">{{'App.Dashboard.Settings.Debtor.Create.OtherInfo' | translate}}</h4>
+                    <div class="m-b-10" *ngIf="debtorTypeId === 2" fxFlex="100" fxLayout="row" fxLayoutAlign="space-between start">
+                        <mat-form-field fxFlex="calc(50% - 15px)" appearance="outline" class="m-r-15">
+                            <mat-label>{{'App.Dashboard.Settings.Debtor.Create.BusinessName' |
+                                translate}}</mat-label>
+                            <input matInput formControlName="businessName" required maxlength="100">
+                            <mat-error class="error-msg">{{'Shared.CommonErrorMessage.Required' | translate
+                                }}</mat-error>
+                        </mat-form-field>
+                        <mat-form-field fxFlex="calc(50% - 0px)" appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Debtor.Create.ABN' | translate}}</mat-label>
+                            <input matInput formControlName="businessNo" maxlength="20">
+                            <mat-error class="error-msg">{{'Shared.CommonErrorMessage.Required' | translate
+                                }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap" *ngIf="false">
+                        <mat-label>{{ 'App.Dashboard.Settings.Debtor.Create.BillingType' | translate
+                            }}</mat-label>
+                        <div fxFlex="calc(100% - 250px)" fxFlex.xs="100" fxLayout="row wrap">
+                            <mat-label class="pershift">{{'App.Dashboard.Settings.Debtor.Create.PerShift' |
+                                translate}}</mat-label>
+                            <mat-slide-toggle class="m-t-15 m-l-15 m-r-15" formControlName="isPerShift"
+                                (change)="isPerShiftChange($event)"></mat-slide-toggle>
+                            <mat-label class="weekly">{{'App.Dashboard.Settings.Debtor.Create.Weekly' |
+                                translate}}</mat-label>
+                        </div>
+                        <div fxLayout="column" class="shift-day-selection">
+                            <mat-button-toggle-group *ngIf="selectedWeekDay >= 0" [disabled]="isView"
+                                #group="matButtonToggleGroup" name="days" aria-label="days" multiple>
+                                <ng-container *ngFor="let day of weekDays; index as i">
+                                    <mat-button-toggle disabled value="i" [checked]="setToggleValue(day.id)"
+                                        (click)="daySelection(day.id)">
+                                        {{getNameFromString(day.name)}}
+                                    </mat-button-toggle>
+                                </ng-container>
+                            </mat-button-toggle-group>
+                            <mat-error *ngIf="selectedWeekDay == 0">{{'Shared.CommonErrorMessage.Required' | translate
+                                }}</mat-error>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <div>
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button
+                    type="button" mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' |
+                    translate}}
+                </button>
+            </div>
+            <div fxLayout="row wrap" class="create-client-forms">
+                <div *ngxPermissionsOnly="['ManageDebtor']">
+                    <button *ngIf="isView" class="bg-color-primary dialog-btn" (click)="edit()" mat-flat-button
+                        name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                        {{'Shared.FormButtons.Edit' | translate}}
+                    </button>
+                </div>
+                <button *ngIf="!isView" class="bg-color-primary dialog-btn" (click)="save()" mat-flat-button
+                    name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Save' | translate}}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</div>

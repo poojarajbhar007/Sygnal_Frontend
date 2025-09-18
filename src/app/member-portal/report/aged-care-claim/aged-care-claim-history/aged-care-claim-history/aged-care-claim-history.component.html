@@ -1,0 +1,110 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">
+        <h2 class="m-b-0" fxFlex="100">{{'App.Dashboard.Report.AgedCareClaims.AgedCareClaimHistory' |
+            translate }}</h2>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center"
+            class="search-panel-sec m-b-20 m-t-15 search-revamp">
+            <div class="search-filter search-filter-landing">
+                <span><mat-icon>search</mat-icon></span><input matInput (input)="searchTextChanged($event.target.value)" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+            </div>
+            <div fxLayoutAlign="space-between end">
+                <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i></span>
+                <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" (click)="clearFilters()"
+                    *ngIf="downloadId > 0" mat-flat-button name="account-info-add"
+                    type="button">{{'App.Dashboard.Roster.DebtorBillingExport.ViewAll' |
+                    translate }}</button>
+                <button *ngxPermissionsOnly="['ManageAgedCareClaim']" class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button
+                    name="account-info-add" type="button" (click)="openDialogCreateAgedCareClaimReport()">Create</button>
+            </div>
+            <div class="modal-container modal-revamp" *ngIf="isOpened" fxLayout="column">
+                <div class="create-client-forms modal-forms" [formGroup]="filterForm" (ngSubmit)="filterFormSubmit()" fxFlex="100" fxLayout="column">
+                    <div class="close-btn" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                    <div fxFlex="100" fxLayout="row">
+                        <div fxFlex="calc(33% - 15px)" class="m-b-20 date-form-field-custom m-r-15">
+                            <mat-label>{{'App.Dashboard.Report.DebtorBillingExport.RosterStartDate' |
+                                translate}}</mat-label>
+                            <kendo-datepicker formControlName="fromDateWithoutTime" format="dd/MM/yyyy"></kendo-datepicker>
+                        </div>
+                        <div fxFlex="calc(33% - 15px)" class="m-b-20 date-form-field-custom m-r-15">
+                            <mat-label>{{'App.Dashboard.Report.DebtorBillingExport.RosterEndDate' | translate}}</mat-label>
+                            <kendo-datepicker formControlName="toDateWithoutTime" format="dd/MM/yyyy"></kendo-datepicker>
+                        </div>                        
+                    </div>
+                    <div fxFlex="100" fxLayout="row">
+                        <div fxFlex="calc(33% - 15px)" class="m-b-20 date-form-field-custom m-r-15">
+                            <mat-label>{{'App.Dashboard.Report.ClientExpenseExport.CreatedDate' |
+                                translate}}</mat-label>
+                            <kendo-datepicker formControlName="createdDateWithoutTime" format="dd/MM/yyyy"></kendo-datepicker>
+                        </div>
+                        <mat-form-field fxFlex="calc(33% - 15px)" class="filter-createdBy" appearance="outline">
+                            <mat-label>{{'App.Dashboard.Roster.DebtorBillingExport.CreatedBy' |
+                                translate}}</mat-label>
+                            <mat-select formControlName="createdByName" name="createdByName" id="createdByName">
+                                <mat-option [value]="''">
+                                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                </mat-option>
+                                <mat-option *ngFor="let option of filterCreatedbyList" [value]="option.value">
+                                    {{option.name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="filterFormReset()" class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="filterFormSubmit()" class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn">
+                        {{'Shared.FormButtons.Apply' | translate}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100">
+        <kendo-grid class="grid-new-theme grid-height2" [data]="gridData" [pageSize]="state.take" [skip]="state.skip" [resizable]="true"
+            [columnMenu]="true" [selectable]="true" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="clientType"
+                title="{{'App.Dashboard.Roster.DebtorBillingExport.ClientType' | translate}}" width="100">
+            </kendo-grid-column>
+            <kendo-grid-column field="fromDate"
+                title="{{'App.Dashboard.Report.DebtorBillingExport.RosterStartDate' | translate}}" width="150"
+                filter="date" format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.fromDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="toDate"
+                title="{{'App.Dashboard.Report.DebtorBillingExport.RosterEndDate' | translate}}" width="150"
+                filter="date" format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.toDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>            
+            <kendo-grid-column field="createdDate"
+                title="{{'App.Dashboard.Roster.DebtorBillingExport.CreatedDate' | translate}}" width="150" filter="date"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdByName"
+                title="{{'App.Dashboard.Roster.DebtorBillingExport.CreatedBy' | translate}}" width="180">
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate }}" width="80" field="actions" class="d-flex">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon" [ngClass]="{'status-label-report': dataItem.blobURL}" (click)="downloadFile(dataItem.blobURL)"
+                        [matTooltip]="(dataItem.blobURL? 'App.Dashboard.Roster.DebtorBillingExport.Download' : 
+                                'App.Dashboard.Report.ClientExpenseExport.Pending') | translate">
+                        <img [src]="getDownloadImage(dataItem.blobURL)" alt="">
+                </button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Roster.EventCreateFormLabels.AddLineItem' | translate}}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+
+    <div class="add-item-line-form">
+        <div class="create-client-forms">
+            <div class="landing-page-new-theme m-b-15">
+                <kendo-grid class="grid-height2 grid-new-theme" [data]="lineItemData" [height]="275">
+                    <kendo-grid-column field="">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <input type="checkbox"/>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="ratio" title="{{'App.Dashboard.Roster.EventCreateFormLabels.Ratio' | translate}}"></kendo-grid-column>
+                    <kendo-grid-column field="itemNumber" title="{{'App.Dashboard.Roster.EventCreateFormLabels.ItemNumber' | translate}}"></kendo-grid-column>
+                    <kendo-grid-column field="itemDescription" title="{{'App.Dashboard.Roster.EventCreateFormLabels.ItemDescription' | translate}}"></kendo-grid-column>
+                    <kendo-grid-column field="shiftType" title="{{'App.Dashboard.Roster.EventCreateFormLabels.ShiftType' | translate}}"></kendo-grid-column>
+                </kendo-grid>
+            </div>
+        </div>
+        <div fxLayout="row" class="btn-outter-pane">
+            <div class="btn-pane roster-new-theme-btn" fxFlex="50">
+                <button class="cancel-btn cmn-btn m-r-15" mat-flat-button type="button">Cancel</button>
+                <button class="save-btn cmn-btn" mat-flat-button type="button">Save</button>
+            </div>
+        </div>
+    </div>
+</div>

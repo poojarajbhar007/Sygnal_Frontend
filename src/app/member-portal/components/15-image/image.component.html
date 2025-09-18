@@ -1,0 +1,8 @@
+﻿
+<div fxFlex="100" class="new-component p-b-15" fxLayout="row wrap">
+    <h3 class="component-title" [ngClass]="isClientForm ? 'image-c-label' : ''" fxFlex="100">{{!isClientForm ? component.value.displayOrder + " . " : '' + component.value.displayName}}</h3>
+    <div *ngFor="let attacment of attachments">
+        <img src="{{attacment.image}}" />
+    </div>
+
+</div>

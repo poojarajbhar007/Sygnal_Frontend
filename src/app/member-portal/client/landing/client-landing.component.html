@@ -1,0 +1,210 @@
+﻿<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div class="header-text">
+        <h2>Clients</h2>
+        <span (click)="toggleHeader()" *ngxPermissionsOnly="['ViewAllClient','ViewAllInSubsidiaries','ViewSpecificClients', 'ViewAsCaseManager']">
+            <mat-icon *ngIf="!headerEnabled">keyboard_arrow_down</mat-icon>
+            <mat-icon *ngIf="headerEnabled">keyboard_arrow_up</mat-icon>
+        </span>
+    </div>
+    <div [@expandCollapse] *ngIf="headerEnabled" fxFlex="100" class="client-header-custom" fxLayout="row wrap">
+            <mat-card class="m-r-20" fxFlex="calc(20% - 20px)" fxFlex.md="calc(50% - 20px)" fxFlex.sm="100%"
+                fxFlex.xs="100%">
+                <div class="info-box" fxLayout="row" fxLayoutAlign="space-between start">
+                    <div fxLayout="column" class="infor-stat">
+                        <span class="count color-blue">{{clientHeaderDetails.totalClients}}</span>
+                        <span class="category-name fntcolor-grey2">{{'App.Dashboard.ClientSearch.TotalClients' |
+                            translate}}</span>
+                    </div>
+                    <div fxLayout="column">
+                        <img src="../../../assets/images/total-clients-icon.svg" alt="">
+                    </div>
+                </div>
+            </mat-card>
+            <mat-card class="m-r-20" fxFlex="calc(20% - 20px)" fxFlex.md="calc(50% - 20px)" fxFlex.sm="100%"
+                fxFlex.xs="100%">
+                <div class="info-box" fxLayout="row" fxLayoutAlign="space-between start">
+                    <div fxLayout="column" class="infor-stat">
+                        <span class="count color-ligh-blue">{{clientHeaderDetails.debtorAdded}}</span>
+                        <span class="category-name fntcolor-grey2">{{'App.Dashboard.ClientSearch.DebtorAdded' |
+                            translate}}</span>
+                    </div>
+                    <div fxLayout="column">
+                        <img src="../../../assets/images/debtor-added-icon.svg" alt="">
+                    </div>
+                </div>
+            </mat-card>
+            <mat-card class="m-r-20" fxFlex="calc(20% - 20px)" fxFlex.md="calc(50% - 20px)" fxFlex.sm="100%"
+                fxFlex.xs="100%">
+                <div class="info-box" fxLayout="row" fxLayoutAlign="space-between start">
+                    <div fxLayout="column" class="infor-stat">
+                        <span class="count color-green">{{clientHeaderDetails.agreementSigned}}</span>
+                        <span class="category-name fntcolor-grey2">{{'App.Dashboard.ClientSearch.AgreementSigned' |
+                            translate}}</span>
+                    </div>
+                    <div fxLayout="column">
+                        <img src="../../../assets/images/agreement-signed-icon.svg" alt="">
+                    </div>
+                </div>
+            </mat-card>
+            <mat-card class="m-r-0" fxFlex="calc(20% - 0px)" fxFlex.md="calc(50% - 0px)" fxFlex.sm="100%"
+                fxFlex.xs="100%">
+                <div class="info-box" fxLayout="row" fxLayoutAlign="space-between start">
+                    <div fxLayout="column" class="infor-stat">
+                        <span class="count color-orange">{{clientHeaderDetails.agreementPending}}</span>
+                        <span class="category-name fntcolor-grey2">{{'App.Dashboard.ClientSearch.AgreementPending' |
+                            translate}}</span>
+                    </div>
+                    <div fxLayout="column">
+                        <img src="../../../assets/images/agreement-pending-icon.svg" alt="">
+                    </div>
+                </div>
+            </mat-card>
+    </div>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email"
+                [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder"
+                matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter"
+                    aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle"
+                    aria-hidden="true"></i></span>
+            <div *ngxPermissionsOnly="['ManageClient']">
+                <button class="btn-new-theme bg-color-blue-new-theme" (click)="openDialogClientCreateAndEdit()"
+                    mat-flat-button name="account-info-add" type="button">{{'App.Dashboard.ClientSearch.Create' |
+                    translate}}</button>
+            </div>
+        </div>
+        <div class="modal-container" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup">
+                <div class="close-btn m-b-15 m-t-10" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                <div class="date-form-field-custom multiselect m-b-15" appearance="outline">
+                    <mat-label>{{'App.Dashboard.ClientSearch.ClientType' | translate}}</mat-label>
+                    <custom-multi-select fxFlex="100" fxLayout="column"
+                        [parentFormControl]="filterFormGroup.get('clientType')" [textName]="'name'"
+                        [valueName]="'value'" [data]="clientTypesArray"
+                        [placeHolder]="clientTypePlaceholder"></custom-multi-select>
+                </div>
+                <div class="date-form-field-custom multiselect" appearance="outline">
+                    <mat-label>{{'App.Dashboard.ClientSearch.AgreementStatus' | translate}}</mat-label>
+                    <kendo-dropdownlist class="w-100pcnt h-50" [data]="agreementStatusTypesF" textField="label"
+                        [defaultItem]="defaultAgreement" valueField="value" formControlName="agreementStatus"
+                        [valuePrimitive]="true">
+                    </kendo-dropdownlist>
+                </div>
+                <div class="date-form-field-custom multiselect m-b-15" appearance="outline">
+                    <mat-label>{{'App.Dashboard.ClientSearch.Subsidiary' | translate}}</mat-label>
+                    <custom-multi-select fxFlex="100" fxLayout="column"
+                        [parentFormControl]="filterFormGroup.get('subsidiary')" [textName]="'name'"
+                        [valueName]="'value'" [data]="subsidiaries"
+                        [placeHolder]="subsidiaryPlaceholder"></custom-multi-select>
+                </div>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="resetFilter()"
+                        class="btn-new-theme bg-color-white-new-theme m-b-10">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="applyFilter()"
+                        class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                        {{'Shared.FormButtons.Apply' | translate}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div fxFlex="100"
+        *ngxPermissionsOnly="['ManageClient','ViewAllClient','ViewAllInSubsidiaries','ViewSpecificClients', 'ViewAsCaseManager', 'ViewStaffAssignedClients']">
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+            [skip]="state.skip" [loading]="isLoading" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+            (cellClick)="onCellClick($event)" (dataStateChange)="dataStateChange($event)" [columnMenu]="{filter: true}"
+            [pageable]="{ buttonCount: paginationConfig.buttonCount,
+            info: paginationConfig.info,
+            previousNext : paginationConfig.previousNext,
+            type: paginationConfig.type,
+            pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+            <kendo-grid-column field="clientCode" title="{{'App.Dashboard.ClientSearch.ClientId' | translate}}"
+                width="100">
+            </kendo-grid-column>
+            <kendo-grid-column field="client" title="{{'App.Dashboard.ClientSearch.ClientName' | translate}}"
+                width="230">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [matTooltip]="dataItem.client">{{dataItem.client}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="clientType" title="{{'App.Dashboard.ClientSearch.ClientType' | translate}}"
+                width="100">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.clientType ? dataItem.clientType : 'App.Dashboard.ClientSearch.NotApplicable' | translate
+                    }}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="referenceNo" title="{{'App.Dashboard.ClientSearch.ReferenceNumber' | translate}}"
+                width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.referenceNo ? dataItem.referenceNo : 'App.Dashboard.ClientSearch.NotApplicable' |
+                    translate }}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="availableFund"
+                *ngxPermissionsOnly="['ViewAllClient','ViewAllInSubsidiaries','ViewSpecificClients','ViewAsCaseManager']"
+                title="{{'App.Dashboard.ClientSearch.AvailableFunds' | translate}}" width="150" class="text-right">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.availableFund ? (dataItem.availableFund | currency) : (0 | currency)}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="subsidiary" title="{{'App.Dashboard.ClientSearch.Subsidiaries' | translate}}"
+                width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.subsidiary !== null && dataItem.subsidiary !== ' ' ? dataItem.subsidiary :
+                    'App.Dashboard.ClientSearch.NotApplicable' | translate }}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="caseManagerName" title="{{'App.Dashboard.ClientSearch.CaseManager' | translate}}"
+                width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.caseManagerName !== null && dataItem.caseManagerName !== ' ' ? dataItem.caseManagerName
+                    : 'App.Dashboard.ClientSearch.NotApplicable' | translate }}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="agreementStatus"
+                title="{{'App.Dashboard.ClientSearch.AgreementStatus' | translate}}" width="130" [hidden]="true">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter" [data]="agreementStatusTypes" textField="name"
+                        valueField="agreementStatus">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div>
+                        <span class="m-t-0 m-b-0 p-t-0 p-b-0"
+                            [ngClass]="{'textcolor-red': dataItem.agreementStatus == false, 'textcolor-green': dataItem.agreementStatus == true }">
+                            {{(dataItem.agreementStatus == true) ? 'Signed': 'Pending'}}
+                        </span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="mobile" title="{{'App.Dashboard.ClientSearch.Mobile' | translate}}" width="150"
+                [hidden]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.mobile ? dataItem.mobile : 'App.Dashboard.ClientSearch.NotApplicable' | translate }}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="status" title="{{'App.Dashboard.ClientSearch.ClientStatus' | translate}}"
+                [width]="80">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div fxFlex.md="50" fxFlex.sm="40">
+                        <mat-slide-toggle [disabled]="!isAllowToChangeStatus" class="m-t-0 opaque"
+                            [checked]="dataItem.status" (change)="showConfirmationDialog($event, dataItem)">
+                        </mat-slide-toggle>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <ng-template kendoGridLoadingTemplate>
+                <div class="loading-container">
+                    <mat-spinner [diameter]="50"></mat-spinner>
+                </div>
+            </ng-template>
+        </kendo-grid>
+    </div>
+</div>

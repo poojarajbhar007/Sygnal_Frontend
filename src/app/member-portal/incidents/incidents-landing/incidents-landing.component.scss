@@ -1,0 +1,20 @@
+.cell-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.grid-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.grid-icon img {
+    max-width: 100%;
+    max-height: 100%;
+}

@@ -1,0 +1,125 @@
+<div fxFlex="100" class="shift-notes-wrapper m-y-15">
+    <div fxFlex="100" class="create-client-forms m-b-30">
+        <div fxFlex="100" fxLayout="row wrap">
+            <!-- <div class="shift-note-selection m-r-20" fxFlex="calc(30% - 20px)" fxLayout="column">
+                <div class="search-panel-sec">
+                    <div class="grip-upper">
+                        <div class="search-filter">
+                            <span><mat-icon>search</mat-icon></span><input matInput formControlName="email"
+                                placeholder="Search...">
+                        </div>
+                        <div class="search-section">
+                            <span class="filter-btn"><i class="fa fa-filter" aria-hidden="true"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap" class="note-section m-t-30">
+                    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                        <div fxLayout="row wrap" fxLayoutAlign="start center">
+                            <span class="m-r-10"><img src="../../../../../../../assets/images/shift-note-image-demo.png" alt=""></span>
+                            <span class="shift-note-author m-r-10">Gayani Harishchandra</span>
+                            <span class="shift-note-date-time">10.06.2023 10.00 AM</span>
+                        </div>
+                        <div>
+                            <span class="shift-note-eventid m-r-10">Event ID: 32432</span>
+                            <span class="shift-note-category">Note</span>
+                        </div>
+                    </div>
+                    <div fxFlex="100" class="shift-note-text">
+                        <p>Adipiscing cursus tincidunt dui viverra mauris mi mauris ut non. Lectus massa aliquam sed 
+                        praesent vestibulum risus augue velit. In aliquam vel tincidunt quisque tortor quis. 
+                        Eu mi sit risus tellus eget non. Quam est eu quam consequat quis laoreet diam ac. 
+                        Sed purus mattis volutpat vel molestie id magna. Sem faucibus sit magna in proin risus augue velit...<span class="note-view-more">View More</span></p>
+                    </div>
+                </div>
+            </div> -->
+            <div class="shift-note-detail m-r-0" fxFlex="100" fxLayout="column">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="m-b-15">
+                    <div fxFlex="35" fxFlex.sm="100" class="date-form-field-custom multiselect" appearance="outline">
+                        <mat-label class="m-t-0">Category Type</mat-label>
+                        <kendo-multiselect class="w-100pcnt h-50" 
+                            [data]="clientNotesCategories" [textField]="'name'" [valueField]="'id'" 
+                            isRequired="true" [valuePrimitive]="true" [virtual]="{itemHeight: 40}" >
+                        </kendo-multiselect>
+                    </div>
+                    <div fxFlex="35" fxLayout="row wrap" fxFlex.sm="100" fxLayoutAlign="end center" class="date-form-field-custom" appearance="outline">
+                        <div class="shift-note-slider m-r-15">
+                            <div class="slider-label m-r-10">{{'App.Dashboard.Roster.EventCreateFormLabels.Private'| translate}}</div>
+                            <mat-slide-toggle></mat-slide-toggle>
+                        </div>
+                        <div class="shift-note-slider">
+                            <div class="slider-label m-r-10">{{'App.Dashboard.Roster.EventCreateFormLabels.Critical'| translate}}</div>
+                            <mat-slide-toggle></mat-slide-toggle>
+                        </div>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="grow-wrap">
+                    <textarea class="m-b-0" formControlName="parentNoteComment" id="text"
+                        onInput="this.parentNode.dataset.replicatedValue = this.value"
+                        placeholder="Type your note here"></textarea>
+                </div>
+                <div fxLayout="row wrap" class="attachments" fxLayoutAlign="space-between center">
+                    <div fxFlex="40" fxLayout="row wrap">
+                        <label for="inputTag" class="m-r-15">
+        
+                            <img src="../../../../../assets/images/icon-note-documment.svg" alt="">
+                            <input id="inputTag" type="file" (change)="fileSelectionChanged(0,$event)" />
+                            <br />
+                            <span id="documentName"></span>
+                        </label>
+                        <label for="inputTag">
+                            <img src="../../../../../assets/images/icon-note-image.svg" alt="">
+                            <input id="inputTag" type="file" (change)="fileSelectionChanged(0,$event)" />
+                            <br />
+                            <span id="imageName"></span>
+                        </label>
+                    </div>
+                    <div fxFlex="60" fxLayoutAlign="flex-end center">
+                        <button class="send-btn" mat-button
+                            (click)="addComment(0)"><img src="../../../../../assets/images/Icon feather-send.svg" alt=""
+                            class="m-r-10">Send</button>
+                    </div>
+                </div>
+                <!-- <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <div class="search-filter search-filter-landing shift-notes-search">
+                        <span><mat-icon>search</mat-icon></span><input matInput formControlName="email" placeholder="Search...">
+                    </div>
+                    <div>
+                        <button class="btn-new-theme bg-color-blue-new-theme" mat-flat-button
+                            name="account-info-add" type="button" (click)="showShiftNoteForm()">{{'App.Dashboard.Roster.EventCreateFormLabels.AddNote' | translate}}</button>
+                    </div>
+                </div> -->
+                <div fxFlex="100" fxLayout="row wrap" class="note-section m-t-30">
+                    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                        <div fxLayout="row wrap" fxLayoutAlign="start center">
+                            <span class="m-r-10"><img src="../../../../../../../assets/images/shift-note-image-demo.png" alt=""></span>
+                            <span class="shift-note-author m-r-10">Gayani Harishchandra</span>
+                            <span class="shift-note-date-time">10.06.2023 10.00 AM</span>
+                        </div>
+                        <div>
+                            <span class="shift-note-eventid m-r-10">Event ID: 32432</span>
+                            <span class="shift-note-category">Note</span>
+                        </div>
+                    </div>
+                    <div fxFlex="100" class="shift-note-text">
+                        <p>Adipiscing cursus tincidunt dui viverra mauris mi mauris ut non. Lectus massa aliquam sed 
+                        praesent vestibulum risus augue velit. In aliquam vel tincidunt quisque tortor quis. 
+                        Eu mi sit risus tellus eget non. Quam est eu quam consequat quis laoreet diam ac. 
+                        Sed purus mattis volutpat vel molestie id magna. Sem faucibus sit magna in proin risus augue velit...<span class="note-view-more">View More</span></p>
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                        <div class="shift-note-actions" fxLayout="row wrap">
+                            <div fxLayout="row wrap" fxLayoutAlign="center" class="m-r-10"><img class="m-r-5" src="../../../../../../../assets/images/shift-note-edit-icon.svg" alt=""><span>Edit</span></div>
+                            <div fxLayout="row wrap" fxLayoutAlign="center" class="m-r-10"><img class="m-r-5" src="../../../../../../../assets/images/shift-note-delete-icon.svg" alt=""><span>Delete</span></div>
+                            <div fxLayout="row wrap" fxLayoutAlign="center"><img class="m-r-5" src="../../../../../../../assets/images/shift-additional-note-icon.svg" alt=""><span>Add Additional Note</span></div>
+                        </div>
+                        <div>
+                            <span class="m-r-10"><img class="m-r-10" src="../../../../../../../assets/images/shift-note-comment-icon.svg" alt="">0</span>
+                            <span><img class="m-r-10" src="../../../../../../../assets/images/shift-note-attachment-icon.svg" alt="">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

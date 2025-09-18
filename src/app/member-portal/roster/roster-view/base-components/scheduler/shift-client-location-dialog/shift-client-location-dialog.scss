@@ -1,0 +1,26 @@
+
+  .shift-client-location{
+    flex-direction: column !important;
+    .address-block{
+        background-color: #E7F0F1;
+        padding:10px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        border: 1px solid #EBEFF3;
+    }
+    
+      .fa-star{
+          cursor: pointer;
+          margin-top: 3px;
+          color: rgb(156, 156, 156);
+          &::before{
+            font-size: 20px;
+          }
+          
+      &.checked {
+        color: orange;
+      }
+      }
+  }
+
+

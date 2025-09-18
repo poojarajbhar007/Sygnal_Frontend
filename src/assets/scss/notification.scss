@@ -1,0 +1,142 @@
+﻿.k-notification {
+	border-color: rgba(0, 0, 0, 0.12);
+	color: rgba(0, 0, 0, 0.87);
+	background-color: #fff;
+}
+
+.k-i-notification::before {
+	content: "";
+}
+
+.k-notification-group {
+	position: fixed;
+	display: -ms-inline-flexbox;
+	display: inline-flex;
+	-ms-flex-wrap: wrap;
+	flex-wrap: wrap;
+	max-height: 100%;
+	-ms-flex-direction: column-reverse;
+	flex-direction: column-reverse;
+}
+
+.k-notification-container {
+	margin: 7px 0;
+	display: -ms-inline-flexbox;
+	display: inline-flex;
+	vertical-align: top;
+}
+
+.k-notification-container-animating {
+	overflow: hidden;
+}
+
+.k-notification {
+	border-radius: 2px;
+	padding: 14px 16px;
+	border-width: 0;
+	border-style: solid;
+	font-size: 12px;
+	line-height: 2;
+	cursor: default;
+	position: relative;
+}
+
+.k-notification-wrap {
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-direction: row;
+	flex-direction: row;
+	-ms-flex-wrap: nowrap;
+	flex-wrap: nowrap;
+
+	> {
+		.k-icon {
+			margin-top: 4px;
+			margin-right: 4px;
+			-ms-flex: 0 0 auto;
+			flex: 0 0 auto;
+		}
+
+		.k-i-close, .k-i-group-delete::before {
+			margin-right: 0;
+			margin-left: 4px;
+			-ms-flex: 0 0 auto;
+			flex: 0 0 auto;
+			cursor: pointer;
+		}
+
+		.k-notification-content {
+			-ms-flex: 1 1 auto;
+			flex: 1 1 auto;
+		}
+	}
+}
+
+.k-rtl .k-notification .k-notification-wrap > .k-icon, [dir="rtl"] .k-notification .k-notification-wrap > .k-icon {
+	margin-right: 0;
+	margin-left: 4px;
+}
+
+.k-rtl .k-notification .k-notification-wrap > {
+	.k-i-close, .k-i-group-delete::before {
+		margin-left: 0;
+		margin-right: 4px;
+	}
+}
+
+[dir="rtl"] .k-notification .k-notification-wrap > {
+	.k-i-close, .k-i-group-delete::before {
+		margin-left: 0;
+		margin-right: 4px;
+	}
+}
+
+.k-ie9 .k-notification-wrap {
+	white-space: nowrap;
+
+	> {
+		.k-icon {
+			vertical-align: top;
+		}
+
+		.k-notification-content {
+			display: inline-block;
+			vertical-align: middle;
+			white-space: normal;
+		}
+	}
+}
+
+.k-notification-wrap > {
+	.k-i-close, .k-i-group-delete::before {
+		color: inherit;
+	}
+}
+
+.k-notification-group .k-notification {
+	box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12);
+}
+
+.k-notification-info {
+	border-color: #0058e9;
+	color: #fff;
+	background-color: #0058e9;
+}
+
+.k-notification-success {
+	border-color: #37b400;
+	color: #fff;
+	background-color: #37b400;
+}
+
+.k-notification-warning {
+	border-color: #ffc000;
+	color: #000;
+	background-color: #ffc000;
+}
+
+.k-notification-error {
+	border-color: #f31700;
+	color: #fff;
+	background-color: #f31700;
+}

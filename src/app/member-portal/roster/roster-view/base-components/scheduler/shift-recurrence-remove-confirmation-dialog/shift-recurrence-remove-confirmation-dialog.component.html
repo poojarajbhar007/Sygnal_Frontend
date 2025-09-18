@@ -1,0 +1,31 @@
+﻿<h2 mat-dialog-title fxFlex="100" fxLayout="column" class="txt-center m-b-0 shift-recur-title">{{'App.Dashboard.Roster.SiftRecurrenceRemoveConfirmationDialog.Title' | translate}}</h2>
+<h2 mat-dialog-title fxFlex="100" fxLayout="column" class="txt-center"><strong>{{'App.Dashboard.Roster.EventCreateFormLabels.RecurrenceSelection_sub'
+    | translate}}</strong></h2>
+<mat-dialog-content fxFlex="100" fxLayout="column">
+    <div class="hcc-form hcc-form-custom1" fxFlex="100" fxLayout="column">
+        <div fxFlex="100" fxLayout="column">
+        <div fxFlex="100" fxLayout="row wrap" class="recurrence-delete">
+            <mat-button-toggle-group name="fontStyle" [(ngModel)]="toggleValue" aria-label="Font Style" fxFlex="100" fxLayout="row wrap">
+                <div fxFlex="30">
+                <mat-button-toggle value="1"><img src="../../assets/images/delete-current-shift.svg" alt="">{{'App.Dashboard.Roster.SiftRecurrenceRemoveConfirmationDialog.lblOption1' | translate}}</mat-button-toggle>
+                </div>
+                <div fxFlex="30">
+                <mat-button-toggle value="2"><img src="../../assets/images/delete-upcoming-shifts.svg" alt="">{{'App.Dashboard.Roster.SiftRecurrenceRemoveConfirmationDialog.lblOption2' | translate}}</mat-button-toggle>
+                </div>
+                <div fxFlex="30">
+                <mat-button-toggle value="3"><img src="../../assets/images/delete-all-shifts.svg" alt="">{{'App.Dashboard.Roster.SiftRecurrenceRemoveConfirmationDialog.lblOption3' | translate}}</mat-button-toggle>
+                </div>
+            </mat-button-toggle-group>
+        </div>
+    </div>
+        <div fxFlex="100" fxLayout="column" class="message-list">
+            <div *ngIf="toggleValue == '1'" class="txt-center m-b-30 m-t-30"><strong>{{'App.Dashboard.Roster.SiftRecurrenceRemoveConfirmationDialog.MsgOption1' | translate}}</strong></div>
+            <div *ngIf="toggleValue == '2'" class="txt-center m-b-30 m-t-30"><strong>{{'App.Dashboard.Roster.SiftRecurrenceRemoveConfirmationDialog.MsgOption2' | translate}}</strong></div>
+            <div *ngIf="toggleValue == '3'" class="txt-center m-b-30 m-t-30"><strong>{{'App.Dashboard.Roster.SiftRecurrenceRemoveConfirmationDialog.MsgOption3' | translate}}</strong></div>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="center">
+    <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-l-15 m-b-30" mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial>{{'App.Dashboard.Roster.SiftRecurrenceRemoveConfirmationDialog.Buttons.Cancel' | translate}}</button>
+    <button class="bgcolor-blue fntcolor-white m-b-30" mat-flat-button type="button" fxFlex="nogrow" (click)="remove()">{{'App.Dashboard.Roster.SiftRecurrenceRemoveConfirmationDialog.Buttons.Proceed' | translate}}</button>
+</mat-dialog-actions>

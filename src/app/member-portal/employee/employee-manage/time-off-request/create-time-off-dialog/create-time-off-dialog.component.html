@@ -1,0 +1,68 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Employee.CreateTimeOff' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content class="hcc-dialog create-client-forms" fxLayout="row wrap" [formGroup]="formControl">
+    <div fxFlex="100" fxLayout="row wrap" [formGroup]="formControl">
+        <div fxFlex="49" fxLayout="row wrap" class="date-form-field-custom m-r-15">
+            <mat-label>{{'App.Dashboard.Employee.Timeoff.LeaveType' | translate}}</mat-label>
+            <kendo-dropdownlist class="w-100pcnt h-50" [data]="leaveTypes" formControlName="leaveTypeId"
+                [textField]="'name'" [valueField]="'value'" [valuePrimitive]="true" [defaultItem]="defaultLeaveType">
+            </kendo-dropdownlist>
+            <mat-error *ngIf="formControl.get('leaveTypeId').touched && formControl.get('leaveTypeId').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+    </div>
+    <div fxFlex="100" fxLayout="row wrap" class="m-t-10">
+        <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-r-15">
+            <mat-label>{{'App.Dashboard.Employee.Timeoff.StartDate' | translate}}</mat-label>
+            <kendo-datepicker placeholder="{{'App.Dashboard.Employee.Timeoff.DatePlaceholderMsg' | translate}}" formControlName="startDate" format="dd/MM/yyyy" [min]="minDate"></kendo-datepicker>
+            <mat-error *ngIf="formControl.get('startDate').touched && formControl.get('startDate').errors?.minError">
+                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+            </mat-error>
+            <mat-error *ngIf="formControl.get('startDate').touched && formControl.get('startDate').errors?.required">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+        <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-r-0">
+            <mat-label>{{'App.Dashboard.Employee.Timeoff.EndDate' | translate}}</mat-label>
+            <kendo-datepicker placeholder="{{'App.Dashboard.Employee.Timeoff.DatePlaceholderMsg' | translate}}" formControlName="endDate" format="dd/MM/yyyy" [min]="minDate"></kendo-datepicker>
+            <mat-error *ngIf="formControl.get('endDate').touched && formControl.get('endDate').errors?.minError">
+                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+            </mat-error>
+            <mat-error *ngIf="formControl.get('endDate').touched && formControl.get('endDate').errors?.required">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+    </div>
+    <div fxFlex="100" fxLayout="row wrap" class="custom-textarea m-t-10">
+        <kendo-label text="Reason" fxFlex="100">
+            <kendo-textarea placeholder="Reason"
+                [rows]="10"
+                resizable="vertical" formControlName="reason"></kendo-textarea>
+        </kendo-label>
+        <mat-error *ngIf="formControl.get('reason').touched && formControl.get('reason').errors?.maxlength">
+            {{('Shared.CommonErrorMessage.ExceedLimit' | translate).replace('{0}', '160') }}
+        </mat-error>
+        <mat-error *ngIf="formControl.get('reason').touched && formControl.get('reason').errors?.required">
+            {{'Shared.CommonErrorMessage.Required' | translate }}
+        </mat-error>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions class="btn-panel-fixed">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxLayoutGap="15px" fxFlex="100">
+        <div>
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                    mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' | translate}}
+            </button>
+        </div>
+        <div fxLayout="row wrap">
+            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    mat-flat-button type="button" (click)="showConfirmationDialog()">
+                {{'Shared.FormButtons.Save' | translate }}
+            </button>
+        </div>
+    </div>
+</mat-dialog-actions>

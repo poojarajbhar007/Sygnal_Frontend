@@ -1,0 +1,73 @@
+<div>
+        <div fxLayout="column">
+            <h2 fxFlex="100" class="m-b-0">{{'App.Dashboard.AgreementList.Agreements' | translate}}</h2>
+            <div class="header-area sticky-header" fxLayout="column" fxLayoutGap="15px" fxFlex="100">
+                <div class="button-panel" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToPreviousStage()" mat-flat-button
+                            type="button">
+                        <mat-icon>chevron_left</mat-icon>Back
+                    </button><span fxFlex></span>
+                    <button class="bgcolor-blue fntcolor-white" (click)="navigateToLink()" mat-flat-button name="account-info-add"
+                            type="button">
+                        {{'App.Dashboard.AgreementList.CreateBtn' | translate}}
+                    </button>
+                </div>
+            </div>
+            <client-basic-header-directive [userId]="userId"></client-basic-header-directive>
+        <div class="grid-area" fxFlex="100">
+            <kendo-grid class="grid-height2" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+                        [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+                        (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+                        <kendo-grid-command-column width="180">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <button kendoGridEditCommand class="k-primary m-r-10" (click)="navigateToLink(dataItem.id)"
+                                matTooltip="{{'App.Dashboard.AgreementList.ViewAgreement' | translate}}">
+                            <mat-icon>visibility</mat-icon>
+                        </button>
+                        <span *ngxPermissionsOnly="['RetireClientAgreement']">
+                                <button kendoGridEditCommand *ngIf="dataItem.agreementStatusName == 'Draft'" class="bgcolor-red fntcolor-white m-r-15" (click)="getStatusRemoveConfirmation(dataItem.id)"
+                                        matTooltip="{{'App.Dashboard.AgreementList.RetiredAgreement' | translate}}">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </span> 
+                            </ng-template>
+                        </kendo-grid-command-column>
+                <kendo-grid-column field="uniqueId" title="{{'App.Dashboard.AgreementList.AgreementId' | translate}}"
+                                   width="180">
+                </kendo-grid-column>
+                <kendo-grid-column field="clientTypeName" title="{{'App.Dashboard.AgreementList.ClientType' | translate}}"
+                                   width="200">
+                </kendo-grid-column>
+                <kendo-grid-column field="agreementStatusName" title="{{'App.Dashboard.AgreementList.Status' | translate}}"
+                                   width="200">
+                </kendo-grid-column>
+                <kendo-grid-column field="createdDate" title="{{'App.Dashboard.AgreementList.CreatedDate' | translate}}"
+                                   width="180" filter="date" format="{0:dd/MM/yyyy}">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.createdDate | dateFormat}}
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="reviewStatus" title="{{'App.Dashboard.AgreementList.ReviewStatus' | translate}}"
+                                   width="200">
+                    <ng-template kendoGridFilterCellTemplate let-filter>
+                        <custom-dropdown-filter [filter]="filter" [data]="reviewStatusTypes" textField="name"
+                                                valueField="reviewStatus">
+                        </custom-dropdown-filter>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <mat-chip-set *ngIf="dataItem.reviewStatus != 4">
+                            <mat-chip [ngClass]="{'bgcolor-orange': dataItem.reviewStatus == 0, 'fntcolor-white': true, 'bgcolor-grey2': dataItem.reviewStatus == 3 , 'bgcolor-green2': dataItem.reviewStatus == 1 }">
+                                {{reviewStatus[dataItem.reviewStatus]}}
+                            </mat-chip>
+                        </mat-chip-set>
+                    </ng-template>
+                </kendo-grid-column>
+            </kendo-grid>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,189 @@
+<!--Expense Detail View-->
+<div fxLayout="column" class="landing-page-new-theme transactions-grid">
+    <div fxLayout="row wrap" fxFlex="100" fxLayoutAlign="flex-end center" class="m-b-15">
+        <div *ngxPermissionsOnly="['ManageExpensesApprovals']">
+            <button *ngIf="isStatusChangeValid(36)" (click)="onExpenseStatusUpdate(36)" mat-flat-button
+                class="bgcolor-red btn-new-theme fntcolor-white m-r-10">{{'Shared.FormButtons.Reject' | translate }}</button>
+            <button *ngIf="isStatusChangeValid(35)" (click)="onExpenseStatusUpdate(35)" mat-flat-button
+                class="bgcolor-green btn-new-theme fntcolor-white">{{'Shared.FormButtons.Approve' | translate }}</button>
+            <button *ngIf="isStatusChangeValid(37)" (click)="onExpenseStatusUpdate(37)" mat-flat-button
+                class="bgcolor-green btn-new-theme fntcolor-white">{{'App.Dashboard.ClientManage.ExpensePane.MarkAsPaid' | translate }}</button>
+        </div>
+    </div>
+    <client-basic-header-directive [clientId]="clientId" [isLoginEnableToggleDisabled]="true" [isClientStatusToggleDisabled]="true"></client-basic-header-directive>
+    <!--Load Client Basic Header-->
+    <div class="landing-page m-t-10" fxLayout="column">
+        <div fxLayout="row wrap" fxFlex="100">
+            <div fxLayout="column" fxFlex="calc(65% - 15px)" class="m-r-15">
+                <mat-card fxLayout="column" class="m-b-20">
+                    <div fxLayout="row wrap" fxFlex="100" class="white-block">
+                        <div fxLayout="column" fxFlex="20" class="card-block">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.ExpenseID' |
+                                translate }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.uniqueExpenseId}}</p>
+                        </div>
+                        <div fxLayout="column" fxFlex="20" class="card-block">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.InvoiceNumber' |
+                                translate }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.invoiceNo}}</p>
+                        </div>
+                        <div fxLayout="column" fxFlex="20" class="card-block">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.FundType' |
+                                translate }}</label>
+                            <p class="result-text">{{(clientExpenseDetailView.fundType ? clientExpenseDetailView.fundType : 'N/A')}}</p>
+                        </div>
+                        <div fxLayout="column" fxFlex="20" class="card-block">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.ExpenseType' |
+                                translate }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.expenseType}}</p>
+                        </div>
+                        <div fxLayout="column" fxFlex="20" class="card-block">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.DateOfExpenses' |
+                                translate }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.dateOfExpense | dateFormat}}</p>
+                        </div>
+                    </div>
+                    <div fxLayout="row wrap" fxFlex="100" class="grey-block">
+                        <div fxLayout="column" fxFlex="25" class="card-block">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.CreatedDate' |
+                                translate }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.createdDate | dateTimeFormat}}</p>
+                        </div>
+                        <div fxLayout="column" fxFlex="50" class="card-block">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.CreatedBy' |
+                                translate }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.createdBy}}</p>
+                        </div>
+                        <div fxLayout="column" fxFlex="25" class="card-block status">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.Status' |
+                                translate }}</label>
+                            <mat-chip-set>
+                                <mat-chip
+                                    [ngClass]="{'bgcolor-orange': clientExpenseDetailView.status == 'Pending' , 'bgcolor-green2': clientExpenseDetailView.status == 'Approved' , 'bgcolor-red': clientExpenseDetailView.status == 'Rejected', 'bgcolor-blue': clientExpenseDetailView.status == 'Paid' , 'fntcolor-white': 'true'}">
+                                    {{clientExpenseDetailView.status}}
+                                </mat-chip>
+                            </mat-chip-set>
+                        </div>
+                    </div>
+                </mat-card>
+                <mat-card fxLayout="column">
+                    <div fxLayout="row wrap" fxFlex="100" class="payment-infor">
+                        <div fxLayout="column" fxFlex="100" class="header-title">
+                            <h4>{{'App.Dashboard.ClientManage.ExpensePane.PaymentDetails' | translate }}</h4>
+                        </div>
+                        <div fxLayout="column" fxFlex="40" class="m-b-10">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.SupplierPayee' |
+                                translate }}</label>
+                            <p class="result-text">
+                                <span #payeeNameElement [ngStyle]="viewMore(payeeNameElement)"
+                                    class="payee-para">{{clientExpenseDetailView.payeeName}}</span>
+                                <span *ngIf="clientExpenseDetailView.payeeName.length && isShowViewMore" class="view-more-btn"
+                                    (click)="toggleViewMore()">
+                                    {{isViewMore ? "View More" : "View Less"}}
+                                </span>
+                            </p>
+                        </div>
+                        <div fxLayout="column" fxFlex="40" class="m-b-10">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.Email' |
+                                translate }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.payeeEmail}}</p>
+                        </div>
+                        <div fxLayout="column" fxFlex="20" class="m-b-10">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.Mobile' |
+                                translate }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.payeeMobileNo}}</p>
+                        </div>
+                        <div fxLayout="column" fxFlex="40" class="">
+                            <label for="" class="grey-label">{{ clientExpenseDetailView.accountNumber ?
+                                ('App.Dashboard.ClientManage.ExpensePane.BSBNumber' | translate) :
+                                ('App.Dashboard.ClientManage.ExpensePane.BPayNumber' | translate) }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.bsb ?
+                                clientExpenseDetailView.bsb:('App.Dashboard.ClientManage.ExpensePane.NA' | translate)}}
+                            </p>
+                        </div>
+                        <div fxLayout="column" fxFlex="40" class="">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.AccountNumber' |
+                                translate }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.accountNumber ?
+                                clientExpenseDetailView.accountNumber:('App.Dashboard.ClientManage.ExpensePane.NA' |
+                                translate)}}</p>
+                        </div>
+                        <div fxLayout="column" fxFlex="20" class="">
+                            <label for="" class="grey-label">{{'App.Dashboard.ClientManage.ExpensePane.CDCNumber' |
+                                translate }}</label>
+                            <p class="result-text">{{clientExpenseDetailView.careRecipientId ?
+                                clientExpenseDetailView.careRecipientId:('App.Dashboard.ClientManage.ExpensePane.NA' |
+                                translate)}}</p>
+                        </div>
+                    </div>
+                    <div fxLayout="row wrap" fxFlex="100" class="inovices">
+                        <div fxLayout="column" fxFlex="100" class="header-title">
+                            <h4 class="m-t-0 m-b-5">{{'App.Dashboard.ClientManage.ExpensePane.Invoices' | translate }}
+                            </h4>
+                        </div>
+                        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="flex-start space-around">
+                            <div class="invoice-details" fxLayout="row wrap"
+                                *ngFor="let expenseUploadDetail of clientExpenseDetailView.expenseUploadDetails">
+                                <mat-card (click)="viewPreview(expenseUploadDetail.documentUrl)">
+
+                                    <div fxLayout="row wrap">
+                                        <mat-icon>
+                                            insert_drive_file</mat-icon>
+                                        <p class="m-l-5">{{expenseUploadDetail.documentName}}</p>
+                                    </div>
+                                </mat-card>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxLayout="row wrap" fxFlex="100" class="product-items">
+                        <div fxLayout="column" fxFlex="100" class="header-title">
+                            <h4>{{'App.Dashboard.ClientManage.ExpensePane.Items' | translate }}</h4>
+                        </div>
+                        <kendo-grid class="grid-height2" [data]="clientExpenseDetailView.expenseItemDetails"
+                            [sortable]="true" [filterable]="false">
+                            <kendo-grid-column field="name" width="120"
+                                title="{{'App.Dashboard.ClientManage.ExpensePane.ItemName' | translate }}">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="description" width="120"
+                                title="{{'App.Dashboard.ClientManage.ExpensePane.ItemDescription' | translate }}">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="unitPrice" width="120"
+                                title="{{'App.Dashboard.ClientManage.ExpensePane.UnitPrice' | translate }}">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="quantity" width="120"
+                                title="{{'App.Dashboard.ClientManage.ExpensePane.Quantity' | translate }}">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="amount" width="80"
+                                title="{{'App.Dashboard.ClientManage.ExpensePane.Amount' | translate }}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.amount | kendoNumber:'c'}}
+                                </ng-template>
+                            </kendo-grid-column>
+
+                        </kendo-grid>
+                    </div>
+                    <div fxLayout="row wrap" fxFlex="100" fxLayoutAlign="space-between center"
+                        class="invoice-total m-b-30">
+                        <div>
+                            <p>{{'App.Dashboard.ClientManage.ExpensePane.InvoiceTotal' | translate }}:</p>
+                        </div>
+                        <div>
+                            <p><strong>{{calculateInvoiceSum() | kendoNumber:'c'}}</strong></p>
+                        </div>
+                    </div>
+                </mat-card>
+            </div>
+            <div fxLayout="row wrap" fxFlex="35" class="m-b-30 img-preview">
+                <div class="placeholder-show" [ngClass]="{'placeholder-hide': (isPdf() || isImage()) == true}">
+                    <h3>{{'App.Dashboard.ClientManage.ExpensePane.ImagePrevew' | translate }}</h3>
+                </div>
+                <iframe *ngIf="isPdf()" [src]="safeUrl" width="100%" height="100%"></iframe>
+                <div *ngIf="isImage()">
+                    <div class="image-view">
+                        <img src="{{currentFileUrl}}" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

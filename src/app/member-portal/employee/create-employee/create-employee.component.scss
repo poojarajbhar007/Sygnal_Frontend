@@ -1,0 +1,31 @@
+.search-address-icon {
+    position: absolute;
+    right: -10px;
+    top: 5px;
+    background-color: #3d559d !important;
+    padding: 7px !important;
+    border-radius: 5px;
+    cursor: pointer;
+
+    mat-icon {
+        color: #fff !important;
+        display: block !important;
+    }
+}
+
+.modal-forms {
+    .k-multiselect {
+        font-size: 0px !important;
+    }
+
+    .multiselect-input {
+        mat-label {
+            top: -10px !important;
+        }
+    }
+
+    .address-input {
+        max-width: 380px !important;
+        overflow-x: auto !important;
+    }
+}

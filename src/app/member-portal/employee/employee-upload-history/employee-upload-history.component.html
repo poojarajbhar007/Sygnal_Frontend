@@ -1,0 +1,61 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">
+        <h2 class="m-b-0" fxFlex="100">{{'App.Dashboard.Employee.EmployeeUploadHistory.EmployeeUploadHistory' |
+            translate }}</h2>
+        <div class="p-y-15" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="15px" fxFlex="100">
+            <button class="btn-new-theme bg-color-blue-new-theme" (click)="clearFilters()" *ngIf="uploadId > 0" mat-flat-button
+                name="account-info-add" type="button">{{'App.Dashboard.TeamMemberRecordDownloadHistory.ViewAll' |
+                translate }}</button>
+            <button class="btn-new-theme bg-color-blue-new-theme" (click)="downloadTemplateFile()" *ngIf="!uploadId"
+                mat-flat-button name="account-info-add" type="button">{{'App.Dashboard.Employee.EmployeeUploadHistory.DownloadTemplate'
+                | translate }}</button>
+            <button class="btn-new-theme bg-color-blue-new-theme" (click)="fileInput.click()" *ngIf="!uploadId" mat-flat-button
+                name="account-info-add" type="button">{{'App.Dashboard.Employee.EmployeeUploadHistory.UploadFile' |
+                translate }}<input #fileInput type="file" (change)="uploadTemplateFile($event)"
+                    accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                    style="display:none;" /></button>
+        </div>
+    </div>
+    <div class="grid-area employee-upload" fxFlex="100">
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="createdDateWithoutTime"
+                title="{{'App.Dashboard.Employee.EmployeeUploadHistory.CreatedDate' | translate}}" width="150"
+                filter="date" format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="successCount"
+                title="{{'App.Dashboard.Employee.EmployeeUploadHistory.SuccessfullEntries' | translate}}" width="100">
+            </kendo-grid-column>
+            <kendo-grid-column field="totalRecords"
+                title="{{'App.Dashboard.Employee.EmployeeUploadHistory.TotalRecords' | translate}}" width="100">
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Employee.EmployeeUploadHistory.Status' | translate}}"
+                width="180" field="UploadStatus">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                        <span
+                            [ngClass]="{'textcolor-red': !dataItem.totalRecords, 'textcolor-green': dataItem.totalRecords }">
+                            {{((!dataItem.totalRecords) ? 'App.Dashboard.Employee.EmployeeUploadHistory.Pending' :
+                            'App.Dashboard.Employee.EmployeeUploadHistory.Completed') | translate}}
+                    </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate}}" width="50" field="Actions" class="d-flex">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon" *ngIf='dataItem.blobUrl' kendoGridEditCommand (click)="downloadUploadedFile(dataItem.blobUrl)"
+                        [matTooltip]="'App.Dashboard.Employee.EmployeeUploadHistory.Download' | translate"><img src="../../../../assets/images/grid-download-icon.svg" alt=""></button>
+                    <button class="grid-icon" *ngIf='dataItem.uploadErrors && dataItem.uploadErrors.length > 0 && dataItem.uploadErrors != "[]"' kendoGridEditCommand
+                        (click)="downloadErrorData(dataItem.uploadErrors)" [matTooltip]="'App.Dashboard.Employee.EmployeeUploadHistory.Download' | translate"
+                        [matTooltip]="'App.Dashboard.Employee.EmployeeUploadHistory.DownloadErrorsList' | translate"><img src="../../../../assets/images/grid-errorlist-download.svg" alt=""></button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

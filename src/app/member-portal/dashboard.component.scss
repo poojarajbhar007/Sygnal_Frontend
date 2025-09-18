@@ -1,0 +1,624 @@
+@use '../../styles/theme' as theme;
+
+.mat-toolbar {
+    font-size: 17px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(211, 211, 211, 0.3);
+    .company {
+        cursor: pointer;
+    }
+    .profile {
+        cursor: pointer;
+        .profile-mini {
+            border-radius: 50%;
+        }
+    }
+    mat-icon {
+      color: #fff !important;
+    }
+}
+
+.toolbar-dropdown {
+    position: fixed;
+    right: 10px;
+    top: 74px;
+    z-index: 12;
+    .mat-mdc-list-item {
+        min-height: 48px;
+        cursor: pointer;
+        font-family: 'Mulish', sans-serif !important;
+        font-weight: 800 !important;
+    }
+}
+@media  screen and (max-width: 599px) {
+    .toolbar-dropdown {
+        right: 7px;
+        top: 64px; 
+    }    
+}
+
+
+.idle-msg {
+    position: fixed;
+    top: 0;
+    right: 0;
+    margin:15px;
+    z-index: 999999999;
+    white-space: normal;
+    background-color: #4a4a4a;
+    border-radius: 4px;
+    padding: 24px;
+    color: #fff;
+    font-size: 14px;
+    // &:after {
+    //     position: fixed;
+    //     left: 0; 
+    //     top: 0;
+    //     content: '';
+    //     width: 100%;
+    //     height: 100%;
+    //     background-color: #000;
+    //     z-index: 999999998;
+    // }
+}
+
+$sidenav-width: 240px;
+
+mat-sidenav-container {
+    .mat-sidenav {
+        background-color: #fff;
+        color: #000;
+        border-right: 1px solid #ddd;
+        max-width:$sidenav-width;
+        .mat-nav-list {
+            padding-top: 0;
+
+            > div {
+                position: relative;
+                width: $sidenav-width;
+                color: #000;
+                white-space: nowrap;
+                cursor: pointer;
+
+                &:hover {
+                    background: theme.$primary-color;
+                    color: #fff;
+                }
+
+                &.hcc-logo {
+                    background-color: #ffffff;
+                    height: 64px;
+                    padding-left: 16px;
+                    margin-bottom: 2px;
+                    img {
+                        height: 40px;
+                        max-width: 217px;
+                    }
+                }
+
+                i {
+                    width: 27px;
+                    font-size: 16px;
+                }
+
+                h5 {
+                    font-size: 14px;
+                    font-weight: 400;
+                    margin: 8px 0;
+                    cursor: pointer;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                }
+
+                .submenu-item {
+                    display: none;
+
+                    > div {
+                        padding: 0 0 0 28px;
+                        line-height: 32px;
+
+                        h5 {
+                            margin: 0;
+                        }
+                    }
+                }
+
+                &.selected-menu-item {
+                    .submenu-item {
+                        display: block;
+                        position: relative;
+                    }
+                }
+
+                &.active-menu-item {
+                    background-color: map-get(theme.$hcc-palette, white);
+                    color: map-get(theme.$hcc-palette, grey3);
+
+                    .submenu-item {
+                        //display: none;
+                        background-color: map-get(theme.$hcc-palette, grey3);
+                        color: map-get(theme.$hcc-palette, white);
+
+                        .active-submenu-item {
+                            background-color: map-get(theme.$hcc-palette, white);
+                            color: map-get(theme.$hcc-palette, grey3);
+
+                            &:hover {
+                                background-color: map-get(theme.$hcc-palette, white);
+                                color: map-get(theme.$hcc-palette, grey3);
+                            }
+                        }
+                    }
+
+                    &.submenu-open {
+                        background-color: map-get(theme.$hcc-palette, grey3);
+                        color: map-get(theme.$hcc-palette, white);
+
+                        .submenu-item {
+                            display: flex;
+                        }
+                    }
+
+                    &.has-arrow {
+                        position: relative;
+                        background-color: map-get(theme.$hcc-palette, blue);
+                        color: map-get(theme.$hcc-palette, white);
+
+                        &:hover {
+                            > div {
+                                &.submenu-item {
+                                    background-color: map-get(theme.$hcc-palette, grey3);
+
+                                    &:hover {
+                                        background-color: map-get(theme.$hcc-palette, grey2);
+                                    }
+                                }
+                            }
+                        }
+
+                        :first-child {
+                            &:hover {
+                                background-color: #048b9c;
+                            }
+                        }
+                    }
+                }
+            }
+
+            &.has-arrow {
+                position: relative;
+                background-color: map-get(theme.$hcc-palette, blue);
+                color: map-get(theme.$hcc-palette, white);
+
+                > div {
+                    &:hover {
+                        background-color: rgba(map-get(theme.$hcc-palette, grey3),0.3);
+                    }
+                }
+            }
+        }
+    }
+}
+
+:host ::ng-deep #dashboard .main-sidenav .mat-mdc-list-item:not(.hcc-logo) .mdc-list-item__content {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: start;
+    width: $sidenav-width;
+}
+
+.custom-border {
+    border: solid rgb(255, 61, 95);
+}
+
+.custom-bg {
+    background: pink;
+    color:brown
+}
+
+.nav>li {
+  position: relative;
+  display: block;
+}
+
+.nav{
+  padding-left: 0;
+  list-style: none;
+}
+
+.open>.dropdown-menu {
+  display: block;
+}
+
+.navbar-nav>li>.dropdown-menu {
+  margin-top: 0;
+  border-top-right-radius: 0;
+  border-top-left-radius: 0;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  display: none;
+  float: left;
+  padding: 5px 0;
+  margin: 2px 0 0;
+  list-style: none;
+  font-size: 13px;
+  text-align: left;
+  background-color: #fafafa;
+  border-radius: 3px;
+  -webkit-box-shadow: none;
+  box-shadow:0px 4px 10px 0px rgba(221, 221, 221, 0.425) !important;
+  -webkit-background-clip: padding-box;
+  background-clip: padding-box;
+  min-width: 220px !important;
+  min-height: auto;
+  max-height: 200px;
+  overflow-y: auto;
+  &::after{
+    border-top: none !important;
+    border-bottom: none !important;
+    border-right: none !important;
+  }
+}
+
+.navbar-nav {
+  padding-top: 20px;
+  .fa{
+    font-size: 20px;
+  }
+}
+
+.item-descr {
+  margin-top: -5px;
+}
+.item-descr-wrap > span {
+  font-size: 70%;
+}
+.item-descr-wrap {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Mulish', sans-serif;
+  font-size: 15px;
+}
+
+.client-icon {
+  background-image: url("../../assets/images/client-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 17px;
+  background-position: center center;
+}
+
+.pricelist-icon {
+  background-image: url("../../assets/images/pricelist-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 17px;
+  background-position: center center;
+}
+
+.dashboard-icon {
+  background-image: url("../../assets/images/dashboard-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 17px;
+  background-position: center center;
+}
+
+.expense-icon {
+  background-image: url("../../assets/images/expense-approval-white-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 17px;
+  background-position: center center;
+}
+
+.settings-icon {
+  background-image: url("../../assets/images/settings-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 17px;
+  background-position: center center;
+}
+
+.teammembers-icon {
+  background-image: url("../../assets/images/teammembers-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 19px;
+  background-position: center center;
+}
+
+.finance-icon {
+  background-image: url("../../assets/images/finance-white.svg");
+  background-repeat: no-repeat;
+  background-size: 19px;
+  background-position: center center;
+}
+
+.roster-icon {
+  background-image: url("../../assets/images/roster-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 17px;
+  background-position: center center;
+}
+
+.forms-icon {
+  background-image: url("../../assets/images/forms-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 15px;
+  background-position: center center;
+}
+
+.notifications-icon {
+  background-image: url("../../assets/images/notifications-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 17px;
+  background-position: center center;
+}
+
+.incidents-icon {
+  background-image: url("../../assets/images/incidents-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 16px;
+  background-position: center center;
+}
+
+.sygnal-icon {
+  background-image: url("../../assets/images/sygnal-logo.svg");
+  background-repeat: no-repeat;
+  background-size: 16px;
+  background-position: center center;
+}
+
+.preferences-icon {
+  background-image: url("../../assets/images/preferences-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 16px;
+  background-position: center center;
+}
+
+.reports-icon {
+  background-image: url("../../assets/images/reports-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 21px;
+  background-position: center center;
+}
+
+.profile-icon{
+  background-image: url("../../assets/images/user-profile.jpg");
+  background-repeat: no-repeat;
+  background-size: 22px;
+  background-position: center center;
+}
+
+.roles-icon {
+  background-image: url("../../assets/images/roles-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 20px;
+  background-position: center center;
+}
+
+.user-icon {
+  background-image: url("../../assets/images/user-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 20px;
+  background-position: center center;
+}
+
+.administrator-icon {
+  background-image: url("../../assets/images/administrator-icon.svg");
+  background-repeat: no-repeat;
+  background-size: 20px;
+  background-position: center center;
+}
+
+.sygnal-logo-menu {
+  width: 85px;
+}
+
+.item-descr-wrap {
+  justify-content: center;
+}
+
+.user-profile {
+  height: 30px;
+}
+
+.breadcrumb {
+  background: none;
+  font-size: 0.8em;
+  margin: 0;
+  a,
+  span {
+    color: darkgrey;
+  }
+  a:hover,
+  span:hover {
+    color: dimgrey;
+    text-decoration: none;
+  }
+  li {
+    list-style: none;
+    float: left;
+    margin: 5px;
+  }
+  li:last-child {
+    margin-right: 20px;
+    padding-left: 15px;
+  }
+  li::after {
+    content: "->";
+    color: darkgrey;
+  }
+  li:last-child::after {
+    content: "";
+  }
+}
+
+.breadcrumb-panel{
+  height: 20px;
+  margin-top: 60px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  li{
+      display: flex;
+      justify-content: center;
+      margin-right: 20px;
+      padding-left: 15px;
+      margin-top: 0px;
+      margin-bottom: 0px;
+      display: flex;
+      align-items: center;
+      span{
+          color: theme.$primary-color;
+          font-size: 14px;
+          display: flex;
+      }
+      span.active{
+          color: #000;
+          font-size: 14px;
+      }
+  }
+}
+
+.signout-menu{
+  background-color: transparent;
+  box-shadow: none;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-left: 8px;
+  color: #fff;
+  div{
+      padding-left: 13px;
+      font-size: 14px;
+  }
+}
+
+.mat-toolbar-row, .mat-toolbar-single-row{
+  position: absolute;
+  z-index: 9;
+  background: #3d559d;
+  background: linear-gradient(90deg, rgba(75,95,156,1) 31%, rgba(61,85,157,1) 56%);
+  border-bottom: 0;
+  height: 54px;
+}
+
+kendo-menu {
+  background: linear-gradient(180deg,#4b5f9c 31%,#3d559d 56%);
+  .menu-text {
+    font-weight: 400;
+  }
+}
+
+.arrow-icon {
+  visibility: hidden;
+}
+
+.k-drawer-wrapper{
+  width: 210px;
+}
+
+.tooltip-icon {
+  margin-right: 8px;
+}
+
+.k-menu-link:hover, .active-menu-item {
+
+  .item-descr-wrap div {
+    color: #3d559d;
+    font-weight: 600;
+  }
+
+  .menu-text {
+    color: #3d559d !important;
+  }
+
+  .forms-icon {
+    background-image: url("../../assets/images/forms-icon-blue.svg") !important;
+  }
+
+  .roster-icon {
+      background-image: url("../../assets/images/roster-icon-blue.svg") !important;
+  }
+
+  .incidents-icon {
+    background-image: url("../../assets/images/incidents-icon-blue.svg") !important;
+  }
+
+  .teammembers-icon {
+      background-image: url("../../assets/images/teammembers-icon-blue.svg")!important;
+  }
+
+  .finance-icon {
+    background-image: url("../../assets/images/finance-blue.svg")!important;
+  }
+
+  .expense-icon {
+    background-image: url("../../assets/images/expense-approval-blue-icon.svg");
+  }
+
+  .settings-icon {
+      background-image: url("../../assets/images/settings-icon-blue.svg") !important;
+  }
+
+  .dashboard-icon {
+      background-image: url("../../assets/images/dashboard-icon-blue.svg") !important;
+  }
+
+  .pricelist-icon {
+      background-image: url("../../assets/images/pricelist-icon-blue.svg") !important;
+  }
+
+  .client-icon {
+      background-image: url("../../assets/images/client-icon-blue.svg") !important;
+  }
+
+  .reports-icon {
+      background-image: url("../../assets/images/reports-icon-blue.svg") !important;
+  }
+
+  .user-icon {
+      background-image: url("../../assets/images/user-icon-blue.svg") !important;
+  }
+  
+  .administrator-icon {
+      background-image: url("../../assets/images/administrator-icon-blue.svg");
+  }
+
+  .roles-icon {
+      background-image: url("../../assets/images/roles-icon-blue.svg");
+  }
+
+  .roles-icon {
+    background-image: url("../../assets/images/roles-icon-blue.svg");
+}
+}
+
+.mat-mdc-menu-item-text {
+  font-family: 'Mulish', sans-serif !important;
+}
+
+.active-menu-item {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  color: #3d559d !important;
+}
+
+
+.notification-list {
+  .mat-icon {
+    font-size: 28px;
+    color: #fff;
+  }
+}
+
+.mat-toolbar .hcc-logo img {
+  width: 200px;
+  margin-left: 20px;
+  object-fit: contain;
+  height: 54px;
+}

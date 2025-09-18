@@ -1,0 +1,103 @@
+<div fxLayout="column" class="landing-page-new-theme transactions-grid">
+<div fxFlex="100" fxLayoutAlign="flex-end center" class="m-b-20">
+    <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn m-r-15" *ngxPermissionsOnly="['ManageConfigureCompanySettings']" mat-flat-button
+        type="button" (click)="openDialogSetDefaultTemplate()" >
+        {{'Shared.FormButtons.SetDefaultTemplate' | translate }}
+    </button>
+    <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" *ngxPermissionsOnly="['ManageConfigureCompanySettings']"  mat-flat-button type="button" (click)="openDialogCreateCustomBillingTemplate()">
+        {{'Shared.FormButtons.Create' | translate }}
+    </button>
+</div>
+<div>
+    <kendo-grid class="grid-new-theme" *ngxPermissionsOnly="['ConfigureCompanySettings','ManageConfigureCompanySettings']"
+    [data]="gridData"
+    [selectable]="true"
+    [pageSize]="state.take"
+    [skip]="state.skip"
+    [sort]="state.sort"
+    [filter]="state.filter"
+    [resizable]="true"  
+    [sortable]="true"
+    [filterable]="true"
+    [columnMenu]="true"
+    (cellClick)="onCellClick($event)"
+    (dataStateChange)="dataStateChange($event)"
+    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+        info: paginationConfig.info,
+        previousNext : paginationConfig.previousNext,
+        type: paginationConfig.type,
+        pageSizes: paginationConfig.pageSizes}">
+        <kendo-grid-column field="BillingTemplateName" [filterable]="false" title="{{'App.Dashboard.Settings.CompanyConfiguration.BillingTemplateName' | translate }}" width="130">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <span [matTooltip]="dataItem.billingTemplateName">{{ dataItem.billingTemplateName }}</span>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column width="60" field="ClientType" [filterable]="false" title="{{'App.Dashboard.Settings.CompanyConfiguration.ClientType' | translate}}">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <span [matTooltip]="dataItem.clientType">{{ dataItem.clientType }}</span>
+            </ng-template>    
+        </kendo-grid-column>
+        <kendo-grid-column width="50" field="IsDefault" [filterable]="false" title="{{'App.Dashboard.Settings.CompanyConfiguration.IsDefault' | translate}}" class="txt-center">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <img [src]="dataItem.isDefault == true ? '../../../../assets/images/isdefault-true.svg' : '../../../../assets/images/isdefault-false.svg'"/>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column width="50" field="IsCustom" [filterable]="false" title="{{'App.Dashboard.Settings.CompanyConfiguration.IsCustom' | translate}}" class="txt-center">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <img [src]="dataItem.isCustom == true ? '../../../../assets/images/isdefault-true.svg' : '../../../../assets/images/isdefault-false.svg'"/>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column width="60" field="IsActive"  [filterable]="true"  title="{{'App.Dashboard.Settings.CompanyConfiguration.IsActive' | translate}}" class="txt-center">
+            <ng-template kendoGridFilterCellTemplate let-filter>
+                <custom-dropdown-filter [filter]="filter" [data]="statusFilter" textField="text" valueField="isActive">
+                </custom-dropdown-filter>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <img [src]="dataItem.isActive == true ? '../../../../assets/images/isdefault-true.svg' : '../../../../assets/images/isdefault-false.svg'"/>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column width="120" field="CreatedBy" [filterable]="false" title="{{'App.Dashboard.Settings.CompanyConfiguration.CreatedBy' | translate}}">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <span [matTooltip]="dataItem.createdBy">{{ dataItem.createdBy }}</span>
+            </ng-template>    
+        </kendo-grid-column>
+        <kendo-grid-column width="100" field="CreatedDate" [filterable]="false" title="{{'App.Dashboard.Settings.CompanyConfiguration.CreatedOn' | translate }}">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.createdDate+'Z' | dateTimeFormat}}
+            </ng-template>   
+         </kendo-grid-column>
+        <kendo-grid-column width="100" field="UpdatedBy" [filterable]="false" [hidden]="true" title="{{'App.Dashboard.Settings.CompanyConfiguration.LastModifiedBy' | translate }}">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <span [matTooltip]="dataItem.updatedBy">{{ dataItem.updatedBy }}</span>
+            </ng-template>        
+        </kendo-grid-column>
+        <kendo-grid-column width="100" field="UpdatedDate" [filterable]="false" [hidden]="true" title="{{'App.Dashboard.Settings.CompanyConfiguration.ModifiedOn' | translate}}">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.updatedDate? (dataItem.updatedDate+'Z'  | dateTimeFormat): dataItem.updatedDate}}
+            </ng-template>   
+         </kendo-grid-column>
+            <kendo-grid-column title="{{'App.Dashboard.Settings.CompanyConfiguration.Actions' | translate }}" [filterable]="false" width="60" field="Actions">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-around">
+                    <div fxFlex="50">
+                        <ng-template [ngxPermissionsOnly]="['ManageConfigureCompanySettings']">
+                            <button class="grid-icon" (click)="openDialogCreateCustomBillingTemplate(dataItem)">
+                                <img src="../../../../assets/images/grid-edit-icon.svg" alt="">
+                            </button>
+                        </ng-template>
+                    </div>
+                    <div fxFlex="50">
+                        <ng-template *ngIf="dataItem.isCustom && dataItem.isActive"
+                            [ngxPermissionsOnly]="['ManageConfigureCompanySettings']">
+                            <button class="grid-icon" (click)="retireCustomBillingTemplateConfirmation(dataItem)"
+                                matTooltip="{{'App.Dashboard.DynamicFormBuilder.Landing.Grid.TooltipDelete' | translate}}">
+                                <img src="../../../../assets/images/grid-delete-icon.svg" alt="">
+                            </button>
+                        </ng-template>
+                    </div>
+                </div>
+            </ng-template>
+        </kendo-grid-column>
+    </kendo-grid>
+</div>
+</div>

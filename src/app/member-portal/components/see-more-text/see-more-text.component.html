@@ -1,0 +1,13 @@
+<div class="see-more-main">
+    <ng-container *ngIf="text && text.length > 249">
+      <ng-container *ngIf="!expanded">
+        <p>{{ text | slice:0:maxLength }} ... <a (click)="toggleSeeMore()">See More</a></p>
+      </ng-container>
+      <ng-container *ngIf="expanded">
+        <p>{{ text }} <a (click)="toggleSeeMore()">See Less</a></p>
+      </ng-container>
+    </ng-container>
+    <ng-container *ngIf="text && text.length < 250">
+        <p>{{ text }}</p>
+    </ng-container>
+</div>

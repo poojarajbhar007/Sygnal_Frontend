@@ -1,0 +1,520 @@
+@use 'hcc-pallet' as hcc;
+@use 'theme' as theme;
+
+.mat-toolbar {
+    .profile {
+        font-size: 16px;
+
+        .profile-mini {
+            margin-right: 10px;
+        }
+    }
+}
+
+.mat-progress-bar-buffer {
+    background-color: #acece6;
+}
+
+button.mat-button-base.mat-flat-button {
+    padding: 3px 25px;
+    font-weight: 600;
+    border-radius: 5px;
+
+    &.btn-round {
+        border-radius: 21px;
+    }
+}
+
+button.mat-button-base.mat-stroked-button.btn-large {
+    padding: 14px 10px;
+    font-size: 16px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+
+    &.btn-outline {
+        border-color: map-get(hcc.$hcc-palette, blue);
+        color: map-get(hcc.$hcc-palette, blue);
+        font-weight: 600;
+    }
+}
+
+button.mat-button-base.mat-icon-button {
+    border-radius: 5px;
+}
+
+.mat-error {
+    font-size: 12px;
+}
+
+.mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-form-field .mdc-checkbox {
+
+    .mat-mdc-checkbox-touch-target {
+        pointer-events: none;
+    }
+
+    .mdc-checkbox__background {
+        border-radius: 4px;
+        border-color: rgba(map-get(hcc.$hcc-palette, blue), 0.35) !important;
+        background-color: #3d559d !important;
+        transition: background-color 90ms cubic-bezier(0, 0, 0.2, 0.1), opacity 90ms cubic-bezier(0, 0, 0.2, 0.1) !important;
+
+        svg {
+            color: #fff !important;
+        }
+    }
+}
+
+.mat-mdc-checkbox .mdc-form-field .mdc-checkbox {
+
+    .mat-mdc-checkbox-touch-target {
+        pointer-events: none;
+    }
+
+    .mdc-checkbox__background {
+        border-radius: 4px;
+        border-color: rgba(map-get(hcc.$hcc-palette, grey2), 0.35) !important;
+        background-color: #fff !important;
+        transition: background-color 90ms cubic-bezier(0, 0, 0.2, 0.1), opacity 90ms cubic-bezier(0, 0, 0.2, 0.1) !important;
+
+        svg {
+            color: #fff !important;
+        }
+    }
+}
+
+.mdc-checkbox--disabled.mat-mdc-checkbox-disabled .mdc-form-field .mdc-checkbox {
+    .mdc-checkbox__background {
+        border-color: #86868659 !important;
+
+        svg {
+            color: #fff !important;
+        }
+    }
+}
+
+.mat-mdc-checkbox-checked.mdc-checkbox--disabled.mat-mdc-checkbox-disabled .mdc-form-field .mdc-checkbox {
+    .mdc-checkbox__background {
+        border-color: transparent !important;
+        background-color: #b0b0b0 !important;
+
+        svg {
+            color: #fff !important;
+        }
+    }
+}
+
+.mat-checkbox.hcc-chkbox-small {
+    font-size: 14px;
+
+    .mat-checkbox-inner-container {
+        margin: auto;
+        margin-right: 5px;
+
+        .mat-checkbox-frame {
+            border-color: rgb(0, 0, 0, 0.5);
+        }
+    }
+}
+
+.mat-checkbox-layout .mat-checkbox-label {
+    white-space: normal;
+}
+
+.mat-form-field .mat-input-element {
+    line-height: 1.2;
+}
+
+.new-section .mat-form-field .mat-form-field-outline>* {
+    background-color: #fff;
+}
+
+.mat-input-element:disabled {
+    color: rgb(0, 0, 0, 0.64);
+}
+
+.mat-select-disabled .mat-select-value {
+    color: rgba(0, 0, 0, 0.64);
+}
+
+.mat-button-toggle-group {
+    flex-wrap: wrap;
+    border: none;
+    max-width: 100%;
+
+    .mat-button-toggle {
+        border-radius: 4px;
+        border: 1px solid map-get(hcc.$hcc-palette, grey5);
+        margin: 0 15px 15px 0;
+
+        .mat-button-toggle-button {
+            background-color: #ddd;
+            border-radius: 4px;
+            border: none;
+            min-width: 150px;
+
+            .mat-button-toggle-label-content {
+                white-space: normal;
+                word-break: break-word;
+            }
+        }
+
+        @media (max-width: 1279px) {
+            .mat-button-toggle-button {
+                min-width: 110px;
+            }
+        }
+
+        &.mat-button-toggle-checked {
+            border: 1px solid map-get(hcc.$hcc-palette, blue);
+
+            .mat-button-toggle-button {
+                color: map-get(hcc.$hcc-palette, blue);
+            }
+        }
+    }
+}
+
+.mat-mdc-tab-group {
+    font-family: 'Mulish', sans-serif;
+
+    .mat-mdc-tab-header {
+        border-bottom: 1px solid rgba(0,0,0,.12) !important;
+    }
+
+    .mdc-tab {
+        min-width: 160px;
+        font-family: 'Mulish', sans-serif;
+        opacity: 1;
+        height: 40px;
+        padding: 0 24px;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+    .mat-mdc-tab-labels  {
+        text-align: center;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        white-space: nowrap;
+        position: relative;
+
+        .mdc-tab__content {
+            .mdc-tab__text-label {
+                font-size: 18px;
+                color: theme.$primary-color;
+                font-weight: 600;
+
+                &:hover {
+                    color: theme.$primary-color;
+                }
+            }
+        }
+
+        .mdc-tab-indicator__content {
+            position: absolute;
+            bottom: 0;
+            height: 2px;
+            visibility: visible;
+            width: 160px;
+            background-color: #3d559d;
+        }
+    }
+
+    .mat-mdc-tab-body {
+        padding: 15px 0;
+
+        .mat-mdc-tab-body-content {
+            padding: 0 5px;
+        }
+    }
+}
+
+.mdc-evolution-chip-set__chips .mat-mdc-chip {
+    line-height: 14px;
+    white-space: nowrap;
+    border-radius: 3px;
+    color: #fff;
+}
+
+mat-label {
+    white-space: normal;
+    word-break: break-all;
+}
+
+.item-component .mat-expansion-panel-header-title {
+    text-transform: uppercase;
+}
+
+.mat-dialog-actions {
+    margin-bottom: -16px !important;
+}
+
+.revenue-group {
+    .mat-button-toggle {
+        border-radius: 0;
+        border: 1px solid map-get(hcc.$hcc-palette, blue);
+
+        .mat-button-toggle-button {
+            background-color: #fff !important;
+            color: map-get(hcc.$hcc-palette, blue) !important;
+            border-radius: 0;
+        }
+
+        &.mat-button-toggle-checked {
+            border: 1px solid map-get(hcc.$hcc-palette, blue);
+
+            .mat-button-toggle-button {
+                height: 100%;
+                background-color: map-get(hcc.$hcc-palette, blue) !important;
+                color: white !important;
+            }
+        }
+    }
+}
+
+.mat-mdc-card {
+    background-color: #fff !important;
+    color: #000000de;
+    font-family: 'Mulish', sans-serif !important;
+}
+
+.k-input-md .k-input-inner,
+.k-picker-md .k-input-inner {
+    font-weight: 500 !important;
+}
+
+.mat-mdc-slide-toggle.mat-mdc-slide-toggle-checked .mdc-switch {
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid #058E2B;
+}
+
+.mat-mdc-slide-toggle .mdc-switch--disabled {
+    opacity: 0.5;
+}
+
+.mat-mdc-slide-toggle:not(.mat-mdc-slide-toggle-checked) .mdc-switch {
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid #F05542;
+}
+
+.mat-mdc-slide-toggle.mat-mdc-slide-toggle-checked .mdc-switch__icons {
+    background-color: #058E2B;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    display: block;
+    opacity: 1 !important;
+
+    svg {
+        display: none;
+    }
+}
+
+.mat-mdc-slide-toggle:not(.mat-mdc-slide-toggle-checked) .mdc-switch__icons {
+    background-color: #F05542;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    display: block;
+    opacity: 1 !important;
+
+    svg {
+        display: none;
+    }
+}
+
+.mat-mdc-dialog-container .mdc-dialog__content {
+    color: #000000de !important;
+    font-family: 'Mulish', sans-serif !important;
+    font-weight: 600 !important;
+}
+
+.mat-mdc-tab-header {
+    --mdc-tab-indicator-active-indicator-height: 0 !important;
+}
+
+.mat-mdc-form-field-error, .mdc-text-field--invalid .mat-mdc-form-field-required-marker:after {
+    color: #f44336 !important;
+}
+
+.mat-mdc-radio-button .mdc-radio .mdc-radio__native-control:enabled:checked+.mdc-radio__background {
+    .mdc-radio__outer-circle {
+        border-color: #3d559d !important;
+    }
+
+    .mdc-radio__inner-circle {
+        color: #3d559d !important;
+    }
+}
+
+mat-radio-button {
+    .mdc-radio {
+        padding: 0 4px !important;
+    }
+}
+
+mat-form-field {
+    position: relative;
+    padding-bottom: 0;
+    margin: 0.25em 0;
+}
+
+.mat-mdc-form-field-error-wrapper {
+    padding: 0 !important;
+}
+
+.mat-mdc-select-value-text  {
+    font-family: Roboto,Helvetica Neue,sans-serif;
+    font-weight: 400;
+    line-height: 1.125;
+}
+
+.mdc-list-item--selected {
+    background-color: rgba(0,0,0,.12) !important;
+
+    .mdc-list-item__primary-text {
+        color: #3d559d !important;
+    }
+    .mat-pseudo-checkbox {
+        display: none !important;
+    }
+}
+
+.cdk-overlay-container .cdk-overlay-pane {
+    background-color: #fff !important;
+}
+
+.cdk-overlay-pane.mat-mdc-tooltip-panel {
+    background-color: transparent !important;
+}
+
+.mat-mdc-tooltip-show {
+    animation: none !important;
+}
+
+.mat-mdc-dialog-title::before{
+    height: auto !important;
+}
+
+.mdc-dialog__title{
+    padding: 0px !important;
+}
+
+.mat-mdc-tab .mdc-tab-indicator__content--underline{
+    border: none !important;
+}
+
+.mat-mdc-form-field-bottom-align::before{
+    display: none !important;
+}
+
+.mat-mdc-form-field-hint-wrapper, .mat-mdc-form-field-error-wrapper{
+    position: static !important;
+}
+
+.mat-mdc-progress-spinner circle {
+    stroke: map-get(hcc.$hcc-palette, blue);
+}
+
+.mdc-text-field--outlined{
+    --mdc-outlined-text-field-outline-width: 1px;
+    --mdc-outlined-text-field-focus-outline-width: 2px;
+    --mdc-outlined-text-field-container-shape: 4px;
+}
+
+.mdc-text-field--outlined.mdc-text-field--disabled .mdc-text-field__input, .mdc-text-field--disabled {
+    color: #00000061 !important;
+}
+
+.mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+    background: rgba(0,0,0,.04) !important;
+}
+
+.mat-mdc-form-field {
+    font-size: inherit !important;
+    font-weight: 400 !important;
+}
+
+.mat-mdc-button 
+{
+    height: var(--mdc-text-button-container-height, 36px) !important;
+    border-radius: var(--mdc-text-button-container-shape, var(--mdc-shape-small, 4px)) !important; 
+}
+
+.mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+    transform: none !important; 
+}
+
+.mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-floating-label {
+    top: 50% !important;
+}
+
+
+
+mat-button-toggle{
+    .mat-pseudo-checkbox {
+        display: none !important;
+    }
+}
+.mat-mdc-select-panel
+{
+    box-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px 1px rgba(0, 0, 0, 0.14), 0px 3px 14px 2px rgba(0, 0, 0, 0.12) !important;
+}
+
+.mat-mdc-tab-label-container
+{
+    border-bottom-style: none !important;
+    border-bottom-width: 0 !important;
+    border-bottom-color: transparent !important;
+}
+
+
+.mat-mdc-slide-toggle
+{
+    .mdc-switch{
+    --mdc-switch-disabled-handle-opacity: 0.38;
+    --mdc-switch-disabled-selected-icon-opacity: 0.38;
+    --mdc-switch-disabled-track-opacity: 0.12;
+    --mdc-switch-disabled-unselected-icon-opacity: 0.38;
+    --mdc-switch-handle-height: 20px;
+    --mdc-switch-handle-shape: 10px;
+    --mdc-switch-handle-width: 20px;
+    --mdc-switch-selected-icon-size: 18px;
+    --mdc-switch-track-height: 14px;
+    --mdc-switch-track-shape: 7px;
+    --mdc-switch-track-width: 36px;
+    --mdc-switch-unselected-icon-size: 18px;
+    --mdc-switch-state-layer-size: 40px;
+    --mdc-switch-selected-focus-state-layer-opacity: 0.12;
+    --mdc-switch-selected-hover-state-layer-opacity: 0.04;
+    --mdc-switch-selected-pressed-state-layer-opacity: 0.1;
+    --mdc-switch-unselected-focus-state-layer-opacity: 0.12;
+    --mdc-switch-unselected-hover-state-layer-opacity: 0.04;
+    --mdc-switch-unselected-pressed-state-layer-opacity: 0.1;
+    
+    }
+
+    .mdc-switch__track::after, .mdc-switch__track::before {
+        border: none !important;
+    }
+}
+
+mat-chip
+{
+    height: 24px !important;
+    border-radius: 14px !important;
+}
+
+.k-grid-pager .k-button-text{
+    color: #000000DE;
+}
+
+.k-grid-pager .k-selected .k-button-text{
+    color: white;
+}
+
+.cancel-shift-form .mat-mdc-checkbox .mdc-form-field .mdc-checkbox {
+    margin-top: -8px;
+}

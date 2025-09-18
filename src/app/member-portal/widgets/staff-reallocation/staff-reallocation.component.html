@@ -1,0 +1,166 @@
+<div fxLayout="row" class="reallocation-container m-t-30">
+    <div fxLayout="row wrap" fxFlex="100" fxLayoutAlign="center" class="m-b-10">
+        <div fxFlex="50" fxFlex.sm="100" fxFlex.xs="100" fxLayout="column" fxLayoutAlign="center start">
+            <div fxLayout="row" class="m-b-5">
+                <h3 class="m-y-0">{{'App.Dashboard.Widgets.StaffReallocation.Title' | translate}}</h3>
+            </div>
+            <div fxLayout="row">
+                <p class="m-y-0">{{'App.Dashboard.Widgets.StaffReallocation.SubTitle' | translate}}</p>
+            </div>
+        </div>
+        <div fxFlex="50" fxFlex.sm="100" fxFlex.xs="100" fxLayout="column" fxLayoutAlign="center end">
+            <div fxLayout="row wrap" fxFlex="100">
+                <ul class="legend-shift-status m-b-0 m-t-0">
+                    <li><span class="staff-inactive"></span>{{'App.Dashboard.Roster.RosterLegend.StaffInactive' | translate}}</li>
+                    <li><span class="time-off"></span>{{'App.Dashboard.Roster.RosterLegend.TimeOff' | translate}}</li>
+                    <li><span class="availability"></span>{{'App.Dashboard.Roster.RosterLegend.Unavailability' |
+                        translate}}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec search-revamp m-b-20">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+        </div>
+        <div fxLayout="row wrap">
+            <span class="filter-btn" (click)="reloadGrid()"><mat-icon class="sync-btn">sync</mat-icon></span>
+            <span class="filter-button p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter sync-btn" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+        </div>
+        <div class="modal-container modal-revamp" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" fxLayout="column" [formGroup]="filterFormGroup">
+                <div class="close-btn m-b-10" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                <div fxFlex="100" fxLayout="row">
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom multiselect m-r-15">
+                        <mat-label>{{'App.Dashboard.Widgets.StaffReallocation.ShiftType' | translate}}</mat-label>
+                        <custom-multi-select [parentFormControl]="filterFormGroup.get('shiftType')" [data]="shiftTypesData" [textName]="'name'" [valueName]="'name'" class="w-100pcnt h-50">
+                        </custom-multi-select>
+                    </div>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom multiselect m-r-15">
+                        <mat-label>{{'App.Dashboard.Widgets.StaffReallocation.RequestedClient' | translate}}</mat-label>
+                        <custom-multi-select class="w-100pcnt h-50" [parentFormControl]="filterFormGroup.get('clientName')" [textName]="'name'" [valueName]="'name'" [data]="requestedClientsData">
+                        </custom-multi-select>
+                    </div>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom multiselect">
+                        <mat-label>{{'App.Dashboard.Widgets.StaffReallocation.CurrentResource' |
+                            translate}}</mat-label>
+                        <custom-multi-select class="w-100pcnt h-50" [parentFormControl]="filterFormGroup.get('resourceName')" [textName]="'name'" [valueName]="'name'" [data]="resourceData">
+                        </custom-multi-select>
+                    </div>
+                </div>
+                <div class="btn-pane">
+                    <button (click)="resetFilterFormGroup()" mat-flat-button class="btn-new-theme bg-color-white-new-theme">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button (click)="applyFilter()" mat-flat-button class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                        {{'Shared.FormButtons.Apply' | translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div fxLayout="row" fxFlex="100" class="m-b-15">
+        <div fxFlex="100">
+            <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip"
+                [loading]="isLoading" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="{filter:'true'}"
+                (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                            info: paginationConfig.info,
+                            previousNext : paginationConfig.previousNext,
+                            type: paginationConfig.type,
+                            pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column field="shiftId"
+                    title="{{'App.Dashboard.Widgets.StaffReallocation.ShiftId' | translate}}" width="100"
+                    filter="numeric" format="{0:0}">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <div class="navigation-link" (click)="navigateToShift(dataItem.shiftId)">
+                            <a href="javascript:void(0)">{{dataItem.shiftId}}</a>
+                            <mat-icon *ngIf="dataItem.isRecurring"
+                                class="fntcolor-blue m-l-0 recur-icon">cached</mat-icon>
+                        </div>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="clientType"
+                    title="{{'App.Dashboard.Widgets.StaffReallocation.ShiftType' | translate}}" width="100">
+                </kendo-grid-column>
+                <kendo-grid-column field="clientName"
+                    title="{{'App.Dashboard.Widgets.StaffReallocation.RequestedClient' | translate}}" width="180">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <div>
+                            {{ dataItem.clientName ? dataItem.clientName.split(',')[0] : 'N/A' }}
+                            <span class="split-records"
+                                *ngIf="dataItem.clientName && dataItem.clientName.split(',').length > 1"
+                                matTooltip="{{ dataItem.clientName.split(',').slice(1).join(', ') }}">
+                                +{{ dataItem.clientName.split(',').length - 1 }}
+                            </span>
+                        </div>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="resourceName"
+                    title="{{'App.Dashboard.Widgets.StaffReallocation.CurrentResource' | translate}}" width="180">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <div class="resource-container">
+                            <span class="name-label">{{ dataItem.resourceName }}</span>
+                            <div class="dots" [matTooltip]="dataItem.reason[0]" [matTooltipPosition]="'left'"
+                                [ngClass]="bgColor(dataItem.reason, false)">
+                            </div>
+                        </div>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="actualStartDate"
+                    title="{{'App.Dashboard.Widgets.StaffReallocation.TimeOffStart' | translate}}" width="180"
+                    filter="date" format="{0:dd/MM/yyyy}">
+                    <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+                        <kendo-grid-date-filter-cell [column]="column" [filter]="filter" [showOperators]="false"
+                            operator="eq">
+                            <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                        </kendo-grid-date-filter-cell>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.actualStartDate | dateTimeFormat }}
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="actualEndDate"
+                    title="{{'App.Dashboard.Widgets.StaffReallocation.TimeOffEnd' | translate}}" width="180"
+                    filter="date" format="{0:dd/MM/yyyy}">
+                    <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+                        <kendo-grid-date-filter-cell [column]="column" [filter]="filter" [showOperators]="false"
+                            operator="eq">
+                            <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                        </kendo-grid-date-filter-cell>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.actualEndDate | dateTimeFormat }}
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column title="{{'App.Dashboard.Widgets.StaffReallocation.NewResource' | translate}}"
+                    width="240" [headerClass]="'custom-col-header'" field="NewResource">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <div fxLayout="row" fxLayoutAlign="space-between center" class="action-col">
+                            <ng-container>
+                                <kendo-dropdownlist #resourceList [data]="employees" [filterable]="true"
+                                    [textField]="'userName'" [valueField]="'empId'" [defaultItem]="placeHolder"
+                                    [virtual]="virtual" [valuePrimitive]="true"
+                                    (filterChange)="handleResourceFilter($event)"
+                                    (valueChange)="handleResourceSelection($event, dataItem.shiftId)"
+                                    (open)="editMode(dataItem)"
+                                    [(value)]="dataItem.selectedEmployee">
+                                    <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">
+                                            <div class="resource-name" [fxFlex]="dataItem?.restricted ? 50 : 100" matTooltip="{{dataItem.userName}}">{{dataItem.userName}}</div>
+                                            <div *ngIf="dataItem?.restricted" fxFlex="50" class="text-color-red align-center">{{dataItem.restricted}}</div>
+                                        </div>
+                                    </ng-template>
+                                </kendo-dropdownlist>
+                                <div class="upload-icon-custom" (click)="openConfirmationDialog(dataItem)"><img src="../../../../../../assets/images/feather-upload-cloud.svg" alt=""></div>
+                            </ng-container>
+                        </div>
+                    </ng-template>
+                </kendo-grid-column>
+                <ng-template kendoGridLoadingTemplate>
+                    <div class="loading-container">
+                        <mat-spinner [diameter]="50"></mat-spinner>
+                    </div>
+                </ng-template>
+            </kendo-grid>
+        </div>
+    </div>
+</div>

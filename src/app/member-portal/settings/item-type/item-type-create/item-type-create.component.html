@@ -1,0 +1,50 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">
+            {{formHeading}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="p-l-24 p-r-24" fxLayout="column">
+        <div class="hcc-page-wrapper" fxLayout="row" fxLayoutGap="15px">
+            <div fxFlex="100">
+                <div fxLayout="column">
+                    <div class="hcc-form hcc-form-custom1" [formGroup]="itemTypeForm" fxLayout="row wrap">
+                        <div fxFlex="50">
+                            <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                                <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline"
+                                    class="p-r-0">
+                                    <mat-label>{{'App.Dashboard.ItemType.ItemType' | translate}}</mat-label>
+                                    <input (keypress)="omit_special_char($event)" matInput formControlName="name">
+                                    <mat-error
+                                        *ngIf="(itemTypeForm.get('name').touched && itemTypeForm.get('name').invalid)">{{'Shared.CommonErrorMessage.Required'
+                                        | translate }}</mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="100" fxLayoutAlign="flex-start center">
+                            <mat-label class="m-t-0 m-r-10">{{'App.Dashboard.ItemType.Status' | translate}}</mat-label>
+                            <mat-slide-toggle formControlName="isActive"></mat-slide-toggle>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <div>
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                    mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' |
+                    translate}}
+                </button>
+            </div>
+            <div>
+                <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    (click)="saveItemType()" mat-flat-button type="button" *ngIf="data.isViewMode == false">
+                    {{(data.itemTypeId ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate }}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>

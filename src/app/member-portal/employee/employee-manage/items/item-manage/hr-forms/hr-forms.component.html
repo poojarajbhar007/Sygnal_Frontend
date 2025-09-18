@@ -1,0 +1,53 @@
+<div class="landing-page m-r-15" fxLayout="row wrap">
+    <div class="grid-header hr-header" fxLayout="row wrap" fxFlex="100">
+        <h2 class="m-b-0" fxFlex="100" >{{'App.Dashboard.Employee.HRDocuments' | translate }}</h2>
+        <div class="p-y-15" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="15px" fxFlex="100" *ngIf="employeeItemHrFormIssueAllowed">
+            <button class="bgcolor-blue fntcolor-white" (click)="openHrFormsDialog()" mat-flat-button type="button">{{'App.Dashboard.Employee.IssueForm' | translate}}</button>
+        </div>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip"
+                    [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+                    (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="formHeader.nameWithVersion"
+                               title="{{'App.Dashboard.Employee.FormName' | translate}}" width="200">
+            </kendo-grid-column>
+            <kendo-grid-column field="issuedBy" title="{{'App.Dashboard.Employee.IssuedBy' | translate}}" width="200">
+            </kendo-grid-column>
+            <kendo-grid-column field="issuedDate" title="{{'App.Dashboard.Employee.IssuedDate' | translate}}"
+                               filter="date" width="200" format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.issuedDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="completedDate" title="{{'App.Dashboard.Employee.CompletedDate' | translate}}"
+                               filter="date" width="200" format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.completedDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="employeeHrFormHeaderStatus.name"
+                               title="{{'App.Dashboard.Employee.Status' | translate}}" width="200">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <mat-chip-set>
+                        <mat-chip [ngClass]="{'bgcolor-red': dataItem.employeeItemHrFormHeaderStatusId == 1, 'bgcolor-green2': dataItem.employeeItemHrFormHeaderStatusId == 2, 'fntcolor-white': 'true' }">
+                            {{(dataItem.employeeItemHrFormHeaderStatus.name)}}
+                        </mat-chip>
+                    </mat-chip-set>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-command-column width="200">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon" kendoGridEditCommand (click)="navigateToLink(dataItem.id)"
+                        matTooltip="{{'App.Dashboard.Employee.ViewHRDocument' | translate}}">
+                        <img src="../../../../../../../assets/images/grid-vieew-icon.svg" alt="">
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+</div>

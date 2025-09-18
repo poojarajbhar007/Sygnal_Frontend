@@ -1,0 +1,11 @@
+﻿<div fxFlex="49" class="new-component p-b-15" [formGroup]="component" fxLayout="row wrap" [ngClass]="isClientForm ? 'date-form-field-custom' : ''">
+    <h3 *ngIf="!isClientForm" class="component-title" fxFlex="100">{{component.value.displayOrder + " . " + component.value.displayName}}</h3>
+    <mat-label class="m-t-0" *ngIf="isClientForm">{{component.value.displayName}}</mat-label>
+    <kendo-datepicker name="jobDate" formControlName="{{component.value.formHeaderSectionComponentId}}"
+                      [format]="'dd/MM/yyyy'"
+                      k-min="configService.configFileObject.KendoDatePickerConfig.MinDate"
+                      k-max="configService.configFileObject.KendoDatePickerConfig.MaxDate"
+                      placeholder="{{component.value.displayName}}" (valueChange)="onChange($event)" 
+                      fxFlex="100"></kendo-datepicker>
+    <mat-error fxFlex="100" *ngIf="component.get([component.value.formHeaderSectionComponentId]).touched && component.get([component.value.formHeaderSectionComponentId]).hasError('required')">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+</div>

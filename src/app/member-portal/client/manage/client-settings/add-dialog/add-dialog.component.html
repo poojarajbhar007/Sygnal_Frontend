@@ -1,0 +1,65 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.ClientManage.Settings.AddLineItem' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content>
+    <div class="hcc-form">
+        <div fxFlex="100" fxLayout="column">
+            <div fxFlex="100" class="m-t-10">
+                <div class="search-panel-sec search-revamp m-b-15">
+                    <div class="grip-upper">
+                        <div class="search-filter">
+                            <span><mat-icon>search</mat-icon></span><input matInput formControlName="email"
+                            [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchTextChanged($event.target.value)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div fxFlex="100">
+                <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [sortable]="true"
+                    [filterable]="false" [columnMenu]="true" [resizable]="true" [pageSize]="state.take"
+                    [skip]="state.skip" [sort]="state.sort" [filter]="state.filter"
+                    (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                info: paginationConfig.info,
+                                previousNext : paginationConfig.previousNext,
+                                type: paginationConfig.type,
+                                pageSizes: paginationConfig.pageSizes}">
+                    <kendo-grid-column width="20" [columnMenu]="false">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <input type="checkbox" *ngIf="dataItem.isActive" class="k-checkbox"
+                                [checked]="dataItem.isSelected" (change)="selectLineItem($event, dataItem)">
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column *ngIf="data?.clientTypeId === clientTypes.NDIS" [hidden]="true"
+                        field="{{data.clientTypeId === clientTypes.NDIS ? 'itemNumber' : null}}"
+                        title="{{'App.Dashboard.ClientManage.Settings.ItemNumber' | translate}}" width="120">
+                    </kendo-grid-column>
+                    <kendo-grid-column field="{{data.clientTypeId === clientTypes.NDIS ? 'itemNameAndNotes' : 'name'}}"
+                        title="{{'App.Dashboard.ClientManage.Settings.ItemName' | translate}}" width="180">
+                    </kendo-grid-column>
+                    <kendo-grid-column field="unitName"
+                        title="{{'App.Dashboard.ClientManage.Settings.ShiftType' | translate}}" width="60">
+                    </kendo-grid-column>
+                    <kendo-grid-column field="amount" class="text-right"
+                        title="{{'App.Dashboard.ClientManage.Settings.RatePerUnit' | translate}}" width="60">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.amount | currency}}
+                        </ng-template>
+                    </kendo-grid-column>
+                </kendo-grid>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div fxFlex="100" fxLayoutAlign="space-between center" fxLayout="row wrap">
+        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+            mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial>
+            {{'Shared.FormButtons.Cancel' |
+            translate}}
+        </button>
+        <button mat-flat-button class="bgcolor-blue btn-bdr-radius fntcolor-white" (click)="addLineItems()">{{
+            'Shared.FormButtons.Save' | translate
+            }}</button>
+    </div>
+</mat-dialog-actions>

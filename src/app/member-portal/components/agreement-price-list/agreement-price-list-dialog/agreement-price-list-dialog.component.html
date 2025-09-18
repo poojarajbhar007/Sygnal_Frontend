@@ -1,0 +1,302 @@
+<h2 mat-dialog-title>{{'App.Dashboard.AgreementList.PriceList' | translate}}</h2>
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <div class="grid-area m-b-15" *ngIf="isNew" fxFlex="100">
+        <kendo-grid class="grid-height1 custom-grid1" [data]="supportCategoriesModel" [selectable]="true"
+                    [filter]="filter" [filterable]="true" (filterChange)="filterChange($event)">
+            <kendo-grid-column field="name" title="{{'App.Dashboard.AgreementList.SupportCategory' | translate}}"
+                               width="500">
+            </kendo-grid-column>
+            <ng-template kendoGridDetailTemplate let-dataItem [kendoGridDetailTemplateShowIf]="showRegistrationGroups">
+                <kendo-grid class="grid-height1" [data]="dataItem.registrationGroups">
+                    <kendo-grid-column field="name"
+                                       title="{{'App.Dashboard.AgreementList.RegistrationGroup' | translate}}" width="175">
+                    </kendo-grid-column>
+                    <kendo-grid-command-column width="175">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <button [ngClass]="{
+                                    'bgcolor-blue':!dataItem.isSelected,
+                                    'fntcolor-white':!dataItem.isSelected,
+                                    'bgcolor-white':dataItem.isSelected,
+                                    'fntcolor-blue':dataItem.isSelected }" (click)="selectItem(dataItem)"
+                                    [ngStyle]="{'width':'150px'}" mat-flat-button name="account-info-add"
+                                    *ngIf="dataItem.priceListHeaders.length > 0" id="account-info-add" type="button">
+                                {{dataItem.btnLabel}}
+                            </button>
+                        </ng-template>
+                    </kendo-grid-command-column>
+                    <ng-template kendoGridDetailTemplate let-dataItem
+                                 [kendoGridDetailTemplateShowIf]="showpriceListHeaders">
+                        <kendo-grid [data]="dataItem.priceListHeaders" [selectable]="selectableSettings"
+                                    [filterable]="false">
+                            <!-- <kendo-grid-checkbox-column width="200"></kendo-grid-checkbox-column> -->
+                            <kendo-grid-column field="ratioName"
+                            title="{{'App.Dashboard.AgreementList.Ratio' | translate}}" width="50">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="itemNumber"
+                                               title="{{'App.Dashboard.AgreementList.Code' | translate}}" width="50">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.itemNumber}}
+                                    <label *ngIf="!dataItem.isActiveForFuture" class="fntcolor-red">Retired</label>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="itemDescription"
+                                               title="{{'App.Dashboard.AgreementList.Description' | translate}}" width="150">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="priceListType.name"
+                                               title="{{'App.Dashboard.AgreementList.PricingType' | translate}}" width="150">
+                            </kendo-grid-column>
+                        </kendo-grid>
+                    </ng-template>
+                </kendo-grid>
+            </ng-template>
+        </kendo-grid>
+
+    </div>
+    <div fxLayout="row wrap" *ngIf="!isNew" fxFlex.gt-md="calc(50% - 15px/2)" fxFlex="100">
+        <div class="hcc-form" [formGroup]="pricingDetailForm" fxLayout="row wrap">
+            <h4 class="m-t-5" fxFlex="100">
+                {{currentStartDate | date:'dd/MM/yyyy' }} to {{
+ currentEndDate |
+                date:'dd/MM/yyyy'
+                }} - {{ selectedItem.weekType }}
+            </h4>
+            <mat-card fxLayout="column" fxFlex="100" class="m-b-15 price-list">
+                <div fxFlex="100" fxLayout="row wrap">
+                    <div fxFlex="30">
+                        <mat-label>
+                            {{'App.Dashboard.AgreementList.Code' | translate}}: <span class="count">{{selectedItem.itemNumber}}</span>
+                        </mat-label>
+                    </div>
+                    <div fxFlex="70">
+                        <mat-label>
+                            {{'App.Dashboard.AgreementList.DescriptionOfSupport' | translate}}:<span class="count">
+                                {{selectedItem.itemDescription}}
+                            </span>
+                        </mat-label>
+                    </div>
+                </div>
+            </mat-card>
+            <mat-card fxLayout="column" fxFlex="100" class="price-list m-b-15">
+                <div fxFlex="100" fxLayout="row wrap">
+                    <div fxFlex="20" fxLayout="column" class="side-view">
+                        <div fxFlex="100" *ngIf="selectedItem.weekTypeId == 1 || selectedItem.weekTypeId == 2 || selectedItem.weekTypeId == 3 || selectedItem.weekTypeId == 4">
+                            <mat-label>
+                                <span class="number-of-day">
+                                    {{'App.Dashboard.AgreementList.NoOfMondays' | translate  }}
+                                </span>:
+                                <span class="count">{{currentAgreementHeaderPricingDetails.weekSummary.mondays}}</span>
+                            </mat-label>
+                        </div>
+                        <div fxFlex="100" *ngIf="selectedItem.weekTypeId == 1 || selectedItem.weekTypeId == 2 || selectedItem.weekTypeId == 3 || selectedItem.weekTypeId == 4">
+                            <mat-label>
+                                <span class="number-of-day">
+                                    {{'App.Dashboard.AgreementList.NoOfTuesdays' | translate}}
+                                </span>:
+                                <span class="count">{{currentAgreementHeaderPricingDetails.weekSummary.tuesdays}}</span>
+                            </mat-label>
+                        </div>
+                        <div fxFlex="100" *ngIf="selectedItem.weekTypeId == 1 || selectedItem.weekTypeId == 2 || selectedItem.weekTypeId == 3 || selectedItem.weekTypeId == 4">
+                            <mat-label>
+                                <span class="number-of-day">
+                                    {{
+'App.Dashboard.AgreementList.NoOfWednesdays' |
+                                    translate
+                                    }}
+                                </span>:
+                                <span class="count">{{currentAgreementHeaderPricingDetails.weekSummary.wednesdays}}</span>
+                            </mat-label>
+                        </div>
+                        <div fxFlex="100" *ngIf="selectedItem.weekTypeId == 1 || selectedItem.weekTypeId == 2 || selectedItem.weekTypeId == 3 || selectedItem.weekTypeId == 4">
+                            <mat-label>
+                                <span class="number-of-day">
+                                    {{
+'App.Dashboard.AgreementList.NoOfThursdays' |
+                                    translate
+                                    }}
+                                </span>:
+                                <span class="count">
+                                    {{currentAgreementHeaderPricingDetails.weekSummary.thursdays}}
+                                </span>
+                            </mat-label>
+                        </div>
+                        <div fxFlex="100" *ngIf="selectedItem.weekTypeId == 1 || selectedItem.weekTypeId == 2 || selectedItem.weekTypeId == 3 || selectedItem.weekTypeId == 4">
+                            <mat-label>
+                                <span class="number-of-day">
+                                    {{
+'App.Dashboard.AgreementList.NoOfFridays' |
+                                    translate
+                                    }}
+                                </span>:
+                                <span class="count"> {{currentAgreementHeaderPricingDetails.weekSummary.fridays}}</span>
+                            </mat-label>
+                        </div>
+                        <div fxFlex="100" *ngIf="selectedItem.weekTypeId == 5">
+                            <mat-label>
+                                <span class="number-of-day">
+                                    {{
+'App.Dashboard.AgreementList.NoOfSaturdays' |
+                                    translate
+                                    }}
+                                </span>:
+                                <span class="count">{{currentAgreementHeaderPricingDetails.weekSummary.saturdays}}</span>
+                            </mat-label>
+                        </div>
+                        <div fxFlex="100" *ngIf="selectedItem.weekTypeId == 6">
+                            <mat-label>
+                                <span class="number-of-day">
+                                    {{
+'App.Dashboard.AgreementList.NoOfSundays' |
+                                    translate
+                                    }}
+                                </span>:
+                                <span class="count">{{currentAgreementHeaderPricingDetails.weekSummary.sundays}}</span>
+                            </mat-label>
+                        </div>
+                        <div fxFlex="100" *ngIf="selectedItem.weekTypeId == 7">
+                            <mat-label>
+                                <span class="number-of-day">
+                                    {{
+'App.Dashboard.AgreementList.NoOfPublicHolidays' |
+                                    translate
+                                    }}
+                                </span>:
+                                <span class="count">{{currentAgreementHeaderPricingDetails.weekSummary.publicHolidays}}</span>
+                            </mat-label>
+                        </div>
+                    </div>
+                    <div fxFlex="75" fxLayout="row wrap" class="budget-form">
+                        <div fxFlex="100" fxLayout="row wrap">
+                            <div fxFlex="31" fxFlex.xs="100" class="m-r-15">
+                                <mat-form-field fxFlex="100" appearance="outline">
+                                    <mat-label>
+                                        {{'App.Dashboard.AgreementList.BaseRate' | translate}} -
+                                        {{selectedItem.unit.name}}
+                                    </mat-label>
+                                    <input matInput formControlName="baseRate" type="number" class="txt-right"
+                                           (change)="calculatePriceDetails()" fxFlex="100">
+                                    <mat-error *ngIf="pricingDetailForm.get('baseRate').touched && pricingDetailForm.get('baseRate').invalid">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="31" fxFlex.xs="100" class="m-r-15">
+                                <mat-form-field fxFlex="100" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.AgreementList.HoursPerWeek' | translate}}</mat-label>
+                                    <input matInput formControlName="unitAmount" type="number"
+                                           class="txt-right" (change)="calculatePriceDetails()" fxFlex="100">
+                                    <mat-error *ngIf="pricingDetailForm.get('unitAmount').touched && pricingDetailForm.get('unitAmount').invalid">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div fxFlex="31" fxFlex.xs="100" class="m-r-15">
+                                <mat-form-field fxFlex="100" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.AgreementList.NoOfStaff' | translate}}</mat-label>
+                                    <input matInput formControlName="noOfStaff" type="number" pattern="[0-9]+"
+                                           class="txt-right" (change)="calculatePriceDetails()" fxFlex="100">
+                                    <mat-error *ngIf="pricingDetailForm.get('noOfStaff').touched && pricingDetailForm.get('noOfStaff').invalid">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="100" fxLayout="row wrap" class="m-t-15">
+                            <div fxFlex="100" fxLayout="row">
+                                <div fxFlex="40" fxFlex.xs="100"
+                                     *ngIf="(selectedItem.unitId == 1 || selectedItem.unitId == 2 || selectedItem.unitId == 3) && !isOneOffPrice">
+                                    <div fxFlex="100">
+                                        <mat-label>
+                                            {{'App.Dashboard.AgreementList.WeeklyCost' | translate}}:
+                                            <span class="count">
+                                                {{currentAgreementHeaderPricingDetails.weeklyCost | currency}}
+                                            </span>
+                                        </mat-label>
+                                    </div>
+                                </div>
+                                <div fxFlex="20" fxFlex.xs="100">
+                                    <div fxFlex="100">
+                                        <mat-label>
+                                            {{'App.Dashboard.AgreementList.NoOfWeeks' | translate}}:
+                                            <span class="count">
+                                                {{currentAgreementHeaderPricingDetails.duration}}
+                                            </span>
+                                        </mat-label>
+                                    </div>
+                                </div>
+                                <div fxFlex="40" fxFlex.xs="100">
+                                    <div fxFlex="100">
+                                        <mat-label>
+                                            {{'App.Dashboard.AgreementList.TotalCost' | translate}}:
+                                            <span class="count">
+                                                {{currentAgreementHeaderPricingDetails.annualCost | currency}}
+                                            </span>
+                                        </mat-label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div fxFlex="100" fxLayout="row wrap" class="m-t-15">
+                    <div fxFlex="49" fxFlex.xs="100" fxLayout="row wrap" class="m-r-15">
+                        <mat-form-field appearance="outline" fxFlex="100">
+                            <mat-label>{{'App.Dashboard.AgreementList.PaidOption' | translate}}</mat-label>
+                            <mat-select (selectionChange)="paymentChange()" formControlName="agreementPaymentMethodId" name="agreementPaymentMethodId"
+                                        id="agreementPaymentMethodId" fxFlex="100">
+                                <mat-option [value]="">
+                                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                </mat-option>
+                                <mat-option *ngFor="let option of agreementPaymentMethods" [value]="option.value  * 1">
+                                    {{option.name}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="pricingDetailForm.get('agreementPaymentMethodId').touched && pricingDetailForm.get('agreementPaymentMethodId').invalid">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="49" *ngIf="showDebtor" fxLayout="row wrap" class="debtor-dropdown">
+                        <label class="kendo-title">Debtor/Agency{{'Shared.CommonFormFields.DebtorAgency' | translate}}</label>
+                        <kendo-dropdownlist [data]="debtors" fxFlex="100"
+                                            formControlName="debtorId"
+                                            [textField]="'name'"
+                                            [valueField]="'id'"
+                                            isRequired="true"
+                                            [filterable]="true"
+                                            [valuePrimitive]="true"
+                                            (filterChange)="debtorFilterChange($event)">
+                        </kendo-dropdownlist>
+                        <mat-error *ngIf="pricingDetailForm.get('debtorId').touched && pricingDetailForm.get('debtorId').invalid && pricingDetailForm.get('debtorId').errors?.required">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                    <div fxFlex="49" *ngIf="!showDebtor" fxLayout="row wrap"></div>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap" class="m-t-15">
+                    <mat-form-field appearance="outline" fxFlex="100">
+                        <mat-label>{{'App.Dashboard.AgreementList.Comment' | translate}}</mat-label>
+                        <input matInput formControlName="comment" fxFlex="100">
+                        <mat-error *ngIf="pricingDetailForm.get('comment').touched && pricingDetailForm.get('comment').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </mat-card>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-l-15" mat-dialog-close [mat-dialog-close]="true"
+            cdkFocusInitial>
+        <mat-icon class="m-r-10">close</mat-icon>{{'Shared.FormButtons.Close' | translate}}
+    </button>
+    <button mat-flat-button class="bgcolor-blue fntcolor-white m-r-0" (click)="saveItem()">
+        <mat-icon class="m-r-10">save</mat-icon>{{
+'Shared.FormButtons.Save' |
+        translate
+        }}
+    </button>
+
+</mat-dialog-actions>

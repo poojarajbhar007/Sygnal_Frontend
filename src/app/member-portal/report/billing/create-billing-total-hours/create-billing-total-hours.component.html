@@ -1,0 +1,105 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0"> {{'App.Dashboard.Roster.BillingTotalHoursExport.BillingTotalHoursExport' |
+            translate }}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="p-l-24 p-r-24" fxLayout="column">
+        <div fxLayout="row wrap">
+            <div class="hcc-form hcc-form-custom1 m-b-15" fxFlex="100">
+                <div fxLayout="row wrap" [formGroup]="filtrationFormGroup">
+                    <div fxFlex="50" class="m-b-10">
+                        <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                            <mat-form-field appearance="outline" class="w-100pcnt">
+                                <mat-label>{{'App.Dashboard.AgreementList.ClientType' | translate}}</mat-label>
+                                <mat-select formControlName="clientTypeId" name="clientTypeId" id="clientTypeId">
+                                    <mat-option [value]="''">
+                                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                    </mat-option>
+                                    <mat-option *ngFor="let option of clientTypes" [value]="option.value  * 1">
+                                        {{option.name}}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error
+                                    *ngIf="filtrationFormGroup.get('clientTypeId').touched && filtrationFormGroup.get('clientTypeId').invalid">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap" class="m-b-10">
+                        <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-r-15">
+                            <mat-label class="m-t-0 m-b-5">{{'App.Dashboard.Roster.DebtorBillingExport.RosterStartDate'
+                                |
+                                translate }}
+                                <span
+                                    [ngClass]="filtrationFormGroup.get('fromDate').touched && filtrationFormGroup.get('fromDate')?.errors?.required ? 'textcolor-red' : ''">*
+                                </span>
+                            </mat-label>
+                            <kendo-datepicker class="datepicker-style m-r-15 datepicker-fromdate" name="fromDate"
+                                [format]="'dd/MM/yyyy'" [max]="maxDate" formControlName="fromDate">
+                            </kendo-datepicker>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('fromDate').touched && filtrationFormGroup.get('fromDate')?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                        <div fxFlex="calc(50% - 0px)" class="date-form-field-custom m-r-0">
+                            <mat-label class="m-t-0 m-b-5">{{'App.Dashboard.Roster.DebtorBillingExport.RosterEndDate' |
+                                translate }}
+                                <span
+                                    [ngClass]="filtrationFormGroup.get('toDate').touched && filtrationFormGroup.get('toDate')?.errors?.required ? 'textcolor-red' : ''">*
+                                </span>
+                            </mat-label>
+                            <kendo-datepicker class="datepicker-style datepicker-todate" name="toDate"
+                                [format]="'dd/MM/yyyy'" [min]="minDate" formControlName="toDate">
+                            </kendo-datepicker>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('toDate').touched && filtrationFormGroup.get('toDate')?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('toDate').value && filtrationFormGroup.get('toDate').touched && filtrationFormGroup.get('toDate').invalid)">
+                                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                    <div fxFlex="50" fxLayout="row wrap">
+                        <div fxFlex="calc(50% 15px)" fxLayout="row wrap" class="date-form-field-custom m-b-20 m-r-15">
+                            <mat-label class="m-b-5 m-t-0" fxFlex="100">
+                                {{'App.Dashboard.Roster.DebtorBillingExport.SubsidiariesSelectionLabel' |
+                                translate}}
+                                <span
+                                    [ngClass]="filtrationFormGroup?.controls?.subsidiaries?.touched && filtrationFormGroup?.controls?.subsidiaries?.errors?.required ? 'textcolor-red' : ''">*
+                                </span>
+                            </mat-label>
+                            <custom-multi-select fxFlex="100" fxLayout="column"
+                                [parentFormControl]="filtrationFormGroup.get('subsidiaries')" [textName]="'name'" [valueName]="'value'"
+                                [data]="subsidiaryList" [isEnableSelectAll]="true"></custom-multi-select>
+                            <mat-error
+                                *ngIf="filtrationFormGroup.get('subsidiaries').touched && filtrationFormGroup.get('subsidiaries').invalid">
+                                {{'Shared.CommonErrorMessage.Required' | translate}}
+                            </mat-error>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' |
+                translate}}
+            </button>
+            <!-- <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" (click)="search()">
+                <i class="fa fa-search m-r-10"></i>{{'Shared.FormButtons.Search' | translate }}</button> -->
+            <button class="bgcolor-blue fntcolor-white m-l-15 btn-bdr-radius new-theme-btn" mat-flat-button
+                name="account-info-add" type="button"
+                (click)="generateBillingTotalHours()">{{'App.Dashboard.Roster.DebtorBillingExport.Generate' | translate
+                }}</button>
+        </div>
+    </mat-dialog-actions>
+</div>

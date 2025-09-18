@@ -1,0 +1,49 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.ClientManage.Settings.AddClientAlert' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content>
+    <div class="hcc-form create-client-forms transactions-grid landing-page-new-theme" fxflex="100" fxLayout="column"
+        [formGroup]="clientAlertForm">
+        <div fxFlex="100">
+            <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Title</mat-label>
+                <input type="text" matInput placeholder="{{'App.Dashboard.ClientManage.Title' | translate}}"
+                    formControlName="title">
+                <mat-error *ngIf="clientAlertForm.controls.title?.errors?.required">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+                <mat-error *ngIf="clientAlertForm?.controls?.title?.errors?.maxlength">
+                    {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="100" class="date-form-field-custom alert-text-area" appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea class="k-textarea w-100pcnt" placeholder="{{'App.Dashboard.ClientManage.Description' | translate}}"
+                formControlName="description"></textarea>
+            <mat-error *ngIf="clientAlertForm.controls.description?.errors?.required">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+            <mat-error *ngIf="clientAlertForm?.controls?.description?.errors?.maxlength">
+                {{'Shared.CommonErrorMessage.InvalidLength1000' | translate }}
+            </mat-error>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div fxFlex="100" fxLayoutAlign="space-between center" fxLayout="row wrap">
+        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+            mat-dialog-close>
+            {{'Shared.FormButtons.Cancel' |
+            translate}}
+        </button>
+        <button mat-flat-button class="bgcolor-blue fntcolor-white" *ngIf="data.id > 0; else updateCase"
+            (click)="saveOrUpdateClientAlert()">{{'Shared.FormButtons.Update' | translate}}</button>
+        <ng-template #updateCase>
+            <button mat-button class="bgcolor-blue fntcolor-white"
+                (click)="saveOrUpdateClientAlert()">{{'App.Dashboard.ClientManage.Settings.Add' |
+                translate}}</button>
+        </ng-template>
+    </div>
+</mat-dialog-actions>

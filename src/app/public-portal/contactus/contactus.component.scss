@@ -1,0 +1,154 @@
+﻿@use '../../../styles/theme' as theme;
+
+@media screen and ( min-width: 1280px )  {
+  .hcc-container {
+      width: 1100px !important;
+  }
+}
+
+.landing-wrapper {
+  color: map-get(theme.$hcc-palette, grey3);
+  .mat-toolbar {
+    height: 80px;
+    margin: auto;
+    padding-left: 0;
+    padding-right: 0;
+    a {
+      margin-right: 30px;
+      &.page-link {
+        font-size: 18px;
+        border-bottom: 3px solid rgba(map-get(theme.$hcc-palette,blue),0.25);
+        text-decoration: none;
+        padding-left: 30px;
+        position: relative;
+        &:hover {
+          border-bottom: 3px solid map-get(theme.$hcc-palette,blue);
+        }
+        &.submenu-items {
+          .submenu {
+            display: none;
+            position: absolute;
+            top: 30px;
+            left: 0;
+            background-color: map-get(theme.$hcc-palette,grey1);  
+            border: 1px solid map-get(theme.$hcc-palette,grey5);
+            padding: 15px;
+            z-index: 1;
+            a {
+              text-decoration: none;
+            }       
+          }   
+          &:hover {
+            .submenu {
+              display: block;
+            }
+          }       
+        }
+        &.is-active {
+          color: map-get(theme.$hcc-palette,blue);
+        }
+      }
+      
+    }
+    .hamburger {
+      font-size: 37px;
+      color: map-get(theme.$hcc-palette,grey2);
+      cursor: pointer;
+    }    
+  }  
+
+  .mobile-menu {
+    .mat-list-item.submenu {
+      padding-left: 20px;
+      background-color: map-get(theme.$hcc-palette,grey2)
+    }
+  }
+
+  .mat-tab-nav-bar {
+    border-bottom: #979797 thin solid;
+      .mat-tab-link {
+        height: 40px;
+        font-weight: 400;
+        color: map-get(theme.$hcc-palette,grey3);
+        opacity: 1;
+      }
+  }
+
+  .mat-list {
+    max-height: 0;
+    transition: max-height 0.15s ease-out;
+    overflow: hidden;
+    &.open {
+      max-height: 500px;
+      transition: max-height 1s ease-out;
+    }
+    .mat-list-item {
+      border-top: 1px solid #868686;
+      border-bottom: 1px solid #565656;     
+      background-color: map-get(theme.$hcc-palette, grey6);
+      color: white;
+      &:hover {
+        opacity: 0.9;        
+        a {
+          color: #45e7fd;
+        }
+      }
+      a {
+        text-decoration: none;        
+        color: white;
+        cursor: pointer;
+      }
+    }
+  }
+
+}
+
+.submit-btn {
+  font-size: 20px;
+  height: 50px;
+}
+
+.contact-infor{
+  background-color: theme.$primary-color;
+  height: 100%;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  height: 100%;
+  padding: 20px 40px;
+  color: #fff;
+  height: 100vh;
+  span{
+    margin-bottom: 0px;
+  }
+  p{
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+  h3{
+    word-break: break-word;
+    font-weight: 500 !important;
+  }
+  .icon{
+    width: 40px;
+    height: 40px;
+    background-color: #fff;
+    color: theme.$primary-color;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.contact-us{
+  mat-card{
+    margin: 40px 0;
+    padding: 0px;
+  }
+}
+
+.contact-form{
+  padding: 60px;
+  height: 100vh;
+  overflow: auto;
+}

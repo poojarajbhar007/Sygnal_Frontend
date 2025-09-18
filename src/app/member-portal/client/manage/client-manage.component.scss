@@ -1,0 +1,109 @@
+﻿@import "../../../../styles/theme.scss";
+.cleint-type-panel{
+    button{
+        border: 1px solid #ddd;
+        box-shadow: 0px 4px 10px 0px #0000000a !important;
+        background-color: #fff;
+        border-radius: 4px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        &:focus, &:hover, &:active{
+            background-color: #005c99;
+            color: #fff;
+            img{
+                filter: invert(1);
+            }
+        }
+        img{
+            width: 30px !important;
+            margin-right: 20px;
+            &:focus, &:hover, &:active{
+                filter: invert(1);
+            }
+        }
+        h4{
+            display: inline-block;
+        }
+    }
+}
+
+.light-blue-card{
+    background-color: #F7FAFF;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    p{
+        margin: 0px;
+    }
+}
+
+.k-datepicker{
+    height: 55px !important;
+    margin-right: 15px;
+}
+
+.other-infor{
+    border-top: 1px dashed #cacaca;
+    padding: 30px 0px 0px 0px;
+    margin-top: 0px;
+}
+
+.client-infor{
+    border-top: 1px dashed #cacaca;
+    padding: 30px 0px;
+    margin-top: 30px;
+}
+
+.home-care-subsidy-supplments{
+    border-top: 1px dashed #cacaca;
+    padding: 25px 0px 0px 0px;
+    margin-top: 15px;
+}
+
+.homecare-viability{
+    border-top: 1px dashed #cacaca;
+    padding: 25px 0px 0px 0px;
+    margin-top: 30px;
+}
+
+.flx-custom {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.transactions-summary {
+    font-family: "Mulish", sans-serif !important;
+
+    h4 {
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+
+    p {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .mat-chip {
+        padding: 0.2rem 1.25rem;
+        border-radius: 22px;
+        background-color: $primary-color;
+        color: #fff;
+    }
+
+    .light-blue-card {
+    
+        span {
+            display: block;
+            font-size: 0.8rem;
+        }
+    }
+}
+
+.client-tabs {
+    margin: 0px;
+}

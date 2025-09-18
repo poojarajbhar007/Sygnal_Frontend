@@ -1,0 +1,40 @@
+<div fxLayout="column" fxFlex="100" class="landing-page-new-theme transactions-grid">
+    <h2>Digital Agreement</h2>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="m-b-15">
+        <div fxLayout="row wrap">
+            <div *ngIf="!viewMode">
+                <button mat-flat-button (click)="clearForms()"
+                        class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn m-r-15">
+                    {{ 'Shared.FormButtons.ClearForm' | translate }}
+                </button>
+            </div>
+            <button mat-flat-button (click)="navigateToPreviousStage()"
+                    class="bg-color-primary dialog-btn btn-bdr-radius new-theme-btn">
+                {{
+                'Shared.FormButtons.Back' |
+                translate
+                }}
+            </button>
+        </div>
+    </div>
+    <div class="m-b-20" fxFlex="100">
+        <mat-accordion fxFlex="100">
+            <div *ngIf="agreementDataLoaded">
+                <form-view-directive fxFlex="100" [isFormSubmitted]="false" [id]="formHeaderAnswersId"
+                                     [formHeaderId]="formHeaderId" [inputParams]="{referenceId : clientUserId, userType: 1, isViewMode: viewMode}"
+                                     [formGroup]="manageAgreementForm" [isFormActionsEnabled]="false">
+                </form-view-directive>
+            </div>
+        </mat-accordion>
+    </div>
+
+    <div  *ngIf="!viewMode" fxFlex="100" fxLayout="row wrap" fxLayoutAlign="flex-end center">
+        <button  class="bgcolor-blue fntcolor-white m-r-15 btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                (click)="saveAgreement()">
+            {{'Shared.FormButtons.Save' | translate }}
+        </button>
+        <button (click)="agreementComplete()" class="bgcolor-green fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button type="button" *ngIf="!isAgreementViewable">
+            {{'Shared.FormButtons.Submit' | translate }}
+        </button>
+    </div>
+</div>

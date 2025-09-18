@@ -1,0 +1,44 @@
+﻿<div fxLayout="column" class="form-fields-dialog">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Employee.FormFieldSelectionDialogLabel' | translate}}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <div class="create-client-forms edit-member-form" fxLayout="column">
+        <kendo-grid class="grid-height1 grid-new-theme" [data]="gridData" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="false"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}" [groupable]="true" [group]="state.group"
+            (groupChange)="groupChange($event)">
+            <kendo-grid-column width="90">
+                <ng-template kendoGridHeaderTemplate let-column let-columnIndex="columnIndex">
+                    <input type="checkbox" class="k-checkbox" [(ngModel)]="isAllChecked" 
+                        (change)="selectAllFields($event)">
+                    <label class="k-checkbox-label">{{ 'App.Dashboard.Employee.SelectAllLabel' | translate}}</label>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <input type="checkbox" [ngModel]="dataItem.isSelected" class="k-checkbox"
+                        (change)="selectFields(dataItem)">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="fieldName" title="{{'App.Dashboard.Employee.FieldName' | translate}}" width="100">
+            </kendo-grid-column>
+            <kendo-grid-column width="100" field="isDynamic" title="Field Category">
+                <ng-template kendoGridGroupHeaderTemplate let-value="value">
+                    {{(value ? 'App.Dashboard.Employee.DynamicFormLabel' : 'App.Dashboard.Employee.StaticFormLabel') |
+                    translate }}
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.isDynamic | getFieldClassificationLabel}}
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+        <div fxLayoutAlign="flex-end center" class="m-t-20">
+            <button class="bg-color-primary dialog-btn" mat-flat-button type="button" fxFlex="nogrow"
+                (click)="downloadTeamMemberRecords()">{{'Shared.FormButtons.Download' | translate}}</button>
+
+        </div>
+    </div>
+</div>

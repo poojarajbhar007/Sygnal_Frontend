@@ -1,0 +1,80 @@
+﻿<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div fxLayout="column">
+        <div class="header-panel m-b-15">
+            <h2 fxFlex="100" class="m-b-0">{{'App.Dashboard.PriceList.NDISUploadHistory.Title' | translate }}</h2>
+        </div>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20">
+            <div class="search-filter search-filter-landing">
+                <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+            </div>
+            <div fxLayout="row wrap" fxLayoutAlign="flex-end center">
+                <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+                <button class="bgcolor-blue fntcolor-white m-r-15 new-theme-btn btn-bdr-radius" (click)="downloadTemplateFile()" mat-flat-button
+                    name="account-info-add" type="button">{{'App.Dashboard.PriceList.NDISUploadHistory.DownloadTemplate'
+                    | translate }}</button>
+                <button class="bgcolor-blue fntcolor-white new-theme-btn btn-bdr-radius" (click)="fileInput.click()" mat-flat-button
+                    name="account-info-add" type="button">{{'App.Dashboard.PriceList.NDISUploadHistory.UploadFile'
+                    |
+                    translate
+                    }}<input #fileInput type="file" (change)="uploadTemplateFile($event)"
+                        accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                        style="display:none;" /></button>
+            </div>
+            <div class="modal-container" *ngIf="isOpened">
+                <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup">
+                    <div class="close-btn m-b-15 m-t-10" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{'App.Dashboard.PriceList.NDISUploadHistory.Grid.FileName' | translate}}</mat-label>
+                        <input matInput type="text" placeholder="{{'App.Dashboard.PriceList.NDISUploadHistory.Grid.FileName' | translate}}"
+                            formControlName="fileName">
+                    </mat-form-field>
+                    <div class="date-form-field-custom multiselect m-b-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.Employee.Status' | translate}}</mat-label>
+                        <kendo-multiselect class="w-100pcnt h-50" [data]="statusArray" formControlName="isUploaded"
+                            [textField]="'name'" [valueField]="'value'" [valuePrimitive]="true" placeholder="Select Status" >
+                        </kendo-multiselect>
+                    </div>
+                    <div class="btn-pane">
+                        <button (click)="resetFilterFormGroup()" mat-flat-button
+                            class="btn-new-theme bg-color-white-new-theme m-b-10">
+                            {{'Shared.FormButtons.Clear' | translate}}
+                        </button>
+                        <button mat-flat-button (click)="applyFilter()"
+                            class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn">{{'Shared.FormButtons.Apply' |
+                            translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div fxFlex="100">
+            <kendo-grid class="grid-new-theme" [data]="gridData" [pageSize]="state.take"
+                [skip]="state.skip" [sort]="state.sort" filterable="true" [filter]="state.filter" [sortable]="true" [columnMenu]="true"
+                (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                                    info: paginationConfig.info,
+                                    previousNext : paginationConfig.previousNext,
+                                    type: paginationConfig.type,
+                                    pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column field="createdDate"
+                    title="{{'App.Dashboard.PriceList.NDISUploadHistory.Grid.CreatedDate' | translate}}" width="150"
+                    format="{0:dd/MM/yyyy}">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.createdDate | dateTimeFormat}}
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="fileName"
+                    title="{{'App.Dashboard.PriceList.NDISUploadHistory.Grid.FileName' | translate}}" width="450">
+                </kendo-grid-column>
+                <kendo-grid-column title="{{'App.Dashboard.PriceList.NDISUploadHistory.Grid.Status' | translate}}"
+                    width="150" field="isUploaded">
+                    <ng-template kendoGridCellTemplate let-dataItem>             
+                            <span
+                                [ngClass]="{'textcolor-red': !dataItem.isUploaded, 'textcolor-green': dataItem.isUploaded }">
+                                {{((!dataItem.isUploaded) ? 'App.Dashboard.PriceList.NDISUploadHistory.Grid.Pending' :
+                                'App.Dashboard.PriceList.NDISUploadHistory.Grid.Completed') | translate}}
+                        </span>                     
+                    </ng-template>
+                </kendo-grid-column>
+            </kendo-grid>
+        </div>
+    </div>
+</div>

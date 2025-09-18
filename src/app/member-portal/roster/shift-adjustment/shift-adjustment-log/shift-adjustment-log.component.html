@@ -1,0 +1,92 @@
+﻿<h2 mat-dialog-title class="m-b-10">{{'App.Dashboard.Roster.ShiftAdjustments.AuditLog.Title' | translate}}</h2>
+<div class="header-area sticky-header" fxLayout="row wrap" fxLayoutAlign="space-between center" fxLayoutGap="15px">
+<div>
+<button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateBack()" mat-flat-button
+        type="button">
+    <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate }}
+</button>
+</div>
+<div>
+    <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15 m-r-10" (click)="redirectToAdjustmentLatestView()" mat-flat-button
+            type="button">
+            <mat-icon class="m-r-5 slider-icon">tune</mat-icon> {{'App.Dashboard.Roster.ShiftAdjustments.LatestAdjustmentView.LatestAdjustmentNavigationBtnLabel' | translate }}
+    </button>
+    <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15 m-r-10" (click)="redirectToShiftOriginalView()" mat-flat-button
+            type="button">
+            <mat-icon class="m-r-5">view_list</mat-icon> {{'App.Dashboard.Roster.ShiftAdjustments.OriginalView.OriginalShiftNavigationBtnLabel' | translate }}
+    </button>
+    <button class="bgcolor-blue fntcolor-white" *ngxPermissionsOnly="['CreateAdjustments']" 
+            mat-flat-button type="button" (click)="navigateToShiftAdjustmentCreation()">
+        {{'App.Dashboard.Roster.ShiftAdjustments.AuditLog.CreateshiftAdjustmentBtnLabel' | translate }}
+    </button>
+</div>
+</div>
+<div class="hcc-page-wrapper m-t-15" fxLayout="column" fxLayoutGap="15px">
+    <h3 class="m-t-0">{{'App.Dashboard.Roster.ShiftAdjustments.Creation.ShiftOverviewLabel' | translate}}</h3>
+    <div class="shift-overview-log m-b-30" fxLayout="row" fxFlex="100">
+        <mat-card fxFlex="100">
+            <div fxFlex="100" fxLayout="row wrap">
+                <div fxFlex="70">
+                    <span class="shift-id">{{shiftId}}</span>
+
+                    <div class="shift-manager" fxLayout="row wrap" fxLayoutAlign="flex-start center">
+                        <div class="image">
+                            <img src="../../../../../assets/images/user-profile.jpg" alt="">
+                        </div>
+                        <div class="infor">
+                            <h4>{{shiftManagerName}}</h4>
+                            <p>{{'App.Dashboard.Roster.ShiftAdjustments.Creation.ShiftManagerName' | translate}}</p>
+                        </div>
+                    </div>
+                    <div class="duration" fxLayout="row wrap">
+                        <p class="m-r-30 m-l-30">{{'App.Dashboard.Roster.ShiftAdjustments.Creation.RosterStartLabel' | translate}}<span>: {{eventScheduleStart | dateTimeFormat}}</span></p>
+                        <p class="m-l-30">{{'App.Dashboard.Roster.ShiftAdjustments.Creation.RosterEndLabel' | translate}}<span>: {{eventScheduleEnd | dateTimeFormat}}</span></p>
+                    </div>
+                </div>
+                <div fxFlex="30" class="adjustment-version">
+                    <h1>{{shiftAdjustments.length}}</h1>
+                    <h4>{{'App.Dashboard.Roster.ShiftAdjustments.AuditLog.AdjustmentVersionCount' | translate}}</h4>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+    <div fxLayout="row wrap" fxFlex="100" fxLayoutAlign="space-between flex-start" class="m-b-0">
+        <h3>{{'App.Dashboard.Roster.ShiftAdjustments.AuditLog.SubTitle' | translate}}</h3>
+    </div>
+    <div class="adjustment-log" fxLayout="row" fxFlex="100">
+
+        <mat-card fxFlex="100">
+            <kendo-grid class="grid-height1 roster-approval-grid shift-adjustment-log" [data]="shiftAdjustmentGridData" [pageSize]="state.take"
+                        [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+                        (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column field="" width="30">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <button class="bgcolor-blue fntcolor-white k-button m-l-30" type="button"
+                                (click)="viewShiftAdjustmentRevision(dataItem.shiftAdjustmentId)"
+                                [matTooltip]="'App.Dashboard.Roster.ShiftAdjustments.AuditLog.ShiftAdjustmentViewBtnLabel' | translate">
+                            <mat-icon>
+                                visibility
+                            </mat-icon>
+                        </button>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="shiftAdjustmentVersion" title="{{'App.Dashboard.Roster.ShiftAdjustments.AuditLog.AdjustmentVersionTitle' | translate}}" width="70">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                            <label for="" class="version-number">{{dataItem.shiftAdjustmentVersion}}</label>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="appliedUser" title="{{'App.Dashboard.Roster.ShiftAdjustments.AuditLog.AdjustmentAppliedByLabel' | translate}}" width="140">
+                </kendo-grid-column>
+                <kendo-grid-column field="appliedDate" title="{{'App.Dashboard.Roster.ShiftAdjustments.AuditLog.AdjustmentAppliedOnLabel' | translate}}" width="70">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.appliedDate | dateTimeFormat}}
+                    </ng-template>
+                </kendo-grid-column>
+            </kendo-grid>
+        </mat-card>
+    </div>
+</div>

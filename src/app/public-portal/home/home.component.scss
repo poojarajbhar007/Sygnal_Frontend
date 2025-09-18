@@ -1,0 +1,196 @@
+@use '../../../styles/theme' as theme;
+
+@media screen and ( min-width: 1280px )  {
+    .hcc-container {
+        width: 1100px !important;
+    }
+}
+
+.home-banner {
+    background: #fff url("../../../assets/images/cover-img.png") no-repeat right 100px;
+    height: calc(100vh - 120px);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    background-size: 700px;
+    background-position: right bottom;
+
+    button.mat-fab {
+        position: absolute;
+        bottom: -15px;
+        width: 94px;
+        height: 94px;
+
+        .mat-icon {
+            height: 40px;
+            width: 40px;
+            font-size: 40px;
+        }
+    }
+}
+
+@media screen and ( max-width: 959px ) and ( max-height: 900px ) {
+    .home-banner {
+        background-position: right 275px;
+        background-size: 275px;
+    }
+}
+
+@media screen and ( max-width: 599px ) {
+    .home-banner {
+        height: 700px;
+        background-position: right 87.5%;
+        background-size: 75%;
+    }
+}
+
+.section {
+    .mat-mdc-card {
+        padding-top: 85px;
+        margin-top: 175px;
+        padding-bottom: 25px;
+        border-radius: 25px;
+        min-height: 320px;
+        .card-img {            
+            position: absolute;
+            top: -125px;
+            left: 0;
+            width: 100%;
+            
+            img {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        .mat-mdc-card-content {
+            font-size: 14px;
+        }
+    }
+    @media  screen and ( min-width: 960px ) and ( max-width: 1100px ) {
+        .mat-card {
+            min-height: 350px;
+        }
+    }
+    @media  screen and ( max-width: 599px ) {
+        .mat-card {
+            min-height: 270px;
+        }
+    }
+}
+
+.footer-bottom {
+    width: 100%;
+    display: inline-block;
+    background: #b9b9b9;
+    padding: 10px 0;
+
+    .copyright {
+        text-align: right;
+        color: #fff;
+        line-height: 40px;
+    }
+}
+
+.features-panel{
+    height: 430px;
+    padding: 40px;
+    .hcc-container{
+        padding: 0px 30px;
+    }
+    .circle-CRM, .circle-Rostering,  .circle-HR, .circle-payroll{
+        border-radius: 100%;
+        background-color: rgba(229, 234, 240, 0.622);
+        h3{
+            color: #e88c02;
+            font-size:26px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 3px;
+        }
+
+        ul{
+            padding-left: 20px;
+            li{
+                color: #6a6a6a;
+            }
+        }
+    }
+    .circle-CRM{
+        height: 250px;
+        width: 250px;
+        padding: 57px;
+        position: relative;
+    }
+
+    .circle-Rostering{
+        height: 250px;
+        width: 250px;
+        padding: 57px;
+        position: relative;
+        top: -353px;
+        right: -665px;
+    }
+
+    .circle-HR{
+        height: 220px;
+        width: 220px;
+        padding: 25px;
+        position: relative;
+        left: -60px;
+        top: 170px;
+        div{
+            padding-top: 40px;
+            padding-left: 40px;
+        }
+    }
+
+    .circle-payroll{
+        height: 220px;
+        width: 220px;
+        padding: 25px;
+        position: relative;
+        left: -197px;
+        top: -31px;
+        div{
+            padding-top: 40px;
+            padding-left: 40px;
+        }
+    }
+}
+
+.services{
+    background-color: #eaeaea !important;
+}
+
+.banner-text{
+    h2{
+        font-size: 36px;
+        font-weight: bold;
+        color: theme.$primary-color !important;
+    }
+
+    h3{
+        color: #e88c02 !important;
+        text-transform: uppercase;
+    }
+}
+
+.section .mat-card .card-img img {
+    width: 100%;
+    max-width: auto; 
+    width: 228px;
+    height: 170px;
+    object-fit: fill;
+}
+
+.bgcolor-amber{
+    background-color: #e88c02;
+    text-transform: uppercase;
+    font-size: 16px;
+  }
+
+  .book-demo-btn{
+    cursor: pointer;
+    text-decoration: underline;
+  }

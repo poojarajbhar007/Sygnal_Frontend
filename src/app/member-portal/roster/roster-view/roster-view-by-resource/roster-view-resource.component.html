@@ -1,0 +1,22 @@
+﻿<div class="roster-view landing-page-new-theme transactions-grid" fxLayout="column">
+    <!-- <h2 fxFlex="100" fxLayout="column">{{'App.Dashboard.Roster.RosterResourceViewTitle' | translate}}</h2> -->
+    <div fxLayout="row wrap" fxLayoutAlign="center end" class="scheduler-list">
+        <div fxLayout="column" fxFlex="100">
+            <scheduler-base-view class="roster-view-resource" fxFlex="100"
+                                 (rosterViewChange)="onRosterViewChange($event)"
+                                 [rosterViewTypeTrackingProperty]="rosterViewTypeTrackingProperty"
+                                 [isEditMode]="true"
+                                 [groupingId]="filterCriterionExposedData"
+                                 [totalNoOfRecords]="totalNoOfRecords"
+                                 [createShiftEvent]="shiftCreateEventTrigger"
+                                 [clientList]="clientList"
+                                 [resourceList]="resourceList"
+                                 [subsidiryList]="subsidiryList"
+                                 [clientTypeList]="clientTypeList"
+                                 [caseManagerList]="caseManagersList"
+                                 (isActiveAndAllChecked)="isActiveAndAllChecked($event)"
+                                 >
+            </scheduler-base-view>
+        </div>
+    </div>
+</div>

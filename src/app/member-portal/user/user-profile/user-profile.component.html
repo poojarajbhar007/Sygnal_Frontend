@@ -1,0 +1,222 @@
+<div class="user-profile-wrapper" fxLayout="row wrap" fxFlex="100">
+    <div class="header-sec" fxLayout="row wrap" fxFlex="100">
+        <mat-card fxLayout="row" fxFlex="100">
+            <div fxFlex="30" class="bg-profile-grey upload-image-wrapper" fxLayout="row wrap" fxLayoutAlign="center">
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="center"><img src={{imageUrl}} class="user-image">
+                </div>
+            </div>
+            <div fxFlex="70" fxLayout="row wrap">
+                <div class="m-t-10 p-x-30 p-b-15 border-b-dotted" fxLayout="row wrap"
+                    fxLayoutAlign="space-between start" fxFlex="100">
+                    <div>
+                        <div fxLayout="row wrap"><img
+                                src="../../../../../../assets/images/username-profile-icon.svg"><span
+                                class="profile-user-name m-l-10">{{currentUser.fullName}}</span></div>
+                        <div class="m-t-5" fxLayout="row wrap"><img
+                                src="../../../../../../assets/images/user-email-profile-icon.svg"><span
+                                class="profile-user-email m-l-10">{{currentUser.email}}</span></div>
+                    </div>
+                    <div>
+                        <div fxLayout="row wrap"><img
+                                src="../../../../../../assets/images/review-calendar-icon.svg"><span
+                                class="profile-user-data m-l-10">{{currentUser.createdDate | dateFormat}}</span></div>
+                        <div class="profile-user-label m-t-5">{{'App.Dashboard.User.AccountCreatedDate' | translate}}
+                        </div>
+                    </div>
+                    <div>
+                        <div fxLayout="row wrap"><img src="../../../../../../assets/images/user-role-profile-icon.svg">
+                            <span class="m-l-5">{{ selectedRoles ? selectedRoles[0].name : 'N/A' }}
+                                <span class="split-records" *ngIf="selectedRoles && selectedRoles.length > 1"
+                                    matTooltip="{{ getTooltipValues(selectedRoles) }}">
+                                    +{{ selectedRoles.length - 1 }}
+                                </span>
+                            </span>
+                        </div>
+                        <div class="profile-user-label m-t-5">{{'App.Dashboard.User.Role' | translate}}</div>
+                    </div>
+                    <div class="client-type-box">
+                        <div class="chip-wrapper">
+                            <span>{{currentUser.isActive ? 'Active' : 'Inactive'}}</span>
+                        </div>
+                        <div class="type-label m-t-5">{{'App.Dashboard.User.Status' | translate}}</div>
+                    </div>
+                </div>
+                <div class="m-y-15 p-x-30" fxLayout="row wrap" fxLayoutAlign="space-between start" fxFlex="100">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                        <h3 class="user-expansion-header-text">{{'App.Dashboard.User.PersonalInformation' | translate}}
+                        </h3>
+                        <div><i class="fa fa-edit" (click)="handleEditUser()"></i></div>
+                    </div>
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                        <div fxFlex="33.3">
+                            <h4 class="m-y-0">{{currentUser.fullName}}</h4>
+                            <div class="profile-user-label m-t-5">{{'App.Dashboard.User.Name' | translate}}</div>
+                        </div>
+                        <div fxFlex="33.3">
+                            <h4 class="m-y-0">{{currentUser.email}}</h4>
+                            <div class="profile-user-label m-t-5">{{'App.Dashboard.User.EmailAddress' | translate}}
+                            </div>
+                        </div>
+                        <div fxFlex="33.3">
+                            <h4 class="m-y-0">{{currentUser.phoneNumber ? currentUser.phoneNumber : 'N/A'}}</h4>
+                            <div class="profile-user-label m-t-5">{{'App.Dashboard.User.ContactNo' | translate}}</div>
+                        </div>
+                    </div>
+                    <div class="m-t-20" fxLayout="row wrap" fxLayoutAlign="start center" fxFlex="100">
+                        <div fxFlex="33.3">
+                            <h4 class="m-y-0">
+                                {{ selectedRoles ? selectedRoles[0].name : 'N/A' }}
+                                <span class="split-records" *ngIf="selectedRoles && selectedRoles.length > 1"
+                                    matTooltip="{{ getTooltipValues(selectedRoles) }}">
+                                    +{{ selectedRoles.length - 1 }}
+                                </span>
+                            </h4>
+                            <div class="profile-user-label m-t-5">{{'App.Dashboard.User.Role' | translate}}</div>
+                        </div>
+                        <div fxFlex="66">
+                            <h4 class="m-y-0">{{currentUser.locationAddress}}</h4>
+                            <div class="profile-user-label m-t-5">{{'App.Dashboard.User.Address' | translate}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+    <div class="m-t-30" fxFlex="100">
+        <mat-accordion class="m-b-15">
+            <mat-expansion-panel fxLayout="row wrap" [expanded]="isPasswordChangeExpanded"
+                (opened)="isPasswordChangeExpanded = true" (closed)="isPasswordChangeExpanded = false"
+                [hideToggle]="isPasswordChangeExpanded">
+                <mat-expansion-panel-header fxFlex="100">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                        <div class="user-expansion-header-text">{{'App.Dashboard.UserPasswordChange.Password' |
+                            translate}}</div>
+                    </div>
+                </mat-expansion-panel-header>
+                <div fxLayout="column">
+                    <div fxLayout="row" fxLayoutAlign="flex-end center" class="m-t-10">
+                        <button *ngIf="isPasswordChangeExpanded" mat-flat-button
+                            (click)="openConfirmationDialogForPssswordChange()"
+                            class="btn-new-theme bg-color-blue-new-theme">
+                            {{'App.Dashboard.UserPasswordChange.Save' | translate}}
+                        </button>
+                    </div>
+                    <div fxLayout="column" fxLayoutAlign="center flex-start" class="m-t-10">
+                        <h4 *ngIf="passwordPolicy?.length > 0" class="m-y-0">{{'App.Auth.Password.PasswordRequirements'
+                            | translate
+                            }}</h4>
+                        <ul fxFlex="100" fxLayout="row wrap" class="policy-list">
+                            <li fxFlex="33.3" *ngFor="let policy of passwordPolicy; let i = index"
+                                [ngClass]="i === (passwordPolicy.length - 1) ? 'm-t-10' : ''">
+                                <span class="m-r-5" style="color: red;">*</span>{{ policy.description }}
+                                <span class="tick-icon" *ngIf="criteriaMet[i]">✔</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="m-t-10 mat-panel-content-custom create-client-forms" fxLayout="row wrap" fxFlex="100">
+                        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                            <div fxFlex="100">
+                                <div [formGroup]="changePasswordFormGroup" fxFlex="100" fxLayout="row wrap"
+                                    class="m-b-10" fxLayoutAlign="space-between start">
+                                    <mat-form-field fxFlex="calc( 33.3% - 30px)" fxFlex.sm="100" class="m-r-30"
+                                        appearance="outline">
+                                        <mat-label>{{'App.Dashboard.UserPasswordChange.CurrentPassword' |
+                                            translate}}</mat-label>
+                                        <input matInput type="{{showCurrentPswd ? 'text' : 'password'}}"
+                                            formControlName="currentpassword"
+                                            placeholder="{{'App.Dashboard.UserPasswordChange.CurrentPassword' | translate}}">
+                                        <div class="show-hide-pswd">
+                                            <img *ngIf="!showCurrentPswd" src="../../../assets/images/password-show.svg"
+                                                (click)="showCurrentPswd=true">
+                                            <img *ngIf="showCurrentPswd" src="../../../assets/images/password-hide2.svg"
+                                                (click)="showCurrentPswd=false">
+                                        </div>
+                                        <mat-error
+                                            *ngIf="(changePasswordFormGroup.get('currentpassword').touched && changePasswordFormGroup.get('currentpassword')?.errors?.required)">
+                                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                                        </mat-error>
+                                    </mat-form-field>
+                                    <mat-form-field fxFlex="calc( 33.3% - 30px)" fxFlex.sm="100" class="m-r-30"
+                                        appearance="outline">
+                                        <mat-label>{{'App.Dashboard.UserPasswordChange.NewPassword' |
+                                            translate}}</mat-label>
+                                        <input matInput type="{{showNewPswd ? 'text' : 'password'}}"
+                                            formControlName="newpassword"
+                                            placeholder="{{'App.Dashboard.UserPasswordChange.NewPassword' | translate}}">
+                                        <div class="show-hide-pswd">
+                                            <img *ngIf="!showNewPswd" src="../../../assets/images/password-show.svg"
+                                                (click)="showNewPswd=true">
+                                            <img *ngIf="showNewPswd" src="../../../assets/images/password-hide2.svg"
+                                                (click)="showNewPswd=false">
+                                        </div>
+                                        <mat-error
+                                            *ngIf="(changePasswordFormGroup.get('newpassword').touched && changePasswordFormGroup.get('newpassword')?.errors?.required)">
+                                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                                        </mat-error>
+                                        <mat-error
+                                            *ngIf="!changePasswordFormGroup.controls.newpassword.errors?.required && changePasswordFormGroup.controls.newpassword.touched && !isFormValid()">
+                                            {{ 'App.Auth.PasswordCriteriaMatchError' | translate }}
+                                        </mat-error>
+                                    </mat-form-field>
+                                    <div fxFlex="calc( 33.3% - 30px)" fxLayout="column">
+                                        <mat-form-field fxFlex="100" fxFlex.sm="100" appearance="outline">
+                                            <mat-label>{{'App.Dashboard.UserPasswordChange.ConfirmPassword' |
+                                                translate}}</mat-label>
+                                            <input matInput type="{{showConfirmPswd ? 'text' : 'password'}}"
+                                                appBlockCopyPaste formControlName="renewpassword"
+                                                placeholder="{{'App.Dashboard.UserPasswordChange.ConfirmPassword' | translate}}">
+                                            <div class="show-hide-pswd">
+                                                <img *ngIf="!showConfirmPswd"
+                                                    src="../../../assets/images/password-show.svg"
+                                                    (click)="showConfirmPswd=true">
+                                                <img *ngIf="showConfirmPswd"
+                                                    src="../../../assets/images/password-hide2.svg"
+                                                    (click)="showConfirmPswd=false">
+                                            </div>
+                                            <mat-error
+                                                *ngIf="(changePasswordFormGroup.get('renewpassword').touched && changePasswordFormGroup.get('renewpassword')?.errors?.required)">
+                                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                                            </mat-error>
+                                        </mat-form-field>
+                                        <mat-error class="pswd-match-error"
+                                            *ngIf="changePasswordFormGroup.controls.newpassword.touched && !changePasswordFormGroup.controls.renewpassword.errors?.required && changePasswordFormGroup.controls.renewpassword.touched 
+                                                        && changePasswordFormGroup.controls.newpassword.value !== changePasswordFormGroup.controls.renewpassword.value">
+                                            {{'App.Auth.ConfirmPasswordMatchError' | translate}}
+                                        </mat-error>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+            <mat-expansion-panel *ngIf="isMfaConfigEnabled" fxLayout="row wrap">
+                <mat-expansion-panel-header fxFlex="100">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                        <div class="user-expansion-header-text">
+                            {{'App.Dashboard.User.MfaLoginEnabledOrDisabled' |
+                            translate }}
+                        </div>
+                    </div>
+                </mat-expansion-panel-header>
+                <ng-container *ngIf="isLoaded">
+                    <div fxLayout="column" *ngIf="is2FaEnabled && !is2FaConfigured">
+                        <app-mfa-set-up [isUserProfile]="true"></app-mfa-set-up>
+                    </div>
+                    <div fxLayout="column" *ngIf="is2FaEnabled && is2FaConfigured">
+                        {{ 'App.Auth.MFA.MfaConfigured' | translate }}
+                    </div>
+                    <div fxLayout="column" *ngIf="!is2FaEnabled">
+                        {{ 'App.Auth.MFA.MfaNotEnabled' | translate }}
+                    </div>
+                </ng-container>
+                <div class=" spin-overlay">
+                    <div class="spinner-overlay" *ngIf="!isLoaded">
+                        <mat-spinner diameter="30"></mat-spinner>
+                        <span class="loading-text">{{'Shared.blockUI.PleaseWait' | translate}}</span>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+</div>

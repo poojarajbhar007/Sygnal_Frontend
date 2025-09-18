@@ -1,0 +1,137 @@
+﻿<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div fxLayout="column">
+        <h2 *ngIf="data" class="m-b-0">{{'App.Dashboard.SubsidiaryManagement.Subsidiary' |
+            translate}}</h2>
+        <div class="loading-container spinner-container" *ngIf="isLoading">
+            <mat-spinner [diameter]="50"></mat-spinner>
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-t-15">
+            <div class="search-filter search-filter-landing">
+                <span><mat-icon>search</mat-icon></span><input #globalSearchText matInput [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+            </div>
+            <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+                <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+<!--             
+                <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    (click)="openDialogCreateSubsidiary()" mat-flat-button *ngxPermissionsOnly="['CreateCustomLevels']"
+                    name="account-info-add" type="button">{{'Shared.FormButtons.Create' | translate }}</button> -->
+            
+                <button *ngIf="isEditMode" class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn m-l-15"
+                    (click)="saveSubsidiaries()" mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Save' | translate}}
+                </button>
+            
+            </div>
+            <div class="modal-container" *ngIf="isOpened" >
+                <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup">
+                    <div class="close-btn" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                            <div class="date-form-field-custom multiselect m-b-15">
+                                <mat-label>{{'App.Dashboard.SubsidiaryManagement.SubsidiaryName' | translate}}</mat-label>
+                                <custom-multi-select fxFlex="100" fxLayout="column" [textName]="'name'" [valueName]="'name'" [parentFormControl]="filterFormGroup.get('name')" [data]="subsidairyNameList" [placeHolder]="subsidiaryPlaceholder"></custom-multi-select>
+                            </div>
+                            <div class="date-form-field-custom multiselect m-b-15">
+                                <mat-label>{{'App.Dashboard.SubsidiaryManagement.SubsidiaryCode' | translate}}</mat-label>
+                                <custom-multi-select fxFlex="100" fxLayout="column" [textName]="'name'" [valueName]="'name'" [parentFormControl]="filterFormGroup.get('code')" [data]="subsidiaryCodeList" [placeHolder]="subsidiaryCodePlaceholder"></custom-multi-select>
+                            </div>
+                            <div class="date-form-field-custom multiselect m-b-15">
+                                <mat-label>{{'App.Dashboard.SubsidiaryManagement.RegistrationNumber' | translate}}</mat-label>
+                                <custom-multi-select fxFlex="100" fxLayout="column" [textName]="'name'" [valueName]="'name'" [parentFormControl]="filterFormGroup.get('registrationNumber')" [data]="registrationNumberList" [placeHolder]="registrationNumberPlaceholder"></custom-multi-select>
+                            </div>
+                            <div class="date-form-field-custom multiselect">
+                                <mat-label>{{'App.Dashboard.SubsidiaryManagement.GSTCode' | translate}}</mat-label>
+                                <custom-multi-select fxFlex="100" fxLayout="column" [textName]="'name'" [valueName]="'name'" [parentFormControl]="filterFormGroup.get('gstCodeId')" [data]="gstList" [placeHolder]="gstCodePlaceholder"></custom-multi-select>
+                            </div>
+                    <div class="btn-pane">
+                        <button mat-flat-button (click)="resetFilter()"
+                            class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">    
+                            {{'Shared.FormButtons.Clear' | translate}}
+                        </button>
+                        <button mat-flat-button (click)="applyFilter()"
+                            class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn ">{{'Shared.FormButtons.Apply'
+                            |
+                            translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <kendo-treelist class="m-t-30 grid-new-theme" kendoTreeListExpandable [kendoTreeListFlatBinding]="data" idField="subsidiaryId"
+        parentIdField="parentId" [kendoTreeListReactiveEditing]="createFormGroup" (save)="saveHandler($event)"
+        (remove)="removeHandler($event)" [initiallyExpanded]="true" [sortable]="true" [columnMenu]="true">
+        <ng-template *ngIf="!(data.length > 0) && !isSearch" kendoTreeListToolbarTemplate>
+            <button kendoTreeListAddCommand class="bgcolor-blue fntcolor-white fa-pull-right"
+                type="button">{{'App.Dashboard.SubsidiaryManagement.CreateSubsidiary' | translate}}</button>
+        </ng-template>
+        <kendo-treelist-column [expandable]="true" field="name"
+            title="{{'App.Dashboard.SubsidiaryManagement.SubsidiaryName' | translate}}" width="250px">
+        </kendo-treelist-column>
+        <kendo-treelist-column field="code" title="{{'App.Dashboard.SubsidiaryManagement.SubsidiaryCode' | translate}}" width="120px">
+            <ng-template kendoTreeListCellTemplate let-dataItem>
+                {{ dataItem.code || 'N/A' }}
+            </ng-template>
+        </kendo-treelist-column>
+        <kendo-treelist-column field="abnNumber" title="{{'App.Dashboard.SubsidiaryManagement.ABNNumber' | translate}}" width="120px">
+            <ng-template kendoTreeListCellTemplate let-dataItem>
+                {{ dataItem.abnNumber || 'N/A' }}
+            </ng-template>
+        </kendo-treelist-column>
+        <kendo-treelist-column field="registrationNumber"
+            title="{{'App.Dashboard.SubsidiaryManagement.RegistrationNumber' | translate}}" width="150px">
+            <ng-template kendoTreeListCellTemplate let-dataItem>
+                {{ dataItem.registrationNumber || 'N/A' }}
+            </ng-template>
+        </kendo-treelist-column>
+        <kendo-treelist-column field="gstCodeId" title="{{'App.Dashboard.SubsidiaryManagement.GSTCode' | translate}}" width="100px">
+            <ng-template kendoTreeListCellTemplate let-dataItem>
+                {{ getGstCode(dataItem.gstCodeId)?.name || 'N/A' }}
+            </ng-template>
+            <ng-template kendoTreeListEditTemplate let-dataItem="dataItem" let-column="column"
+                let-formGroup="formGroup">
+                <kendo-dropdownlist class="kendo-dropdownlist-style" [disabled]="false" [data]="gstCodeList"
+                    [defaultItem]="defaultGstCodeItem" textField="name" valueField="id" [filterable]="true"
+                    [formControl]="formGroup.get('gstCodeId')" [valuePrimitive]="true" fxFlex="100">
+                </kendo-dropdownlist>
+            </ng-template>
+        </kendo-treelist-column>
+        <kendo-treelist-column field="timeZoneId"  title="{{'App.Dashboard.SubsidiaryManagement.TimeZone' | translate}}" width="150px">
+            <ng-template kendoTreeListCellTemplate let-dataItem>
+                {{ getTimeZone(dataItem.timeZoneId)?.name || 'N/A' }}
+            </ng-template>
+            <ng-template kendoTreeListEditTemplate let-dataItem="dataItem" let-column="column"
+                let-formGroup="formGroup">
+                <kendo-dropdownlist class="kendo-dropdownlist-style" [disabled]="false" [data]="timeZoneList"
+                    [defaultItem]="defaultTimeZoneItem" textField="name" valueField="value" [filterable]="true"
+                    [formControl]="formGroup.get('timeZoneId')" [valuePrimitive]="true" fxFlex="100">
+                </kendo-dropdownlist>
+            </ng-template>
+        </kendo-treelist-column>
+        <kendo-treelist-column *ngxPermissionsOnly="['SubsidiaryEdit']" title="{{'Shared.Grid.Actions' | translate}}" width="110px" field="actions" class="d-flex" [sortable]="false" [columnMenu]="false">
+            <ng-template kendoTreeListCellTemplate let-dataItem let-cellContext="cellContext">
+                <div fxLayoutAlign="center baseline" fxFlex="100" fxLayout="row wrap">
+                    <span class="grid-icon notification-icon" (click)="navigateToLink(false, dataItem)" matTooltip="Notification Subscription">
+                        <img src="../../../../assets/images/grid-notification-icon.svg" alt="">
+                    </span>
+
+                    <span class="grid-icon" [kendoTreeListAddCommand]="cellContext" matTooltip="Add Child">
+                        <img src="../../../../assets/images/grid-addchild-icon.svg" alt="">
+                    </span>
+                
+                    <!-- "Edit" command directive, will not be visible in edit mode -->
+                    <span class="grid-icon" [kendoTreeListEditCommand]="cellContext" matTooltip="Edit" [primary]="true">
+                        <img src="../../../../assets/images/grid-edit-icon.svg" alt="">
+                    </span>
+                
+                    <!-- "Save" command directive, will be visible only in edit mode -->
+                    <span class="grid-icon" [kendoTreeListSaveCommand]="cellContext" [disabled]="formGroup?.invalid">
+                        <img src="../../../../assets/images/grid-save-icon.svg" alt="">
+                    </span>
+                
+                    <!-- "Cancel" command directive, will be visible only in edit mode -->
+                    <span class="grid-icon" [kendoTreeListCancelCommand]="cellContext">
+                        <img src="../../../../assets/images/grid-cancel-icon.svg" alt="">
+                    </span>
+                </div>
+            </ng-template>
+        </kendo-treelist-column>
+    </kendo-treelist>
+</div>
+</div>

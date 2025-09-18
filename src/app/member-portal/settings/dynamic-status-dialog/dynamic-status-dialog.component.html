@@ -1,0 +1,25 @@
+<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.DynamicStatus.Dialog.Title' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+<mat-dialog-content class="hcc-dialog hcc-form" fxLayout="row wrap">
+    <div class="grid-area m-b-15" fxLayout="row wrap" fxFlex="100" [formGroup]="dform">
+        <div fxFlex="100" fxLayout="row wrap">
+            <mat-label fxFlex="250px">
+                {{'App.Dashboard.DynamicStatus.Dialog.Status' | translate }}
+            </mat-label>
+            <kendo-dropdownlist [data]="statusList"
+                                [textField]="'name'"
+                                [valueField]="'value'"
+                                fxFlex="100"
+                                formControlName="status">
+            </kendo-dropdownlist>
+            <mat-error *ngIf="dform.get('status').touched && dform.get('status').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button class="bgcolor-blue fntcolor-white" mat-flat-button type="button" fxFlex="nogrow" (click)="save()"><mat-icon class="m-r-10">save</mat-icon>{{'Shared.FormButtons.Save' | translate}}</button>
+</mat-dialog-actions>

@@ -1,0 +1,116 @@
+<mat-card class="landing-page" fxLayout="row wrap">
+    <h2 fxFlex="100" class="m-b-0">{{'App.Dashboard.Placement.Landing.Title' | translate}}</h2>
+    <div class="header-area sticky-header" fxLayout="row wrap" fxLayoutAlign="end center" fxFlex="100">
+        <button class="bgcolor-blue fntcolor-white" (click)="createPlacement()" mat-flat-button name="account-info-add" type="button">{{'Shared.FormButtons.Create' | translate }}</button>
+    </div>
+    <div class="hcc-form hcc-form-custom1 m-b-15" fxFlex="100">
+        <app-form-dynamic-filtering-directive [formCategoryId]="8" (searchEvent)="searchOutPut($event)" (resetEvent)="resetFilter($event)"></app-form-dynamic-filtering-directive>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height1 grid-new-theme"
+                    [groupable]="true"
+                    [data]="gridData"
+                    [selectable]="true"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [sort]="state.sort"
+                    [group]="groups"
+                    [filter]="state.filter"
+                    [sortable]="true"
+                    [filterable]="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}"
+                    [ngStyle]="{'max-height':'calc( 100vh - 326px )'}"
+                    (groupChange)="groupChange($event)">
+                    <kendo-grid-command-column width="180">
+                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                            <button kendoGridEditCommand class="bgcolor-blue fntcolor-white m-r-10" (click)="editPlacement(dataItem)" matTooltip="{{'App.Dashboard.Placement.Tooltips.View' | translate}}"><mat-icon>visibility</mat-icon></button>
+                            <button kendoGridEditCommand class="bgcolor-blue fntcolor-white" (click)="copyPlacement(dataItem)" matTooltip="{{'App.Dashboard.Placement.Tooltips.Copy' | translate}}"><mat-icon>content_copy</mat-icon></button>
+                        </ng-template>
+                    </kendo-grid-command-column>
+            <kendo-grid-column field="itemStatusId" title="" width="150" [groupable]="false">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter"
+                                            [data]="itemStatusList"
+                                            textField="name"
+                                            valueField="itemStatusId">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <mat-chip-set>
+                        <mat-chip [ngClass]="{'bgcolor-grey2': dataItem.itemStatusId == 1, 'bgcolor-red': dataItem.itemStatusId == 2 , 
+                        'bgcolor-green2': dataItem.itemStatusId == 3, 'bgcolor-blue': dataItem.itemStatusId == 4, 'fntcolor-white': true}">
+                            {{dataItem.itemStatus.name}}
+                        </mat-chip>
+                    </mat-chip-set>
+                </ng-template>
+                <!--<ng-template kendoGridGroupHeaderTemplate let-value="value" let-aggregates="aggregates" let-field="field" let-group>
+                    Resource Status : <strong>{{value ? "Assigned" + " - Count" : "Not-Assigned" + "  -Count"}}</strong>: {{aggregates[field].count}}
+                </ng-template>-->
+            </kendo-grid-column>
+            <kendo-grid-column field="sequenceNo" title="{{'App.Dashboard.Placement.Landing.Grid.Code' | translate}}" width="70" [groupable]="false">
+                <!--<ng-template kendoGridCellTemplate let-dataItem>
+            <button kendoButton [icon]="'calendar'" disabled></button>
+        </ng-template>-->
+            </kendo-grid-column>
+            <kendo-grid-column field="name" title="{{'App.Dashboard.Placement.Landing.Grid.Name' | translate}}" width="150" [groupable]="false">
+            </kendo-grid-column>
+            <kendo-grid-column field="employee.fullName" title="{{'App.Dashboard.Placement.Landing.Grid.EmployeeName' | translate}}" width="120" [groupable]="true">
+                <ng-template kendoGridGroupHeaderTemplate let-value="value" let-aggregates="aggregates" let-field="field" let-group>
+                    {{'App.Dashboard.Placement.PlacementStatus.AssignedTo' | translate}} : <strong>{{value != null ? value + " - Count" : 'Employee Not Assigned' + " - Count"}}</strong>: {{aggregates[field].count}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="rosterAdmin.fullName" title="{{'App.Dashboard.Placement.Landing.Grid.RosterAdmin' | translate}}" width="120">
+                <ng-template kendoGridGroupHeaderTemplate let-value="value" let-aggregates="aggregates" let-field="field" let-group>
+                    {{'App.Dashboard.Placement.PlacementStatus.RosterAdmin' | translate}} : <strong>{{value != null ? value + " - Count" : 'Roster Admin Not Assigned' + " - Count"}}</strong>: {{aggregates[field].count}}
+                </ng-template>
+                <!--<ng-template kendoGridGroupHeaderTemplate let-value="value" let-aggregates="aggregates" let-field="field">
+            <strong>{{value + " Count"}}</strong>: {{aggregates[field].count}}
+        </ng-template>-->
+            </kendo-grid-column>
+            <kendo-grid-column field="businessPartner.name" title="{{'App.Dashboard.Placement.Landing.Grid.BusinessPatnerName' | translate}}" width="120" [groupable]="true">
+                <ng-template kendoGridGroupHeaderTemplate let-value="value" let-aggregates="aggregates" let-field="field" let-group>
+                    {{'App.Dashboard.Placement.PlacementStatus.BusinessPartner' | translate}} : <strong>{{value != null ? value + " - Count" : 'Business partner not assigned' + " - Count"}}</strong>: {{aggregates[field].count}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="assignedResourceStatus" title="{{'App.Dashboard.Placement.Landing.Grid.AssignedResourceStatus' | translate}}" width="180" [groupable]="true">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter"
+                                            [data]="resourceStatusList"
+                                            textField="name"
+                                            valueField="assignedResourceStatus">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <mat-chip-set>
+                        <mat-chip [ngClass]="{'bgcolor-red': dataItem.assignedResourceStatus == false , 'fntcolor-white': 'true', 'bgcolor-green2': dataItem.assignedResourceStatus == true }">
+                            {{(dataItem.assignedResourceStatus == true) ? 'Assigned': 'Not-Assigned'}}
+                        </mat-chip>
+                    </mat-chip-set>
+                </ng-template>
+                <ng-template kendoGridGroupHeaderTemplate let-value="value" let-aggregates="aggregates" let-field="field" let-group>
+                    {{'App.Dashboard.Placement.PlacementStatus.ResourceStatus' | translate}} : <strong>{{value ? 'Assigned' + " - Count" : 'Not-Assigned' + "  -Count"}}</strong>: {{aggregates[field].count}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="statusId" title="{{'App.Dashboard.Placement.Landing.Grid.PlacementStatus' | translate}}" width="150" [groupable]="true">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter"
+                                            [data]="placmentStatusList"
+                                            textField="name"
+                                            valueField="statusId">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span>{{ dataItem.statusHeader.name }}</span>
+                </ng-template>
+                <ng-template kendoGridGroupHeaderTemplate let-value="value" let-aggregates="aggregates" let-field="field" let-group>
+                    {{'App.Dashboard.Placement.PlacementStatus.PlacementStatus' | translate}} : <strong *ngIf="value != null"> {{getName(value)}}  - Count </strong> <strong *ngIf="value == null">{{'App.Dashboard.Placement.PlacementStatus.statusNotUpdated' | translate}}</strong> : {{aggregates[field].count}}
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</mat-card>

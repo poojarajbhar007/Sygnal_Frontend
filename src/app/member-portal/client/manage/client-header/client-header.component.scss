@@ -1,0 +1,484 @@
+@import "../../../../../styles/theme.scss";
+.client-header {
+    position: relative;
+    display: flex;
+    box-shadow: 0px 0px 5px #0000001A;
+    padding: 0.75rem;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Mulish", sans-serif !important;
+
+    .profile-basic-info {
+
+        .profile-img-common {
+            max-width: 100px;
+            max-height: 100px;
+
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50px;
+                aspect-ratio: 1;
+            }
+        }
+
+        .profile-name {
+            padding: 0 1.5rem 0 1rem;
+            width: 70%;
+            .name h3{
+                width: 177px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+
+                @media (max-width: 1400px) {
+                    width: 150px;
+                }
+
+                @media (max-width: 1200px) {
+                    width: 120px;
+                }
+            }
+
+            .profile-mail {
+                width: 220px;
+                text-overflow: ellipsis;
+                overflow: hidden;
+                white-space: nowrap;
+
+                @media screen and (max-width: 1280px) {
+                    width: 200px;
+                }
+
+                @media screen and (max-width: 1230px) {
+                    width: 180px;
+                }
+            }
+
+            h3 {
+                margin: 0 !important;
+                font-size: 1.25rem;
+                font-weight: 700;
+                font-family: "Mulish", sans-serif !important;
+                word-break: break-word;
+            }
+
+            .fa {
+                margin-left: 10px;
+                color: $primary-color;
+                font-weight: 700;
+            }
+
+            @media screen and (max-width: 1280px) {
+                h3 {
+                    font-size: 1rem !important;
+                }
+            }
+
+            @media screen and (max-width: 1080px) {
+                h3 {
+                    font-size: 0.9rem !important;
+                }
+
+                .profile-mail, .age-gender-wrapper {
+                    span {
+                        font-size: 0.85rem !important;
+                    }
+                } 
+            }
+        }
+
+        @media screen and (max-width: 1280px) {
+            .profile-name {
+                padding: 0 1rem !important;
+            }
+
+            .profile-img-common {
+                max-width: 62px !important;
+                max-height: 62px !important;
+            }
+        }
+
+        @media screen and (max-width: 1180px) {
+            .profile-name {
+                padding: 0 0.5rem !important;
+
+                .fa {
+                    margin-left: 5px !important;
+                    font-size: 0.8rem !important;
+                }
+            }
+
+            .profile-mail {
+                margin-top: 0.6rem !important;
+            }
+        }
+    }
+
+    @media screen and (max-width: 1280px) {
+        .profile-infor {
+            padding: 0 1rem !important;
+        }
+    }
+
+    .profile-infor-wrap{
+        justify-content: space-between !important;
+        flex-wrap: wrap !important;
+    }
+    
+    .profile-infor {
+        padding: 0 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        min-height: 90px;
+        border-left: 2.5px solid #c2c2c2;
+        border-right: 2.5px solid #c2c2c2;        
+
+        .chip-wrapper {
+            span {
+                font-size: 0.85rem;
+                font-weight: 700;
+                color: #fff;
+                padding: 0.4rem 0.75rem;
+                background-color: #6F42C1;
+                font-family: "Mulish", sans-serif !important;
+                text-align: center;
+                letter-spacing: 0.3px;
+                border-radius: 4px
+            }
+        }
+
+        .chip-wrapper-category{
+            span {
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: #fff;
+                padding: 0.4rem 0.75rem;
+                background-color: #0d9186;
+                font-family: "Mulish", sans-serif !important;
+                text-align: center;
+                letter-spacing: 0.3px;
+                border-radius: 4px
+            }
+        }
+
+        .client-type-box,
+        .billing-box {
+            min-width: 160px;
+            @media only screen and (max-width:1490px){
+                min-width: 150px;
+            }
+            @media only screen and (max-width:1431px){
+                min-width: 110px;
+            }
+
+            font-family: "Mulish", sans-serif !important;
+            padding: 0 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            .common-name {
+                font-size: 1rem;
+                font-weight: 800;
+            }
+
+            .type-label {
+                font-size: 0.9rem;
+                font-weight: 500;
+                color: #6C757D;
+            }
+        }
+
+        .common-name,
+        .chip-wrapper {
+            min-height: 28px;
+        }
+
+        .client-type-box {
+            min-width: 110px;
+        }
+
+        @media screen and (max-width: 1280px) {
+            .common-name {
+                font-size: 0.9rem !important;
+            }
+
+            .type-label {
+                font-size: 0.85rem !important;
+            }
+
+            .client-type-box {
+                min-width: 95px !important;
+
+                .chip-wrapper span {
+                    padding: 0.3rem 0.5rem !important;
+                }
+            }
+        }
+
+        @media screen and (max-width: 1180px) {
+            .common-name {
+                font-size: 0.85rem !important;
+            }
+
+            .type-label {
+                min-height: 48px;
+            }
+
+            .type-label {
+                font-size: 0.8rem !important;
+            }
+
+            .billing-box {
+                min-width: 80px !important;
+            }
+
+            .client-type-box {
+                min-width: 90px !important;
+            }
+
+            .chip-wrapper span {
+                font-size: 0.7rem !important;
+            }
+        }
+
+        @media screen and (max-width: 1080px) {
+            .billing-box {
+                min-width: 70px !important;
+            }
+
+            .client-type-box {
+                min-width: 80px !important;
+            }
+        }
+    }
+
+    .fund-box {
+        padding-left: 15px;
+
+        .slider {
+            display: flex;
+            padding-top: 8px;
+
+            .slider-label {
+                font-size: 0.9rem;
+                font-weight: 600;
+                width: max-content;
+                padding-left: 5px;
+
+                @media screen and (max-width: 1280px) {
+                    width: fit-content !important;
+                }
+
+                @media screen and (max-width: 1080px) {
+                    line-height: 18px;
+                }
+            }
+        }
+
+        .funds-btn {
+            background-color: #3d559d;
+            border-radius: 5px;
+            color: #fff;
+            min-height: 90px;
+            min-width: 50%;
+            padding: 15px 5px;
+
+            .amount {
+                font-size: 1rem;
+                margin-bottom: 3px;
+                letter-spacing: 1px;
+            }
+
+            .funds-label {
+                font-size: 0.9rem;
+            }
+        }
+    }
+
+    @media screen and (max-width: 1280px) {
+        .fund-box {
+            padding-left: 10px !important;
+
+            .funds-btn {
+                min-width: 44% !important;
+                padding: 15px 3px;
+
+                .amount {
+                    font-size: 0.93rem !important;
+                    letter-spacing: 0 !important;
+                }
+
+                .funds-label {
+                    font-size: 0.8rem !important;
+                }
+            }
+        }
+    }
+
+    @media screen and (max-width: 1080px) {
+        .fund-box {
+
+            .slider-label {
+                font-size: 0.8rem !important;
+            }
+
+            .funds-btn {
+                padding: 12px;
+                min-height: 70px !important;
+                line-height: 15px;
+
+                .amount {
+                    font-size: 0.8rem !important;
+                    letter-spacing: 0 !important;
+                }
+
+                .funds-label {
+                    font-size: 0.8rem !important;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 1000px) {
+    .slider {
+        flex-direction: column !important;
+    }
+}
+
+@media screen and (max-width: 1180px) {
+    .client-header {
+        padding: 0.5rem !important;
+    }
+}
+
+.flx-custom {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fa {
+    cursor: pointer;
+}
+
+.common-name {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    word-break: break-word;
+    line-height: 18px;
+}
+
+.amount-main {
+    align-items: center;
+}
+
+.name {
+    display: flex;
+    align-items: center;
+}
+
+.responsive-fund-btn {
+    .funds-btn {
+        .amount-main {
+            @media screen and (max-width: 960px) {
+                .amount {
+                    font-size: 0.8rem !important;
+                }
+
+                .funds-label {
+                    font-size: 0.8rem !important;
+                }
+            }
+        }
+    }
+
+}
+
+.responsive-profile-info {
+    @media screen and (max-width: 992px) {
+        display: flex;
+        align-items: flex-start !important;
+
+        .responsive-profile-image {
+            max-width: 50px !important;
+            max-height: 50px !important;
+            margin-bottom: 10px !important;
+
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50px;
+                aspect-ratio: 1;
+            }
+        }
+
+        .profile-name {
+            .profile-mail {
+                span {
+                    font-size: 0.6rem !important;
+                }
+            }
+        }
+    }
+}
+
+.billing-box.billing-contact-name h4.common-name span.name{
+    display: inline-block;
+    text-overflow: ellipsis;
+    min-width: 72px;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 72px;
+}
+
+.category-tag{
+    background-color: #b8dae8;
+    color: #39026f;
+    border-radius: 3px;
+    margin-right: 10px;
+    margin-left: 10px;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 132px;
+}
+.client-header .profile-infor {
+    .category-list{
+        align-items: flex-start !important;
+    }
+}
+
+.common-name.case-manager{
+    display: flex;
+    justify-content: flex-start;
+
+    span.value{
+        width: 103px;
+        @media only screen and (max-width:1225px){
+            width: 80px;
+        }
+
+        @media only screen and (max-width:1135px){
+            width: 50px;
+        }
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+}
+
+.category-label{
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6C757D;
+    margin: 0px;
+    padding-left: 9px;
+}

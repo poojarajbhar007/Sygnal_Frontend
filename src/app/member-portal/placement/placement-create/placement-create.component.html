@@ -1,0 +1,273 @@
+<mat-card fxLayout="column">
+    <h2 fxFlex="100" class="m-b-0">{{'App.Dashboard.Placement.Create.PageTitle' | translate}}</h2>
+    <div class="header-area sticky-header" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="15px">
+        <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToRoute()" mat-flat-button
+                type="button" fxFlex="nogrow">
+            <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate}}
+        </button><span fxFlex></span>
+        <mat-chip-set class="m-r-15" *ngIf="placementId > 0 && statusDetail.value > 0" [ngClass.lt-md]="{ 'm-t-15':true, 'm-r-15': false }" fxFlex fxLayoutAlign="end center">
+            <mat-chip [ngClass]="{'bgcolor-blue': 'true','fntcolor-white': 'true'}">
+                {{statusDetail.name}}
+            </mat-chip>
+        </mat-chip-set>
+        <button *ngIf="!isViewMode && placementId > 0 && !isCopy" class="bgcolor-blue fntcolor-white" (click)="updateStatus()"
+                mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+            {{'Shared.FormButtons.Status' | translate}}
+        </button>
+        <button *ngIf="!isViewMode" class="bgcolor-blue fntcolor-white" (click)="save()"
+                mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                <mat-icon class="m-r-10">save</mat-icon>{{'Shared.FormButtons.Save' | translate}}
+        </button>
+        <button *ngIf="isViewMode" class="bgcolor-blue fntcolor-white" (click)="edit()"
+                mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                <i class="fa fa-pencil m-r-10" aria-hidden="true"></i>{{'Shared.FormButtons.Edit' | translate}}
+        </button>
+
+    </div>
+    <mat-tab-group mat-align-tabs="start">
+        <mat-tab>
+            <ng-template mat-tab-label><i class="fa fa-file m-r-10" aria-hidden="true"></i>
+                {{'App.Dashboard.Placement.Create.Title' | translate }} <mat-icon class="fntcolor-red m-l-5" *ngIf="form.touched && !form.valid">info</mat-icon></ng-template>
+            <div class="hcc-form hcc-form-custom1 p-y-15" [formGroup]="form" fxLayout="row wrap">
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label fxFlex="250px">{{'App.Dashboard.Placement.Create.Id' | translate }}</mat-label>
+                    <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline" class="p-r-0">
+                        <input matInput formControlName="sequenceNo" disabled>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <mat-label fxFlex="250px">
+                        {{'App.Dashboard.Placement.Create.Name' | translate }}
+                    </mat-label>
+                    <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline" class="p-r-0">
+                        <input matInput formControlName="name">
+                        <mat-error *ngIf="(form.get('name').touched && form.get('name').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="p-y-15" fxFlex="100" fxLayout="row wrap">
+                    <mat-label fxFlex="250px">
+                        {{'App.Dashboard.Placement.Create.AssignedTo' | translate }}
+                    </mat-label>
+                    <kendo-dropdownlist [data]="employees"
+                                        [textField]="'fullName'"
+                                        [valueField]="'id'"
+                                        fxFlex="calc(100% - 250px)"
+                                        fxFlex.xs="100"
+                                        appearance="outline"
+                                        formControlName="employee">
+                    </kendo-dropdownlist>
+                </div>
+                <div class="p-y-15" fxFlex="100" fxLayout="row wrap">
+                    <mat-label fxFlex="250px">
+                        {{'App.Dashboard.Placement.Create.RosterAdmin' | translate }}
+                    </mat-label>
+                    <kendo-dropdownlist [data]="employees"
+                                        [textField]="'fullName'"
+                                        [valueField]="'id'"
+                                        fxFlex="calc(100% - 250px)"
+                                        fxFlex.xs="100"
+                                        appearance="outline"
+                                        formControlName="rosterAdmin">
+                    </kendo-dropdownlist>
+                </div>
+                <div class="p-y-15" fxFlex="100" fxLayout="row wrap">
+                    <mat-label fxFlex="250px">
+                        {{'App.Dashboard.Placement.Create.BusinessPartner' | translate }}
+                    </mat-label>
+                    <kendo-dropdownlist [data]="businessPartners"
+                                        [textField]="'name'"
+                                        [valueField]="'id'"
+                                        fxFlex="calc(100% - 250px)"
+                                        fxFlex.xs="100"
+                                        appearance="outline"
+                                        formControlName="businessPartner">
+                    </kendo-dropdownlist>
+                </div>
+                <div class="m-y-15" fxLayout="row wrap" fxFlex="100">
+                    <div fxLayout="row wrap" fxFlex="100" fxLayoutAlign="space-between center">
+                        <h3>{{'App.Dashboard.Placement.Create.Item' | translate}}</h3>
+                        <button class="bgcolor-blue fntcolor-white m-b-15" (click)="addItems('add',null)" mat-flat-button type="button" *ngIf="!employeeAccept && !isViewMode">
+                            {{'App.Dashboard.Placement.Create.ItemAdd' | translate}}
+                        </button>
+                    </div>
+                    <div class="grid-area" fxFlex="100">
+                        <kendo-grid class="custom-grid1 grid-height1 grid-new-theme"
+                                    [data]="gridDataItem"
+                                    [selectable]="true"
+                                    [pageSize]="state.take"
+                                    [skip]="state.skip"
+                                    [sort]="state.sort"
+                                    [filter]="state.filter"
+                                    [sortable]="false"
+                                    [filterable]="true"
+                                    (dataStateChange)="dataStateChangeItem($event)"
+                                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                            info: paginationConfig.info,
+                            previousNext : paginationConfig.previousNext,
+                            type: paginationConfig.type,
+                            pageSizes: paginationConfig.pageSizes}">
+                            <kendo-grid-command-column width="80" class="p-l-30">
+                                <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                    <button kendoGridEditCommand class="bgcolor-blue fntcolor-white" *ngIf="!employeeAccept && !isViewMode" (click)="addItems('edit',dataItem)" matTooltip="{{'App.Dashboard.Placement.Tooltips.EditItem' | translate}}"><mat-icon>edit</mat-icon></button>
+                                    <button kendoGridEditCommand class="bgcolor-red fntcolor-white" *ngIf="!employeeAccept && !isViewMode" (click)="removeItem(dataItem)" matTooltip="{{'App.Dashboard.Placement.Tooltips.RemoveItem' | translate}}"><mat-icon>delete</mat-icon></button>
+                                </ng-template>
+                            </kendo-grid-command-column>
+                            <kendo-grid-column field="itemName" title="{{'App.Dashboard.Placement.Create.ItemGrid.ItemName' | translate}}" width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="itemType.id" title="{{'App.Dashboard.Placement.Create.ItemGrid.ItemTypeName' | translate}}" width="200">
+                                <ng-template kendoGridFilterCellTemplate let-filter>
+                                    <custom-dropdown-filter [filter]="filter"
+                                                            [data]="itemTypeList"
+                                                            textField="name"
+                                                            valueField="itemTypeId">
+                                    </custom-dropdown-filter>
+                                </ng-template>
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <span>{{ dataItem.itemType.name }}</span>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <ng-template kendoGridDetailTemplate let-dataItem>
+
+                                <kendo-grid class="grid-height1 m-t-20 m-b-20 m-r-20 grid-new-theme" [data]="dataItem.secondaryList" [rowClass]="rowCallback">
+            
+                                            <kendo-grid-column field="fieldName" title="{{'App.Dashboard.Placement.Create.ItemGrid.SecFldName' | translate}}" width="200">
+
+                                            </kendo-grid-column>
+
+                                            <ng-template kendoGridDetailTemplate let-dataItem>
+
+                                                <kendo-grid class="grid-height1 grid-new-theme" [data]="dataItem.teritoraryList" [rowClass]="rowCallback">
+                                                    <kendo-grid-column field="fieldName" title="{{'App.Dashboard.Placement.Create.ItemGrid.TFldName' | translate}}" width="200">
+
+                                                    </kendo-grid-column>
+
+                                                </kendo-grid>
+
+                                            </ng-template>
+                                        
+                                </kendo-grid>
+
+                            </ng-template>
+
+                        </kendo-grid>
+                    </div>
+                </div>
+                <div class="m-y-15" fxLayout="row wrap" fxFlex="100" *ngIf="showCandidate">
+                    <div fxLayout="row wrap" fxFlex="100" fxLayoutAlign="space-between center">
+                        <h3>{{'App.Dashboard.Placement.Create.Candidates.Title' | translate}}</h3>
+                        <button class="bgcolor-blue fntcolor-white m-b-15" *ngIf="!employeeAccept && !isViewMode" (click)="addCandidates()" mat-flat-button type="button">
+                            {{'App.Dashboard.Placement.Create.Candidates.AddCandidates' | translate}}
+                        </button>
+                    </div>
+                    <div class="grid-area" fxFlex="100">
+                        <kendo-grid class="grid-height1 custom-grid1 grid-new-theme"
+                                    [data]="gridDataCandidates"
+                                    [selectable]="true"
+                                    [pageSize]="state.take"
+                                    [skip]="state.skip"
+                                    [sort]="state.sort"
+                                    [filter]="state.filter"
+                                    [sortable]="false"
+                                    [filterable]="true"
+                                    (dataStateChange)="dataStateChangeCandidates($event)"
+                                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                            info: paginationConfig.info,
+                            previousNext : paginationConfig.previousNext,
+                            type: paginationConfig.type,
+                            pageSizes: paginationConfig.pageSizes}">
+                            <kendo-grid-column field="employeeName" title="{{'App.Dashboard.Placement.Create.Candidates.Grid.EmployeeName' | translate}}" width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="itemStatus" title="Status" width="150" [filterable]="false">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <mat-chip-set>
+                                        <mat-chip *ngIf="!employeeAccept" [ngClass]="{'bgcolor-red': !dataItem.success, 'fntcolor-white': true , 'bgcolor-green2': dataItem.success }">
+                                            {{dataItem.itemStatus}}
+                                        </mat-chip>
+                                    </mat-chip-set>
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-command-column width="200">
+                                <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                    <mat-chip class="m-r-5" *ngIf="dataItem.isAccepted" [ngClass]="{'bgcolor-green2': dataItem.isAccepted, 'fntcolor-white': true }">
+                                        {{'App.Dashboard.Placement.Create.Candidates.Grid.Accepted' | translate}}
+                                    </mat-chip>
+                                    <button kendoGridEditCommand class="bgcolor-red fntcolor-white" *ngIf="dataItem.isAccepted && !isViewMode" (click)="deselectCandidate(dataItem)" matTooltip="{{'App.Dashboard.Placement.Tooltips.Deselect' | translate}}"><mat-icon>highlight_off</mat-icon></button>
+                                    <button kendoGridEditCommand class="bgcolor-blue fntcolor-white" *ngIf="!employeeAccept && !isViewMode" (click)="acceptCandidate(dataItem)" matTooltip="{{'App.Dashboard.Placement.Tooltips.Accept' | translate}}"><mat-icon>assignment_ind</mat-icon></button>
+                                    <button kendoGridEditCommand class="bgcolor-red fntcolor-white" *ngIf="!employeeAccept && !isViewMode" (click)="removeCandidate(dataItem)" matTooltip="{{'App.Dashboard.Placement.Tooltips.RemoveCandidate' | translate}}"><mat-icon>delete</mat-icon></button>
+                                </ng-template>
+                            </kendo-grid-command-column>
+                            <ng-template kendoGridDetailTemplate let-dataItem>
+                                <kendo-grid class="grid-height1 grid-new-theme" [data]="dataItem.itemList">
+                                    <kendo-grid-column field="itemName" title="Item Name" width="200">
+                                    </kendo-grid-column>
+                                    <kendo-grid-column field="expiryDays" title="Expired in" width="200">
+                                        <ng-template kendoGridCellTemplate let-dataItem>
+                                            {{dataItem.expiryDays != null ? dataItem.expiryDays + " days" : dataItem.expiryDays}} 
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <kendo-grid-column field="itemStatus" title="Item status" width="200">
+                                        <ng-template kendoGridCellTemplate let-dataItem>
+                                            <mat-chip-set>
+                                                <mat-chip [ngClass]="{'bgcolor-red': !dataItem.success, 'fntcolor-white': 'true', 'bgcolor-green2': dataItem.success }">
+                                                    {{dataItem.itemStatus}}
+                                                </mat-chip>
+                                            </mat-chip-set>
+                                        </ng-template>
+                                    </kendo-grid-column>
+                                    <ng-template kendoGridDetailTemplate let-dataItem>
+                                        <section>
+                                            <kendo-grid class="grid-height1 grid-new-theme" [data]="dataItem.secondaryList">
+                                                <kendo-grid-column field="fieldName" title="Secondary Field Name" width="200">
+                                                </kendo-grid-column>
+                                                <kendo-grid-column field="sEmpStatusLbl" title="Status" width="150">
+                                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                                        <mat-chip-set>
+                                                            <mat-chip [ngClass]="{'bgcolor-red': !dataItem.sEmpStatus, 'fntcolor-white': 'true', 'bgcolor-green2': dataItem.sEmpStatus }">
+                                                                {{dataItem.sEmpStatusLbl}}
+                                                            </mat-chip>
+                                                        </mat-chip-set>
+                                                    </ng-template>
+                                                </kendo-grid-column>
+                                                <ng-template kendoGridDetailTemplate let-dataItem>
+                                                        <kendo-grid class="grid-height1 grid-new-theme" [data]="dataItem.teritoraryList">
+                                                            <kendo-grid-column field="fieldName" title="Tertiary Field Name" width="90">
+                                                            </kendo-grid-column>
+                                                            <kendo-grid-column field="tEmpStatusLbl" title="Status" width="150">
+                                                                <ng-template kendoGridCellTemplate let-dataItem>
+                                                                    <mat-chip-set>
+                                                                        <mat-chip [ngClass]="{'bgcolor-red': !dataItem.tEmpStatus, 'fntcolor-white': 'true', 'bgcolor-green2': dataItem.tEmpStatus }">
+                                                                            {{dataItem.tEmpStatusLbl}}
+                                                                        </mat-chip>
+                                                                    </mat-chip-set>
+                                                                </ng-template>
+                                                            </kendo-grid-column>
+                                                        </kendo-grid>
+                                                </ng-template>
+                                            </kendo-grid>
+                                        </section>
+                                    </ng-template>
+                                </kendo-grid>
+
+                            </ng-template>
+                        </kendo-grid>
+                    </div>
+
+                </div>
+            </div>
+        </mat-tab>
+        <mat-tab *ngIf="formHeaderId != 0">
+            <ng-template mat-tab-label>
+                <i class="fa fa-file-text m-r-10" aria-hidden="true"></i>
+                {{'App.Dashboard.Placement.Landing.PDetailsTitle' | translate }}
+                <mat-icon class="fntcolor-red m-l-5" *ngIf="isSaveClicked && placementDynamicForm.touched && !placementDynamicForm.valid">
+                    info
+                </mat-icon>
+            </ng-template>
+            <form-view-directive *ngIf="formHeaderId" [id]="formHeaderAnswersId" [formHeaderId]="formHeaderId" [printable]=false
+                                 [formGroup]="placementDynamicForm" [inputParams]="{isViewMode: isViewMode}" [isFormSubmitted]="isSaveClicked">
+            </form-view-directive>
+        </mat-tab>
+    </mat-tab-group>
+</mat-card>

@@ -1,0 +1,155 @@
+<div class="m-t-15" fxFlex="100">
+    <div class="search-panel-sec search-revamp m-b-15">
+        <div class="grip-upper">
+            <div class="search-section" fxLayoutAlign="space-between center" fxFlex="100">
+                <div class="search-filter" fxFlex="25">
+                    <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email"
+                        [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right"
+                        (input)="searchFilter($event.target.value)">
+                </div>
+                <div fxLayoutAlign="center center">
+                    <span class="filter-btn p-x-20" (click)="toggleFilterModal()">
+                        <i class="fa fa-filter"
+                           aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i>
+                    </span>
+                    <button *ngxPermissionsOnly="['ManageClientAgreement']" [disabled]="!clientData.clientStatus" mat-flat-button class="btn-new-theme bg-color-blue-new-theme"
+                            (click)="openDialogClientAgreementCreateComponent()">
+                        {{
+                        'App.Dashboard.ClientSearch.Create' |
+                        translate
+                        }}
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-container modal-revamp" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" fxLayout="column" fxFlex="100" [formGroup]="filterFormGroup">
+                <div class="close-btn" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                <div fxFlex="100" fxLayout="row">
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-r-15" appearance="outline">
+                        <mat-label class="m-t-0">
+                            {{
+                            'App.Dashboard.ClientManage.ClientAgreements.OnBoardingDate' |
+                            translate
+                            }}
+                        </mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" formControlName="onBoardingDate" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-r-15" appearance="outline">
+                        <mat-label class="m-t-0">
+                            {{
+                            'App.Dashboard.ClientManage.ClientAgreements.AgreementExpiryDate' |
+                            translate
+                            }}
+                        </mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" formControlName="expiryDate" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-b-15" appearance="outline">
+                        <mat-label class="m-t-0">{{'App.Dashboard.ClientManage.ClientAgreements.CreatedDate' | translate}}
+                        </mat-label>
+                        <kendo-datepicker class="w-100pcnt h-50" formControlName="createdDate" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row">
+                    <mat-form-field fxFlex="calc(33% - 15px)" class="m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientManage.ClientAgreements.CreatedBy' | translate}}</mat-label>
+                        <input matInput type="text" formControlName="createdBy" />
+                    </mat-form-field>
+                    <div fxFlex="calc(33% - 15px)" class="m-r-15 date-form-field-custom" appearance="outline">
+                        <mat-label class="m-t-0">{{'App.Dashboard.ClientManage.ClientAgreements.AgreementStatus' | translate}}</mat-label>
+                        <kendo-dropdownlist class="w-100pcnt h-50" [data]="agreementStatusTypes" 
+                                           formControlName="status" [defaultItem]="defaultAgreementStatusTemplate">
+                        </kendo-dropdownlist>
+                    </div>
+                    <div fxFlex="calc(33% - 15px)" class="date-form-field-custom">
+                        <mat-label class="m-t-0">Document Type</mat-label>
+                        <kendo-dropdownlist class="w-100pcnt h-50" [data]="docTypesArray" 
+                                             formControlName="docType" [defaultItem]="defaultAgreementTypeTemplate">
+                        </kendo-dropdownlist>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row">
+                </div>
+                <div class="btn-pane">
+                    <button mat-flat-button class="btn-new-theme bg-color-white-new-theme m-b-10" (click)="resetFormGroup()">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button class="btn-new-theme bg-color-blue-new-theme m-b-10" (click)="applyFilter()">
+                        {{'Shared.FormButtons.Apply' | translate}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" (cellClick)="onCellClick($event)" [columnMenu]="{filter: true}" [pageSize]="state.take" [skip]="state.skip" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+        info: paginationConfig.info,
+        previousNext : paginationConfig.previousNext,
+        type: paginationConfig.type,
+        pageSizes: paginationConfig.pageSizes}"
+                [sort]="state.sort" [filter]="state.filter" [sortable]="true" (dataStateChange)="dataStateChange($event)" [resizable]="true">
+        <kendo-grid-column field="srNo"
+                           title="{{'App.Dashboard.ClientManage.ClientAgreements.SrNumber' | translate}}" width="70">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{ dataItem.srNo}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="clientName"
+                           title="{{'App.Dashboard.ClientManage.ClientAgreements.ClientName' | translate}}" width="200">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{ dataItem.clientName}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="clientType"
+                           title="{{'App.Dashboard.ClientManage.ClientAgreements.ClientType' | translate}}" width="100">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{ dataItem.clientType}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="onBoardingDate"
+                           title="{{'App.Dashboard.ClientManage.ClientAgreements.OnBoardingDate' | translate}}" width="130">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.onBoardingDate | dateFormat}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="expiryDate"
+                           title="{{'App.Dashboard.ClientManage.ClientAgreements.AgreementExpiryDate' | translate}}" width="100">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{ dataItem.expiryDate ? (dataItem.expiryDate | dateFormat) : 'N/A' }}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="docType"
+                           title="Document Type" width="130">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.docType}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="createdBy"
+                           title="{{'App.Dashboard.ClientManage.ClientAgreements.CreatedBy' | translate}}" width="100">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.createdBy }}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="createdDate"
+                           title="{{'App.Dashboard.ClientManage.ClientAgreements.CreatedDate' | translate}}" width="100">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.createdDate | dateFormat}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column *ngIf="isAgreementManageAllowed" field="status"
+                           title="{{'App.Dashboard.ClientManage.ClientAgreements.AgreementStatus' | translate}}" width="70">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <div fxFlex.md="50" fxFlex.sm="40">
+                    <mat-slide-toggle class="m-t-0 opaque" [disabled]="!clientData.clientStatus" [checked]="dataItem.status" (change)="toggleAgreementStatus($event,dataItem)"></mat-slide-toggle>
+                </div>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="originalFileName"
+                           title="{{'App.Dashboard.ClientManage.ClientAgreements.AgreementFiles' | translate}}" width="60">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <button class="grid-icon" (click)="downloadFile(dataItem.fileName, dataItem.id,dataItem.docTypeId )">
+                    <img src="../../../../../../assets/images/feather-download-cloud-g.svg">
+                </button>
+            </ng-template>
+        </kendo-grid-column>
+    </kendo-grid>
+</div>

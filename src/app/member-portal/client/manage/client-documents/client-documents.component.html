@@ -1,0 +1,148 @@
+<div fxFlex="100" class="m-t-15">
+    <div class="transactions-grid landing-page-new-theme" fxFlex="100">
+        <div fxLayout="column">
+            <div class="transactions-grid" fxFlex="100" fxLayout="column">
+                <div class="search-panel-sec search-revamp m-b-15" fxLayout="column">
+                    <div class="grip-upper">
+                        <div class="search-filter">
+                            <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email"
+                                [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder"
+                                matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+                        </div>
+                        <div class="search-section">
+                            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter"
+                                    aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle"
+                                    aria-hidden="true"></i></span>
+                            <div>
+                                <button *ngIf="isClientAddAllowed" mat-flat-button (click)="openPrimaryFormAddDialog()" [disabled]="!clientData.clientStatus"
+                                    class="btn-new-theme bg-color-blue-new-theme">{{'App.Dashboard.ClientManage.ClientDocuments.Create'
+                                    | translate}}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-container" *ngIf="isOpened">
+                        <div class="create-client-forms modal-forms" [formGroup]="filterForm">
+                            <div class="close-btn m-b-10 m-t-10" (click)="toggleFilterModal()">
+                                <mat-icon>close</mat-icon>
+                            </div>
+                            <mat-form-field appearance="outline">
+                                <mat-label>{{'App.Dashboard.User.Name' | translate }}</mat-label>
+                                <input matInput
+                                    placeholder="{{'App.Dashboard.ClientManage.ClientDocuments.FormName' | translate }}"
+                                    formControlName="formName">
+                            </mat-form-field>
+                            <div class="date-form-field-custom m-b-15">
+                                <mat-label class="m-t-0">{{'App.Dashboard.ClientManage.ClientDocuments.Status' |
+                                    translate }}</mat-label>
+                                <kendo-dropdownlist class="w-100pcnt h-50" [data]="formStatus" formControlName="status"
+                                    [textField]="'name'" [valueField]="'name'" [valuePrimitive]="true"
+                                    [defaultItem]="defaultStatusType">
+                                    <ng-template kendoTreeListCellTemplate let-dataItem>
+                                        {{ dataItem.clientDocumentStatus || 'N/A' }}
+                                    </ng-template>
+                                </kendo-dropdownlist>
+                            </div>
+                            <mat-form-field appearance="outline">
+                                <mat-label>{{'App.Dashboard.ClientManage.ClientDocuments.CreatedUser' | translate
+                                    }}</mat-label>
+                                <input matInput
+                                    placeholder="{{'App.Dashboard.ClientManage.ClientDocuments.CreatedUser' | translate }}"
+                                    formControlName="createdUser">
+                            </mat-form-field>
+                            <div class="btn-pane">
+                                <button (click)="resetFilter()" mat-flat-button
+                                    class="btn-new-theme bg-color-white-new-theme m-b-10">
+                                    {{ 'Shared.FormButtons.Clear' | translate }}
+                                </button>
+                                <button (click)="applyFilter()" mat-flat-button
+                                    class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                                    {{ 'Shared.FormButtons.Apply' | translate }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap" class="m-t-20">
+                        <kendo-grid class="grid-height2 grid-new-theme shift-grid-custom" [data]="gridData"
+                            [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort"
+                            [filter]="state.filter" [sortable]="true" [columnMenu]="true" [pageable]="{
+                          buttonCount: paginationConfig.buttonCount,
+                          info: paginationConfig.info,
+                          previousNext: paginationConfig.previousNext,
+                          type: paginationConfig.type,
+                          pageSizes: paginationConfig.pageSizes}" [resizable]="true"
+                            (dataStateChange)="dataStateChange($event)"
+                            (cellClick)="navigateToLink($event, false,$event.dataItem)">
+                            <kendo-grid-column field="FormName"
+                                title="{{ 'App.Dashboard.ClientManage.ClientDocuments.FormName' | translate }}"
+                                [filterable]="true">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    <span matTooltip="{{ dataItem.formName }}" class="ellipsed-text">
+                                        {{ dataItem.formName }}
+                                    </span>
+                                </ng-template>
+                            </kendo-grid-column>
+
+                            <kendo-grid-column field="formVersion" width="120"
+                                title="{{ 'App.Dashboard.ClientManage.ClientDocuments.FormVersion' | translate }}">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="rasiedBy"
+                                title="{{ 'App.Dashboard.ClientManage.ClientDocuments.CreatedBy' | translate }}">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="createdDate" width="180"
+                                title="{{ 'App.Dashboard.ClientManage.ClientDocuments.CreatedDate' | translate }}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{dataItem.createdDate | dateFormat }}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="reviewDueDate" width="180"
+                                title="{{ 'App.Dashboard.ClientManage.ClientDocuments.ReviewerActionDueDate' | translate }}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{ dataItem.reviewDueDate ? (dataItem.reviewDueDate | dateFormat) : 'N/A' }}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="clientDocumentStatus"
+                                title="{{ 'App.Dashboard.ClientManage.ClientDocuments.Status' | translate }}">
+                                <ng-template kendoTreeListCellTemplate let-dataItem>
+                                    {{ dataItem.clientDocumentStatus || 'N/A' }}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="updatedBy"
+                                title="{{ 'App.Dashboard.ClientManage.ClientDocuments.LastModifiedBy' | translate }}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{ dataItem.updatedBy || 'N/A' }}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column field="updatedDate" width="180"
+                                title="{{ 'App.Dashboard.ClientManage.ClientDocuments.LastModifyDate' | translate }}">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                    {{ dataItem.updatedBy ? (dataItem.updatedDate | dateFormat) : 'N/A' }}
+                                </ng-template>
+                            </kendo-grid-column>
+                            <kendo-grid-column title="{{'App.Dashboard.Incidents.Landing.Actions' | translate}}"
+                                width="100" field="actions"[sortable]="false">
+                                <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                                    <div class="cell-container">
+                                        <button kendoGridEditCommand class="grid-icon"
+                                            (click)="navigateToLink($event, true,dataItem)"
+                                            [matTooltip]="'App.Dashboard.ClientManage.ClientDocuments.Edit' | translate" [disabled]="!clientData.clientStatus">
+                                            <img src="../../../../../assets/images/grid-vieew-icon.svg" alt=""
+                                                class="mat-icon">
+                                        </button>
+                                        <div *ngxPermissionsOnly="['ManageDocument']">
+                                            <button kendoGridEditCommand class="grid-icon" *ngIf="dataItem.isActive"
+                                                (click)="showConfirmationDialog(dataItem.clientDocumentId)"
+                                                [matTooltip]="'App.Dashboard.ClientManage.ClientDocuments.Delete' | translate" [disabled]="!clientData.clientStatus">
+                                                <img src="../../../../../assets/images/grid-delete-icon.svg" alt=""
+                                                    class="mat-icon">
+                                            </button>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </kendo-grid-column>
+                        </kendo-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

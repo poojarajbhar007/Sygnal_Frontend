@@ -1,0 +1,70 @@
+﻿<div fxFlex="100" class="m-t-15">
+    <div class="transactions-grid landing-page-new-theme">
+        <div class="search-panel-sec">
+            <div class="grip-upper">
+                <div class="search-filter">
+                    <span><mat-icon>search</mat-icon></span><input matInput formControlName="email"
+                        [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right"
+                        (input)="searchFilter($event.target.value)">
+                </div>
+                <div class="search-section">
+                    <button *ngxPermissionsOnly="['AddClientFile']" [disabled]="!clientData.clientStatus" class="btn-new-theme bg-color-blue-new-theme m-b-15"
+                            (click)="openDialog()" mat-flat-button name="account-info-add" type="button">
+                        {{'App.Dashboard.ClientManage.ClientFileUpload.AddFile' | translate }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+                    [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" [filterable]="false"
+                    (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+            <kendo-grid-column field="fileName"
+                               title="{{'App.Dashboard.ClientManage.ClientFileUpload.FileName' | translate}}" width="130">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.fileName }}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="isViewable"
+                               title="{{'App.Dashboard.ClientManage.ClientFileUpload.ViewbyWorker' | translate}}" width="80">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.isViewable?'Yes':'No'}}
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column field="createdUser"
+                               title="{{'App.Dashboard.ClientManage.ClientFileUpload.AddedBy' | translate}}" width="130">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="createdDate"
+                               title="{{'App.Dashboard.ClientManage.ClientFileUpload.AddedDate' | translate}}" width="80" filter="date"
+                               format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.createdDate | dateTimeFormat }}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column width="80" field="actions" title="{{'App.Dashboard.ClientManage.ClientFileUpload.Grid.Actions' | translate}}">
+                <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div>
+                        <span *ngxPermissionsOnly="['ViewClientFile']">
+                            <span *ngIf="dataItem.fileExtension == 'pdf'||dataItem.fileExtension =='jpeg' ||dataItem.fileExtension =='png'|| dataItem.fileExtension =='jpg'" kendoGridEditCommand
+                                  class="bg-transparent m-r-15" (click)="openDialogEdit(dataItem)"
+                                  [matTooltip]="'App.Dashboard.ClientManage.ClientFileUpload.DownloadFile' | translate"><img src="../../../../../../assets/images/feather-download-cloud-g.svg"></span>
+                        </span>
+                        <span kendoGridEditCommand *ngxPermissionsOnly="['EditClientFile']"
+                              class="bg-transparent fntcolor-white m-r-15" (click)="openDialog(dataItem)" [disabled]="!clientData.clientStatus"
+                              [matTooltip]="'App.Dashboard.ClientManage.ClientFileUpload.TooltipEdit' | translate"><img src="../../../../../assets/images/grid-edit-icon.svg"></span>
+                        <span kendoGridEditCommand *ngxPermissionsOnly="['EditClientFile']"
+                              class="bg-transparent fntcolor-white m-r-15" (click)="removeFile(dataItem.id)" [disabled]="!clientData.clientStatus"
+                              [matTooltip]="'App.Dashboard.ClientManage.ClientFileUpload.TooltipDelete' | translate"><img src="../../../../../assets/images/grid-delete-icon.svg"></span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

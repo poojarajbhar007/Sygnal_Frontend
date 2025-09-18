@@ -1,0 +1,25 @@
+﻿<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Incidents.Landing.PrimaryFormSelectTitle' | translate}}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content>
+    <kendo-grid class="grid-height1 grid-new-theme" [data]="gridData" [selectable]="selectableSettings" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true"
+                [columnMenu]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}"
+                        (selectedKeysChange)="selectPrimaryForm($event)"
+                [kendoGridSelectBy]="'formId'"
+                [selectedKeys]="mySelection"
+                >
+        <kendo-grid-checkbox-column width="15px" (change)="selectPrimaryForm($event)"></kendo-grid-checkbox-column>
+        <kendo-grid-column field="formName" title="{{'App.Dashboard.Incidents.Landing.FormName' | translate}}" width="90px">
+        </kendo-grid-column>
+    </kendo-grid>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button class="bgcolor-blue fntcolor-white" (click)="navigateToIncidentCreate()" mat-flat-button type="button">
+        {{'App.Dashboard.Incidents.Landing.SelectBtnLable' | translate}}
+    </button>
+</mat-dialog-actions>

@@ -1,0 +1,12 @@
+﻿
+<div fxFlex="100" class="new-component p-b-15" fxLayout="row wrap">
+    <h3 *ngIf="!isClientForm" class="component-title" fxFlex="100">{{value.value.displayOrder + " . " + value.value.displayName}}</h3>
+    <h3 *ngIf="isClientForm" class="component-title  image-c-label" fxFlex="100">{{value.value.displayName}}</h3>
+    <div fxFlex="100" class="signature-main-wrap" [ngClass]="isClientForm ? 'date-form-field-custom' : ''">
+        <canvas #canvas class="signature-pad"
+                    (pointerdown)="drawStart()"
+                    (pointerup)="drawComplete()"></canvas>
+    </div>
+    <mat-error fxFlex="100" *ngIf="value.get([value.value.formHeaderSectionComponentId]).touched && value.get([value.value.formHeaderSectionComponentId]).hasError('required')">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+    <button mat-button class="bgcolor-blue fntcolor-white m-t-15 " mat-flat-button (click)="clearSignaturePad()" *ngIf="!isView">Clear</button>
+</div>

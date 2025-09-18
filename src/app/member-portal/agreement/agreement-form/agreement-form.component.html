@@ -1,0 +1,65 @@
+﻿<mat-card>
+    <h2>{{'App.Dashboard.AgreementAddForm.ViewAgreementForm' | translate}}</h2>
+<div class="header-area sticky-header" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="15px">
+    <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToRoute()" mat-flat-button
+            type="button">
+        <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate}}
+    </button><span fxFlex></span>
+    <!--<button *ngIf="!isViewMode && agreementFormId" class="bgcolor-grey2 fntcolor-white m-r-15" (click)="isViewMode = true; changeFormEnableStatus()"
+            mat-flat-button type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Cancel' | translate}}
+    </button>
+    <button *ngIf="!isViewMode && !isFormSubmitted" class="bgcolor-blue fntcolor-white" (click)="saveAgreementFormDetails(false)"
+            mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Save' | translate}}
+    </button>
+    <button *ngIf="!isViewMode" class="bgcolor-green fntcolor-white" (click)="saveAgreementFormDetails(true)"
+            mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Submit' | translate}}
+    </button>
+    <button *ngIf="!isFormSubmitted && isViewMode"
+            class="bgcolor-blue fntcolor-white" (click)="isViewMode = false; changeFormEnableStatus()" mat-flat-button name="account-info-add"
+            id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Edit' | translate}}
+    </button>-->
+    <form-view-action-directive [id]="formAnswerDetailsId" [formHeaderId]="formId" [inputParams]="{isViewMode: isViewMode, referenceId : userId, userType: 1}" [formGroup]="formGroup"
+                                (saveClick)="saveAgreementFormDetails(false)" (cancelClick)="cancel()" (submitClick)="saveAgreementFormDetails(true)" (editClick)="changeFormEnableStatus(true)"
+                                (reviewClick)="reviewConfirmation()">
+
+    </form-view-action-directive>
+    <button *ngIf="!isViewMode && isFormSubmitted && isRevieweSave && !isReviewAllowed" class="bgcolor-blue fntcolor-white m-r-15" (click)="saveAgreementFormDetails(false)"
+            mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        <mat-icon class="m-r-10">save</mat-icon>  {{'Shared.FormButtons.Save' | translate}}
+    </button>
+</div>
+
+<client-basic-header-directive [userId]="userId"></client-basic-header-directive>
+
+    <div fxLayout="row wrap" [formGroup]="agreementFormGroup" class="hcc-page-wrapper">
+        <div class="m-b-15" fxFlex="250px" fxFlex.xs="100" fxLayout="row" fxLayoutAlign="start center">
+            <mat-label fxFlex="150px">Review Required:</mat-label>
+            <div class="m-l-15" fxLayout="row wrap">
+                <mat-checkbox formControlName="isReviewRequired" class="m-y-5" fxFlex="300px"></mat-checkbox>
+            </div>
+        </div>
+        <div class="m-b-15" fxLayout="row" fxLayoutAlign="start center">
+            <mat-label *ngIf="isReviewedRequired">Review Due Date:</mat-label>
+            <div class="m-l-15" fxLayout="row wrap">
+                <kendo-datepicker *ngIf="isReviewedRequired" fxLayout="row wrap" name="jobDate" formControlName="reviewDueDate"
+                                  [format]="'dd/MM/yyyy'"
+                                  [min]="minDate"
+                                  placeholder="Due Date">
+                </kendo-datepicker>
+                <mat-error *ngIf="(agreementFormGroup.get('reviewDueDate').touched && agreementFormGroup.get('reviewDueDate').invalid)">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </div>
+        </div>
+        <div class="m-b-15" fxFlex.xs="100" fxLayout="row" fxLayoutAlign="start center">
+            <button *ngIf="isFormSubmitted && isRevieweNow"
+                    class="bgcolor-blue fntcolor-white" (click)="reviewNow()" mat-flat-button formControlName="reviewnow"
+                    type="button" fxFlex="nogrow">
+                Review Now
+            </button>
+        </div>
+        <form-view-directive [id]="formAnswerDetailsId" [formHeaderId]="formId" [inputParams]="{isViewMode: isViewMode, referenceId : userId, userType: 1}" [formGroup]="formGroup" [isFormSubmitted]="isSaveClicked" *ngIf="true"></form-view-directive>
+    </div>
+</mat-card>

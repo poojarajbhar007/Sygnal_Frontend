@@ -1,0 +1,101 @@
+<div fxFlex="100" class="client-header">
+    <div fxFlex.lg="23" fxFlex.md="23" fxFlex.sm="20" fxLayout="row" class="profile-basic-info responsive-profile-info"
+        fxLayoutAlign="flex-start center">
+        <div class="profile-img-common responsive-profile-image">
+            <img src="{{imageUrl}}" alt="">
+        </div>
+        <div fxLayout="column" fxLayoutAlign="center start" class="profile-name">
+            <div fxFlex="100" fxLayout="row">
+                <span class="name">
+                    <h3>{{clientData.firstName}} {{clientData.lastName}}</h3>
+                </span>
+            </div>
+            <div fxFlex="100" fxLayout="row" class="m-t-0">
+                <span>{{age}}</span>
+                <span class="m-x-10">|</span>
+                <span>{{gender[0]?.name ? gender[0].name : gender}}</span>
+            </div>
+            <div class="profile-mail m-t-0">
+                <span>{{clientData.email}}</span>
+            </div>
+        </div>
+    </div>
+    <div fxFlex.lg="50" fxFlex.md="50" fxFlex.sm="60" class="profile-infor"
+        [ngClass]="{'profile-infor-wrap': clientData.clientTypeId == clientType.private}">
+        <div class="client-type-box">
+            <div class="chip-wrapper">
+                <span>{{clientData.clientType || 'N/A'}}</span>
+            </div>
+            <div class="type-label">{{ "App.Dashboard.ClientManage.CommonHeader.Type" | translate}}</div>
+        </div>
+        <div class="billing-box billing-contact-name">
+            <h4 class="common-name m-b-0 m-t-0"><img src="../../../../assets/images/Path 65.svg" alt="" class="m-r-10">
+                <span class="name">
+                    {{clientData.billingContact[0] ? clientData.billingContact[0] : 'N/A'}}
+                </span>
+                <span class="split-records" *ngIf="clientData.billingContact.length > 1"
+                    matTooltip="{{clientData.billingContact.slice(1)}}">+{{clientData.billingContact.length - 1}}</span>
+            </h4>
+            <div class="type-label">{{ "App.Dashboard.ClientManage.CommonHeader.BillingContact" | translate}}</div>
+        </div>
+        <div class="billing-box">
+            <h4 class="common-name m-b-0 m-t-0"><img src="../../../../assets/images/Subtraction 4.svg" alt=""
+                    class="m-r-10">{{clientData.agreementStatus || 'N/A'}}</h4>
+            <div class="type-label">{{ "App.Dashboard.ClientManage.CommonHeader.AgreementStatus" | translate}}</div>
+        </div>
+        <div class="billing-box">
+            <h4 class="common-name case-manager m-b-0 m-t-0">
+                <span><span *ngIf="clientData.clientTypeId === clientType.cdc"><img src="../../../../assets/images/Group 24.svg"
+                            alt="" class="m-r-10">
+                    </span></span>
+                <span *ngIf="clientData.clientTypeId !== clientType.cdc"
+                    class="m-r-10"><mat-icon>assignment_ind</mat-icon></span><span class="value">{{
+                    clientData.clientTypeId === clientType.cdc ? clientData.managementFeeDate : clientData.caseManager}}</span>
+            </h4>
+            <div class="type-label">{{ (clientData.clientTypeId === clientType.cdc ?
+                "App.Dashboard.ClientManage.CommonHeader.ManagementFeeDate" :
+                "App.Dashboard.ClientManage.CommonHeader.CaseManager") | translate}}</div>
+        </div>
+        <div class="client-type-box m-t-10" *ngIf="clientData.clientTypeId === clientType.private">
+            <div class="type-label" fxLayout="column">
+                <span class="category-tag">{{clientData.categoryName}}</span>
+                <p class="category-label">{{ "App.Dashboard.ClientManage.CommonHeader.Category" | translate}}</p>
+            </div>
+        </div>
+    </div>
+    <div fxFlex.lg="27" fxFlex.md="27" fxFlex.sm="20" fxLayout="column" class="fund-box responsive-fund-btn">
+        <div class="funds-btn flx-custom" fxLayout="column" fxLayoutAlign="center">
+            <div>
+                <div fxFlex="100" fxFlex.sm="50" fxLayout="column" class="amount-main m-b-5">
+                    <div class="amount">{{clientData.governmentFund < 0 ? '- $' + clientData.governmentFund * (-1) : '$'
+                            + clientData.governmentFund}}</div>
+                            <div class="txt-center"><span class="funds-label">{{(clientData.clientTypeId !== clientType.private ?
+                                    "App.Dashboard.ClientManage.GovernmentFunds" :"App.Dashboard.ClientManage.Fund") |
+                                    translate}}</span></div>
+                    </div>
+                    <div fxFlex="100" fxFlex.sm="50" fxLayout="column" class="amount-main m-b-5"
+                        *ngIf="clientData.clientTypeId != clientType.private">
+                        <div class="amount">{{clientData.providerFund < 0 ? '-$' + clientData.providerFund * (-1) : '$'
+                                + clientData.providerFund}}</div>
+                                <div class="txt-center"><span class="funds-label">{{
+                                        "App.Dashboard.ClientManage.ProviderFunds" | translate}}</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngxPermissionsOnly="['ManageExpensesApprovals']" fxFlex="100" fxLayout="row"
+                    fxLayoutAlign="space-between start">
+                    <div class="slider">
+                        <mat-slide-toggle [checked]="isClientStatusChecked" (change)="toggleClientStatus($event)"
+                            [disabled]="isClientStatusToggleDisabled"></mat-slide-toggle>
+                        <div class="slider-label">{{ "App.Dashboard.ClientManage.CommonHeader.ClientStatus" |
+                            translate}}</div>
+                    </div>
+                    <div class="slider">
+                        <mat-slide-toggle [checked]="isLoginEnableChecked" (change)="toggleIsLoginEnabled($event)"
+                            [disabled]="isLoginEnableToggleDisabled"></mat-slide-toggle>
+                        <div class="slider-label">{{ "App.Dashboard.ClientManage.CommonHeader.LoginEnabled" |
+                            translate}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>

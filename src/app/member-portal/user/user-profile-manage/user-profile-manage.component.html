@@ -1,0 +1,71 @@
+<div *ngIf="currentUserData" fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{ data.title | translate }}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="create-client-forms modal-forms p-x-24" fxLayout="column">
+        <div fxFlex="100" fxLayout="column" [formGroup]="userInfoForm">
+            <h3>{{'Profile'}}</h3>
+            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15" appearance="outline">
+                    <mat-label>{{'App.Dashboard.ClientManage.FirstName' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.ClientManage.FirstName' | translate}}" formControlName="firstName">
+                </mat-form-field>
+                <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                    <mat-label>{{'App.Dashboard.ClientManage.LastName' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.ClientManage.LastName' | translate}}" formControlName="lastName">
+                </mat-form-field>
+            </div>
+            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                <div *ngIf="roleList" class="date-form-field-custom multiselect m-r-15" fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                    <mat-label>{{'App.Dashboard.User.Role' | translate}}</mat-label>
+                    <!-- <kendo-multiselect [data]="roleList" textField="name"
+                        valueField="value" formControlName="assignedRole" >
+                    </kendo-multiselect> -->
+                    <custom-multi-select fxFlex="100" fxLayout="column" [isReadonly]="true" [parentFormControl]="userInfoForm.get('assignedRole')" [textName]="'name'" [valueName]="'value'" [data] = "roleList"></custom-multi-select>
+                </div>
+                <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                    <mat-label>{{'App.Dashboard.ClientManage.Email' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.ClientManage.Email' | translate}}"
+                        formControlName="email">
+                </mat-form-field>
+            </div>
+            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                <mat-form-field class="m-r-15" fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                    <mat-label>{{'App.Dashboard.ClientManage.Mobile' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.ClientManage.Mobile' | translate}}" formControlName="phoneNumber">
+                </mat-form-field>
+                <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline">
+                    <mat-label>{{'App.Dashboard.User.Address' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'App.Dashboard.User.Address' | translate}}" formControlName="address">
+                    <span class="search-address-icon" (click)="toggleAddressForm()"><mat-icon>search</mat-icon></span>
+                </mat-form-field>
+            </div>
+            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="flex-start center">
+                <mat-label>{{'App.Dashboard.UserManage.Status' | translate }}</mat-label>
+                <mat-slide-toggle class="m-l-15" formControlName="isActive" disabled="true"></mat-slide-toggle>
+            </div>
+            <h3 class="m-t-0">{{'App.Dashboard.ClientManage.ProfileImage' | translate}}</h3>
+            <div fxFlex="100" class="upload-image-wrapper m-b-20" fxLayout="row wrap">
+                <div class="m-b-15 upload-pic-div" fxFlex="25" fxLayout="row" fxLayoutAlign="center">
+                    <img class="uploaded-pic" *ngIf="imageUrl" src="{{this.imageUrl}}" alt="">
+                </div>
+                <div fxFlex="75" fxLayout="row wrap" fxLayoutAlign="flex-start center" class="p-l-15">
+                    <div class="upload-line" fxLayout="row" fxLayoutAlign="center flex-end">
+                        <img class="m-r-15 doc-icon" src="../../../../../../assets/images/icon-open-document.svg" />
+                        Click on <span class="upload-btn m-x-5" (click)="fileInput.click()">Upload</span> to upload files</div>
+                    <input #fileInput type="file" (change)="uploadFile($event)" accept="{{imageRestrictions}}"
+                                style="display:none;" />
+                    <div class="restrictions-line m-t-10">{{'App.Dashboard.ClientManage.AcceptanceCriteria' | translate}}</div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions class="m-t-10">
+        <div class="w-100pcnt" fxLayoutAlign="space-between center">
+            <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" type="button" fxFlex="nogrow"
+                (click)="clearForms()">{{'Shared.FormButtons.Cancel' | translate}}</button>
+            <button mat-flat-button class="bg-color-primary dialog-btn btn-bdr-radius new-theme-btn" type="button" fxFlex="nogrow" (click)="submit()">{{'App.Dashboard.ClientManage.Save' | translate}}</button>
+        </div>
+    </mat-dialog-actions>
+</div>

@@ -1,0 +1,771 @@
+<div class="hcc-page-wrapper p-t-15" fxLayout="column">
+    <div fxLayout="row wrap" fxLayout.sm="column-reverse wrap" fxFlex="100" [formGroup]="formGroupNotes">
+        <ng-container *ngIf="isViewShiftNotesAllowed">
+            <div class="shift-notes-left-panel search-panel-sec notes-panel" fxFlex="40" fxFlex.sm="100">
+                <div class="header" fxLayoutAlign="space-between center">
+                    <div class="grip-upper" fxFlex="30">
+                        <h3 class="m-y-0 m-t-0 m-b-0 sub-sec-heading">
+                            {{'App.Dashboard.ClientManage.ClientShiftNotes.Title' | translate }}</h3>
+                    </div>
+                    <div fxLayout="row wrap" fxFlex="70">
+                        <div class="search-filter search-filter-landing m-r-10" fxFlex="calc(80% - 10px)">
+                            <span><mat-icon>search</mat-icon></span><input #searchField matInput [placeholder]="globalSearchPlaceholder"
+                                [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+                        </div>
+                        <div fxLayout="row wrap" fxFlex="20">
+                            <span class="filter-btn p-x-20" (click)="toggleFilterModal()">
+                                <i class="fa fa-filter" aria-hidden="true"><i *ngIf="isFilterApplied"
+                                        ngClass="fa fa-check-circle" aria-hidden="true"></i></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-container modal-revamp" *ngIf="isOpened">
+                    <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup"
+                        fxFlex="100" fxLayout="column">
+                        <div class="close-btn m-b-10" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                        <div fxFlex="100" fxLayout="row" class="m-b-10">
+                            <div fxFlex="calc(33% - 15px)" class="date-form-field-custom" appearance="outline">
+                                <mat-label class="m-t-0">{{'App.Dashboard.ClientManage.Transactions.FromDate' |
+                                    translate}}</mat-label>
+                                <kendo-datepicker class="w-100pcnt h-50" name="fromDate" format="dd/MM/yyyy"
+                                    [(value)]="fromDate" formControlName="fromDate" (valueChange)="onDateChange()"></kendo-datepicker>
+                            </div>
+                            <div fxFlex="calc(33% - 15px)" class="date-form-field-custom" appearance="outline">
+                                <mat-label class="m-t-0">{{'App.Dashboard.ClientManage.Transactions.ToDate' |
+                                    translate}}</mat-label>
+                                <kendo-datepicker class="w-100pcnt h-50" name="toDate" format="dd/MM/yyyy"
+                                    [(value)]="toDate" formControlName="toDate" [min]="fromDate" (valueChange)="onDateChange()"></kendo-datepicker>
+                            </div>
+                            <div fxFlex="calc(33% - 15px)" class="date-form-field-custom" appearance="outline">
+                                <mat-label class="m-t-0">Shift ID</mat-label>
+                                <kendo-dropdownlist class="w-100pcnt h-50" [data]="filteredclientShiftDetails"
+                                    [filterable]="true" (filterChange)=" _filter($event)"
+                                    formControlName="eventSchedulesId" [valuePrimitive]="true">
+                                </kendo-dropdownlist>
+                            </div>
+                        </div>
+                        <div fxFlex="100" class="filter-field-box m-b-5 m-y-10" fxLayout="row wrap">
+                            <div fxFlex="calc(50% - 15px)" class="date-form-field-custom multiselect"
+                                appearance="outline">
+                                <mat-label>Category Type</mat-label>
+                                <!-- <kendo-multiselect class="w-100pcnt h-50" [data]="filterClientNotesCategories"
+                                                                formControlName="ClientNoteCategoryId" textField="name" valueField="id">
+                                                            </kendo-multiselect> -->
+                                <custom-multi-select fxFlex="100" fxLayout="column"
+                                    [parentFormControl]="filterFormGroup.get('ClientNoteCategoryId')"
+                                    [textName]="'name'" [valueName]="'id'" [data]="filterClientNotesCategories">
+                                </custom-multi-select>
+                            </div>
+                            <div fxFlex="calc(50% - 15px)" class="date-form-field-custom" appearance="outline">
+                                <mat-label class="m-t-0">{{'App.Dashboard.ClientManage.Transactions.CreatedBy' |
+                                    translate}}</mat-label>
+                                <kendo-dropdownlist class="w-100pcnt h-50" textField="name" valueField="id"
+                                    [filterable]="true" [data]="noteCreatorsArray" formControlName="EmployeeId"
+                                    [valuePrimitive]="true" (filterChange)=" _filterEmployeeId($event)"
+                                    [defaultItem]="defaultOption">
+                                </kendo-dropdownlist>
+                            </div>
+                        </div>
+                        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="start center"
+                            class="filter-field-box m-b-5">
+                            <div fxFlex="calc(50% - 10px)" fxLayout="row wrap" fxLayoutAlign="start center"
+                                class="label m-r-10">
+                                <mat-slide-toggle formControlName="isCritical" (change)="toggleFilterCritical($event)"
+                                    class="m-r-5"></mat-slide-toggle>
+                                <mat-label class="m-t-0">
+                                    {{'App.Dashboard.ClientManage.ClientShiftNotes.MarkCritical' | translate }}
+                                </mat-label>
+                            </div>
+                            <div fxFlex="calc(50% - 10px)" fxLayout="row wrap" fxLayoutAlign="start center"
+                                class="label m-r-10">
+                                <mat-slide-toggle formControlName="isPrivate" (change)="toggleFilterPrivate($event)"
+                                    class="m-r-5"></mat-slide-toggle>
+                                <mat-label class="m-t-0">
+                                    {{'App.Dashboard.ClientManage.ClientShiftNotes.MarkPrivate' | translate }}
+                                </mat-label>
+                            </div>
+                            <div fxFlex="50" fxLayout="row wrap" fxLayoutAlign="start center" class="label m-t-10">
+                                <mat-slide-toggle formControlName="isDeleted" (change)="toggleFilterisDeleted($event)"
+                                    class="m-r-5"></mat-slide-toggle>
+                                <mat-label class="m-t-0">
+                                    {{'App.Dashboard.ClientManage.ClientShiftNotes.ShowDeletedNotes' | translate }}
+                                </mat-label>
+                            </div>
+                        </div>
+                        <div class="btn-pane m-b-10">
+                            <button mat-flat-button (click)="resetFilter()"
+                                class="btn-new-theme bg-color-white-new-theme">
+                                {{'Shared.FormButtons.Clear' | translate}}
+                            </button>
+                            <button mat-flat-button (click)="downloadNotes()"
+                                class="btn-new-theme bg-color-blue-new-theme">
+                                {{'Shared.FormButtons.Download' | translate}}
+                            </button>
+                            <button mat-flat-button (click)="applyFilter('filter')"
+                                class="btn-new-theme bg-color-blue-new-theme">
+                                {{'Shared.FormButtons.Apply' | translate}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="allclientNotes[0]" [id]="contentId">
+                    <div class="notes" fxLayout="column" *ngFor="let item of clientNotes" (click)="openNote(item)">
+                        <div class="infor" fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                            <div fxLayout="row wrap" fxLayoutAlign="flex-start center">
+                                <div *ngIf="item.employee.imageUrl; else default">
+                                    <img class="image m-r-10" alt="" src={{item.employee.imageUrl}} />
+                                </div>
+                                <ng-template #default>
+                                    <img class="image m-r-10" alt="" src="../../../../assets/images/user-profile.jpg" />
+                                </ng-template>
+                                <div fxLayout="column">
+                                    <div fxLayout="row wrap">
+                                        <p class="name m-b-0 m-t-0">{{item.employee.fullName}}</p>
+                                        <p class="time m-b-0 m-t-0">{{getDateTimeView(item.createdDate)}}</p>
+                                    </div>
+                                    <div>
+                                        <div class="updatedInfo" *ngIf="item.updatedBy && item.updatedDate">
+                                            <p>{{'App.Dashboard.ClientManage.ClientShiftNotes.LastModifyUser' |
+                                                translate}} {{item.updatedBy}} <span>
+                                                    {{'App.Dashboard.ClientManage.ClientShiftNotes.LastModifyDate' |
+                                                    translate}} {{item.updatedDate |
+                                                    dateFormat}}</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div fxLayout="row wrap">
+                                <div *ngIf="item.isCritical" title="Critical">
+                                    <img src="../../../../../assets/images/Icon feather-alert-triangle.svg" alt="" class="m-r-10">
+                                </div>
+                                <div *ngIf="item.isPrivate" title="Private">
+                                    <img src="../../../../../assets/images/Icon feather-lock.svg" alt="" [ngClass]="item.isDeleted ? 'm-r-10' : ''">
+                                </div>
+                                <div *ngIf="item.isDeleted" title="Deleted">
+                                    <img src="../../../../../assets/images/icon-feather-delete.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <app-see-more-text [text]="item.comment"></app-see-more-text>
+                            <span class="event-id">Shift ID: {{item?.eventSchedulesId || 'N/A'}}</span>
+                            <span class="type m-l-20">{{item.clientNoteCategory?.name}}</span>
+                        </div>
+                    </div>
+                    <div class="custom-kendo-pager">
+                        <kendo-datapager [attr.aria-controls]="contentId" [style.width.%]="100" [pageSize]="state.take"
+                            [pageSizeValues]="paginationService.paginationConfig.pageSizes" [skip]="state.skip"
+                            [total]="total" (pageChange)="onPageChange($event)">
+                            <ng-template kendoDataPagerTemplate let-totalPages="totalPages"
+                                let-currentPage="currentPage">
+                                <div class="k-pager-numbers-wrap">
+                                    <kendo-datapager-prev-buttons></kendo-datapager-prev-buttons>
+                                    <kendo-datapager-numeric-buttons
+                                        [buttonCount]="btncount"></kendo-datapager-numeric-buttons>
+                                    <kendo-datapager-next-buttons></kendo-datapager-next-buttons>
+                                </div>
+                                <kendo-datapager-info></kendo-datapager-info>
+                                <kendo-datapager-page-sizes
+                                    [pageSizes]="paginationService.paginationConfig.pageSizes"></kendo-datapager-page-sizes>
+                            </ng-template>
+                        </kendo-datapager>
+                    </div>
+                </div>
+                <div *ngIf="!clientNotes[0]">
+                    <div class="empty-message" fxFlex="100" fxLayout="row" fxLayoutAlign="center center">
+                        {{'App.Dashboard.ClientManage.EmptyClientNotes' | translate}}
+                    </div>
+                </div>
+            </div>
+            <div class="shift-notes-right-panel" fxFlex="60" fxFlex.sm="100" fxLayout="column">
+                <div fxFlex="100" fxLayout="column">
+                    <div fxFlex="100" fxLayout="column" *ngIf="isAddShiftNotesAllowed" class="border-box">
+                        <div fxFlex="100" class="border-card create-client-forms p-b-15" fxLayout="row wrap"
+                            fxLayoutAlign="space-between flex-start">
+
+                            <div fxFlex="100" fxLayout="row wrap">
+                                <div fxFlex="calc(30% - 15px)" fxFlex.md="calc(50% - 15px)"
+                                    class="date-form-field-custom m-b-15 m-r-15 global-form-select"
+                                    appearance="outline">
+                                    <mat-label>Category Type</mat-label>
+                                    <kendo-dropdownlist class="w-100pcnt h-50" [data]="clientNotesCategories"
+                                        [popupSettings]="{appendTo: 'component',position: 'bottom'}"
+                                        formControlName="parentNoteCatagory" [valuePrimitive]="true" [filterable]="true"
+                                        (filterChange)=" _filterCategory($event)" [textField]="'name'"
+                                        [valueField]="'id'" [defaultItem]="categoriesPlaceHolder">
+                                    </kendo-dropdownlist>
+                                    <mat-error class="m-t-10"
+                                        *ngIf="(formGroupNotes.get('parentNoteCatagory').touched && formGroupNotes?.controls?.parentNoteCatagory?.errors?.required)">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </div>
+                                <div fxFlex="calc(30% - 15px)" fxFlex.md="calc(50% - 15px)">
+                                    <div class="date-form-field-custom m-b-15 m-r-15" appearance="outline">
+                                        <mat-label>
+                                            {{'App.Dashboard.ClientManage.ClientShiftNotes.ShiftId' | translate }}
+                                        </mat-label>
+                                        <kendo-dropdownlist class="w-100pcnt h-50" [data]="filteredclientShiftDetails"
+                                            [popupSettings]="{appendTo: 'component',position: 'bottom'}"
+                                            formControlName="linkShiftId" [valuePrimitive]="true" [filterable]="true"
+                                            (filterChange)=" _filter($event)" [defaultItem]="placeHolder"
+                                            [textField]="'name'" [valueField]="'value'">
+                                        </kendo-dropdownlist>
+                                        <mat-error class="m-t-10"
+                                            *ngIf="(formGroupNotes.get('linkShiftId').touched && formGroupNotes?.controls?.linkShiftId?.errors?.required)">
+                                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                                        </mat-error>
+
+                                    </div>
+                                </div>
+                                <div fxFlex="calc(40% - 15px)" fxFlex.md="calc(100% - 15px)" fxLayout="column">
+                                    <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">
+                                        <div fxFlex="50" class="slider">
+                                            <mat-slide-toggle [checked]="parentNotePrivateStatus"
+                                                (change)="togglePrivateStatus($event)"></mat-slide-toggle>
+                                            <div class="slider-label">
+                                                {{'App.Dashboard.ClientManage.ClientShiftNotes.MarkPrivate' | translate
+                                                }}
+                                            </div>
+                                        </div>
+                                        <div fxFlex="50" class="slider">
+                                            <mat-slide-toggle [checked]="parentNoteCriticalStatus"
+                                                (change)="toggleCriticalStatus($event)"></mat-slide-toggle>
+                                            <div class="slider-label">
+                                                {{'App.Dashboard.ClientManage.ClientShiftNotes.MarkCritical' | translate
+                                                }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slider m-t-5" fxFlex="100" fxLayout="row wrap"
+                                        fxLayoutAlign="space-between baseline">
+                                        <div fxFlex="85" fxLayout="row wrap">
+                                            <mat-slide-toggle formControlName="isMobileShowStatus"></mat-slide-toggle>
+                                            <div class="slider-label">
+                                                {{'App.Dashboard.ClientManage.ClientShiftNotes.ShowForMobileResources' |
+                                                translate }}
+                                            </div>
+                                        </div>
+                                        <div class="show-mobile-tooltip" kendoPopoverAnchor [popover]="topPopover"
+                                            showOn="hover"><img
+                                                src="../../../../../assets/images/information-round-icon.svg"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="grow-wrap parent-note-box">
+                            <textarea class="m-b-0" formControlName="parentNoteComment" id="text"
+                                onInput="this.parentNode.dataset.replicatedValue = this.value"
+                                placeholder="{{'App.Dashboard.ClientManage.NoteTextArea' | translate}}"></textarea>
+                            <mat-error class="m-t-10"
+                                *ngIf="(formGroupNotes.get('parentNoteComment').touched && formGroupNotes?.controls?.parentNoteComment?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                    <div *ngIf="isAddShiftNotesAllowed" fxLayout="row wrap" class="attachments"
+                        fxLayoutAlign="space-between center">
+                        <div fxFlex="40" fxLayout="row wrap">
+                            <label for="inputTag" class="m-r-15 d-flex">
+
+                                <img src="../../../../../assets/images/icon-attachments-notes.svg" alt=""><span class="placeholder-txt">{{'App.Dashboard.ClientManage.AddAttachments' | translate }}</span>
+                                <input class="notes-file-upload" id="inputTag" type="file"
+                                    (change)="fileSelectionChanged(0,$event)" [disabled]="!clientData.clientStatus" />
+                                <span id="documentName"></span>
+                            </label>
+                        </div>
+                        <div fxFlex="60" fxLayoutAlign="flex-end center">
+                            <button class="send-btn" mat-button [disabled]="!clientData.clientStatus"
+                                (click)="addComment(0)">
+                                <img src="../../../../../assets/images/Icon feather-send.svg" alt="" class="m-r-10">Send
+                            </button>
+
+                        </div>
+                    </div>
+                    <ul class="attachments-list clearfix m-t-0 m-b-0 p-l-0" fxLayout="row wrap"
+                        fxLayoutAlign="flex-start center">
+                        <ng-container *ngFor="let selected of fileDetail;let index = index">
+                            <li *ngIf="!selected.isDeleted">
+                                <div>
+                                    <h3 fxFlex="100" class="image-link">
+                                        <mat-icon fxFlex="10">attach_file</mat-icon>
+                                        <span fxFlex="70" class="notes-file-name"
+                                            matTooltip="{{selected.originalFileName}}">{{selected.originalFileName}}</span>
+                                        <img fxFlex="20" class="delete-icon" (click)="removeSelectedFile(selected)"
+                                            src="../../../../../assets/images/event-delete-icon.svg" alt="">
+                                    </h3>
+
+                                </div>
+                            </li>
+                        </ng-container>
+                    </ul>
+                    <div class="notes m-t-15" fxLayout="column"
+                        *ngIf="isEditShiftNotesAllowed && showSpecificNote && specificNote.length > 0">
+                        <!-- View/Edit Parent Note -->
+                        <div class="infor" fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                            <div fxLayout="row wrap" fxLayoutAlign="flex-start center">
+                                <div *ngIf="specificNote[0].employee.imageUrl; else default">
+                                    <img class="image m-r-10" alt="" src={{specificNote[0].employee.imageUrl}} />
+                                </div>
+                                <ng-template #default>
+                                    <img class="image m-r-10" alt="" src="../../../../assets/images/user-profile.jpg" />
+                                </ng-template>
+                                <div fxLayout="column">
+                                    <div fxLayout="row wrap">
+                                        <p class="name m-t-0 m-b-0">{{specificNote[0].employee.fullName}}</p>
+                                        <p class="time m-t-0 m-b-0">{{getDateTimeView(specificNote[0].createdDate)}}</p>
+                                    </div>
+                                    <div>
+                                        <div class="updatedInfo" *ngIf="specificNote[0].updatedBy && specificNote[0].updatedDate">
+                                            <p>{{'App.Dashboard.ClientManage.ClientShiftNotes.LastModifyUser' | translate}}
+                                                {{specificNote[0].updatedBy}}
+                                                <span> {{'App.Dashboard.ClientManage.ClientShiftNotes.LastModifyDate' | translate}}
+                                                    {{specificNote[0].updatedDate | dateFormat}}</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div fxLayout="row wrap">
+                                <span class="event-id">Shift ID: {{specificNote[0]?.eventSchedulesId || 'N/A'}}</span>
+                                <span class="type m-l-10 m-r-10">{{specificNote[0]?.clientNoteCategory?.name}}</span>
+                                <div *ngIf="specificNote[0].isCritical" title="Critical">
+                                    <img src="../../../../../assets/images/Icon feather-alert-triangle.svg" alt=""
+                                        class="m-r-10">
+                                </div>
+                                <div *ngIf="specificNote[0].isPrivate" title="Private">
+                                    <img src="../../../../../assets/images/Icon feather-lock.svg" alt="" [ngClass]="specificNote[0].isDeleted ? 'm-r-10' : ''">
+                                </div>
+                                <div *ngIf="specificNote[0].isDeleted" title="Deleted">
+                                    <img src="../../../../../assets/images/icon-feather-delete.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <app-see-more-text [text]="specificNote[0]?.comment"></app-see-more-text>
+                        </div>
+                        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+                            <div *ngIf="!isViewMode">
+                                <ul class="note-options">
+                                    <li *ngxPermissionsOnly="['EditClientNote']">
+                                        <a (click)="setEditMode(specificNote[0].id)">
+                                            <img src="../../../../../assets/images/Icon feather-edit.svg" alt=""
+                                                class="m-r-5">Edit
+                                        </a>
+                                    </li>
+                                    <li *ngxPermissionsOnly="['DeleteClientNote']">
+                                        <a (click)="deleteParentNode(specificNote[0].id,0,false)">
+                                            <img src="../../../../../assets/images/Icon feather-delete.svg" alt=""
+                                                class="m-r-5">Delete
+                                        </a>
+                                    </li>
+                                    <li *ngIf="isAddShiftNotesAllowed">
+                                        <a (click)="toggle()" id="bt">
+                                            <img src="../../../../../assets/images/icon-add-note.svg" alt=""
+                                                class="m-r-5">Add additional note
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <ul class="note-options-view">
+                                    <li>
+                                        <a>
+                                            <img src="../../../../../assets/images/icon-additional-notes.svg" alt=""
+                                                class="m-r-5" matTooltip="{{'App.Dashboard.ClientManage.SubNotes' | translate }}">{{specificNote[0].childNotes.length}}
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a>
+                                            <img src="../../../../../assets/images/icon-attachments-notes.svg" alt=""
+                                                class="m-r-5" matTooltip="{{'App.Dashboard.ClientManage.Attachments' | translate }}">{{specificNote[0].fileDetails.length}}
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div fxLayout="row wrap" fxLayoutAlign="flex-start center" class="show-atachements">
+                            <ng-container *ngFor="let item of specificNote[0].fileDetails">
+                                <div *ngIf="!item.isDeleted" fxLayout="row" class="m-t-10 m-r-10">
+                                    <div class="attachment-preview" fxLayout="row" fxFlex="100">
+                                        <span class="attachment-icons"><mat-icon>attach_file</mat-icon></span>
+                                        <a fxLayout="row" class="image-name m-r-10" [href]="item.fileUrl"
+                                            [download]="item.originalFileName" target="_blank">
+                                            {{item.fileName}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+                        <div *ngIf="visibleIndices.has(specificNote[0].id)" class="m-b-10 edit-pane">
+                            <p *ngIf="!visibleIndices.has((specificNote[0].id)+'-editNote')" class="custom-heading">
+                                {{'App.Dashboard.ClientManage.ClientShiftNotes.AddAdditionalNote' | translate }}
+                            </p>
+                            <p *ngIf="visibleIndices.has((specificNote[0].id)+'-editNote')" class="custom-heading">
+                                {{'App.Dashboard.ClientManage.ClientShiftNotes.EditParentNote' | translate }}
+                            </p>
+                            <mat-slide-toggle class="{{specificNote[0].id}}-p edit-slider-label"
+                                id="{{specificNote[0].id}}-p" name="{{specificNote[0].id}}-p"
+                                [checked]="specificNote[0].isCritical">
+                                {{'App.Dashboard.ClientManage.ClientShiftNotes.MarkCritical' | translate }}
+                            </mat-slide-toggle>
+                            <mat-slide-toggle *ngIf="isPrivateShiftNotesAllowed"
+                                class="{{specificNote[0].id}}-pr m-l-20 edit-slider-label"
+                                id="{{specificNote[0].id}}-pr" name="{{specificNote[0].id}}-pr"
+                                [checked]="specificNote[0].isPrivate">
+                                {{'App.Dashboard.ClientManage.ClientShiftNotes.MarkPrivate' | translate }}
+                            </mat-slide-toggle>
+                            <mat-slide-toggle class="{{specificNote[0].id}}-mr m-l-20 edit-slider-label"
+                                id="{{specificNote[0].id}}-mr" name="{{specificNote[0].id}}-mr"
+                                [checked]="specificNote[0].isShowMobileResource"
+                                [disabled]="specificNote[0].clientNoteCategoryId === 1">
+                                {{'App.Dashboard.ClientManage.ClientShiftNotes.ShowForMobileResources' | translate }}
+                            </mat-slide-toggle>
+                            <div class="show-mobile-addtional-tooltip" kendoPopoverAnchor [popover]="topPopover"
+                                showOn="hover"><img src="../../../../../assets/images/information-round-icon.svg"></div>
+                        </div>
+                        <div *ngIf="visibleIndices.has((specificNote[0].id)+'-editNote')"
+                            id="{{specificNote[0].id}}-Aditional-div">
+                            <div fxLayout="column">
+
+                                <div fxFlex="40" class="m-t-10 m-b-10 create-client-forms" hidden>
+                                    <mat-form-field appearance="outline" class="m-r-30 global-form-select">
+                                        <mat-label>
+                                            {{'App.Dashboard.ClientManage.ClientShiftNotes.ShiftId' | translate }}
+                                        </mat-label>
+                                        <input matInput value="{{specificNote[0].eventSchedulesId}}"
+                                            id="{{specificNote[0].id}}-shift" name="{{specificNote[0].id}}-shift"
+                                            [matAutocomplete]="auto" (input)="onFilterShiftIds($event.target.value) "
+                                            type="number" onKeyPress="if(this.value.length==10) return false;" />
+                                        <mat-autocomplete #auto="matAutocomplete" [displayWith]="">
+                                            <mat-option *ngFor="let option of filteredclientShiftDetails"
+                                                [value]="option">
+                                                {{option}}
+                                            </mat-option>
+                                        </mat-autocomplete>
+
+                                    </mat-form-field>
+                                </div>
+
+                                <label>{{'App.Dashboard.ClientManage.Note' | translate}}</label>
+                                <div class="grow-wrap edit-mode-textarea">
+                                    <textarea name="text" id="{{specificNote[0].id}}-Aditional"
+                                        formControlName="{{specificNote[0].id}}-Aditional"
+                                        placeholder="{{'App.Dashboard.ClientManage.NoteTextArea' | translate}}"
+                                        onInput="this.parentNode.dataset.replicatedValue = this.value">{{specificNote[0].comment}}</textarea>
+
+
+                                </div>
+                                <label for="editInput" class="m-r-15 d-flex">
+
+                                    <img src="../../../../../assets/images/icon-attachments-notes.svg" alt=""><span class="placeholder-txt">{{'App.Dashboard.ClientManage.AddAttachments' | translate }}</span>
+                                    <input class="notes-file-upload" id="editInput" type="file" multiple
+                                        (change)="fileSelectionChanged(specificNote[0].id,$event)"
+                                        accept="{{imageRestrictions}}">
+                                    <span id="documentName"></span>
+                                </label>
+                                <ul class="attachments-list clearfix m-t-0 m-b-0 p-l-0" fxLayout="row wrap"
+                                    fxLayoutAlign="flex-start center">
+                                    <ng-container
+                                        *ngFor="let selected of specificNote[0]?.fileDetails;let index = index">
+                                        <li *ngIf="!selected.isDeleted">
+                                            <div>
+                                                <h3 fxFlex="100" class="image-link">
+                                                    <mat-icon fxFlex="10">attach_file</mat-icon>
+                                                    <span fxFlex="70" class="notes-file-name"
+                                                        matTooltip="{{selected.originalFileName}}">{{selected.originalFileName}}</span>
+                                                    <img fxFlex="20" class="delete-icon"
+                                                        (click)="removeSelectedFile(selected)"
+                                                        src="../../../../../assets/images/event-delete-icon.svg" alt="">
+                                                </h3>
+
+                                            </div>
+                                        </li>
+                                    </ng-container>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div fxLayoutAlign="flex-end" class="action-btn-panel create-client-forms">
+                            <button mat-flat-button class="edit-link bg-color-secondary dialog-btn"
+                                (click)="setCancelMode(specificNote[0].id)"
+                                *ngIf="visibleIndices.has((specificNote[0].id)+'-cancel')">
+                                {{'Shared.FormButtons.Cancel' | translate }}
+                            </button>
+                            <button mat-flat-button class="edit-link bg-color-primary dialog-btn m-l-15"
+                                (click)="addupdateComment(1,specificNote[0].id,specificNote[0].fileDetails,specificNote[0].isCreatedByMobile,true)"
+                                *ngIf="visibleIndices.has((specificNote[0].id)+'-save')">
+                                {{'Shared.FormButtons.Update' | translate }}
+                            </button>
+
+                        </div>
+
+                        <!-- Add Addtional Note -->
+                        <ng-container *ngIf="show">
+                            <div class="m-t-20">
+                                <div class="m-b-10" fxLayout="row wrap" fxLayoutAlign="space-between center">
+
+                                    <div fxLayout="row" fxLayoutAlign="space-between center">
+                                        <div class="slider">
+                                            <mat-slide-toggle [checked]="subParentNotePrivateStatus"
+                                                (change)="toggleSubPrivateStatus($event)"
+                                                [disabled]="isPrivateDisabled"></mat-slide-toggle>
+                                            <div class="slider-label">
+                                                {{'App.Dashboard.ClientManage.ClientShiftNotes.MarkPrivate' | translate
+                                                }}
+                                            </div>
+                                        </div>
+                                        <div class="slider">
+                                            <mat-slide-toggle [checked]="subParentNoteCriticalStatus"
+                                                (change)="toggleSubCriticalStatus($event)"></mat-slide-toggle>
+                                            <div class="slider-label">
+                                                {{'App.Dashboard.ClientManage.ClientShiftNotes.MarkCritical' | translate
+                                                }}
+                                            </div>
+                                        </div>
+                                        <div class="slider">
+                                            <mat-slide-toggle
+                                                formControlName="additionalIsMobileShowStatus"></mat-slide-toggle>
+                                            <div class="slider-label">
+                                                {{'App.Dashboard.ClientManage.ClientShiftNotes.ShowForMobileResources' |
+                                                translate }}
+                                            </div>
+                                            <div class="show-mobile-addtional-tooltip" kendoPopoverAnchor
+                                                [popover]="topPopover" showOn="hover"><img
+                                                    src="../../../../../assets/images/information-round-icon.svg"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grow-wrap addtional-note-box">
+                                    <textarea class="m-b-0" id="{{specificNote[0].id}}-Aditional"
+                                        formControlName="{{specificNote[0].id}}-Aditional"
+                                        placeholder="{{'App.Dashboard.ClientManage.NoteTextArea' | translate}}"
+                                        onInput="this.parentNode.dataset.replicatedValue = this.value"
+                                        (keyup)="onChildCommentInput(specificNote[0].id)"></textarea>
+                                    <mat-error class="m-b-5 m-l-10" *ngIf="noteNotAvailable">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </div>
+                                <div fxLayout="row wrap" class="attachments" fxLayoutAlign="space-between center">
+                                    <div fxFlex="40" fxLayout="row wrap">
+                                        <label for="additionalTag" class="m-r-15 d-flex">
+                                            <img src="../../../../../assets/images/icon-attachments-notes.svg" alt=""><span class="placeholder-txt">{{'App.Dashboard.ClientManage.AddAttachments' | translate }}</span>
+                                            <input class="notes-file-upload" id="additionalTag" type="file"
+                                                (change)="fileSelectionChanged(0,$event,true)"
+                                                [disabled]="!clientData.clientStatus" />
+                                            <span id="documentName"></span>
+                                        </label>
+                                    </div>
+                                    <div fxFlex="60" fxLayoutAlign="flex-end center">
+                                        <button class="send-btn" mat-button
+                                            (click)="addChildComment(specificNote[0].id)"
+                                            [disabled]="!clientData.clientStatus">
+                                            <img src="../../../../../assets/images/Icon feather-send.svg" alt=""
+                                                class="m-r-10">Send
+                                        </button>
+
+                                    </div>
+                                </div>
+                                <ul class="attachments-list clearfix m-t-0 m-b-0 p-l-0" fxLayout="row wrap"
+                                    fxLayoutAlign="flex-start center">
+                                    <ng-container *ngFor="let selected of additionalFileDetail;let index = index">
+                                        <li *ngIf="!selected.isDeleted">
+                                            <div>
+                                                <h3 fxFlex="100" class="image-link">
+                                                    <mat-icon fxFlex="10">attach_file</mat-icon>
+                                                    <span fxFlex="70" class="notes-file-name"
+                                                        matTooltip="{{selected.originalFileName}}">{{selected.originalFileName}}</span>
+                                                    <img fxFlex="20" class="delete-icon"
+                                                        (click)="removeSelectedFile(selected)"
+                                                        src="../../../../../assets/images/event-delete-icon.svg" alt="">
+                                                </h3>
+
+                                            </div>
+                                        </li>
+                                    </ng-container>
+                                </ul>
+                            </div>
+                        </ng-container>
+
+                        <!-- View/Edit Additional Note -->
+                        <div *ngIf="specificNote[0].childNotes[0]">
+                            <div class="sub-notes" *ngFor="let element of specificNote[0].childNotes">
+                                <div class="notes m-t-15" fxLayout="column">
+                                    <div class="infor" fxFlex="100" fxLayout="row wrap"
+                                        fxLayoutAlign="space-between center">
+                                        <div fxLayout="row wrap" fxLayoutAlign="flex-start center">
+                                            <div *ngIf="element.employee.imageUrl; else default">
+                                                <img class="image m-r-10" alt="" src={{element.employee.imageUrl}} />
+                                            </div>
+                                            <ng-template #default>
+                                                <img class="image m-r-10" alt=""
+                                                    src="../../../../assets/images/user-profile.jpg" />
+                                            </ng-template>
+                                            <p class="name">{{element.employee.fullName}}</p>
+                                            <p class="time">{{getDateTimeView(element.createdDate)}}</p>
+                                        </div>
+                                        <div fxLayout="row wrap">
+                                            <div *ngIf="element.isCritical" title="Critical">
+                                                <img src="../../../../../assets/images/Icon feather-alert-triangle.svg"
+                                                    alt="" class="m-r-10">
+                                            </div>
+                                            <div *ngIf="element.isPrivate" title="Private">
+                                                <img src="../../../../../assets/images/Icon feather-lock.svg" alt="" [ngClass]="element.isDeleted ? 'm-r-10' : ''">
+                                            </div>
+                                            <div *ngIf="element.isDeleted" title="Deleted">
+                                                <img src="../../../../../assets/images/icon-feather-delete.svg" alt="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="updatedInfo" *ngIf="element.updatedBy && element.updatedDate">
+                                            <p>{{'App.Dashboard.ClientManage.ClientShiftNotes.LastModifyUser' |
+                                                translate}} {{element.updatedBy}} <span>
+                                                    {{'App.Dashboard.ClientManage.ClientShiftNotes.LastModifyDate' |
+                                                    translate}} {{element.updatedDate |
+                                                    dateFormat}}</span></p>
+                                        </div>
+                                        <p class="container1 m-t-0">{{element.comment}}</p>
+                                        <!-- <a (click)="show1 = !show1" class="view-more-link">{{ show1 ? 'Show less': 'Show More' }}</a> -->
+                                        <div fxLayout="row" fxLayoutAlign="space-between center">
+                                            <ul *ngIf="!isViewMode" class="note-options">
+                                                <li *ngxPermissionsOnly="['EditClientNote']">
+                                                    <a (click)="setEditMode(element.id)">
+                                                        <img src="../../../../../assets/images/Icon feather-edit.svg"
+                                                            alt="" class="m-r-5">Edit
+                                                    </a>
+                                                </li>
+                                                <li *ngxPermissionsOnly="['DeleteClientNote']">
+                                                    <a (click)="deleteParentNode(specificNote[0].id,element.id,false)">
+                                                        <img src="../../../../../assets/images/Icon feather-delete.svg"
+                                                            alt="" class="m-r-5">Delete
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                            <div>
+                                                <ul class="note-options-view">
+                                                    <li>
+                                                        <a>
+                                                            <img src="../../../../../assets/images/icon-attachments-notes.svg"
+                                                                alt="" class="m-r-5" matTooltip="{{'App.Dashboard.ClientManage.Attachments' | translate }}">{{element.fileDetails.length}}
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div fxLayout="row wrap" fxLayoutAlign="flex-start center"
+                                            class="show-atachements">
+                                            <ng-container *ngFor="let item of element.fileDetails">
+                                                <div fxLayout="row" class="m-t-10 m-r-10" *ngIf="!item.isDeleted">
+                                                    <div class="attachment-preview">
+                                                        <span
+                                                            class="attachment-icons"><mat-icon>attach_file</mat-icon></span>
+                                                        <a fxLayout="row" class="image-name m-r-10"
+                                                            [href]="item.fileUrl" [download]="item.originalFileName"
+                                                            target="_blank">
+                                                            {{item.originalFileName}}
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </ng-container>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="visibleIndices.has(element.id)" class="m-b-10 edit-pane">
+                                        <p class="custom-heading">
+                                            {{'App.Dashboard.ClientManage.ClientShiftNotes.EditAdditionalNote' |
+                                            translate }}
+                                        </p>
+                                        <mat-slide-toggle class="{{element.id}}-p edit-slider-label"
+                                            id="{{element.id}}-p" name="{{element.id}}-p"
+                                            [checked]="element.isCritical">
+                                            {{'App.Dashboard.ClientManage.ClientShiftNotes.MarkCritical' | translate }}
+                                        </mat-slide-toggle>
+                                        <mat-slide-toggle *ngIf="isPrivateShiftNotesAllowed"
+                                            class="{{element.id}}-pr m-l-20  edit-slider-label" name="{{element.id}}-pr"
+                                            id="{{element.id}}-pr"
+                                            [checked]="subParentNotePrivateStatus || element.isPrivate"
+                                            [disabled]="subParentNotePrivateStatus">
+                                            {{'App.Dashboard.ClientManage.ClientShiftNotes.MarkPrivate' | translate }}
+                                        </mat-slide-toggle>
+                                        <mat-slide-toggle class="{{element.id}}-mr m-l-20  edit-slider-label"
+                                            name="{{element.id}}-mr" id="{{element.id}}-mr"
+                                            [checked]="element.isShowMobileResource">
+                                            {{'App.Dashboard.ClientManage.ClientShiftNotes.ShowForMobileResources' |
+                                            translate }}
+                                        </mat-slide-toggle>
+                                        <div class="show-mobile-addtional-tooltip" kendoPopoverAnchor
+                                            [popover]="topPopover" showOn="hover"><img
+                                                src="../../../../../assets/images/information-round-icon.svg"></div>
+                                    </div>
+                                    <div *ngIf="visibleIndices.has(element.id)" id="{{element.id}}-c-div">
+                                        <div fxLayout="column">
+                                            <label>{{'App.Dashboard.ClientManage.Note' | translate}}</label>
+                                            <div class="grow-wrap edit-mode-textarea">
+                                                <textarea name="text" id="{{element.id}}-c"
+                                                    formControlName="{{element.id}}-c"
+                                                    placeholder="{{'App.Dashboard.ClientManage.NoteTextArea' | translate}}"
+                                                    onInput="this.parentNode.dataset.replicatedValue = this.value">{{element.comment}}</textarea>
+                                            </div>
+                                            <label for="editAdditional" class="m-r-15 d-flex">
+                                                <img src="../../../../../assets/images/icon-attachments-notes.svg" alt=""><span class="placeholder-txt">{{'App.Dashboard.ClientManage.AddAttachments' | translate }}</span>
+                                                <input class="notes-file-upload" id="editAdditional" type="file"
+                                                    multiple (change)="fileSelectionChanged(element.id, $event)"
+                                                    accept="{{imageRestrictions}}">
+                                                <span id="documentName"></span>
+                                            </label>
+                                            <ul class="attachments-list clearfix m-t-0 m-b-0 p-l-0" fxLayout="row wrap"
+                                                fxLayoutAlign="flex-start center">
+                                                <ng-container *ngFor="let files of element.fileDetails;index as a">
+                                                    <li *ngIf="!files.isDeleted" class="m-t-10">
+                                                        <div>
+                                                            <h3 fxFlex="100" class="image-link">
+                                                                <mat-icon fxFlex="10">
+                                                                    attach_file
+                                                                </mat-icon>
+                                                                <span fxFlex="70" class="notes-file-name"
+                                                                    matTooltip="{{files.originalFileName}}">{{files.originalFileName}}</span>
+                                                                <img fxFlex="20" class="delete-icon"
+                                                                    (click)="removeSelectedFileFromExistingNote(element.fileDetails,files.originalFileName)"
+                                                                    src="../../../../../assets/images/event-delete-icon.svg"
+                                                                    alt="">
+                                                            </h3>
+                                                        </div>
+                                                    </li>
+                                                </ng-container>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div fxLayoutAlign="flex-end" class="action-btn-panel create-client-forms">
+                                        <button mat-flat-button class="edit-link bg-color-secondary dialog-btn"
+                                            (click)="setCancelMode(element.id)"
+                                            *ngIf="visibleIndices.has((element.id)+'-cancel')">
+                                            {{'Shared.FormButtons.Cancel' | translate }}
+                                        </button>
+                                        <button mat-flat-button class="edit-link bg-color-primary dialog-btn m-l-15"
+                                            (click)="addupdateComment(0,element.id,element.fileDetails,element.isCreatedByMobile,false)"
+                                            *ngIf="visibleIndices.has((element.id)+'-save')">
+                                            {{'Shared.FormButtons.Update' | translate }}
+                                        </button>
+    
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <kendo-popover class="show-mobile-popover" #topPopover position="left" [width]="600">
+                <ng-template kendoPopoverBodyTemplate>
+                    <ul class="show-mobile-info">
+                        <li>{{'App.Dashboard.ClientManage.ClientShiftNotes.ShowForMobileResourceTooltipFirst' |
+                            translate}}</li>
+                        <li>{{'App.Dashboard.ClientManage.ClientShiftNotes.ShowForMobileResourceTooltipSecond' |
+                            translate}}</li>
+                    </ul>
+                </ng-template>
+            </kendo-popover>
+        </ng-container>
+    </div>
+</div>

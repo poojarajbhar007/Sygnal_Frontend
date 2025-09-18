@@ -1,0 +1,33 @@
+<div fxFlex="100" class="client-header">
+    <div fxFlex="15" fxFlex.md="20" fxFlex.sm="20" fxLayout="row wrap" fxLayoutAlign="flex-start center" class="logo-bg-main m-r-10">
+        <div *ngIf="logoUrl" fxFlex="100" class="logo-main-wrapper">
+            <img [src]="logoUrl" alt="">
+        </div>
+    </div>
+    <div fxFlex="85" fxFlex.md="80" fxFlex.sm="80" class="profile-infor client-header-profile" fxLayout="column">
+        <div fxFlex="100" fxLayout="row wrap" class="client-infor-details">
+            <div fxFlex="25" class="company-info">
+                <div class="company-info-text">
+                    <img src="../../../../../assets/images/company-svgrepo-com.svg" alt="">
+                    <span>{{companyDetails.companyName}}</span>
+                </div>
+                <div class="type-label">{{'App.Dashboard.Settings.CompanyConfiguration.CompanyName' | translate }}</div>
+            </div>
+            <div fxFlex="50" class="company-info">
+                <div class="company-info-text">
+                    <img src="../../../../../assets/images/address-icon-new.svg" alt="" class="m-r-5">
+                    <span>{{companyDetails.companyAddress}}</span>
+                    <span class="split-records"></span>
+                </div>
+                <div class="type-label m-l-3">{{'App.Dashboard.Settings.CompanyConfiguration.CompanyAddress' | translate }}</div>
+            </div>
+            <div fxFlex="25" class="company-info">
+                <div class="company-info-text">
+                    <img src="../../../../../assets/images/mobile-phone-phone-call-svgrepo-com.svg" alt="">
+                    <span>{{companyDetails.phoneNumber}}</span>
+                </div>
+                <div class="type-label m-l-3">{{'App.Dashboard.Settings.CompanyConfiguration.CompanyContactNumber' | translate }}</div>
+            </div>
+        </div>
+    </div>
+</div>

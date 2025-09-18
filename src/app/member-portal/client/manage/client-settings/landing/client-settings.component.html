@@ -1,0 +1,112 @@
+<div fxFlex="100" fxLayout="row wrap">
+<app-client-alerts-landing></app-client-alerts-landing>
+<div fxFlex="100" class="m-b-60" *ngxPermissionsOnly="['ViewFavoriteServices']">
+    <h3 class="sub-sec-heading m-t-10">{{'App.Dashboard.ClientManage.Settings.FavoriteServices' | translate}}</h3>
+    <div class="widget-panel" fxLayoutAlign="flex-start flex-end">
+        <div fxFlex="70" fxLayout="row wrap" fxLayoutAlign="space-between">
+            <div fxFlex="32" class="widget widget-1">
+                <p>{{'App.Dashboard.ClientManage.Settings.MonthlyUtilizationTotal' | translate}}</p>
+                <h2 class="m-t-5">{{headerValues.totalMonthlyUtilization + ' H'}}</h2>
+            </div>
+            <div fxFlex="32" class="widget widget-2">
+                <p>{{'App.Dashboard.ClientManage.Settings.TotalMonthlyBudget' | translate}}</p>
+                <h2 class="m-t-5">{{headerValues.totalMonthlyBugdet | currency}}</h2>
+            </div>
+            <div fxFlex="32" class="widget widget-3">
+                <p>{{'App.Dashboard.ClientManage.Settings.TotalAnnualBudget' | translate}}</p>
+                <h2 class="m-t-5">{{headerValues.totalAnnualBugdet | currency}}</h2>
+            </div>
+        </div>
+        <div fxFlex="30">
+            <div class="m-b-15" fxFlex="100" fxLayout="row" fxLayoutAlign="end center"
+                *ngxPermissionsOnly="['ManageFavoriteServices']">
+                <button mat-flat-button [disabled]="!clientData.clientStatus" 
+                    class="btn-new-theme bg-color-blue-new-theme add-btn-favorite" (click)="loadPricingList()">
+                    {{'App.Dashboard.ClientManage.Settings.Add' | translate}}
+                </button>
+            </div>
+        </div>
+    </div>
+    <kendo-grid class="grid-height2 grid-new-theme client-settings-grid" [data]="gridData" [pageSize]="state.take" [skip]="state.skip"
+        [sort]="state.sort" [filter]="state.filter" [filterable]="true" [sortable]="true" [columnMenu]="true"
+        [resizable]="true" (edit)="editHandler($event)" (cancel)="cancelHandler($event)" (save)="saveHandler($event)"
+        (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+            info: paginationConfig.info,
+            previousNext : paginationConfig.previousNext,
+            type: paginationConfig.type,
+            pageSizes: paginationConfig.pageSizes}">
+        <kendo-grid-column *ngIf="clientData.clientTypeId === clientTypes.NDIS" [hidden]="true" field="itemNumber"
+            title="{{'App.Dashboard.ClientManage.Settings.ItemNumber' | translate}}" width="130" [filterable]="false">
+        </kendo-grid-column>
+        <kendo-grid-column field="itemName" title="{{'App.Dashboard.ClientManage.Settings.ItemName' | translate}}"
+            width="130" [filterable]="false">
+        </kendo-grid-column>
+        <kendo-grid-column field="unit" title="{{'App.Dashboard.ClientManage.Settings.Unit' | translate}}" width="45"
+            [filterable]="false">
+        </kendo-grid-column>
+        <kendo-grid-column class="text-right" field="ratePerUnit" title="{{'App.Dashboard.ClientManage.Settings.RatePerUnit' | translate}}"
+            width="70" [filterable]="false">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.ratePerUnit | currency}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="monthlyUtilization"
+            title="{{'App.Dashboard.ClientManage.Settings.MonthlyUtilization' | translate}}" width="100"
+            [filterable]="false">
+            <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="servicesFormGroup"
+                let-column="column">
+                <span
+                    title="{{servicesFormGroup.get('amount')?.errors?.required ? ('App.Dashboard.ClientManage.Settings.Required' | translate) : (servicesFormGroup.get('amount')?.errors?.pattern ? ('App.Dashboard.ClientManage.Settings.Invalid' | translate) : '')}}">
+                    <input type="number" class="k-textbox" [formControl]="servicesFormGroup.get('amount')"
+                        [value]="dataItem?.monthlyUtilization">
+                </span>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="text-right" field="monthlyBudget"
+            title="{{'App.Dashboard.ClientManage.Settings.MonthlyBudget' | translate}}" width="80" [filterable]="false">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.monthlyBudget | currency}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column class="text-right" field="annualBudget"
+            title="{{'App.Dashboard.ClientManage.Settings.AnnualBudget' | translate}}" width="80" [filterable]="false">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{dataItem.annualBudget | currency}}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="isActive" title="{{'App.Dashboard.ClientManage.Settings.RetiredStatus' | translate}}"
+            width="70">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <span [ngClass]="dataItem.isActive ? 'textcolor-green' : 'textcolor-red'">
+                    {{ dataItem.isActive ? ('App.Dashboard.ClientManage.Settings.Active' | translate) :
+                    ('App.Dashboard.ClientManage.Settings.Retired' | translate) }}
+                </span>
+            </ng-template>
+            <ng-template kendoGridFilterCellTemplate let-filter>
+                <custom-dropdown-filter [filter]="filter" [data]="statusFilter" textField="text" valueField="isActive">
+                </custom-dropdown-filter>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="status" title="{{'App.Dashboard.ClientManage.Settings.Actions' | translate}}"
+        width="75" [filterable]="false" [sortable]="false" *ngxPermissionsOnly="['ManageFavoriteServices']">
+            <!-- actions -->
+            <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div *ngIf="dataItem.isActive" class="action-icons">
+                    <button class="grid-icon" kendoGridEditCommand [disabled]="!clientData.clientStatus" [matTooltip]="'App.Dashboard.ClientManage.Settings.Edit' | translate"><img
+                            src="../../../../../assets/images/edit-blue-icon.svg" alt=""></button>
+                    <span class="grid-icon" kendoGridSaveCommand [primary]="true" [disabled]="servicesFormGroup?.invalid" [matTooltip]="'App.Dashboard.ClientManage.Settings.Save' | translate"><img
+                            src="../../../../../assets/images/grid-save-icon.svg" alt=""></span>
+                    <span class="grid-icon m-l-10" kendoGridCancelCommand [primary]="true" [matTooltip]="'App.Dashboard.ClientManage.Settings.Cancel' | translate"><img
+                            src="../../../../../assets/images/grid-cancel-icon.svg" alt=""></span>
+                    <button kendoGridRemoveCommand class="grid-icon m-l-10" [disabled]="!clientData.clientStatus" [matTooltip]="'App.Dashboard.ClientManage.Settings.Delete' | translate"
+                        (click)="removeFavoriteService(dataItem.id)"><img
+                            src="../../../../../../assets/images/grid-delete-icon.svg"></button>
+                </div>
+            </ng-template>
+        </kendo-grid-column>
+    </kendo-grid>
+</div>
+    <div fxFlex="100" *ngxPermissionsOnly="['ViewRestrictedStaff']">
+        <app-restricted-staff-landing [clientData]="clientData"></app-restricted-staff-landing>
+    </div>
+</div>

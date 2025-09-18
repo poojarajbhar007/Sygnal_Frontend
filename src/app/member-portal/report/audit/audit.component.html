@@ -1,0 +1,116 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">   
+    <div fxLayout="column">
+        <h2 fxFlex="100" class="m-b-10">{{'App.Dashboard.Report.Audit.AuditLog' | translate }}</h2>
+        </div>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20">
+            <div class="search-filter search-filter-landing">
+                <span><mat-icon>search</mat-icon></span><input #searchField matInput (input)="searchTextChanged($event)"
+                [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+            </div>
+            <div fxLayoutAlign="space-between center">
+                <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+    
+            </div>
+            <div class="modal-container" *ngIf="isOpened">
+                <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterForm" (ngSubmit)="filterFormSubmit()">
+                    <div class="close-btn" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                    <div class="filter-fields">
+                        <mat-form-field class="filter-createdBy" appearance="outline">
+                            <mat-label>{{'App.Dashboard.Report.Audit.Module' |
+                                translate}}</mat-label>
+                            <mat-select formControlName="module" name="module" id="module">
+                                <mat-option [value]="''">
+                                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                </mat-option>
+                                <mat-option *ngFor="let option of filterModuleList" [value]="option.id">
+                                    {{option.name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <div class="filter-field-box m-b-15">
+                            <div class="date-form-field-custom">
+                                <mat-label class="m-t-0">{{'App.Dashboard.Report.Audit.ActionDate'
+                                    | translate}}</mat-label>
+                                <kendo-datepicker formControlName="createdDateWithoutTime" format="dd/MM/yyyy"></kendo-datepicker>
+                            </div>
+                        </div>
+                        <mat-form-field class="filter-createdBy" appearance="outline">
+                            <mat-label>{{'App.Dashboard.Report.Audit.ActionUser' |
+                                translate}}</mat-label>
+                            <mat-select formControlName="actionUser" name="actionUser" id="actionUser">
+                                <mat-option [value]="''">
+                                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                </mat-option>
+                                <mat-option *ngFor="let option of filterActionUserList" [value]="option.id">
+                                    {{option.name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="btn-pane">
+                        <button mat-flat-button (click)="filterFormReset()" 
+                            class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+    
+                            {{'Shared.FormButtons.Clear' | translate}}
+                        </button>
+                        <button mat-flat-button (click)="filterFormSubmit()" 
+                            class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn">{{'Shared.FormButtons.Apply'
+                            |
+                            translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div fxFlex="100">
+        <kendo-grid class="grid-new-theme" [data]="gridData" filterable="true" [selectable]="true" [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [resizable]="true"
+        [columnMenu]="true" (dataStateChange)="dataStateChange($event)" [loading]="isLoading" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                        info: paginationConfig.info, 
+                        previousNext : paginationConfig.previousNext, 
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="createdDate"
+                title="{{'App.Dashboard.Report.Audit.ActionDate' | translate}}" width="53"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="actionUser" title="{{'App.Dashboard.Report.Audit.ActionUser' | translate}}" width="44">
+            </kendo-grid-column>
+            <kendo-grid-column field="module" title="{{'App.Dashboard.Report.Audit.Module' | translate}}" width="40">
+            </kendo-grid-column>
+            <kendo-grid-column field="channel" title="{{'App.Dashboard.Report.Audit.Channel' | translate}}" width="25">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter"
+                                            [data]="channelOptions"
+                                            textField="name"
+                                            valueField="channel">
+                    </custom-dropdown-filter>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="action" title="{{'App.Dashboard.Report.Audit.Action' | translate}}" width="55">
+            </kendo-grid-column>
+            <kendo-grid-column field="actionData" title="{{'App.Dashboard.Report.Audit.ActionData' | translate}}" width="125">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div class="action-data-wrapper">
+                        <span>
+                            {{
+                            dataItem.showFull || dataItem.actionData.length <= 65 ? dataItem.actionData : (dataItem.actionData | slice:
+                                0:57) }} </span>
+                
+                                <a *ngIf="dataItem.actionData.length > 65" href="javascript:void(0)" (click)="toggleView(dataItem)"
+                                    class="view-toggle-link">
+                                    {{ dataItem.showFull ? 'See Less' : 'See More' }}
+                                </a>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <ng-template kendoGridLoadingTemplate>
+                <div class="loading-container">
+                    <mat-spinner [diameter]="50"></mat-spinner>
+                </div>
+            </ng-template>
+        </kendo-grid>
+    </div>
+    
+</div>

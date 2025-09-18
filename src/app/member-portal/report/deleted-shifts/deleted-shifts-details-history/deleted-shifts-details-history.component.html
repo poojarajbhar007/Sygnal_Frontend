@@ -1,0 +1,119 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div fxFlex="100">
+        <h2 class="m-b-0" fxFlex="100">Deleted Shifts</h2>
+    </div>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center"
+        class="search-panel-sec search-revamp m-b-20 m-t-15">
+        <div class="search-filter search-filter-landing">
+            <span><mat-icon>search</mat-icon></span><input #searchField matInput (input)="searchTextChanged($event)"
+                [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder"
+                matTooltipPosition="right">
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between end">
+            <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter"
+                    aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle"
+                    aria-hidden="true"></i></span>
+
+            <button *ngxPermissionsOnly="['GenerateDeletedShiftReport']" class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn"
+                mat-flat-button name="account-info-add" type="button"
+                (click)="openDialogCreateShiftReport()">Create</button>
+        </div>
+
+        <div class="modal-container modal-revamp" *ngIf="isOpened">
+            <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterForm"
+                (ngSubmit)="filterFormSubmit()" fxLayout="column" fxFlex="100">
+                <div class="close-btn" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                <div fxLayout="row" fxFlex="100">
+                    <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-b-20 m-r-15">
+                        <mat-label class="m-t-0">{{'App.Dashboard.Roster.BillingTotalHoursExport.RosterStartDate' |
+                            translate}}</mat-label>
+                        <kendo-datepicker formControlName="fromDateWithoutTime" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                    <div fxFlex="calc(50%- 15px)" class="date-form-field-custom m-b-20">
+                        <mat-label class="m-t-0">{{'App.Dashboard.Roster.BillingTotalHoursExport.RosterEndDate' |
+                            translate}}</mat-label>
+                        <kendo-datepicker formControlName="toDateWithoutTime" format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row">
+                    <mat-form-field fxFlex="calc(50% - 15px)" class="filter-field-box m-r-15" appearance="outline">
+                        <mat-label>{{'App.Dashboard.ClientSearch.ClientType' | translate}}</mat-label>
+                        <mat-select formControlName="clientType" name="clientType" id="clientType">
+                            <mat-option [value]="''">
+                                {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                            </mat-option>
+                            <mat-option *ngFor="let option of filterClientTypes" [value]="option.name">
+                                {{option.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-b-20">
+                        <mat-label class="m-t-0">{{'App.Dashboard.PayRoll.TimeSheetHistory.Grid.DownloadCreatedDate'
+                            |
+                            translate}}</mat-label>
+                        <kendo-datepicker formControlName="createdDateWithoutTime"
+                            format="dd/MM/yyyy"></kendo-datepicker>
+                    </div>
+                </div>
+                <div class="btn-pane">
+                    <button mat-flat-button (click)="filterFormReset()"
+                        class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="filterFormSubmit()"
+                        class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn">{{'Shared.FormButtons.Apply'
+                        |
+                        translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100">
+        <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" filterable="true" [sortable]="true"
+            [columnMenu]="true" [resizable]="true" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+            info: paginationConfig.info,
+            previousNext : paginationConfig.previousNext,
+            type: paginationConfig.type,
+            pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="clientType"
+                title="{{'App.Dashboard.PayRoll.TimeSheetHistory.Grid.ClientType' | translate}}" width="150">
+            </kendo-grid-column>
+            <kendo-grid-column field="fromDate"
+                title="{{'App.Dashboard.Roster.BillingTotalHoursExport.RosterStartDate' | translate}}"
+                format="{0:dd/MM/yyyy}" width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.fromDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="toDate"
+                title="{{'App.Dashboard.Roster.BillingTotalHoursExport.RosterEndDate' | translate}}"
+                format="{0:dd/MM/yyyy}" width="150">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.toDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdDate"
+                title="{{'App.Dashboard.PayRoll.TimeSheetHistory.Grid.DownloadCreatedDate' | translate}}" width="200">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdByName"
+                title="{{'App.Dashboard.PayRoll.TimeSheetHistory.Grid.CreatedBy' | translate}}" width="250"
+                [sticky]="true">
+            </kendo-grid-column>
+
+            <kendo-grid-column title="{{'Shared.Grid.Actions' | translate }}" width="60" field="actions" class="d-flex">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button class="grid-icon" [ngClass]="{'status-label-report': dataItem.blobUrl}"
+                        (click)="downloadFile(dataItem.blobUrl)" [matTooltip]="(dataItem.blobUrl? 'App.Dashboard.Roster.DebtorBillingExport.Download' : 
+                                'App.Dashboard.Report.ClientExpenseExport.Pending') | translate">
+                        <img [src]="getDownloadImage(dataItem.blobUrl)" alt="">
+                    </button>
+                </ng-template>
+            </kendo-grid-column>
+
+        </kendo-grid>
+    </div>
+</div>

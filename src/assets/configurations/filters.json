@@ -1,0 +1,284 @@
+[
+    {
+        "viewName": "Roaster",
+        "filterFields": [
+            {
+                "name": "templateType",
+                "dataType": "string"
+            },
+            {
+                "name": "fromDate",
+                "dataType": "date"
+            },
+            {
+                "name": "toDate",
+                "dataType": "date"
+            },
+            {
+                "name": "createdDate",
+                "dataType": "date"
+            },
+            {
+                "name": "createdByName",
+                "dataType": "string"
+            },
+            {
+                "name": "clients",
+                "dataType": "string",
+                "searchOnly": true
+            },
+            {
+                "name": "resources",
+                "dataType": "string",
+                "searchOnly": true
+            }
+        ]
+    },
+    {
+        "viewName": "Debtor",
+        "filterFields": [
+            {
+                "name": "clientType",
+                "dataType": "string"
+            },
+            {
+                "name": "fromDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "toDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdByName",
+                "dataType": "string"
+            }
+        ]
+    },
+    {
+        "viewName": "Billing",
+        "filterFields": [
+            {
+                "name": "clientType",
+                "dataType": "string"
+            },
+            {
+                "name": "fromDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "toDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdByName",
+                "dataType": "string"
+            }
+        ],
+        "billingfilterFields": [
+            {
+                "name": "clientType",
+                "dataType": "string"
+            },
+            {
+                "name": "fromDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "toDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdDateWithoutTime",
+                "dataType": "date"
+            }
+        ]
+    },
+    {
+        "viewName": "ShiftNote",
+        "filterFields": [
+            {
+                "name": "subsidiary",
+                "dataType": "string"
+            },
+            {
+                "name": "fromDate",
+                "dataType": "date"
+            },
+            {
+                "name": "toDate",
+                "dataType": "date"
+            },
+            {
+                "name": "createdDate",
+                "dataType": "date"
+            },
+            {
+                "name": "createdByName",
+                "dataType": "string"
+            }
+        ]
+    },
+    {
+        "viewName": "Payroll",
+        "filterFields": [
+            {
+                "name": "clientType",
+                "dataType": "string"
+            },
+            {
+                "name": "fromDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "toDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdByName",
+                "dataType": "string"
+            }
+        ]
+    },
+    {
+        "viewName": "Shift Scheduled",
+        "filterFields": [
+            {
+                "name": "clientType",
+                "dataType": "string"
+            },
+            {
+                "name": "fromDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "toDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdByName",
+                "dataType": "string"
+            }
+        ]
+    },
+    {
+        "viewName": "Shift",
+        "filterFields": [
+            {
+                "name": "clientType",
+                "dataType": "string"
+            },
+            {
+                "name": "fromDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "toDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "createdByName",
+                "dataType": "string"
+            }
+        ]
+    },
+    {
+        "viewName": "ClientExpense",
+        "filterFields": [
+            {
+                "name": "fromDate",
+                "dataType": "date"
+            },
+            {
+                "name": "toDate",
+                "dataType": "date"
+            },
+            {
+                "name": "createdDate",
+                "dataType": "date"
+            },
+            {
+                "name": "createdBy",
+                "dataType": "string"
+            }
+        ]
+    },
+    {
+        "viewName": "Supplier",
+        "filterFields": [
+            {
+                "name": "name",
+                "dataType": "string"
+            },
+            {
+                "name": "contactPerson",
+                "dataType": "string"
+            },
+            {
+                "name": "phoneNumber",
+                "dataType": "string"
+            },
+            {
+                "name": "subsidiaries",
+                "dataType": "string"
+            },
+            {
+                "name": "createdByName",
+                "dataType": "string"
+            },
+            {
+                "name": "updatedByName",
+                "dataType": "string"
+            }
+        ]
+    },
+    {
+        "viewName": "Audit",
+        "filterFields": [
+            {
+                "name": "module",
+                "dataType": "string"
+            },
+            {
+                "name": "createdDateWithoutTime",
+                "dataType": "date"
+            },
+            {
+                "name": "actionUser",
+                "dataType": "string"
+            },
+            {
+                "name": "channel",
+                "dataType": "string"
+            },
+            {
+                "name": "action",
+                "dataType": "string"
+            },
+            {
+                "name": "actionData",
+                "dataType": "string"
+            }
+        ]
+    }
+]

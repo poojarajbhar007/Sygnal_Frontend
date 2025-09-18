@@ -1,0 +1,29 @@
+<div class="hcc-page-wrapper" fxLayout="row" fxLayoutGap="15px">
+    <div fxFlex="100">
+        <h2>{{formHeading}}</h2>
+        <div class="header-area" fxLayout="row wrap" fxLayoutAlign="end center" fxLayoutGap="15px">
+            <div fxLayoutAlign="flex-start center">
+                <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToRoute(false)" mat-flat-button type="button">
+                    <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate }}
+                </button>
+                <span fxFlex></span>
+                <button class="bgcolor-blue fntcolor-white" (click)="saveIncidentType()" mat-flat-button type="button" *ngIf="isViewMode == 'false'">
+                    <mat-icon class="m-r-10">save</mat-icon>{{'Shared.FormButtons.Save' | translate }}
+                </button>
+            </div>
+        </div>
+        <div class="hcc-form hcc-form-custom1" [formGroup]="incidentTypeForm" fxLayout="row wrap">
+            <div fxFlex="100" fxLayout="row wrap">
+                <mat-label fxFlex="250px">{{'App.Dashboard.IncidentType.IncidentName' | translate}}</mat-label>
+                <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline">
+                    <input matInput formControlName="name">
+                    <mat-error *ngIf="(incidentTypeForm.get('name').touched && incidentTypeForm.get('name').invalid)">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="100">
+                <mat-label fxFlex="250px">{{'App.Dashboard.IncidentType.Status' | translate}}</mat-label>
+                <mat-slide-toggle class="m-t-15" formControlName="isActive"></mat-slide-toggle>
+            </div>
+        </div>
+    </div>
+</div>

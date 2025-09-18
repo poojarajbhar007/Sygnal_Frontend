@@ -1,0 +1,168 @@
+<div class="p-y-15" fxLayout="row" fxLayoutAlign="end center">
+    <h3 class="m-y-0" *ngIf="hcpHeaderId && isEditView" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.EditHCPRecord' | translate }}
+        ({{currentHcpHeader.name}})
+    </h3>
+    <h3 class="m-y-0" *ngIf="hcpHeaderId && !isEditView" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.ViewHCPRecord' | translate }}
+        ({{currentHcpHeader.name}})
+    </h3>
+    <h3 class="m-y-0" *ngIf="!hcpHeaderId" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.CreateHCPRecord' | translate}}
+    </h3>
+    <button *ngIf="isEditView" class="bgcolor-grey2 fntcolor-white m-r-15"
+            (click)="navigateToPreviousStage()" mat-flat-button type="button">
+        {{'Shared.FormButtons.Cancel' | translate}}
+    </button>
+    <button *ngIf="!hcpHeaderId || !isEditView" class="back-btn bgcolor-white fntcolor-grey3 p-l-15 m-r-15"
+        (click)="navigateToPreviousStage()" mat-flat-button type="button" fxFlex="nogrow">
+        <mat-icon>chevron_left</mat-icon>HCP Grid
+    </button>
+    <button *ngIf="!hcpHeaderId || isEditView" class="bgcolor-blue fntcolor-white" (click)="saveHcpHeader()"
+            mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Save' | translate}}
+    </button>
+    <button *ngIf="hcpHeaderId && !isEditView" class="bgcolor-blue fntcolor-white" (click)="editView(true)" mat-flat-button
+            name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Edit' | translate}}
+    </button>
+</div>
+<div class="hcc-form" [formGroup]="hcpFormGroup" fxLayout="row wrap">
+
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.Name' | translate}}</mat-label>
+            <input matInput formControlName="name">
+            <mat-error *ngIf="hcpFormGroup.get('name').touched && hcpFormGroup.get('name').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.Address1' | translate}}</mat-label>
+            <input matInput formControlName="address1">
+            <mat-error *ngIf="hcpFormGroup.get('address1').touched && hcpFormGroup.get('address1').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.Address2' | translate}}</mat-label>
+            <input matInput formControlName="address2">
+            <mat-error *ngIf="hcpFormGroup.get('address2').touched && hcpFormGroup.get('address2').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <input type="text" placeholder="{{'App.Dashboard.Settings.CDCPriceLists.PostCode' | translate}}" aria-label="Number"
+                   matInput formControlName="postCode" [matAutocomplete]="postcode">
+            <mat-autocomplete #postcode="matAutocomplete"
+                              (optionSelected)="postcodeSelectionChange($event.option.value, hcpFormGroup)"
+                              [displayWith]="displayFn">
+                <mat-option *ngFor="let option of postcodes" [value]="option">
+                    {{option.customName}}
+                </mat-option>
+            </mat-autocomplete>
+            <mat-error *ngIf="hcpFormGroup.get('postCode').touched && hcpFormGroup.get('postCode').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <input type="text" placeholder="{{'App.Dashboard.Settings.CDCPriceLists.Suburb' | translate}}" aria-label="Number"
+                   matInput formControlName="suburb" [matAutocomplete]="suburb">
+            <mat-autocomplete #suburb="matAutocomplete" [displayWith]="displayFn">
+                <mat-option *ngFor="let option of suburbs" [value]="option">
+                    {{option.name}}
+                </mat-option>
+            </mat-autocomplete>
+            <mat-error *ngIf="hcpFormGroup.get('suburb').touched && hcpFormGroup.get('suburb').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.PrivacyOfficerName' | translate}}</mat-label>
+            <input matInput formControlName="privacyOfficerName">
+            <mat-error *ngIf="hcpFormGroup.get('privacyOfficerName').touched && hcpFormGroup.get('privacyOfficerName').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.ComplainsOfficerName' | translate}}</mat-label>
+            <input matInput formControlName="complainsOfficerName">
+            <mat-error *ngIf="hcpFormGroup.get('complainsOfficerName').touched && hcpFormGroup.get('complainsOfficerName').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.ContactFirstName' | translate}}</mat-label>
+            <input matInput formControlName="contactFirstName">
+            <mat-error *ngIf="hcpFormGroup.get('contactFirstName').touched && hcpFormGroup.get('contactFirstName').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.ContactLastName' | translate}}</mat-label>
+            <input matInput formControlName="contactLastName">
+            <mat-error *ngIf="hcpFormGroup.get('contactLastName').touched && hcpFormGroup.get('contactLastName').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.Phone' | translate}}</mat-label>
+            <input matInput formControlName="mobile">
+            <mat-error *ngIf="hcpFormGroup.get('mobile').touched && hcpFormGroup.get('mobile').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.ABN' | translate}}</mat-label>
+            <input matInput formControlName="abn">
+            <mat-error *ngIf="hcpFormGroup.get('abn').touched && hcpFormGroup.get('abn').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.PaymentCycle' | translate}}</mat-label>
+            <mat-select formControlName="frequencyId" name="frequencyId" id="frequencyId">
+                <mat-option [value]="">
+                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                </mat-option>
+                <mat-option *ngFor="let option of frequencies" [value]="option.value * 1">
+                    {{option.name}}
+                </mat-option>
+            </mat-select>
+            <mat-error
+                *ngIf="hcpFormGroup.get('frequencyId').touched && hcpFormGroup.get('frequencyId').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label>{{'App.Dashboard.Settings.CDCPriceLists.AditionalRequirements' | translate}}</mat-label>
+            <input matInput formControlName="aditionalRequirements">
+            <mat-error *ngIf="hcpFormGroup.get('aditionalRequirements').touched && hcpFormGroup.get('aditionalRequirements').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}
+            </mat-error>
+        </mat-form-field>
+    </div>
+</div>

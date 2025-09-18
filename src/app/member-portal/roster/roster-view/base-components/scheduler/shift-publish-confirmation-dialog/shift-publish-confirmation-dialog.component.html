@@ -1,0 +1,17 @@
+﻿<div class="confirmation-dialog">
+<h2 mat-dialog-title><strong>
+    {{'App.Dashboard.Roster.ConfirmationLabel' | translate}}</strong></h2>
+<mat-dialog-content>
+    <div>
+        <img src="../../../../../assets/images/confirmation-image.svg" alt="" class="confirmation-img">
+    </div>
+    <div class="m-b-30">{{statement1}}</div>
+    <div><strong>{{statement2}}</strong></div>
+
+    
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button class="bgcolor-grey2 fntcolor-white" mat-flat-button [mat-dialog-close]="0">{{'App.Dashboard.Roster.CancelBtnLabel' | translate}}</button>
+    <button class="bgcolor-blue fntcolor-white" mat-flat-button [mat-dialog-close]="1">{{'App.Dashboard.Roster.ConsentBtnLabel' | translate}}</button>
+</mat-dialog-actions>
+</div>

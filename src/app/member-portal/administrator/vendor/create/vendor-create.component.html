@@ -1,0 +1,203 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{title}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div fxLayout="column">
+            <div class="create-client-forms" [formGroup]="formGroup" fxLayout="column">
+                <div fxFlex="100" fxLayout="row wrap" class="m-b-20 m-t-0">
+                    <mat-label>{{'App.Dashboard.Settings.Vendor.Create.Status' |
+                        translate}}</mat-label>
+                    <mat-slide-toggle class="m-l-10" formControlName="isActive"></mat-slide-toggle>
+                </div>
+
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Vendor.Create.Name' |
+                                translate}}</mat-label>
+                            <input (keypress)="omit_special_char($event)" matInput formControlName="name" required maxlength="100">
+                            <mat-error *ngIf="formGroup?.controls?.name?.errors?.pattern">
+                                {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                            </mat-error>
+                            <mat-error  *ngIf="formGroup?.controls?.name?.errors?.maxlength" class="error-msg">
+                                {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                            </mat-error>
+                            <mat-error *ngIf="formGroup?.controls?.name?.errors?.required" class="error-msg">{{'Shared.CommonErrorMessage.Required' | translate
+                                }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Vendor.Create.RegistrationNo' |
+                                translate}}</mat-label>
+                            <input matInput formControlName="registrationNumber" required maxlength="100">
+                            <mat-error *ngIf="formGroup?.controls?.registrationNumber?.errors?.pattern">
+                                {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                            </mat-error>
+                            <mat-error  *ngIf="formGroup?.controls?.registrationNumber?.errors?.maxlength" class="error-msg">
+                                {{'Shared.CommonErrorMessage.InvalidLength20' | translate }}
+                            </mat-error>
+                            <mat-error  *ngIf="formGroup?.controls?.registrationNumber?.errors?.required" class="error-msg">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Vendor.Create.ContactPerson' |
+                                translate}}</mat-label>
+                            <input matInput formControlName="contactPerson" required maxlength="100">
+                            <mat-error *ngIf="formGroup?.controls?.contactPerson?.errors?.pattern">
+                                {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                            </mat-error>
+                            <mat-error  *ngIf="formGroup?.controls?.contactPerson?.errors?.maxlength" class="error-msg">
+                                {{'Shared.CommonErrorMessage.InvalidLength30' | translate }}
+                            </mat-error>
+                            <mat-error  *ngIf="formGroup?.controls?.contactPerson?.errors?.required" class="error-msg">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>  
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Vendor.Create.PhoneNumber' |
+                                translate}}</mat-label>
+                            <input matInput formControlName="phoneNumber" required maxlength="100">                            
+                            <mat-error *ngIf="formGroup?.controls?.phoneNumber?.errors?.pattern">
+                                {{'Shared.CommonErrorMessage.Invalid' | translate }}
+                            </mat-error>
+                            <mat-error *ngIf="(formGroup?.controls?.phoneNumber?.errors?.maxlength || formGroup?.controls?.phoneNumber?.errors?.minlength) && !formGroup?.controls?.phoneNumber?.errors?.pattern">
+                                {{'Shared.CommonErrorMessage.InvalidLength10digits' | translate }}
+                            </mat-error>
+                            <mat-error  *ngIf="formGroup?.controls?.phoneNumber?.errors?.required" class="error-msg">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Vendor.Create.HourlyRate' |
+                                translate}}</mat-label>
+                            <input class="dollar-icon-req" matInput formControlName="hourlyRate" required
+                                maxlength="100" (input)="setCurrencySymbol($event.target.value, 'hourlyRate')">
+
+                            <mat-error *ngIf="formGroup?.controls?.hourlyRate?.errors?.required">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error *ngIf="formGroup?.controls?.hourlyRate?.errors?.maxlength">
+                                {{'Shared.CommonErrorMessage.Exceed3' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Vendor.Create.EmailID' |
+                                translate}}</mat-label>
+                            <input matInput formControlName="email" required maxlength="100">
+
+                            <mat-error *ngIf="formGroup?.controls?.email?.errors?.required">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error class="email-field-validation" *ngIf="formGroup?.controls?.email?.errors?.email">
+                                {{'Shared.CommonErrorMessage.InvalidEmailValidation' | translate }}     
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start">
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Vendor.Create.AddressLine1' |
+                                translate}}</mat-label>
+                            <input matInput formControlName="addressLine1" required maxlength="100">
+                            <mat-error class="error-msg">{{'Shared.CommonErrorMessage.Required' | translate
+                                }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column">
+                        <mat-form-field appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Vendor.Create.AddressLine2' |
+                                translate}}</mat-label>
+                            <input matInput formControlName="addressLine2" maxlength="100">
+                            <mat-error class="error-msg">{{'Shared.CommonErrorMessage.Required' | translate
+                                }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div fxFlex="100" fxLayout="row" class="m-b-10">
+                    <div fxFlex="calc(50% - 15px)" class="m-r-15 date-form-field-custom" appearance="outline"
+                        fxLayout="column" fxLayoutAlign="flex-start flex-start">
+                        <mat-label class="m-t-0">{{'App.Dashboard.Settings.Vendor.Create.States' |
+                            translate}}</mat-label>
+                        <kendo-dropdownlist class="w-100pcnt h-50" [data]="statesList" [textField]="'name'"
+                            [valuePrimitive]="true" [valueField]="'value'" (valueChange)="getSuburbsByStateId()" [defaultItem]="defaultUserTypeState"
+                            formControlName="stateId">
+                        </kendo-dropdownlist>
+                        <mat-error *ngIf="formGroup.get('stateId').touched && formGroup.get('stateId').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+
+                    <div fxFlex="calc(50% - 15px)" class="m-r-0 date-form-field-custom" appearance="outline"
+                        fxLayout="column" fxLayoutAlign="flex-start flex-start">
+                        <mat-label class="m-t-0">{{'App.Dashboard.Settings.Vendor.Create.Suburb' |
+                            translate}}</mat-label>
+                        <kendo-dropdownlist class="w-100pcnt h-50" [data]="suburbs" [textField]="'name'"
+                            [valuePrimitive]="true" [valueField]="'value'" [filterable]="true"
+                            (filterChange)="handleFilterSuburb($event)" formControlName="suburbId" [defaultItem]="defaultUserTypeSuburb">
+                        </kendo-dropdownlist>
+                        <mat-error *ngIf="formGroup.get('suburbId').touched && formGroup.get('suburbId').invalid">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </div>
+                </div>
+
+                <div fxFlex="100">
+                    <div fxFlex="50">
+                        <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                            <mat-form-field appearance="outline" class="w-100pcnt">
+                                <mat-label>{{'App.Dashboard.Settings.Vendor.Create.ZipCode' |
+                                    translate}}</mat-label>
+                                <input matInput formControlName="zipCode" required maxlength="100">
+                                <mat-error class="error-msg">{{'Shared.CommonErrorMessage.Required' | translate
+                                    }}</mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="m-b-10 m-t-10" fxFlex="100">
+            <div>
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button
+                    type="button" mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' |
+                    translate}}
+                </button>
+            </div>
+            <div fxLayout="row wrap" class="create-client-forms">
+                <div *ngxPermissionsOnly="['BusinessPartnerManage']">
+                    <button *ngIf="isView" class="bg-color-primary dialog-btn" (click)="edit()" mat-flat-button
+                        name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                        {{'Shared.FormButtons.Edit' | translate}}
+                    </button>
+                </div>
+                <button *ngIf="!isView" class="bg-color-primary dialog-btn" (click)="save()" mat-flat-button
+                    name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    {{'Shared.FormButtons.Save' | translate}}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</div>

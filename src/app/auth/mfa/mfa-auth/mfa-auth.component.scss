@@ -1,0 +1,67 @@
+/* Step Content Container */
+
+/* App Icons Row */
+.app-icons {
+  margin: 16px 0;
+}
+
+.app-icon {
+  font-size: 48px;
+  color: #666;
+}
+
+/* Authenticator Box Styling */
+.auth-box {
+  width: 600px;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 16px;
+  text-align: center;
+}
+
+.auth-box-title {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.auth-box-description {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.auth-button {
+  margin-top: 5%;
+  font-size: 0.9rem;
+  padding: 8px 16px;
+}
+
+/* No Smartphone Link */
+.no-smartphone-link {
+  font-size: 0.9rem;
+  color: #3d559d !important;
+  text-decoration: none;
+  margin-top: 16px;
+  display: inline-block;
+}
+
+.auth-icon {
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+}
+
+.auth-icon:hover {
+  transform: scale(1.1);
+}
+
+.auth-app-icon-authenticator {
+  border: 1px dashed #b6b5b5;
+  padding: 10px 30px;
+  border-radius: 4px;
+  width: 65%;
+  margin: 0px auto;
+  margin-top: 20px;
+}

@@ -1,0 +1,23 @@
+.date-form-field-custom {
+    mat-label {
+        top: -24px !important;
+    }
+}
+
+.multiselect {
+    mat-label {
+        top: -29px !important;
+    }
+}
+
+.grid-icon {
+    display: flex;
+    justify-content: center;  
+    align-items: center;      
+    width: 100%;              
+    height: 100%;             
+    padding: 0;               
+    background: transparent;  
+    border: none;           
+    box-sizing: border-box;   
+}

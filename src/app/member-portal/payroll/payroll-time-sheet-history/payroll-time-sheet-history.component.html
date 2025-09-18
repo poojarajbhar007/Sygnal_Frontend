@@ -1,0 +1,68 @@
+﻿<mat-card class="landing-page" fxLayout="row wrap">
+    <h2 fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheetHistory.Title' | translate}}</h2>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height2 grid-new-theme"
+                    [data]="gridData"
+                    [selectable]="true"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [sort]="state.sort"
+                    [filter]="state.filter"
+                    [sortable]="true"
+                    [filterable]="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+                    <kendo-grid-command-column width="120">
+                        <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                            <div *ngIf="dataItem.status == 'Completed'">
+                                <button kendoGridEditCommand class="bgcolor-blue fntcolor-white m-r-15" (click)="download(dataItem.blobURL)" [matTooltip]="'Shared.Grid.TooltipDownload' | translate"><mat-icon>file_download</mat-icon></button>
+                            </div>
+                        </ng-template>
+                    </kendo-grid-command-column>
+            <kendo-grid-column field="clientType" title="{{'App.Dashboard.PayRoll.TimeSheetHistory.Grid.ClientType' | translate}}" width="250">
+            </kendo-grid-column>
+            <kendo-grid-column field="fromDateWithoutTime"
+                title="{{'App.Dashboard.PayRoll.TimeSheetHistory.Grid.FromDate' | translate}}"
+                filter="date" format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.fromDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="toDateWithoutTime"
+                title="{{'App.Dashboard.PayRoll.TimeSheetHistory.Grid.ToDate' | translate}}"
+                filter="date" format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.toDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="createdDate" title="{{'App.Dashboard.PayRoll.TimeSheetHistory.Grid.DownloadCreatedDate' | translate}}" width="180">
+                <!-- <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateTimeFormat}}
+                </ng-template> -->
+            </kendo-grid-column>
+            <kendo-grid-column field="createdByName"
+                    title="{{'App.Dashboard.PayRoll.TimeSheetHistory.Grid.CreatedBy' | translate}}" width="200">
+            </kendo-grid-column>
+            <kendo-grid-column field="status" title="{{'App.Dashboard.PayRoll.TimeSheetHistory.Grid.DownloadStatus' | translate}}" width="150">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter"
+                                            [data]="formStatus"
+                                            textField="name"
+                                            valueField="status">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <mat-chip-set>
+                        <mat-chip [ngClass]="{'bgcolor-orange': dataItem.status == 'Pending' , 'fntcolor-white': 'true', 'bgcolor-green2': dataItem.status == 'Completed' }">
+                            {{dataItem.status}}
+                        </mat-chip>
+                    </mat-chip-set>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</mat-card>

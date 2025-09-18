@@ -1,0 +1,360 @@
+﻿<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+<h2 mat-dialog-title class="m-b-0">
+    {{title | translate }}
+</h2>
+<a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content>
+    <div fxLayout="column" [formGroup]="agreementPricingAddForm">
+        <mat-chip-set>
+            <mat-chip
+                [ngClass]="{'bgcolor-red': isActiveForFuture == false , 'bgcolor-green2': isActiveForFuture == true }">
+                {{(isActiveForFuture == true) ? 'Active': 'Retired'}}
+            </mat-chip>
+        </mat-chip-set>
+
+    <div fxLayout="row wrap">
+        <div fxFlex="100" fxLayout="row wrap">
+            <div fxFlex="calc(33% - 15px)" fxLayout="row wrap" class="m-r-15 m-t-10">
+                <mat-label class="m-b-15 m-t-0">{{'App.Dashboard.Settings.PriceList.IsAddTravel' |
+                    translate}}</mat-label>
+                <mat-slide-toggle class="m-b-15 m-l-10" formControlName="isAddTravel"
+                    (change)="onAddTravelValChange($event)"></mat-slide-toggle>
+            </div>
+            <div fxFlex="calc(33% - 0px)" fxLayout="row wrap" class="m-r-0 m-t-10" *ngxPermissionsOnly="['BillableShiftManage']">
+                <mat-label class="m-b-15 m-t-0">{{'App.Dashboard.Settings.PriceList.IsAddAccommodation' |
+                    translate}}</mat-label>
+                <mat-slide-toggle class="m-b-15 m-l-10" formControlName="isAddAccommodation"
+                    (change)="onAddAccommodatoinValChange($event)"></mat-slide-toggle>
+            </div>
+            <div fxFlex="calc(33% - 0px)" fxLayout="row wrap" class="m-r-0 m-t-10" *ngxPermissionsOnly="['BillableShiftManage']">
+                <mat-label>{{'App.Dashboard.Settings.PriceList.CareManagement' |
+                    translate}}</mat-label>
+                <mat-slide-toggle class="m-l-10" formControlName="isCareManagement"></mat-slide-toggle>
+            </div>
+        </div>
+        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-r-15 m-t-10">
+            <mat-form-field appearance="outline" class="p-r-0" fxFlex="100">
+                <mat-label>Support Category</mat-label>
+                <mat-select formControlName="supportCategoryId" name="supportCategoryId" id="supportCategoryId">
+                    <mat-option [value]="''">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let option of supportCategories" [value]="option.value * 1">
+                        {{option.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="(agreementPricingAddForm.get('supportCategoryId').touched && agreementPricingAddForm.get('supportCategoryId').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="calc(50% - 0px)" fxLayout="row wrap" class="m-r-0 m-t-10">
+            <mat-form-field appearance="outline" class="p-r-0" fxFlex="100">
+                <mat-label>{{'App.Dashboard.Settings.PriceList.RegistrationGroup' | translate}}</mat-label>
+                <mat-select formControlName="registrationGroupId" name="registrationGroupId"
+                    id="registrationGroupId" required>
+                    <mat-option [value]="''">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let option of registrationGroups" [value]="option.id * 1">
+                        {{option.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="(agreementPricingAddForm.get('registrationGroupId').touched && agreementPricingAddForm.get('registrationGroupId').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-r-15">
+            <mat-form-field appearance="outline" class="p-r-0" fxFlex="100">
+                <mat-label>{{'App.Dashboard.Settings.PriceList.ItemNumber' | translate}}</mat-label>
+                <input matInput formControlName="itemNumber" required>
+                <mat-error
+                    *ngIf="(agreementPricingAddForm.get('itemNumber').touched && agreementPricingAddForm.get('itemNumber').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="calc(50% - 0px)" fxLayout="row wrap" class="m-r-0">
+            <mat-form-field appearance="outline" class="p-r-0" fxFlex="100">
+                <input matInput formControlName="itemDescription" required>
+                <mat-label fxFlex="250px">{{'App.Dashboard.Settings.PriceList.ItemNameNotes' |
+                    translate}}</mat-label>
+                <mat-error
+                    *ngIf="(agreementPricingAddForm.get('itemDescription').touched && agreementPricingAddForm.get('itemDescription').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-r-15">
+            <mat-form-field fxFlex="100" appearance="outline" class="p-r-0">
+                <mat-label>{{'App.Dashboard.Settings.PriceList.Unit' | translate}}</mat-label>
+                <mat-select formControlName="unitId" name="unitId" id="unitId">
+                    <mat-option [value]="0">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let unit of unitList" [value]="unit.value * 1">
+                        {{unit.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="(agreementPricingAddForm.get('unitId').touched && agreementPricingAddForm.get('unitId').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="calc(50% - 0px)" fxLayout="row wrap" class="m-r-0">
+            <mat-form-field fxFlex="100" appearance="outline" class="p-r-0">
+                <mat-label>{{'App.Dashboard.Settings.PriceList.ShiftType' | translate}}</mat-label>
+                <mat-select formControlName="weekTypeId" name="weekTypeId" id="weekTypeId">
+                    <mat-option [value]="''">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let weekType of weekTypeList" [value]="weekType.value">
+                        {{weekType.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="(agreementPricingAddForm.get('weekTypeId').touched && agreementPricingAddForm.get('weekTypeId').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-r-15">
+            <mat-form-field fxFlex="100" appearance="outline" class="p-r-0">
+                <mat-label>{{'App.Dashboard.Settings.PriceList.Ratio' | translate}}</mat-label>
+                <mat-select formControlName="ratioId" name="ratioId" id="ratioId">
+                    <mat-option [value]="0">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let ratio of ratioList" [value]="ratio.value *1">
+                        {{ratio.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="(agreementPricingAddForm.get('ratioId').touched && agreementPricingAddForm.get('ratioId').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="calc(50% - 0px)" fxLayout="row wrap" class="m-r-0">
+            <mat-form-field fxFlex="100" appearance="outline" class="p-r-0">
+                <mat-label>{{'App.Dashboard.Settings.PriceList.IsTtp' | translate}}</mat-label>
+                <mat-select formControlName="isTtp" name="isTtp" id="isTtp">
+                    <mat-option [value]="''">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option [value]="true">
+                        {{'Shared.CommonFormFields.Yes' | translate}}
+                    </mat-option>
+                    <mat-option [value]="false">
+                        {{'Shared.CommonFormFields.No' | translate}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="(agreementPricingAddForm.get('ratioId').touched && agreementPricingAddForm.get('ratioId').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-r-15">
+            <mat-form-field fxFlex="100" appearance="outline" class="p-r-0">
+                <mat-label>{{'App.Dashboard.Settings.PriceList.PricingType' | translate}}</mat-label>
+                <mat-select formControlName="priceListTypeId" name="priceListTypeId" id="priceListTypeId"
+                    required>
+                    <mat-option [value]="0">
+                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                    </mat-option>
+                    <mat-option *ngFor="let pricingType of pricingTypeList" [value]="pricingType.id * 1">
+                        {{pricingType.name}}
+                    </mat-option>
+                </mat-select>
+                <mat-error
+                    *ngIf="(agreementPricingAddForm.get('priceListTypeId').touched && agreementPricingAddForm.get('priceListTypeId').invalid)">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div *ngIf= "isIntegrationAllowed" fxFlex="calc(50% - 0px)" fxLayout="row wrap" class="m-r-0">
+            <mat-form-field fxFlex="100" appearance="outline" class="p-r-0">
+                <input matInput formControlName="bcReferenceNumber">
+                <mat-label >{{'App.Dashboard.Settings.PriceList.BCReferenceNumber' |
+                    translate}}</mat-label>
+                    <mat-error *ngIf="(agreementPricingAddForm.get('bcReferenceNumber').invalid)">
+                        {{'Shared.CommonErrorMessage.InvalidLength20' | translate }}
+                    </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="dialog-sec-header" fxFlex="100" fxLayout="column">
+            <h3 class="m-b-10 m-t-0">{{'App.Dashboard.Settings.PriceList.PricingDetails' | translate}}</h3>
+        </div>
+        <div class="grid-area grid-pricing" fxFlex="100">
+            <kendo-grid class="dialog-inner-grid grid-new-theme" [data]="priceListPriceHeaderModel"
+                [sortable]="true" [columnMenu]="true" (edit)="editHandler($event)" (cancel)="cancelHandler($event)"
+                (save)="saveHandler($event)" (remove)="removeHandler($event)" (add)="addHandler($event)"
+                fxFlex="100">
+                <ng-template
+                    *ngIf="(columns.length > 0 && !priceListHeaderId) || (columns.length > 0 && isEditView && isActiveForFuture)"
+                    kendoGridToolbarTemplate>
+                    <button class="btn-new-theme bg-color-blue-new-theme p-sub-btn" kendoGridAddCommand>
+                        {{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Add' |translate}}
+                    </button>
+                </ng-template>
+                <kendo-grid-column field="fromDay" editor="date"
+                    title="{{'App.Dashboard.Settings.PriceList.EffectiveDate' | translate }}" width="150">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.fromDay | dateFormat}}
+                    </ng-template>
+                    <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="editFormGroup"
+                        let-column="column">
+                        <kendo-datepicker [format]="'dd/MM/yyyy'" [readOnlyInput]="true"
+                            [min]="getMinDateForPriceLineItem()" [formControl]="editFormGroup.get(column.field)"
+                            [matTooltip]="editFormGroup.get(column.field).value | dateFormat"></kendo-datepicker>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="createdByName"
+                    title="{{'App.Dashboard.Settings.PriceList.CreatedBy' | translate }}" width="200">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.createdByName}}
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column *ngFor="let item of columns" [field]="item.code" [title]="item.name"
+                    editor="numeric" width="110">
+                </kendo-grid-column>
+                <kendo-grid-column *ngIf="(columns.length > 0 && !priceListHeaderId) || (columns.length > 0 && isEditView && isActiveForFuture)"
+                    title="{{'App.Dashboard.Settings.PriceList.Action' | translate }}" width="100"
+                    field="Action" class="d-flex">
+                    <ng-template kendoGridCellTemplate let-isNew="isNew" let-dataItem>
+                        <button class="grid-icon" *ngIf="dataItem.id == 0" kendoGridEditCommand matTooltip="edit">
+                            <img src="../../../../../assets/images/grid-edit-icon.svg" alt="">
+                        </button>
+                        <button class="grid-icon" *ngIf="dataItem.id == 0" kendoGridRemoveCommand
+                            matTooltip="remove">
+                            <img src="../../../../../assets/images/grid-delete-icon.svg" alt="">
+                        </button>
+                        <button class="grid-icon" kendoGridSaveCommand
+                            [ngClass]="{'bgcolor-grey5':editFormGroup?.invalid,'fntcolor-grey2':editFormGroup?.invalid}"
+                            matTooltip="save">
+                            <img src="../../../../../assets/images/grid-save-icon.svg" alt="">
+
+                        </button>
+                        <button class="grid-icon" kendoGridCancelCommand matTooltip="cancel">
+                            <img src="../../../../../assets/images/grid-cancel-icon.svg" alt="">
+                        </button>
+                    </ng-template>
+                </kendo-grid-column>
+            </kendo-grid>
+        </div>
+        <div *ngIf="!(isAddTravel|| isAddAccommodation)" fxFlex="100" fxLayout="row wrap">
+            <div class="dialog-sec-header">
+                <h3 class="m-b-10">{{'App.Dashboard.Settings.PriceList.TravelDetails' | translate}}</h3>
+            </div>
+            <div class="grid-area grid-travel" fxFlex="100">
+                <kendo-grid class="grid-new-theme dialog-inner-grid" [data]="addTravelGridData" [sortable]="true"
+                    (edit)="editAddTravelHandler($event)" [columnMenu]="true" (cancel)="cancelAddTravelHandler($event)"
+                    (save)="saveAddTravelHandler($event)" (remove)="removeAddTravelHandler($event)"
+                    (add)="addTravelHandler($event)" fxFlex="100">
+                    <ng-template *ngIf="(!priceListHeaderId && !isAddTravel) || (isEditView && !isAddTravel)"
+                        kendoGridToolbarTemplate>
+                        <button class="btn-new-theme bg-color-blue-new-theme p-sub-btn" kendoGridAddCommand>
+                            {{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Add' |translate}}
+                        </button>
+                    </ng-template>
+                    <kendo-grid-column field="effectiveDate" editor="date"
+                        title="{{'App.Dashboard.Settings.PriceList.EffectiveDate' | translate }}" width="180">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.effectiveDate | dateFormat}}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="addTravelformGroup"
+                            let-column="column">
+                            <kendo-datepicker [format]="'dd/MM/yyyy'" [min]="getMinDateForTravelPriceLineItem()"
+                                [formControl]="addTravelformGroup.get('effectiveDate')" [readOnlyInput]="true"
+                                [matTooltip]="addTravelformGroup.get('effectiveDate').value | dateFormat"></kendo-datepicker>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="createdBy" title="{{'App.Dashboard.Settings.PriceList.CreatedBy' | translate }}"
+                        width="140">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.createdBy}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="kmrate" title="{{'App.Dashboard.Settings.PriceList.KMRate' | translate }}"
+                        editor="numeric" width="90">
+                    </kendo-grid-column>
+                    <kendo-grid-column field="hccTPriceListHeaderRefId"
+                        title="{{'App.Dashboard.Settings.PriceList.ReferenceNumber' | translate }}" width="220">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{ reference(dataItem.hccTPriceListHeaderRefId)?.referenceValue }}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-column="column"
+                            let-formGroup="addTravelformGroup">
+                            <kendo-dropdownlist [data]="referenceValues" textField="referenceValue"
+                                valueField="hccTPriceListHeaderRefId" [valuePrimitive]="true"
+                                [formControl]="addTravelformGroup.get('hccTPriceListHeaderRefId')"
+                                [matTooltip]="showSelectedReferenceText()">
+                            </kendo-dropdownlist>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column title="{{'App.Dashboard.Settings.PriceList.Retired' | translate }}" width="80"
+                        field="Retired">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{ dataItem?.isActiveForFuture ? 'Yes' : 'No' }}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column *ngIf="(!priceListHeaderId && !isAddTravel) || (isEditView && !isAddTravel)"
+                        title="{{'App.Dashboard.Settings.PriceList.Action' | translate }}" width="100" field="Action"
+                        class="d-flex">
+                        <ng-template kendoGridCellTemplate let-isNew="isNew" let-dataItem>
+                            <button class="grid-icon" *ngIf="dataItem.id == 0" kendoGridEditCommand matTooltip="edit">
+                                <img src="../../../../../assets/images/grid-edit-icon.svg" alt="">
+                            </button>
+                            <button class="grid-icon" *ngIf="dataItem.id == 0" kendoGridRemoveCommand matTooltip="remove">
+                                <img src="../../../../../assets/images/grid-delete-icon.svg" alt="">
+                            </button>
+                            <button class="grid-icon" kendoGridSaveCommand
+                                [ngClass]="{'bgcolor-grey5':addTravelformGroup?.invalid,'fntcolor-grey2':addTravelformGroup?.invalid}"
+                                matTooltip="save">
+                                <img src="../../../../../assets/images/grid-save-icon.svg" alt="">
+                            </button>
+                            <button class="grid-icon" kendoGridCancelCommand matTooltip="cancel">
+                                <img src="../../../../../assets/images/grid-cancel-icon.svg" alt="">
+                            </button>
+                            <button *ngIf="dataItem.id > 0 && !dataItem.isActiveForFuture && isEditView" class="grid-icon"
+                                (click)="retireTravelItemConfirmation(dataItem.id)" matTooltip="Retire Travel Item">
+                                <img src="../../../../../assets/images/grid-delete-icon.svg" alt="">
+                            </button>
+                        </ng-template>
+                    </kendo-grid-column>
+                </kendo-grid>
+            </div>
+        </div>
+    </div>
+</div>
+
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+        <div>
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' | translate}}
+            </button>
+        </div>
+        <div>
+            <button *ngIf="(!priceListHeaderId || isEditView) && data.isCreateEditAllowed"
+                class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn"
+                (click)="saveAgreementPricingDetails()" mat-flat-button name="account-info-add"
+                id="account-info-add" type="button" fxFlex="nogrow">
+                {{ (priceListHeaderId > 0 ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate}}
+            </button>
+            <button *ngIf="priceListHeaderId && !isEditView && isActiveForFuture && data.isCreateEditAllowed"
+                class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" (click)="editView(true)"
+                mat-flat-button name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                {{'Shared.FormButtons.Edit' | translate}}
+            </button>
+        </div>
+    </div>
+</mat-dialog-actions>

@@ -1,0 +1,45 @@
+﻿<div class="grid" fxLayout="row wrap">
+    <kendo-grid class="grid-new-theme"
+                [data]="gridData"
+                [selectable]="true"
+                [pageSize]="state.take"
+                [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}"
+                [skip]="state.skip"
+                [sort]="state.sort"
+                [sortable]="true"
+                (dataStateChange)="dataStateChange($event)"
+                [ngStyle.lt-lg]="{'max-width':'100'}"
+                [ngStyle.lg]="{'max-width':'100'}"
+                [ngStyle]="{'max-width':'100','width':'100%'}"
+                [loading]="isLoading" [columnMenu]="true">
+        <kendo-grid-column field="name" title="{{'App.Dashboard.Widgets.EmployeeItemStatus.Employee' | translate}}" width="200" [sticky]="true">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <!-- <a [routerLink]="[dataItem.url, dataItem.params]">{{dataItem.employeeName}}</a> -->
+                <a [routerLink]="[dataItem.url, dataItem.params]" class="client-name">{{dataItem.name}}</a>
+            </ng-template>
+        </kendo-grid-column>
+
+        <kendo-grid-column field="itemCount" title="{{'App.Dashboard.Widgets.EmployeeItemStatus.Count' | translate}}" width="100" [sticky]="true">
+        </kendo-grid-column>
+
+        <!-- <kendo-grid-command-column width="100" [sticky]="true" [columnMenu]="false">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                <button kendoGridEditCommand class="fntcolor-blue1" [routerLink]="[dataItem.url, dataItem.params]" 
+                matTooltip="{{'Shared.Grid.TooltipView' | translate}}" matTooltipPosition="right">
+                    <mat-icon>arrow_forward</mat-icon>
+                </button>
+            </ng-template>
+        </kendo-grid-command-column> -->
+
+        <ng-template kendoGridLoadingTemplate>
+            <div class="loading-container">
+                <mat-spinner [diameter]="50"></mat-spinner>
+            </div>
+        </ng-template>
+        
+    </kendo-grid>
+</div>

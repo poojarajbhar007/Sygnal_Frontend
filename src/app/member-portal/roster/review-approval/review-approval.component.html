@@ -1,0 +1,277 @@
+﻿<div class="landing-page-new-theme roster-view" fxLayout="column">
+    <div fxLayout="row wrap">
+        <div class="row header-text" fxFlex="100">
+            <h2>{{'App.Dashboard.Roster.ReviewApprovalView.Title' | translate}}</h2>
+        </div>
+        <div class="search-panel-sec m-b-20 m-t-10 search-revamp" fxFlex="100" fxLayoutAlign="space-between center">
+            <div class="search-filter search-filter-landing">
+                <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email"
+                    [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right"
+                    (input)="searchFilter($event.target.value)">
+            </div>
+            <div class="legends-wrapper">
+                <span kendoPopoverAnchor [popover]="topPopover" themeColor="primary" showOn="hover" class="dashboard-icon"><img src="../../../../../../assets/images/legend-icon.svg"></span>
+                <kendo-popover #topPopover position="bottom" [width]="250" class="month-popover">
+                    <ng-template kendoPopoverBodyTemplate>
+                        <div class="legend-popup m-t-15">
+                            <div class="legends-main" fxLayout="row" fxLayoutalign="space-between center">                           
+                                <ul class="legend-shift-approval-status m-b-0 m-t-0">
+                                    <li><span class="pink"></span>{{'App.Dashboard.Roster.ReviewApprovalView.AmendmentShifts' | translate}}</li>
+                                    <li><span class="blue"></span>{{'App.Dashboard.Roster.ReviewApprovalView.OvernightShifts' | translate}}</li>
+                                    <li><span class="purple"></span>{{'App.Dashboard.Roster.ReviewApprovalView.BrokenShift' | translate}}</li>
+                                    <li><span class="teal"></span>{{'App.Dashboard.Roster.ReviewApprovalView.Overtime' | translate}}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </ng-template>
+                </kendo-popover>
+            </div>
+            <div fxLayoutAlign="space-between center">
+            <span class="filter-btn p-x-20" (click)="onSliderEvent()"><i class="fa fa-filter"
+                    aria-hidden="true"></i><i *ngIf="isFilterMarked" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+                <button class="btn-new-theme bg-color-blue-new-theme" *ngxPermissionsOnly="['ShiftApproval']"
+                    (click)="getUserConfirmationForApproval()" mat-flat-button name="account-info-add" type="button">
+                    {{'App.Dashboard.Roster.ReviewApprovalView.ApproveBtnLabel' | translate}}
+                </button>
+            </div>
+            <div class="modal-container" *ngIf="isFilterHeaderPanelExpanded">
+                <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms modal-revamp"
+                    [formGroup]="filtrationFormGroup" fxFlex="100" fxLayout="column">
+                    <div class="close-btn m-b-15 m-t-10" (click)="onSliderEvent()"><mat-icon>close</mat-icon></div>
+                    <div fxFlex="100" fxLayout="row">
+                        <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-r-15">
+                            <mat-label class="m-t-0">
+                                {{'App.Dashboard.Roster.ReviewApprovalView.StartDateFilterLabel' | translate}}
+                            </mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="jobDate" [format]="'dd/MM/yyyy'" [max]="maxDate"
+                                formControlName="startDate"></kendo-datepicker>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('startDate').touched && filtrationFormGroup.get('startDate').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                        <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-r-15">
+                            <mat-label class="m-t-0">{{'App.Dashboard.Roster.ReviewApprovalView.EndDateFilterLabel' |
+                                translate}}</mat-label>
+                            <kendo-datepicker class="w-100pcnt m-r-15 h-50" name="jobDate" [format]="'dd/MM/yyyy'"
+                                [min]="minDate" formControlName="endDate"></kendo-datepicker>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('endDate').touched && filtrationFormGroup.get('endDate').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                        <div fxFlex="calc(33% - 15px)" class="date-form-field-custom multiselect m-r-0">
+                            <mat-label>
+                                {{'App.Dashboard.Roster.SubsidiariesSelectionLabel' | translate}}
+                            </mat-label>
+                            <kendo-multiselect [data]="subsidiaryList" textField="name" [valuePrimitive]="true" (valueChange)="valueChange($event, 'subsidiaryDetails')"
+                                valueField="subsidiaryId" formControlName="subsidiaryDetails" [autoClose]="false" [virtual]="{itemHeight: 40}">
+                            </kendo-multiselect>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row">
+                        <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-r-15 multiselect">
+                            <mat-label>{{'App.Dashboard.Roster.ResourceSelectionLabel' | translate}}</mat-label>
+                            <kendo-multiselect [data]="resourceList" textField="userName" valueField="userId" [virtual]="{itemHeight: 40}"
+                                formControlName="resourceDetails" [valuePrimitive]="true" (valueChange)="valueChange($event, 'resourceDetails')" [autoClose]="false">
+                            </kendo-multiselect>
+                        </div>
+                        <div fxFlex="calc(33% - 15px)" class="date-form-field-custom m-r-15 multiselect">
+                            <mat-label>{{'App.Dashboard.Roster.ClientsSelectionLabel' |
+                                translate}}</mat-label>
+                            <kendo-multiselect [data]="clientList" textField="userName" valueField="userId" [virtual]="{itemHeight: 40}"
+                                formControlName="clientDetails" [valuePrimitive]="true" (valueChange)="valueChange($event, 'clientDetails')" [autoClose]="false">
+                            </kendo-multiselect>
+                        </div>
+                        <div fxFlex="calc(33% - 15px)" class="date-form-field-custom multiselect">
+                            <mat-label>
+                                {{'App.Dashboard.Roster.ReviewApprovalView.StatusFilterLabel' | translate}}
+                            </mat-label>
+                                <kendo-dropdownlist [data]="shiftStatusList" textField="text"
+                                valueField="eventScheduleStatusName" formControlName="shiftFilteringStatus" [valuePrimitive]="true"></kendo-dropdownlist>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row">
+                        
+                        <div fxFlex="calc(33% - 15px)">                         
+                            <mat-checkbox class="m-y-15" fxFlex 
+                                formControlName="amendedShiftOnly">
+                                {{'App.Dashboard.Roster.ReviewApprovalView.AmendmentShifts' | translate}}</mat-checkbox>
+                        </div>
+                        <div fxFlex="calc(66% - 15px)">                         
+                            <mat-checkbox class="m-y-15" fxFlex 
+                                formControlName="isIncludeOvernightShifts">
+                                {{'App.Dashboard.Roster.ReviewApprovalView.IncludeOvernightShifts' | translate}}</mat-checkbox>
+                        </div>
+                    </div>
+                    <div class="btn-pane">
+                        <button mat-flat-button (click)="resetFiltrationParams()"
+                            class="btn-new-theme bg-color-white-new-theme m-b-10">
+                            {{'Shared.FormButtons.Clear' | translate}}
+                        </button>
+                        <button mat-flat-button (click)="getFilteredShifts(true)"
+                            class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                            {{'Shared.FormButtons.Apply' | translate}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <kendo-grid class="grid-height1 roster-approval-grid grid-new-theme" [data]="gridData" [selectable]="true" [rowClass]="rowCallback"
+            [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [columnMenu]="{filter: false}" [resizable]="true"
+            [sortable]="true" [filterable]="true" (dataStateChange)="dataStateChange($event)" (cellClick)="onCellClick($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column *ngxPermissionsOnly="['ShiftApproval']" width="40" [columnMenu]="false">
+                <ng-template kendoGridHeaderTemplate let-column let-columnIndex="columnIndex">
+                    <input type="checkbox" class="k-checkbox" [(ngModel)]="isAllChecked"
+                        (change)="selectAllFields($event)">
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <input type="checkbox" [(ngModel)]="dataItem.isSelected" *ngIf="dataItem.isApprovable"
+                    class="k-checkbox" (change)="selectShifts($event, dataItem)">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="clientType"
+                title="{{'App.Dashboard.Roster.ReviewApprovalView.ClientType' | translate}}" width="80"
+                [filterable]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span class="client-type-col" [matTooltip]="dataItem.clientType">{{dataItem.clientType}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="id" title="{{'App.Dashboard.Roster.ReviewApprovalView.ID' | translate}}"
+                width="70" [filterable]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span href="javascript:void(0)" class="grid-val-link" matTooltip="{{'App.Dashboard.Roster.ReviewApprovalView.ShiftIdTooltipMsg' | translate}}"
+                        (click)="openRosterViewByResource(dataItem.id)">{{dataItem.id}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="invoiceNo" [filterable]="false" [sortable]="false" [hidden]="true" width="150"
+            title="{{'App.Dashboard.Roster.ReviewApprovalView.#Invoice' | translate}}">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{(dataItem.invoiceNo && dataItem.invoiceNo !== '') ? dataItem.invoiceNo : 'N/A' }}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column [filterable]="false" title="{{'App.Dashboard.Roster.ReviewApprovalView.ApprovedDate' | translate}}"
+            field="approvedDateWithoutTime" width="120" filter="date" format="{0:dd/MM/yyyy}" [hidden]="true">
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{(dataItem.approvedDate && dataItem.approvedDate !== '') ? (dataItem.approvedDate | dateTimeFormat) : 'N/A'}}
+            </ng-template>
+        </kendo-grid-column>
+            <kendo-grid-column field="clients" title="{{'App.Dashboard.Roster.ReviewApprovalView.Client' | translate}}" width="140" [filterable]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div>
+                        {{ ((dataItem.clients && dataItem.clients.length) > 0) ? dataItem.clients[0]? dataItem.clients[0] : 'N/A' : 'N/A' }}
+                        <span class="split-records" *ngIf="dataItem.clients && dataItem.clients.length > 1"
+                            matTooltip="{{ dataItem.clients.slice(1).join(', ') }}">
+                            +{{ dataItem.clients.length - 1 }}
+                        </span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="resources" title="{{'App.Dashboard.Roster.ReviewApprovalView.Staff' | translate}}"
+                width="110" [filterable]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div>
+                        {{ dataItem.resources && dataItem.resources.length > 0 ? dataItem.resources[0] : 'N/A' }}
+                        <span class="split-records" *ngIf="dataItem.resources && dataItem.resources.length > 1"
+                            matTooltip="{{ dataItem.resources.slice(1).join(', ') }}">
+                            +{{ dataItem.resources.length - 1 }}
+                        </span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="subsidiaryName" title="{{'App.Dashboard.Roster.ReviewApprovalView.Subsidiary' | translate}}"
+                width="120" [filterable]="true">
+            </kendo-grid-column>
+            <kendo-grid-column field="clockInTime" title="{{'App.Dashboard.Roster.ReviewApprovalView.ClockIn' | translate}}"
+                width="120" [filterable]="false" [sortable]="false" [hidden]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div>
+                        {{ dataItem?.clockInTime?.length > 0 ? dataItem.clockInTime[0] : 'N/A' }}
+                        <span class="split-records" *ngIf="dataItem?.clockInTime?.length > 1"
+                            matTooltip="{{ dataItem.clockInTime.slice(1).join(', ') }}">
+                            +{{ dataItem.clockInTime.length - 1 }}
+                        </span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="clockOutTime" title="{{'App.Dashboard.Roster.ReviewApprovalView.ClockOut' | translate}}"
+                width="120" [filterable]="false"  [sortable]="false" [hidden]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div>
+                        {{ dataItem?.clockOutTime?.length > 0 ? dataItem.clockOutTime[0] : 'N/A' }}
+                        <span class="split-records" *ngIf="dataItem?.clockOutTime?.length > 1"
+                            matTooltip="{{ dataItem.clockOutTime.slice(1).join(', ') }}">
+                            +{{ dataItem.clockOutTime.length - 1 }}
+                        </span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="totalHour" title="{{'App.Dashboard.Roster.ReviewApprovalView.TotalHour' | translate}}"
+                width="120" [filterable]="false"  [sortable]="false" [hidden]="true">
+            </kendo-grid-column>
+            <kendo-grid-column field="requestedKM" title="{{'App.Dashboard.Roster.ReviewApprovalView.RequestedKM' | translate}}"
+                width="120" [filterable]="false"  [sortable]="false" [hidden]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div>
+                        {{ dataItem?.requestedKM?.length > 0 ? dataItem.requestedKM[0] : 'N/A' }}
+                        <span class="split-records" *ngIf="dataItem?.requestedKM?.length > 1"
+                            matTooltip="{{ dataItem.requestedKM.slice(1).join(', ') }}">
+                            +{{ dataItem.requestedKM.length - 1 }}
+                        </span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleStartDate"
+                title="{{'App.Dashboard.Roster.ReviewApprovalView.ShiftStart' | translate}}" width="120"
+                [filterable]="false">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.eventScheduleStartDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleEndDate"
+                title="{{'App.Dashboard.Roster.ReviewApprovalView.ShiftEnd' | translate}}" width="120"
+                [filterable]="false">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.eventScheduleEndDate | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="caseManagerName" [hidden]="true"
+                title="{{'App.Dashboard.Roster.ReviewApprovalView.CaseManager' | translate}}" width="120"
+                [filterable]="true">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div>
+                        {{ ((dataItem.caseManagerName && dataItem.caseManagerName.length) > 0) ? dataItem.caseManagerName[0]? dataItem.caseManagerName[0] : 'N/A' : 'N/A' }}
+                        <span class="split-records" *ngIf="dataItem.caseManagerName && dataItem.caseManagerName.length > 1"
+                            matTooltip="{{ dataItem.caseManagerName.slice(1).join(', ') }}">
+                            +{{ dataItem.caseManagerName.length - 1 }}
+                        </span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="shiftManagerName" [hidden]="true"
+                title="{{'App.Dashboard.Roster.ReviewApprovalView.ShiftManager' | translate}}" width="120"
+                [filterable]="true">
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleStatusName" [filterable]="true" width="110"
+                title="{{'App.Dashboard.Roster.ReviewApprovalView.Status' | translate}}" [sortable]="false">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter" [data]="getStatusList()" textField="text"
+                        valueField="eventScheduleStatusName">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [ngClass]="{'textcolor-invoiced': dataItem.isInvoiced, 
+                                            'textcolor-green': dataItem.eventScheduleStatusId == 13 && !dataItem.isInvoiced,                                            
+                                            'textcolor-orange': dataItem.eventScheduleStatusId != 13,
+                                            'textcolor-red': dataItem.eventScheduleStatusName == 'Rejected' || dataItem.eventScheduleStatusName == 'Cancelled'}">
+                            {{(dataItem.eventScheduleStatusName)}}
+                    </span>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

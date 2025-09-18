@@ -1,0 +1,60 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="column">
+    <div fxLayout="column">
+        <h2 class="m-b-15" fxFlex="100">{{'App.Dashboard.Settings.RegistrationGroup.RegistrationGroups' | translate }}
+        </h2>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20">
+            <div class="search-filter search-filter-landing">
+                <span><mat-icon>search</mat-icon></span><input #searchField matInput [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right" (input)="searchFilter($event.target.value)">
+            </div>
+            <div fxLayout="row wrap" fxLayoutAlign="space-between center">
+                    <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter" aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+                    <button *ngxPermissionsOnly="['RegistrationGroupCreate']" class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" (click)="openDialogCreateRegistrationGroup()" mat-flat-button
+                    name="account-info-add" type="button">{{'App.Dashboard.Settings.RegistrationGroup.Create' |
+                    translate }}</button>
+            </div>
+            <div class="modal-container" *ngIf="isOpened">
+                <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup">
+                    <div class="close-btn m-b-10" (click)="closeModal()"><mat-icon>close</mat-icon></div>
+                    <mat-form-field appearance="outline">
+                        <mat-label class="m-t-0">{{'App.Dashboard.Settings.RegistrationGroup.Name' | translate}}</mat-label>
+                        <input matInput type="text" placeholder="{{'App.Dashboard.Settings.RegistrationGroup.Name' | translate}}"
+                            formControlName="registrationName">
+                    </mat-form-field>
+                    <div class="date-form-field-custom m-b-15 multiselect" appearance="outline">                             
+                        <kendo-dropdownlist class="w-100pcnt h-50"  [data]="supportCategoryList"
+                            formControlName="supportCategoryName" [valuePrimitive]="true" 
+                            textField="label" valueField="value" [defaultItem]="defaultSupportCategory">
+                        </kendo-dropdownlist>
+                    </div>
+                    <div class="btn-pane">
+                        <button mat-flat-button (click)="resetFilterFormGroup()"
+                            class="fntcolor-white m-b-10 btn-bdr-radius new-theme-btn bg-color-secondary">
+    
+                            {{'Shared.FormButtons.Clear' | translate}}
+                        </button>
+                        <button mat-flat-button (click)="applyFilters()"
+                            class="bgcolor-blue fntcolor-white m-b-10 btn-bdr-radius new-theme-btn ">{{'Shared.FormButtons.Apply'
+                            |
+                            translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid-area" fxFlex="100">
+            <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+                [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true" [resizable]="true"
+                (dataStateChange)="dataStateChange($event)" (cellClick)="openDialogCreateRegistrationGroup($event.dataItem.id)" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                info: paginationConfig.info, 
+                previousNext : paginationConfig.previousNext, 
+                type: paginationConfig.type,
+                pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column field="registrationName" title="{{'App.Dashboard.Settings.RegistrationGroup.Name' | translate}}"
+                    width="300">
+                </kendo-grid-column>
+                <kendo-grid-column field="supportCategoryName"
+                    title="{{'App.Dashboard.Settings.RegistrationGroup.SupportCategory' | translate}}" width="150">
+                </kendo-grid-column>
+            </kendo-grid>
+        </div>
+    </div>
+</div>

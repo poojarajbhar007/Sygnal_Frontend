@@ -1,0 +1,18 @@
+.mat-dialog-header {
+
+    mat-icon {
+        cursor: pointer;
+    }
+}
+
+.mat-dialog-content {
+    display: block !important;
+
+    .error-text {
+        font-size: 0.9rem;
+    }
+}
+
+.mat-button-disabled {
+    opacity: 0.5;
+}

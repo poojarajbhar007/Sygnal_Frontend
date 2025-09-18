@@ -1,0 +1,47 @@
+﻿<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 *ngIf="isAdd" mat-dialog-title class="m-b-0">
+            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.AttachmentDialog.Title' | translate}}
+        </h2>
+        <h2 *ngIf="!isAdd" mat-dialog-title class="m-b-0">
+            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.AttachmentDialog.ViewTitle' | translate}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <div *ngIf="isAdd">
+        <mat-dialog-content [formGroup]="formGroup" fxLayout="column">
+            <kendo-upload #fileUploadItemDocument="kendoUpload" [autoUpload]="false" [restrictions]="uploadRestrictions"
+                          (select)="valueChange($event)"
+                          [multiple]="false"
+                          formControlName="fileAttachment"
+                          fxFlex="100" class="p-b-0 m-t-30">
+                <ng-template kendoUploadFileTemplate let-files let-state="state">
+                    <div *ngIf="!(files[0].validationErrors && files[0].validationErrors.length > 0)" class="p-y-5 p-r-5" fxLayout="row" fxLayoutAlign="center center">
+                        <div class="m-r-15">{{ files[0].name }}</div>
+                        <span class="grid-icon m-t-5"
+                                (click)="removeEventHandler(files)"
+                                [matTooltip]="'App.Dashboard.DynamicFormBuilder.Components.Attachments.RemoveAttachment' | translate">
+                            <mat-icon>delete</mat-icon>
+                    </span>
+                    </div>
+                </ng-template>
+            </kendo-upload>
+            <mat-error *ngIf="!isValid">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </mat-dialog-content>
+        <mat-dialog-actions fxLayoutAlign="space-between center">
+            <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-dialog-close [mat-dialog-close]="true">{{'Shared.FormButtons.Cancel' | translate}}</button>
+            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button" fxFlex="nogrow" (click)="add()">{{'Shared.FormButtons.AddLabel' | translate}}</button>
+        </mat-dialog-actions>
+    </div>
+    <div *ngIf="!isAdd">
+        <mat-dialog-content>
+            <div *ngFor="let item of attachment;let ac = index;">
+                <span (click)="viewItem(item)">{{item.name}}</span><button (click)="removeAttachment(ac)" class="remove-attachment"><mat-icon class="m-r-10 red-icon" title="Remove">cancel</mat-icon></button>
+            </div>
+        </mat-dialog-content>
+        <mat-dialog-actions fxLayoutAlign="space-between center">
+            <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-dialog-close [mat-dialog-close]="true">{{'Shared.FormButtons.Cancel' | translate}}</button>
+            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button" fxFlex="nogrow" (click)="apply()">{{'Shared.FormButtons.Apply' | translate}}</button>
+        </mat-dialog-actions>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+<div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{ data.title | translate }}</h2>
+        <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="client-create-dialog" fxLayout="column">
+        <h3 class="client-tab-head m-t-0" *ngIf="data.clientTypeId && data.clientTypeId != 0">{{'App.Dashboard.ClientSearch.ClientType' | translate}}</h3>
+        <div class="client-error-msg" *ngIf="data.clientTypeId == 0" fxFlex="100" fxLayout="column" fxLayoutAlign="center center">
+            <h3>{{'App.Dashboard.ClientManage.ClientTypeMissingMsg' | translate}}</h3>
+        </div>
+        <mat-tab-group class="client-type-tab" [ngClass]="(data.clientId > 0 || data.clientTypes.length <= 3) ? 'tabs-start' : ''" [(selectedIndex)]="tabIndex" (selectedTabChange)="tabClick($event)">
+            <mat-tab *ngIf="((data.clientTypeId && data.clientTypeId === clientTypes.cdc) || !isEdit) && isEnableAgedCare">
+                <ng-template mat-tab-label>
+                    <img *ngIf="data.clientTypeId === clientTypes.cdc || tabIndex === 0; else AgedCareTemplate" src="../../../../assets/images/aged-care-white.svg">
+                    <ng-template #AgedCareTemplate>
+                        <img src="../../../../assets/images/aged-care-black-icon.svg">
+                    </ng-template>
+                    <span>{{ agedCareText }}</span>
+                </ng-template>
+                <app-client-aged-care-form [formHeaderId]="formHeaderId" [formHeaderAnswersId]="formHeaderAnswersId"  [clientType]="data.clientType" 
+                    [clientId]="data.clientId" (clientCreated)="clientCreated()" [subsidiaries]="data.subsidiaries" [referenceDataList]="data.referenceDataList" [maritalStatuses]="data.maritalStatuses" [genderStatuses]="data.genders" [tabIndex]="tabIndex" [participatioContributionCategory]="data.participatioContributionCategory"></app-client-aged-care-form>
+            </mat-tab>
+            <mat-tab *ngIf="((data.clientTypeId && data.clientTypeId === clientTypes.ndis) || !isEdit) && isEnableNdis">
+                <ng-template mat-tab-label>
+                    <img *ngIf="data.clientTypeId === clientTypes.ndis || tabIndex === 1; else NDISTemplate" src="../../../../assets/images/ndis-white.svg">
+                    <ng-template #NDISTemplate>
+                        <img src="../../../../assets/images/ndis-black-icon.svg">
+                    </ng-template>
+                    <span>{{ ndisText }}</span>
+                </ng-template>
+                <app-client-ndis-form [formHeaderId]="formHeaderId" [formHeaderAnswersId]="formHeaderAnswersId" [clientType]="data.clientType"
+                    [subsidiaries]="data.subsidiaries" [clientId]="data.clientId" (clientCreated)="clientCreated()" [maritalStatuses]="data.maritalStatuses" [genderStatuses]="data.genders" [tabIndex]="tabIndex"></app-client-ndis-form>
+            </mat-tab>
+            <mat-tab *ngIf="((data.clientTypeId && data.clientTypeId === clientTypes.icare) || !isEdit) && isEnableICare">
+                <ng-template mat-tab-label>
+                    <img *ngIf="data.clientTypeId === clientTypes.icare || tabIndex === 2; else ICareTemplate" src="../../../../assets/images/icare-white.svg">
+                    <ng-template #ICareTemplate>
+                        <img src="../../../../assets/images/icare-black-icon.svg">
+                    </ng-template>
+                    <span>{{ iCareText }}</span>
+                </ng-template>
+                <app-client-icare-form [formHeaderId]="formHeaderId" [formHeaderAnswersId]="formHeaderAnswersId" [clientType]="data.clientType"
+                    [subsidiaries]="data.subsidiaries" [clientId]="data.clientId" (clientCreated)="clientCreated()" [maritalStatuses]="data.maritalStatuses" [genderStatuses]="data.genders" [tabIndex]="tabIndex" [clientTypeName]="iCareText"></app-client-icare-form>
+            </mat-tab>
+            <mat-tab *ngIf="((data.clientTypeId && data.clientTypeId === clientTypes.private) || !isEdit) && isEnablePrivate">
+                <ng-template mat-tab-label>
+                    <img *ngIf="data.clientTypeId === clientTypes.private || tabIndex === 3; else privateTemplate" src="../../../../assets/images/private-white.svg">
+                    <ng-template #privateTemplate>
+                        <img src="../../../../assets/images/private-black-icon.svg">
+                    </ng-template>
+                    <span>{{ privateText }}</span>
+                </ng-template>
+                <app-client-private-form [formHeaderId]="formHeaderId" [formHeaderAnswersId]="formHeaderAnswersId" [clientType]="data.clientType"
+                    [subsidiaries]="data.subsidiaries" [clientId]="data.clientId" (clientCreated)="clientCreated()" [maritalStatuses]="data.maritalStatuses" [genderStatuses]="data.genders" [tabIndex]="tabIndex" [clientCategories]="data.clientCategories"></app-client-private-form>
+            </mat-tab>
+        </mat-tab-group>
+    </mat-dialog-content>
+</div>

@@ -1,0 +1,76 @@
+@use '@angular/material' as mat;
+@use 'hcc-pallet' as hcc;
+// Includes non-theme styles for core.
+@include mat.core();
+
+//custom color palette
+
+$hcc-blue: (50 : #e1f6f9, 100 : #b3e9f0, 200 : #80dae6, 300 : #3d559d, 400 : #3d559d, 500 : #3d559d, 600 : #3d559d, 700 : #3d559d, 800 : #3d559d, 900 : #3d559d, A100 : #d7f6ff, A200 : #a4ebff, A400 : #71e1ff, A700 : #58dbff, contrast: (50 : #000000, 100 : #000000, 200 : #000000, 300 : #000000, 400 : #000000, 500 : #000000, 600 : #ffffff, 700 : #ffffff, 800 : #ffffff, 900 : #ffffff, A100 : #000000, A200 : #000000, A400 : #000000, A700 : #000000, ));
+
+$hcc-green: (50 : #eef6e8, 100 : #d4e9c5, 200 : #b8da9f, 300 : #9ccb78, 400 : #86bf5b, 500 :#3d559d, 600 : #69ad38, 700 : #5ea430, 800 : #549c28, 900 : #428c1b, A100 : #d7ffc5, A200 : #b4ff92, A400 : #91ff5f, A700 : #80ff46, contrast: ( 50 : #000000, 100 : #000000, 200 : #000000, 300 : #000000, 400 : #000000, 500 : #000000, 600 : #000000, 700 : #000000, 800 : #ffffff, 900 : #ffffff, A100 : #000000, A200 : #000000, A400 : #000000, A700 : #000000, ));
+
+$hcc-palette: (blue:#3d559d, blue2: #3d559d, lightblue:#e5fafd, darkblue: #0d3e62, red: #ed3434, darkred:#ac0000, green: #71b43e, green2: #92d050, white: white, grey1:#f6f6f6, grey2:#868686, grey3:#3b3b3b, grey4: #fbfbfb, grey5: #E0E0E0, grey6: #6a6a6a, grey7:#b1b1b1, orange: #f5a800);
+
+@each $name, $value in hcc.$hcc-palette {
+    .bgcolor-#{"" + $name} {
+        background-color: $value !important;
+    }
+}
+
+@each $name, $value in hcc.$hcc-palette {
+    .fntcolor-#{"" + $name} {
+        color: $value !important;
+    }
+}
+
+//viewport sizes
+$xs-max-w: '599px';
+$sm-max-w: '959px';
+$md-max-w: '1279px';
+$lg-max-w: '1919px';
+
+$xs-min-w: '600px';
+$sm-min-w: '960px';
+$md-min-w: '1280px';
+$lg-min-w: '1920px';
+
+// // Defines a theme.
+$hcc-primary: mat.m2-define-palette($hcc-blue, 500, 700, 800);
+$hcc-accent: mat.m2-define-palette($hcc-green, 500, A100, A400);
+$hcc-warn: mat.m2-define-palette(mat.$m2-red-palette);
+
+$theme: mat.m2-define-light-theme((
+    color: (
+        primary: $hcc-primary,
+        accent: $hcc-accent,
+        warn: $hcc-warn,
+    ),
+    typography: mat.m2-define-typography-config(),
+    density: 0,
+));
+
+@mixin mat-form-field-theme($theme) {
+
+    $foreground: map-get($theme, foreground);
+    $is-dark-theme: map-get($theme, false);
+
+    // Label colors. Required is used for the `*` star shown in the label.
+    $label-color: mat-color(map-get($foreground, secondary-text));
+
+    .mat-form-field-label {
+        color: $label-color;
+    }
+
+    ::placeholder{
+        color: $label-color;
+    }
+}  
+
+@include mat-form-field-theme($theme);
+
+$primary-color: #3d559d;
+$secondary-color: #F0F6FF;
+$button-font-color: #ffffff;
+$primary-title-color: #0C46A9;
+$primary-text-color: #000000;
+$link-color: #3d559d;

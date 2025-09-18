@@ -1,0 +1,76 @@
+﻿<mat-sidenav-container fullscreen>
+    <div class="landing-wrapper">
+        <mat-toolbar class="hcc-container bgcolor-white" fxLayout="row">
+            <a routerLink="./home"><img class="hcc-logo" fxFlex="220px" src="../../../assets/images/logo/logo-sygnal.png" /></a>
+            <span fxFlex></span>
+            <a class="page-link" routerLink="/public/home" routerLinkActive="is-active" fxHide.lt-md> Home </a>
+            <a class="page-link submenu-items" routerLinkActive="is-active" fxHide.lt-md>Features <mat-icon>keyboard_arrow_down</mat-icon>
+                <div class="submenu">
+                    <div class="submenu-item">
+                        <a routerLink="/public/client-management">CRM - Client Management</a>
+                    </div>
+                    <!-- <div class="submenu-item">
+                        <a routerLink="/public/quality-and-compliance">Quality and Compliance</a>
+                    </div> -->
+                    <div class="submenu-item">
+                        <a routerLink="/public/rostering-time-sheeting">Rostering/Time Sheeting</a>
+                    </div>
+                    <div class="submenu-item">
+                        <a routerLink="/public/billing-invoicing">Billing/Invoicing</a>
+                    </div>
+                    <!-- <div class="submenu-item">
+                        <a routerLink="/public/payroll">Payroll</a>
+                    </div> -->
+                    <!-- <div class="submenu-item">
+                        <a>Sygnal App</a>
+                    </div>
+                    <div class="submenu-item">
+                        <a>Incident Management</a>
+                    </div>
+                    <div class="submenu-item">
+                        <a>Client Portal</a>
+                    </div>
+                    <div class="submenu-item">
+                        <a>HR</a>
+                    </div> -->
+
+                </div>
+            </a>
+            <a class="page-link submenu-items" routerLinkActive="is-active" fxHide.lt-md>
+                Solutions  <mat-icon>keyboard_arrow_down</mat-icon>
+                <div class="submenu">
+                    <div class="submenu-item">
+                        <a routerLink="/public/solutions/integration-services"> Integration Services</a>
+                    </div>
+                </div>
+            </a>
+            <a class="page-link contact-us-link" routerLink="/public/contactus" routerLinkActive="is-active" fxHide.lt-md>Contact Us</a>
+            <span fxFlex="100px" fxFlex.md="0" fxHide.lt-md></span>
+            <button mat-button class="bgcolor-amber fntcolor-white" routerLink="../auth/login" routerLinkActive="is-active" fxHide.lt-md>Login</button>
+            <i class="hamburger fa fa-bars" fxHide.gt-sm *ngIf="!hamburgerMenuOpened" (click)="hamburgerMenuOpened = !hamburgerMenuOpened"></i>
+            <i class="hamburger fa fa-close" fxHide.gt-sm *ngIf="hamburgerMenuOpened" (click)="hamburgerMenuOpened = !hamburgerMenuOpened"></i>
+        </mat-toolbar>
+        <div id="page-content">
+            
+            <mat-list [ngClass]="{'open':hamburgerMenuOpened, 'mobile-menu': true}" fxHide.gt-sm>
+                <mat-list-item> <a routerLink="../auth/login">Features
+
+                </a></mat-list-item>
+                <mat-list-item class="submenu"> <a routerLink="/public/client-management"> CRM - Client Management</a></mat-list-item>
+                <!-- <mat-list-item class="submenu"> <a routerLink="/public/solutions/integration-services"> Quality and Compliance</a></mat-list-item> -->
+                <mat-list-item class="submenu"> <a routerLink="/public/rostering-time-sheeting"> Rostering/Time Sheeting</a></mat-list-item>
+                <mat-list-item class="submenu"> <a routerLink="/public/billing-invoicing"> Billing/Invoicing</a></mat-list-item>
+                <!-- <mat-list-item class="submenu"> <a routerLink="/public/payroll"> Payroll</a></mat-list-item> -->
+                <!-- <mat-list-item class="submenu"> <a routerLink="/public/solutions/integration-services"> Sygnal App</a></mat-list-item>
+                <mat-list-item class="submenu"> <a routerLink="/public/solutions/integration-services"> Incident Management</a></mat-list-item>
+                <mat-list-item class="submenu"> <a routerLink="/public/solutions/integration-services"> Client Portal</a></mat-list-item>
+                <mat-list-item class="submenu"> <a routerLink="/public/solutions/integration-services"> HR</a></mat-list-item> -->
+                <mat-list-item> <a routerLink="/public/home">Solutions</a></mat-list-item>
+                <mat-list-item class="submenu"> <a routerLink="/public/solutions/integration-services"> Integration Services</a></mat-list-item>
+                <mat-list-item> <a routerLink="../public/contactus">Contact Us</a> </mat-list-item>
+                <mat-list-item> <a routerLink="../auth/login">Login</a></mat-list-item>
+            </mat-list>
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</mat-sidenav-container>

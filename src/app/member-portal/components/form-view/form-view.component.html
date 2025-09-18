@@ -1,0 +1,109 @@
+﻿<div *ngIf="!formHeaderId">
+    <div fxLayout="row wrap" fxLayoutAlign="center">
+        {{'App.Dashboard.DynamicFormBuilder.Common.WarningMessage.FormIsNotConfigured' | translate}}</div>
+</div>
+<div class="hcc-page-wrapper" *ngIf="formHeaderId">
+    <div class="p-b-5" fxLayout="row wrap" fxLayoutAlign="end center" fxLayoutGap="15px" *ngIf="isShowButtonPanel">
+        <button *ngIf="isShowButton" class="back-btn bgcolor-white fntcolor-grey3 p-l-15" (click)="navigateToBack()"
+            mat-flat-button type="button">
+            <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate }}
+        </button>
+        <span fxFlex></span>
+        <form-view-action-directive *ngIf="isFormActionsEnabled" [id]="id" [formHeaderId]="formHeaderId"
+            [inputParams]="{isViewMode: isView, referenceId : referenceId, userType: 1}" [formGroup]="formBuilderForm"
+            (saveClick)="save()" (cancelClick)="cancel()" (submitClick)="submit()">
+
+        </form-view-action-directive>
+    </div>
+    <div fxLayout="row wrap" fxLayoutAlign="start center" [formGroup]="formBuilderForm"
+        *ngIf="formBuilderForm.value.isCreatedAllowed">
+        <h3 fxFlex="100">{{formBuilderForm.value.formName}} {{inputParams['versionDisplay']}}</h3>
+    </div>
+    <div class="hcc-form hcc-form-custom1" [formGroup]="formBuilderForm" fxLayout="row wrap">
+
+
+        <mat-accordion class="m-y-5" fxFlex="100" fxLayout="row wrap">
+            <div formArrayName="formHeaderSection"
+                *ngFor="let sectionForm of formBuilderForm['controls'].formHeaderSection['controls']; let i = index; first as isFirst;"
+                fxFlex="100" [fxFlexOrder]="expPnlOrder[i]">
+
+                <mat-expansion-panel [formGroupName]="i" [expanded]="isFirst" *ngIf="sectionForm.value.isVisible"
+                    hideToggle="true">
+                    <mat-expansion-panel-header class="custom-header">
+                        <mat-panel-title>
+                            <div *ngIf="!sectionForm.valid && !sectionForm.disabled" class="m-r-10 m-t-5"><mat-icon [matTooltip]="'App.Dashboard.FormBuilder.ToolTips.FillAllTheRequiredFields' | translate" class="fntcolor-red">error</mat-icon></div>
+                            {{sectionForm.value.sectionName}}
+                            <mat-spinner diameter="25" *ngIf="!sectionForm.value.isComponentRetrieved"></mat-spinner>
+                            <span class="m-r-10">
+                                <button *ngIf="isShowEditButton"
+                                    class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button
+                                    name="account-info-add" type="button"
+                                    (click)="$event.stopPropagation();">{{'Shared.FormButtons.Edit' |
+                                    translate }}</button>
+                            </span>
+                            <span class="material-icons">expand_more</span>
+
+                        </mat-panel-title>
+
+                    </mat-expansion-panel-header>
+                    <div fxFlex="100" fxLayout="row" formArrayName="formHeaderViewSectionComponent"
+                        ng-click="$event.stopPropagation();" class="content">
+                        <div fxFlex="100" fxLayout="row wrap">
+                            <div fxFlex="100"
+                                *ngFor="let component of sectionForm['controls'].formHeaderViewSectionComponent['controls']; let j=index"
+                                [ngClass]="[(j%2 === 0) ? 'second-field' : '', component.value.formComponentId == 1 || component.value.formComponentId == 5 || component.value.formComponentId == 6 || component.value.formComponentId == 15 ? 'form-field-outer' : '']">
+                                <div fxFlex="100" [formGroupName]="j" *ngIf="component.value.isVisible"
+                                    fxLayout="row wrap">
+                                    <text-directive fxFlex="100" *ngIf="component.value.formComponentId == 1"
+                                        [component]="component" [isClientForm]="isClientForm"  [isFormSubmitted]="isFormSubmitted"></text-directive>
+                                    <text-area-directive fxFlex="100" *ngIf="component.value.formComponentId == 2"
+                                        [component]="component" [isClientForm]="isClientForm" [isFormSubmitted]="isFormSubmitted"></text-area-directive>
+                                    <date-picker-directive fxFlex="100" *ngIf="component.value.formComponentId == 3"
+                                        [component]="component" [isClientForm]="isClientForm" [isFormSubmitted]="isFormSubmitted"></date-picker-directive>
+                                    <signature-pad-form-directive *ngIf="component.value.formComponentId == 4"
+                                        fxFlex="nogrow" [value]="component" [inputParams]="inputParams"
+                                        [isClientForm]="isClientForm" [isFormSubmitted]="isFormSubmitted"></signature-pad-form-directive>
+                                    <choice-single-selection-directive fxFlex="100"
+                                        *ngIf="component.value.formComponentId == 5" [component]="component"
+                                        (event)="retrieveFormComponents($event)"
+                                        [isClientForm]="isClientForm" [isFormSubmitted]="isFormSubmitted"></choice-single-selection-directive>
+                                    <choice-multiple-selection-directive fxFlex="100"
+                                        *ngIf="component.value.formComponentId == 6" [component]="component"
+                                        [isClientForm]="isClientForm" [isFormSubmitted]="isFormSubmitted"></choice-multiple-selection-directive>
+                                    <app-agreement-price-list fxFlex="100" *ngIf="component.value.formComponentId == 7"
+                                        [formGroup]="formBuilderForm"
+                                        [inputParams]="{isOneOffPriceList : false}"></app-agreement-price-list>
+                                    <app-agreement-general fxFlex="100" *ngIf="component.value.formComponentId == 8"
+                                        [formGroup]="formBuilderForm"></app-agreement-general>
+                                    <statement-directive fxFlex="100" *ngIf="component.value.formComponentId == 9"
+                                        [component]="component"></statement-directive>
+                                    <grid-directive fxFlex="100" *ngIf="component.value.formComponentId == 10"
+                                        [component]="component" [isClientForm]="isClientForm" [isFormSubmitted]="isFormSubmitted"></grid-directive>
+                                    <address-directive fxFlex="100" *ngIf="component.value.formComponentId == 11"
+                                        [component]="component" [inputParams]="inputParams"
+                                        [isClientForm]="isClientForm" [isFormSubmitted]="isFormSubmitted"></address-directive>
+                                    <attachments-directive fxFlex="100" *ngIf="component.value.formComponentId == 12"
+                                        [component]="component" [isClientForm]="isClientForm" [isFormSubmitted]="isFormSubmitted"></attachments-directive>
+                                    <item-directive fxFlex="100" *ngIf="component.value.formComponentId == 13"
+                                        [component]="component" [inputParams]="inputParams"
+                                        [isClientForm]="isClientForm"></item-directive>
+                                    <app-agreement-summary-table fxFlex="100"
+                                        *ngIf="component.value.formComponentId == 14"
+                                        [formGroup]="formBuilderForm"></app-agreement-summary-table>
+                                    <image-directive fxFlex="100" *ngIf="component.value.formComponentId == 15"
+                                        [component]="component" [isClientForm]="isClientForm" [isFormSubmitted]="isFormSubmitted"></image-directive>
+                                    <app-agreement-price-list fxFlex="100" *ngIf="component.value.formComponentId == 16"
+                                        [formGroup]="formBuilderForm"
+                                        [inputParams]="{isOneOffPriceList : true}"></app-agreement-price-list>
+                                    <birth-date-picker-directive fxFlex="100"
+                                        *ngIf="component.value.formComponentId == 17" [component]="component"
+                                        [isClientForm]="isClientForm" [isFormSubmitted]="isFormSubmitted"></birth-date-picker-directive>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+            </div>
+        </mat-accordion>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+﻿<div fxFlex="100" fxLayout="row wrap" class="login-bg" fxLayoutAlign="space-between center" fxLayout.sm="column">
+    <div fxFlex="63" fxFlex.md="50" fxFlex.sm="100" fxFlex.xs="100">
+        <app-common-auth></app-common-auth>
+    </div>
+    <div class="login-content reset-content" fxFlex="37" fxFlex.md="50" fxFlex.sm="100" fxFlex.xs="100">
+        <div class="login-form hcc-page-wrapper">
+            <div id="page-content" class="hcc-form" [formGroup]="parentForm" (keydown.enter)="validateOtp()">
+                <div class="login-form hcc-page-wrapper">
+                    <h3 class="m-b-30">{{'App.Auth.Login.OTPPage.AuthenticationCodeVerification' | translate }}</h3>
+                    <h4 class="m-b-30" [innerHtml]="'App.Auth.Login.OTPPage.OTPContent' | translate"></h4>
+                    <div>
+                        <mat-form-field appearance="outline">
+                            <mat-label>{{'App.Auth.Login.OTPPage.AuthenticationCode' | translate }}</mat-label>
+                            <input matInput id="otp" name="otp" formControlName="otp"
+                                placeholder="{{'App.Auth.Login.OTPPage.AuthenticationCode' | translate}}" maxlength="10" autofocus>
+                            <div class="icon"><img src="../../../assets/images/password-icon.svg"></div>
+                            <mat-error>
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="p-t-0 p-b-0" fxLayout="row">
+                        <button id="btn_login"
+                            class="bgcolor-blue fntcolor-white m-y-15 dialog-btn btn-bdr-radius new-theme-btn"
+                            type="submit" mat-flat-button (click)="validateOtp()"
+                            fxFlex="100">{{'App.Auth.Login.OTPPage.btnVerify' | translate
+                            }}</button>
+                    </div>
+                    <div class="p-t-0 p-b-0" fxLayout="column" fxLayoutAlign="start center">
+                        <p>
+                            <span [innerHtml]="'App.Auth.Login.OTPPage.ResendContent' | translate"
+                                class="resend-content"></span>
+                            <button (click)="resend()" class="fntcolor-blue m-b-15" [disabled]="!isResendEnable"
+                                id="resend-otp">{{'App.Auth.Login.OTPPage.Resend' | translate
+                                }}</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+﻿
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.DynamicStatus.Create.EditStatusSequence' | translate}}{{ ' (' + statusTypeName ? statusTypeName : '' + ')' }}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+<mat-dialog-content>
+    <div class="hcc-page-wrapper" fxLayout="row" fxLayoutGap="15px">
+        <div fxFlex="100">
+            <div fxLayout="column">
+            <div cdkDropList
+                 [cdkDropListData]="statusList"
+                 class="example-list"
+                 (cdkDropListDropped)="drop($event)">
+                <div class="example-box" *ngFor="let item of statusList" cdkDrag>{{item.employeeStatus}}</div>
+            </div>
+        </div>
+    </div>
+</div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+        <div>
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button
+            type="button" mat-dialog-close>
+            {{'Shared.FormButtons.Cancel' |
+            translate}}
+        </button>
+        </div>
+        <div>
+            <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn" (click)="saveStatusSequence()" mat-flat-button type="button">
+                {{'Shared.FormButtons.Save' | translate }}
+            </button>
+        </div>
+    </div>
+</mat-dialog-actions>
+</div>
+
+

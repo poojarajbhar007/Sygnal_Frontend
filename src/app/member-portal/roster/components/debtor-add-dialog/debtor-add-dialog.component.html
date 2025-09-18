@@ -1,0 +1,48 @@
+﻿<div fxLayout="row wrap" fxFlex="100">
+    <div fxLayout="row" fxFlex="100">
+        <div fxFlex="100" fxLayoutAlign="left center">
+            <h2 mat-dialog-title class="m-b-20 pb-0">{{'App.Dashboard.Roster.DebtorDialog.Title' | translate}}</h2>
+        </div>
+    </div>
+    <div [formGroup]="formGroup" fxFlex="100">
+        <mat-dialog-content fxLayout="column">
+            <div fxFlex="100" fxLayout="column" class="m-t-15 debtor-pay" *ngIf="false">
+                <label>{{'App.Dashboard.Roster.DebtorDialog.PaidOption' | translate}}</label>
+                <mat-form-field appearance="outline" fxFlex="100">
+                    <mat-select (selectionChange)="paymentChange($event)" formControlName="agreementPaymentMethodId" name="agreementPaymentMethodId"
+                                id="agreementPaymentMethodId" fxFlex="100">
+                        <mat-option [value]="">
+                            {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                        </mat-option>
+                        <mat-option *ngFor="let option of agreementPaymentMethods" [value]="option.value  * 1">
+                            {{option.name}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="formGroup.get('agreementPaymentMethodId').touched && formGroup.get('agreementPaymentMethodId').invalid">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="100" fxLayout="column" class="m-b-30">
+                <label class="kendo-title">{{'App.Dashboard.Roster.DebtorDialog.Debtor' | translate}}</label>
+                    <kendo-dropdownlist class="w-100pcnt h-47" [data]="debtors" 
+                                        formControlName="debtorId"
+                                        [textField]="'name'"
+                                        [valueField]="'id'"
+                                        isRequired="true"
+                                        [filterable]="true"
+                                        [valuePrimitive]="true"
+                                        (filterChange)="debtorFilterChange($event)"        
+                                        (selectionChange)="debtorSelectionChange($event)">
+                    </kendo-dropdownlist>
+                    <mat-error *ngIf="formGroup.get('debtorId').touched && formGroup.get('debtorId').invalid && formGroup.get('debtorId').errors?.required">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+</div>
+        </mat-dialog-content>
+        <mat-dialog-actions fxLayoutAlign="end">
+            <button mat-flat-button *ngIf="formEnabled" class="bgcolor-grey2 fntcolor-white m-l-15" mat-dialog-close [mat-dialog-close]="true" cdkFocusInitial><mat-icon class="m-r-10">close</mat-icon>{{'Shared.FormButtons.Close' | translate}}</button>
+            <button *ngIf="formEnabled" class="bgcolor-blue fntcolor-white" mat-flat-button type="button" fxFlex="nogrow" (click)="add()"><i class="fa fa-plus m-r-10" aria-hidden="true"></i>{{'Shared.FormButtons.AddLabel' | translate}}</button>
+        </mat-dialog-actions>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+<mat-dialog-content class="hcc-dialog" fxLayout="row wrap">
+    <div fxLayout="column">
+        <h2 mat-dialog-title>Field List</h2>
+    <div class="grid-area m-b-15" fxLayout="row wrap" fxFlex="100">
+        <kendo-grid class="grid-new-theme" [data]="gridData"
+                    [selectable]="selectableSettings"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [sort]="state.sort"
+                    [filter]="state.filter"
+                    [sortable]="true"
+                    [filterable]="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="displayName" title="Field Name" width="90">
+            </kendo-grid-column>
+            <kendo-grid-column field="isStatic" title="Static Field" width="90">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter"
+                                            [data]="formStatus"
+                                            textField="name"
+                                            valueField="isStatic">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span> {{(dataItem.isStatic == false?'No':'Yes')}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-command-column width="200">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button [ngClass]="{
+                            'bgcolor-blue':!dataItem.itemSelected,
+                            'fntcolor-white':!dataItem.itemSelected,
+                            'bgcolor-white':dataItem.itemSelected,
+                            'fntcolor-blue':dataItem.itemSelected}"
+                            (click)="selectItem(dataItem)"
+                            [ngStyle]="{'width':'150px'}"
+                            mat-flat-button name="account-info-add" id="account-info-add" type="button">
+                        Select
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div> 
+<div fxFlex="100" fxFlex.xs="100" fxLayout="row" fxLayoutAlign="end center">
+    <button mat-flat-button class="bgcolor-grey2 fntcolor-white m-r-10" mat-dialog-close [mat-dialog-close]="true"><mat-icon class="m-r-10">close</mat-icon>{{'Shared.FormButtons.Close' | translate}}</button>
+</div>
+</div>
+</mat-dialog-content>

@@ -1,0 +1,19 @@
+:host .k-actions-buttons {
+  display: none
+}
+
+.custom-margin {
+  margin-top: 15px; 
+}
+
+@media (max-width: 767px) {
+  .custom-margin {
+      margin-right: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .custom-margin {
+      margin-top: 0;
+  }
+}

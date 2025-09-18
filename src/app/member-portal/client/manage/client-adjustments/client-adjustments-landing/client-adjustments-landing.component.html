@@ -1,0 +1,284 @@
+<div fxFlex="100" class="m-t-15">
+    <div class="transactions-grid landing-page-new-theme" fxFlex="100">
+        <div class="search-panel-sec m-b-15 search-revamp">
+            <div class="grip-upper">
+                <div fxLayout="row wrap" flexLayoutAlign="center center">
+                    <div class="search-filter">
+                        <span><mat-icon>search</mat-icon></span><input #searchField matInput formControlName="email"
+                            [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right"
+                            (input)="searchFilter($event.target.value)">
+                    </div>
+                    <div class="slide-toggle m-l-15" fxLayout="column" fxLayoutAlign="center center">
+                        <mat-slide-toggle class="m-b-10 show-all-toggle" [checked]="showAll"
+                            (change)="showAllChange($event)">{{'App.Dashboard.ClientManage.Adjustments.ShowAll' |
+                            translate}}</mat-slide-toggle>
+                    </div>
+                </div>
+                <div class="search-section">
+                    <span class="filter-btn p-x-20" (click)="toggleFilterModal()"><i class="fa fa-filter"
+                            aria-hidden="true"></i><i *ngIf="isFilterApplied" ngClass="fa fa-check-circle" aria-hidden="true"></i></span>
+                    <button *ngxPermissionsOnly="['CreateAdjustment']" [disabled]="!clientData.clientStatus" mat-flat-button class="btn-new-theme bg-color-blue-new-theme"
+                        (click)="openDialogClientAdjustmentsCreateComponent()">{{'App.Dashboard.ClientSearch.Create' |
+                        translate}}</button>
+                </div>
+            </div>
+            <div class="modal-container modal-revamp" *ngIf="isOpened">
+                <div class="hcc-form hcc-form-custom1 create-client-forms modal-forms" [formGroup]="filterFormGroup" fxLayout="column" fxFlex="100">
+                    <div class="close-btn" (click)="toggleFilterModal()"><mat-icon>close</mat-icon></div>
+                    <div fxFlex="100" fxLayout="row">
+                        <div fxFlex="calc(50% - 15px)" class="date-form-field-custom m-r-15" appearance="outline">
+                            <mat-label class="m-t-0">{{'App.Dashboard.ClientManage.Adjustments.AdjustmentType' |
+                                translate}}</mat-label>
+                            <kendo-dropdownlist class="w-100pcnt h-50" [defaultItem]="defaultAdjustmemt" [data]="adjustmentTypesArray" formControlName="adjustmentType">
+                            </kendo-dropdownlist>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" class="date-form-field-custom" appearance="outline">
+                            <mat-label class="m-t-0">{{'App.Dashboard.ClientManage.Adjustments.AdjustmentDate' |
+                                translate}}</mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" [(value)]="date" format="dd/MM/yyyy" name="date"
+                                formControlName="date"></kendo-datepicker>
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxFlex="100">
+                        <mat-form-field fxFlex="calc(50% - 15px)" class="m-r-15" appearance="outline">
+                            <mat-label>{{'App.Dashboard.ClientManage.Adjustments.AdjustmentID' |
+                                translate}}</mat-label>
+                            <input matInput type="text" formControlName="fullId" />
+                        </mat-form-field>
+                        <mat-form-field fxFlex="calc(50% - 15px)" appearance="outline">
+                            <mat-label>{{'App.Dashboard.ClientManage.Adjustments.ShiftID' |
+                                translate}}</mat-label>
+                            <input matInput type="number" formControlName="shiftId" />
+                        </mat-form-field>
+                    </div>
+                    <div class="btn-pane">
+                        <button mat-flat-button (click)="resetFilter()"
+                            class="btn-new-theme bg-color-white-new-theme m-b-10">
+                            {{'Shared.FormButtons.Clear' | translate}}
+                        </button>
+                        <button mat-flat-button (click)="applyFilter()"
+                            class="btn-new-theme bg-color-blue-new-theme m-b-10">
+                            {{'Shared.FormButtons.Apply' | translate}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <kendo-grid class="grid-height2 grid-new-theme shift-grid-custom" [data]="gridData" [selectable]="true"
+            [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [columnMenu]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+            info: paginationConfig.info,
+            previousNext : paginationConfig.previousNext,
+            type: paginationConfig.type,
+            pageSizes: paginationConfig.pageSizes}" (detailExpand)="onExpand($event)" [resizable]="true">
+            <kendo-grid-column width="60" title="ID" field="id">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span class="client-name">{{dataItem.fullId}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column width="150"
+                title="{{'App.Dashboard.ClientManage.Adjustments.AdjustmentDate' | translate}}" field="adjustmentDate">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.adjustmentDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column width="70" title="{{'App.Dashboard.ClientManage.Adjustments.ShiftID' | translate}}"
+                field="hccTEventScheduleId">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span *ngIf="dataItem.hccTEventScheduleId; else naTemplate"
+                        class="shift-id">{{dataItem.hccTEventScheduleId}}</span>
+                    <ng-template #naTemplate>N/A</ng-template>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column width="120" title="{{'App.Dashboard.ClientManage.Adjustments.ResourceName' | translate}}"
+                field="resourceNames">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span *ngIf="dataItem.resourceNames; else naTemplate"
+                        class="shift-id">{{dataItem.resourceNames}}</span>
+                    <ng-template #naTemplate>N/A</ng-template>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column width="120" title="{{'App.Dashboard.ClientManage.Adjustments.ItemAdjusted' | translate}}"
+                field="typeDescription">
+            </kendo-grid-column>
+            <kendo-grid-column width="180"
+                title="{{'App.Dashboard.ClientManage.Adjustments.AdjustmentDescription' | translate}}"
+                field="description">
+            </kendo-grid-column>
+            <kendo-grid-column width="120" class="text-right"
+                title="{{'App.Dashboard.ClientManage.Adjustments.ImpactedAmount' | translate}}" field="amount">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [ngClass]="dataItem.isCredit ? 'textcolor-green' : 'textcolor-red'">
+                        <p placeholder="Name"><span>{{dataItem.isCredit ? '+':'-'}}</span>{{dataItem.amount |
+                            kendoNumber:'c'}}
+                        </p>
+                    </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column width="100" title="{{'App.Dashboard.ClientManage.Adjustments.CreatedBy' | translate}}"
+                field="createdBy">
+            </kendo-grid-column>
+            <kendo-grid-column width="150" title="{{'App.Dashboard.ClientManage.Adjustments.Status' | translate}}"
+                field="isActive" *ngIf="showAll">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span class="status-span"
+                        [ngStyle]="{'background-color': dataItem.isActive ? '#289524' : '#f31700' }">
+
+                        {{dataItem.isActive ? 'Active' : 'Deleted'}}</span>
+
+                </ng-template>
+            </kendo-grid-column>
+            <ng-template kendoGridDetailTemplate let-dataItem>
+
+                <mat-card class="deatil-card">
+                    <div class="content" fxLayout="row" fxFlexFill>
+                        <div fxFlex="15" fxLayout="row">
+                            <mat-label
+                                class="detail-topic">{{'App.Dashboard.ClientManage.Adjustments.ReasonForTheAdjustment'
+                                | translate}}</mat-label>
+                        </div>
+                        <div fxFlex="85" fxLayout="row">
+                            <mat-label class="detail-lable">: {{dataItem.reason}}</mat-label>
+                        </div>
+                    </div>
+                    <div *ngIf="dataItem.hccTAdjustmentTypeId == adjustmentType.Shift" class="content" fxLayout="row"
+                        fxFlexFill>
+                        <div fxFlex="100" fxLayout="row">
+                            <mat-label class="detail-topic">{{'App.Dashboard.ClientManage.Adjustments.Details' |
+                                translate}}</mat-label>
+                        </div>
+                    </div>
+                    <div *ngIf="dataItem.hccTAdjustmentTypeId == adjustmentType.Shift" class="content table-div"
+                        fxLayout="row" fxFlexFill>
+                        <div fxFlex="100" fxLayout="row">
+                            <kendo-grid *ngIf="detailGridData" class="grid-height2 grid-new-theme"
+                                [data]="detailGridData" [loading]="isLoading">
+                                <kendo-grid-column width="150"
+                                    title="{{'App.Dashboard.Roster.ClientAmendmentRequest.ShiftType' | translate}}"
+                                    field="shiftTypeName">
+                                </kendo-grid-column>
+                                <kendo-grid-column field="rosterStart"
+                                    title="{{'App.Dashboard.Roster.ClientAmendmentRequest.RosterStart' | translate}}"
+                                    width="100">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <span *ngIf="typeDescription=='Delete'">
+                                            {{ dataItem.rosterStart | date:dateTimeConstantsFormat: 'UTC' }}
+                                        </span>
+                                        <span *ngIf="typeDescription=='Duration/PricePoint'">
+                                            <span *ngIf="dataItem.beforeAdjustmentDetails">
+                                                {{ dataItem.beforeAdjustmentDetails.rosterStart |
+                                                date:dateTimeConstantsFormat: 'UTC' }}
+                                            </span>
+                                            <br>
+                                            <span><mat-icon
+                                                    *ngIf="dataItem.beforeAdjustmentDetails != null && dataItem.rosterStart!=dataItem.beforeAdjustmentDetails.rosterStart ">arrow_downward</mat-icon></span>
+                                            <br>
+                                            <span
+                                                [ngClass]="dataItem.beforeAdjustmentDetails != null ? 
+                                            (dataItem.rosterStart!=dataItem.beforeAdjustmentDetails.rosterStart ? 'textcolor-red' : 'textcolor-green'):'textcolor-red'">
+                                                {{ dataItem.rosterStart | date:dateTimeConstantsFormat: 'UTC' }}
+                                            </span>
+                                        </span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="rosterFinish"
+                                    title="{{'App.Dashboard.Roster.ClientAmendmentRequest.RosterFinish' | translate}}"
+                                    width="100">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <span *ngIf="typeDescription=='Delete'">
+                                            {{ dataItem.rosterFinish | date:dateTimeConstantsFormat: 'UTC' }}
+                                        </span>
+                                        <span *ngIf="typeDescription=='Duration/PricePoint'">
+                                            <span *ngIf="dataItem.beforeAdjustmentDetails">
+                                                {{ dataItem.beforeAdjustmentDetails.rosterFinish |
+                                                date:dateTimeConstantsFormat: 'UTC' }}
+                                            </span>
+                                            <br>
+                                            <span><mat-icon
+                                                    *ngIf="dataItem.beforeAdjustmentDetails != null && dataItem.rosterFinish!=dataItem.beforeAdjustmentDetails.rosterFinish ">arrow_downward</mat-icon></span>
+                                            <br>
+                                            <span
+                                                [ngClass]="dataItem.beforeAdjustmentDetails != null ?
+                                            ( dataItem.rosterFinish!=dataItem.beforeAdjustmentDetails.rosterFinish ? 'textcolor-red' : 'textcolor-green'):'textcolor-red'">
+                                                {{ dataItem.rosterFinish | date:dateTimeConstantsFormat: 'UTC' }}
+                                            </span>
+                                        </span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="rosterFinish"
+                                    title="{{'App.Dashboard.Roster.ClientAmendmentRequest.Qty' | translate}}"
+                                    width="100" class="text-right">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <span *ngIf="typeDescription=='Delete'">
+                                            {{ dataItem.quantity | number : '1.2-2' }}
+                                        </span>
+                                        <span *ngIf="typeDescription=='Duration/PricePoint'">
+                                            <span *ngIf="dataItem.beforeAdjustmentDetails">
+                                                {{ dataItem.beforeAdjustmentDetails.quantity | number : '1.2-2'}}
+                                            </span>
+                                            <br>
+                                            <span><mat-icon
+                                                    *ngIf="dataItem.beforeAdjustmentDetails != null && dataItem.quantity!=dataItem.beforeAdjustmentDetails.quantity ">arrow_downward</mat-icon></span>
+                                            <br>
+                                            <span
+                                                [ngClass]="dataItem.beforeAdjustmentDetails != null ?
+                                            ( dataItem.quantity!=dataItem.beforeAdjustmentDetails.quantity ? 'textcolor-red' : 'textcolor-green'):'textcolor-red'">
+                                                {{ dataItem.quantity | number : '1.2-2' }}
+                                            </span>
+                                        </span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="unitAmount"
+                                    title="{{'App.Dashboard.Roster.ClientAmendmentRequest.NDISBilling' | translate}}"
+                                    width="100" class="text-right">
+                                    <ng-template kendoGridCellTemplate let-dataItem class="ammount-td">
+                                        <span *ngIf="typeDescription=='Delete'">
+                                            {{ dataItem.billingAmount | kendoNumber:'c' }}
+                                        </span>
+                                        <span *ngIf="typeDescription=='Duration/PricePoint'">
+                                            <span *ngIf="dataItem.beforeAdjustmentDetails">
+                                                {{ dataItem.beforeAdjustmentDetails.unitAmount | kendoNumber:'c'}}
+                                            </span>
+                                            <br>
+                                            <span><mat-icon
+                                                    *ngIf="dataItem.beforeAdjustmentDetails != null && dataItem.unitAmount!=dataItem.beforeAdjustmentDetails.unitAmount ">arrow_downward</mat-icon></span>
+
+                                            <br>
+                                            <span
+                                                [ngClass]="dataItem.beforeAdjustmentDetails != null ?
+                                            ( dataItem.unitAmount!=dataItem.beforeAdjustmentDetails.unitAmount ? 'textcolor-red' : 'textcolor-green'):'textcolor-red'">
+                                                {{ dataItem.unitAmount | kendoNumber:'c' }}
+                                            </span>
+                                        </span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="itemNumber"
+                                    title="{{'App.Dashboard.Roster.ClientAmendmentRequest.LineItemNo' | translate}}"
+                                    width="100">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <span *ngIf="typeDescription=='Delete'">
+                                            {{ dataItem.itemNumber }}
+                                        </span>
+                                        <span *ngIf="typeDescription=='Duration/PricePoint'">
+                                            <span *ngIf="dataItem.beforeAdjustmentDetails">
+                                                {{ dataItem.beforeAdjustmentDetails.itemNumber}}
+                                            </span>
+                                            <br>
+                                            <span><mat-icon
+                                                    *ngIf="dataItem.beforeAdjustmentDetails != null && dataItem.itemNumber!=dataItem.beforeAdjustmentDetails.itemNumber ">arrow_downward</mat-icon></span>
+                                            <br>
+                                            <span
+                                                [ngClass]="dataItem.beforeAdjustmentDetails != null ?
+                                            ( dataItem.itemNumber!=dataItem.beforeAdjustmentDetails.itemNumber ? 'textcolor-red' : 'textcolor-green'):'textcolor-red'">
+                                                {{ dataItem.itemNumber}}
+                                            </span>
+                                        </span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                            </kendo-grid>
+                        </div>
+                    </div>
+                </mat-card>
+            </ng-template>
+        </kendo-grid>
+    </div>

@@ -1,0 +1,178 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title *ngIf="calendarEventId && isEditView" class="m-b-0">
+            {{'App.Dashboard.Settings.Calendar.EditCalendarEvent' | translate }}
+            ({{currentcalendarEvent.name}})
+        </h2>
+        <h2 mat-dialog-title *ngIf="!calendarEventId" class="m-b-0">
+            {{'App.Dashboard.Settings.Calendar.CreateCalendarEvent' | translate}}
+        </h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div class="hcc-page-wrapper create-client-forms" fxLayout="row" fxLayoutGap="15px">
+            <div fxFlex="100">
+                <div class="hcc-form hcc-form-custom1" [formGroup]="calendarEventForm" fxLayout="row wrap">
+                    <div fxFlex="100" fxLayout="row wrap" class="base-wrap m-b-20">
+                        <mat-label class="m-t-0">{{'App.Dashboard.Settings.Calendar.Base' | translate}}</mat-label>
+                        <mat-radio-group formControlName="base" (change)="changeBase()">
+                            <mat-radio-button value="1" checked="true">{{'App.Dashboard.Settings.Calendar.RadioButtonBase.StateBased' | translate}}</mat-radio-button>
+                            <mat-radio-button value="2" class="m-l-20">{{'App.Dashboard.Settings.Calendar.RadioButtonBase.SuburbBased' | translate}}</mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15 m-b-15">
+                        <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Calendar.Name' | translate}}</mat-label>
+                            <input (keypress)="omit_special_char($event)" matInput formControlName="name">
+                            <mat-error *ngIf="(calendarEventForm.get('name').touched && calendarEventForm.get('name').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 0px)" fxLayout="column" class="m-r-0 m-b-15">
+                        <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" appearance="outline" class="p-r-0">
+                            <mat-label>{{'App.Dashboard.Settings.Calendar.Description' | translate}}</mat-label>
+                            <input matInput formControlName="description">
+                            <mat-error *ngIf="(calendarEventForm.get('description').touched && calendarEventForm.get('description').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                        <div fxFlex="calc(100% - 250px)" fxFlex.xs="100" class="date-form-field-custom p-b-30 p-r-0">
+                            <mat-label class="m-t-0">{{'App.Dashboard.Settings.Calendar.StartDate' | translate}}</mat-label>
+                            <kendo-datepicker [formControl]="calendarEventForm.get('startDate')" format="dd/MM/yyyy" (valueChange)="startDateChange($event)">
+                            </kendo-datepicker>
+                            <mat-error class="error-postion" *ngIf="calendarEventForm.get('startDate').touched && calendarEventForm.get('startDate').invalid">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                    <div fxFlex="calc(50% - 0px)" fxLayout="column" class="m-r-0">
+                        <div fxFlex="calc(100% - 250px)" fxFlex.xs="100" class="date-form-field-custom p-r-0">
+                            <mat-label class="m-t-0">{{'App.Dashboard.Settings.Calendar.EndDate' | translate}}</mat-label>
+                            <kendo-datepicker [formControl]="calendarEventForm.get('endDate')" format="dd/MM/yyyy">
+                            </kendo-datepicker>
+                            <mat-error class="error-postion" *ngIf="calendarEventForm.get('endDate').touched && calendarEventForm.get('endDate').invalid">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                    <div fxFlex="calc(50% - 15px)" fxLayout="row" class="m-r-15">
+                        <div fxFlex="100" fxFlex.xs="100" appearance="outline" class="date-form-field-custom multiselect p-r-0">
+                            <mat-label class="m-t-0">
+                                {{'App.Dashboard.Settings.Calendar.EventType' | translate}}
+                            </mat-label>
+                            <kendo-dropdownlist class="p-r-0"  
+                                [data]="calendarEventTypes"
+                                [textField]="'name'"
+                                [valuePrimitive]="true"
+                                [valueField]="'value'"
+                                [defaultItem]="defaultEventType"
+                                formControlName="calendarEventTypeId">
+                            </kendo-dropdownlist>
+                            <mat-error *ngIf="calendarEventForm.get('calendarEventTypeId').touched && calendarEventForm.get('calendarEventTypeId').invalid">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+        
+                    <div fxFlex="calc(50% - 15px)" fxLayout="row" class="m-r-0">
+                        <div fxFlex="100" appearance="outline" class="date-form-field-custom multiselect p-r-0">
+                            <mat-label class="m-t-0">{{'App.Dashboard.Settings.Calendar.States' | translate}}</mat-label>
+                            <kendo-dropdownlist class="p-r-0"  
+                                [data]="statesList"
+                                [textField]="'name'"
+                                [valuePrimitive]="true"
+                                [valueField]="'value'"
+                                (valueChange)="changeState()"
+                                [defaultItem]="defaultState"
+                                formControlName="stateId">
+                            </kendo-dropdownlist>
+                            <mat-error *ngIf="calendarEventForm.get('stateId').touched && calendarEventForm.get('stateId').invalid">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+
+                    <div fxFlex="50" fxLayout="row wrap" class="calendar-suburb-error m-y-15"  *ngIf="calendarEventForm.get('base').value == 2">
+                        <div fxFlex="100" fxLayout="row" class="date-form-field-custom multiselect m-r-15">
+                            <mat-label class="m-t-0">{{'App.Dashboard.Settings.Calendar.ZipCode' | translate}}</mat-label>                    
+                            <kendo-dropdownlist class="p-r-0"  
+                                [data]="filteredPostcodeList"
+                                [textField]="'name'"
+                                [valuePrimitive]="true"
+                                [valueField]="'name'"
+                                [filterable]="true"
+                                (filterChange)="handleFilterPostcodes($event)"
+                                (valueChange)="getSuburbsByPostCode()"
+                                [defaultItem]="defaultPostalCode"
+                                formControlName="zipCode">
+                            </kendo-dropdownlist>
+                        </div>
+                    </div>
+        
+                    <div fxFlex="100" fxLayout="row wrap" class="calendar-suburb-error m-b-15" *ngIf="calendarEventForm.get('base').value == 2">
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row" class="date-form-field-custom multiselect m-r-15">
+                            <mat-label class="m-t-0">{{'App.Dashboard.Settings.Calendar.Suburb' | translate}}</mat-label>
+                            <kendo-multiselect class="p-r-0" *ngIf="calendarEventId==0" 
+                                [data]="suburbs"
+                                [textField]="'name'"
+                                [checkboxes]="true"
+                                [valuePrimitive]="true"
+                                [valueField]="'value'"
+                                [filterable]="true"
+                                [virtual]="{itemHeight: 40}"
+                                (filterChange)="handleFilterSuburb($event)"
+                                (valueChange)="suburbValueChange($event)"
+                                placeholder="Select Suburb/Town"
+                                formControlName="suburbId">
+                                <ng-template kendoMultiSelectHeaderTemplate let-dataItem>
+                                    <div class="form-group row col-sm-12 m-1 p-1" style="margin-left: 8px;font-weight:500;">
+                                        <input type="checkbox" kendoCheckBox (click)="toggleSuburbSelection($event)"
+                                            [checked]="isSuburbsAllSelected" /> {{'App.Dashboard.Settings.Calendar.SelectAll' | translate}}
+                                    </div>                                            
+                                </ng-template>
+                            </kendo-multiselect>
+
+                            <kendo-dropdownlist class="p-r-0"  *ngIf="calendarEventId > 0"
+                                [data]="suburbs"
+                                [textField]="'name'"
+                                [valuePrimitive]="true"
+                                [valueField]="'value'"
+                                [filterable]="true"
+                                (filterChange)="handleFilterSuburb($event)"
+                                formControlName="suburbId">
+                            </kendo-dropdownlist>
+                            <mat-error *ngIf="calendarEventForm.get('suburbId').touched && calendarEventForm.get('suburbId').invalid">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+                        
+                    </div>
+        
+                    <div fxFlex="100" fxLayout="row wrap">
+                        <mat-label class="m-t-0 m-r-10">{{'App.Dashboard.Settings.RegistrationGroup.Status' | translate}}</mat-label>
+                        <mat-slide-toggle class="m-t-0" formControlName="isActive"></mat-slide-toggle>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <div>
+                <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" [mat-dialog-close]="true">
+                    {{'Shared.FormButtons.Cancel' | translate}}
+                </button>
+            </div>
+            <div>
+                <button *ngIf="!calendarEventId || isEditView" class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    (click)="saveCalendarEvent()" mat-flat-button name="account-info-add" id="account-info-add"
+                    type="button" fxFlex="nogrow">
+                    {{(calendarEventId > 0 ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate}}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</div>

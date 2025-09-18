@@ -1,0 +1,135 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.Roster.ShiftScheduledReport.Title' | translate}}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="client-create-dialog" fxLayout="column">
+        <div class="hcc-page-wrapper roster-view p-l-24 p-r-24" fxLayout="column">
+            <div fxLayout="column">
+                <div class="hcc-form hcc-form-custom1" [formGroup]="filtrationFormGroup" fxLayout="row wrap"
+                    fxFlex="100">
+                    <div fxFlex="100" fxLayoutAlign="flex-start start">
+                        <div [fxFlex]="isPrivate ? 'calc(50% - 15px)' : '47'" class="m-r-15">
+                            <mat-form-field appearance="outline" class="w-100pcnt filter-createdBy">
+                                <mat-label>{{'App.Dashboard.AgreementList.ClientType' | translate}}</mat-label>
+                                <mat-select formControlName="clientTypeId" name="clientTypeId" id="clientTypeId"
+                                    (selectionChange)="handleClientCategory($event)">
+                                    <mat-option [value]="''">
+                                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                    </mat-option>
+                                    <mat-option [value]="0"> {{'Shared.CommonFormFields.OptionSelectAll' |
+                                        translate}}</mat-option>
+                                    <mat-option *ngFor="let option of clientTypes" [value]="option.clientTypeId  * 1">
+                                        {{option.clientTypeName}}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error
+                                    *ngIf="(filtrationFormGroup.get('clientTypeId').touched && filtrationFormGroup.get('clientTypeId')?.errors?.required)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxFlex="calc(50% - 15px)" class="m-r-15" *ngIf="isPrivate">
+                            <mat-form-field appearance="outline" class="w-100pcnt filter-createdBy">
+                                <mat-label>{{'App.Dashboard.AgreementList.ClientTypeCategory' | translate}}</mat-label>
+                                <mat-select formControlName="clientCategories" name="clientCategories"
+                                    id="clientCategories">
+                                    <mat-option [value]="''">
+                                        {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                    </mat-option>
+                                    <mat-option [value]="0">{{'Shared.CommonFormFields.OptionSelectAll' |
+                                        translate}}</mat-option>
+                                    <mat-option *ngFor="let option of clientTypeCategory" [value]="option.value">
+                                        {{option.name}}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error
+                                    *ngIf="(filtrationFormGroup.get('clientCategories').touched && (!filtrationFormGroup.get('clientCategories')?.value || filtrationFormGroup.get('clientCategories').value === '') && filtrationFormGroup.get('clientTypeId').value === clientType.private)">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div fxFlex="100">
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-r-15 date-form-field-custom">
+                            <mat-label class="m-t-0 m-b-5">
+                                {{'App.Dashboard.Roster.ShiftScheduledReport.StartDateFilterLabel' | translate}}
+                                <span
+                                    [ngClass]="filtrationFormGroup.get('startDate').touched && filtrationFormGroup.get('startDate')?.errors?.required ? 'textcolor-red' : ''">*
+                                </span>
+                            </mat-label>
+                            <kendo-datepicker class="h-50" name="jobDate" [format]="'dd/MM/yyyy'" [max]="maxDate"
+                                formControlName="startDate"></kendo-datepicker>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('startDate').touched && filtrationFormGroup.get('startDate')?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-r-15 date-form-field-custom">
+                            <mat-label class="m-t-0 m-b-5">
+                                {{'App.Dashboard.Roster.ShiftScheduledReport.EndDateFilterLabel' | translate}}
+                                <span
+                                    [ngClass]="(filtrationFormGroup.get('endDate').touched && filtrationFormGroup.get('endDate')?.errors?.required) ? 'textcolor-red' : ''">*
+                                </span>
+                            </mat-label>
+                            <kendo-datepicker fxFlex="100" name="jobDate" [format]="'dd/MM/yyyy'" [min]="minDate"
+                                formControlName="endDate"></kendo-datepicker>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('endDate').touched && filtrationFormGroup.get('endDate')?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                            <mat-error
+                                *ngIf="(filtrationFormGroup.get('endDate').value && filtrationFormGroup.get('endDate').touched && filtrationFormGroup.get('endDate').invalid)">
+                                {{'Shared.CommonErrorMessage.PastDateIsNotAllowed' | translate }}
+                            </mat-error>
+                        </div>
+                    </div>
+                    <div fxFlex="100">
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="date-form-field-custom m-b-30 m-r-15">
+                            <mat-label class="p-r-0 m-t-0">
+                                {{'App.Dashboard.Roster.SubsidiariesSelectionLabel' | translate}}
+                                <span
+                                    [ngClass]="filtrationFormGroup.get('subsidiaryDetails').touched && filtrationFormGroup.get('subsidiaryDetails')?.errors?.required ? 'textcolor-red' : ''">*
+                                </span>
+                            </mat-label>
+                            <custom-multi-select fxFlex="100"
+                                [parentFormControl]="filtrationFormGroup.get('subsidiaryDetails')" [textName]="'name'"
+                                [valueName]="'subsidiaryId'" [data]="subsidiryList" [isEnableSelectAll]="true"></custom-multi-select>
+                            <mat-error fxFlex="100"
+                                *ngIf="filtrationFormGroup.get('subsidiaryDetails').touched && filtrationFormGroup.get('subsidiaryDetails')?.errors?.required">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </div>
+
+                        <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="date-form-field-custom m-r-15">
+                            <mat-label class="p-r-0 m-t-0">
+                                {{'App.Dashboard.Roster.ShiftScheduledReport.StatusFilterLabel' | translate}}
+                            </mat-label>
+                            <custom-multi-select fxFlex="100"
+                                [parentFormControl]="filtrationFormGroup.get('shiftFilteringStatus')"
+                                [textName]="'text'" [valueName]="'id'" [data]="shiftStatusList" [isEnableSelectAll]="true"></custom-multi-select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center">
+            <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                mat-dialog-close>
+                {{'Shared.FormButtons.Cancel' |
+                translate}}
+            </button>
+            <button mat-flat-button (click)="download()"
+                class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn">
+                {{
+                'Shared.FormButtons.Download' |
+                translate
+                }}
+            </button>
+        </div>
+    </mat-dialog-actions>
+</div>

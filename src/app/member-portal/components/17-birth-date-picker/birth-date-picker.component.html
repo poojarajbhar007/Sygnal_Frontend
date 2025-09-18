@@ -1,0 +1,15 @@
+﻿<div fxFlex="100" class="new-component p-b-15" [formGroup]="component" fxLayout="row wrap" fxLayoutAlign="start center" [ngClass]="isClientForm ? 'date-form-field-custom' : ''">
+    <h3 class="component-title" *ngIf="!isClientForm" fxFlex="100">{{component.value.displayOrder + " . " + component.value.displayName}}</h3>
+    <div fxLayout="row wrap" fxFlex="{{isClientForm ? 'auto' : '250px'}}">
+        <mat-label class="m-t-0" *ngIf="isClientForm">{{component.value.displayName}}</mat-label>
+        <kendo-datepicker name="jobDate" formControlName="{{component.value.formHeaderSectionComponentId}}"
+                      [format]="'dd/MM/yyyy'"
+                      [max]="maxDate"
+                      placeholder="{{component.value.displayName}}" (valueChange)="onChange($event)" 
+                      fxFlex="{{isClientForm ? 'auto' : '250px'}}" fxFlex.xs="100">
+        </kendo-datepicker>
+        <mat-error fxFlex="100" *ngIf="component.get([component.value.formHeaderSectionComponentId]).touched && component.get([component.value.formHeaderSectionComponentId]).hasError('required')">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+    </div>
+    <h3 class="f-w-400 m-r-15" fxFlexOffset="30px">Age</h3>
+    <span class="fntcolor-grey3 f-w-600 m-r-5" [ngStyle]="{'font-size':'24px'}">{{currentAge}}</span>
+</div>

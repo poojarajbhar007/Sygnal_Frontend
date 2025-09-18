@@ -1,0 +1,27 @@
+<div fxLayout="column" fxLayoutAlign="center center" class="step-content multi-tenant">
+    <div class="auth-box">
+        <!-- Step Title -->
+        <h2 class="step-title m-b-20">{{ 'App.Auth.MFA.ProtectYourSygnalAccount' | translate }}</h2>
+        <img src="../../../../assets/images/authentication-svg.svg" alt="mfa" class="image-style">
+
+        <h3 class="auth-box-title m-t-20">{{ 'App.Auth.MFA.UseYourOwnAuthenticatorApp' | translate }}</h3>
+        <p class="auth-box-description">
+            {{ 'App.Auth.MFA.OtherAuthenticatorAppsProvideACode' | translate }} 
+        </p>
+        <div fxLayout="row" fxLayoutAlign="center center" class="m-t-20">
+            <button (click)="onMoveToNext()" type="button" mat-flat-button class="bgcolor-blue fntcolor-white" fxFlex="300px">
+                {{ 'App.Auth.MFA.SetUpMultiFactorAuthentication' | translate }}
+              </button>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="center center" *ngIf="!isUserProfile">
+            <button (click)="setLoginReminder()" type="button" mat-flat-button class="link-default">
+                 {{ 'App.Auth.MFA.NotNow' | translate }}
+            </button>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="center center" class="m-t-20">
+            <a class="learn-link" href="https://help.sygnal.tech/hc/en-us/articles/42833102838553-Learn-more-about-multi-factor-authentication" target="_blank">
+                {{ 'App.Auth.MFA.LearnMoreAboutMultifactorAuthentication' | translate }}
+            </a>
+        </div>
+    </div>
+</div>

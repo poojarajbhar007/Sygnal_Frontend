@@ -1,0 +1,124 @@
+﻿
+<div class="hcc-page-wrapper" fxLayout="column" fxLayoutGap="15px">
+    <div class="shift-overview-log m-b-30" fxLayout="row" fxFlex="40">
+        <mat-card fxFlex="40">
+            <div fxFlex="100" fxLayout="row wrap">
+                <div fxFlex="100">
+                    <span class="shift-id">{{shiftId}}</span>
+
+                    <div class="shift-manager" fxLayout="row wrap" fxLayoutAlign="flex-start center">
+                        <div class="image">
+                            <img src="../../../../../assets/images/user-profile.jpg" alt="">
+                        </div>
+                        <div class="infor">
+                            <h4>{{shiftManagerName}}</h4>
+                            <p>{{'App.Dashboard.Roster.ShiftAdjustments.Creation.ShiftManagerName' | translate}}</p>
+                        </div>
+                    </div>
+                    <div class="duration" fxLayout="row wrap">
+                        <p class="m-r-30 m-l-30">{{'App.Dashboard.Roster.ShiftAdjustments.Creation.RosterStartLabel' | translate}}<span>: {{eventScheduleStart | dateTimeFormat}}</span></p>
+                        <p class="m-l-30">{{'App.Dashboard.Roster.ShiftAdjustments.Creation.RosterEndLabel' | translate}}<span>: {{eventScheduleEnd |  dateTimeFormat}}</span></p>
+                    </div>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+    <h3 class="m-b-10">{{'App.Dashboard.Roster.ShiftAdjustments.Creation.AssignedResources' | translate}}</h3>
+    <mat-card fxFlex="100">        
+        <kendo-grid class="grid-height1" [data]="resourceGridData" [pageSize]="state.take"
+                    [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+                    (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-command-column width="50">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button kendoGridEditCommand class="fntcolor-white k-button"
+                            (click)="viewResourceAdjustment(dataItem)"
+                            [matTooltip]="'App.Dashboard.Roster.ShiftAdjustments.Creation.ResourceAdjustmentViewLabel' | translate">
+                        <mat-icon [ngClass]="{'no-amendment': !(dataItem.amendmentRequestId > 0), 'approved': dataItem.isAmendmentRequestApproved, 'pending': !dataItem.isAmendmentRequestApproved}">
+                            visibility
+                        </mat-icon>
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+            <kendo-grid-column field="resourceName" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.ResourceName' | translate}}" width="130">
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleStart" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.Start' | translate}}" width="70">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.eventScheduleStart | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleEnd" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.End' | translate}}" width="70">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.eventScheduleEnd | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleActualStart" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.ActualStart' | translate}}" width="70">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.eventScheduleActualStart | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleActualEnd" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.ActualEnd' | translate}}" width="70">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.eventScheduleActualEnd | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="travelDistance" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.TravelDistanceLabel' | translate}}" width="50">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.travelDistance}}
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </mat-card>
+    <h3 class="m-b-10">{{'App.Dashboard.Roster.ShiftAdjustments.Creation.AssignedClients' | translate}}</h3>
+    <mat-card>
+        <kendo-grid class="grid-height1" [data]="clientGridData" [pageSize]="state.take"
+                    [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+                    (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-command-column width="50">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button kendoGridEditCommand class="fntcolor-white"
+                            (click)="viewClientAdjustment(dataItem)"
+                            [matTooltip]="'App.Dashboard.Roster.ShiftAdjustments.Creation.ClientAdjustmentViewLabel' | translate">
+                        <mat-icon [ngClass]="{'no-amendment': !(dataItem.amendmentRequestId > 0), 'approved': dataItem.isAmendmentRequestApproved, 'pending': !dataItem.isAmendmentRequestApproved}">
+                            visibility
+                        </mat-icon>
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+            <kendo-grid-column field="clientName" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.ClientName' | translate}}" width="130">
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleStart" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.Start' | translate}}" width="60">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.eventScheduleStart | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleEnd" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.End' | translate}}" width="60">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.eventScheduleEnd | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleActualStart" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.ActualStart' | translate}}" width="60">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.eventScheduleActualStart | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="eventScheduleActualEnd" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.ActualEnd' | translate}}" width="60">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.eventScheduleActualEnd | dateTimeFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="travelDistance" title="{{'App.Dashboard.Roster.ShiftAdjustments.Creation.TravelDistanceLabel' | translate}}" width="50">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.travelDistance}}
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </mat-card>
+</div>

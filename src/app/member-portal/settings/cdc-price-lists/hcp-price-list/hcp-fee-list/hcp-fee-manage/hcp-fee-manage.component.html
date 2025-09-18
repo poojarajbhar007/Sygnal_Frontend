@@ -1,0 +1,98 @@
+<div class="p-y-15" fxLayout="row" fxLayoutAlign="end center">
+    <h3 class="m-y-0" *ngIf="hcpFeeId && isEditView" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.EditHCPFee' | translate }}
+    </h3>
+    <h3 class="m-y-0" *ngIf="hcpFeeId && !isEditView" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.ViewHCPFee' | translate }}
+    </h3>
+    <h3 class="m-y-0" *ngIf="!hcpFeeId" fxFlex="auto">
+        {{'App.Dashboard.Settings.CDCPriceLists.CreateHCPFee' | translate}}
+    </h3>
+    <button *ngIf="isEditView" class="bgcolor-grey2 fntcolor-white m-r-15" (click)="navigateToPreviousStage()"
+        mat-flat-button type="button">
+        {{'Shared.FormButtons.Cancel' | translate}}
+    </button>
+    <button *ngIf="!hcpFeeId || !isEditView" class="back-btn bgcolor-white fntcolor-grey3 p-l-15 m-r-15"
+        (click)="navigateToPreviousStage()" mat-flat-button type="button" fxFlex="nogrow">
+        <mat-icon>chevron_left</mat-icon> {{'App.Dashboard.Settings.CDCPriceLists.HCPFeesGrid' | translate}}
+    </button>
+    <button *ngIf="!hcpFeeId || isEditView" class="bgcolor-blue fntcolor-white" (click)="saveHcpFee()" mat-flat-button
+        name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Save' | translate}}
+    </button>
+    <button *ngIf="hcpFeeId && !isEditView" class="bgcolor-blue fntcolor-white" (click)="editView(true)" mat-flat-button
+        name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+        {{'Shared.FormButtons.Edit' | translate}}
+    </button>
+</div>
+<div class="hcc-form" [formGroup]="hcpFeeFormGroup" fxLayout="row wrap">
+
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label fxFlex="250px">{{'App.Dashboard.Settings.CDCPriceLists.FeeStartDate' | translate}}</mat-label>
+            <input matInput [matDatepicker]="feeStartDatePicker" formControlName="feeStartDay"
+                data-date-format='YYYY-MM-DD' readonly [min]="minDate">
+            <mat-datepicker-toggle matSuffix [for]="feeStartDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #feeStartDatePicker></mat-datepicker>
+            <mat-error
+                *ngIf="hcpFeeFormGroup.get('feeStartDay').touched && hcpFeeFormGroup.get('feeStartDay').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </mat-form-field>
+    </div>
+    <div fxLayout="row wrap" *ngFor="let hcpFeeType of hcpFeeTypes; let dataIndex = index">
+        <h3 class="m-b-15" fxFlex="100">{{ hcpFeeType.name }}</h3>
+        <div class="grid-area" fxFlex="100">
+            <kendo-grid [data]="models[dataIndex]" [filterable]="false" (edit)="editHandler($event)"
+                (cancel)="cancelHandler($event)" (save)="saveHandler($event, dataIndex)"
+                (remove)="removeHandler($event, dataIndex)" (add)="addHandler($event, hcpFeeType.value * 1)">
+                <ng-template *ngIf="!hcpFeeId || isEditView" kendoGridToolbarTemplate>
+                    <button class="bgcolor-blue fntcolor-white"
+                        kendoGridAddCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Add' | translate
+                        }}</button>
+                </ng-template>
+                <kendo-grid-column field="description"
+                    title="{{'App.Dashboard.Settings.CDCPriceLists.Description' | translate }}">
+                </kendo-grid-column>
+                <kendo-grid-column field="fortnightlyFee" editor="numeric"
+                    title="{{'App.Dashboard.Settings.CDCPriceLists.FortnightlyFee' | translate }}"></kendo-grid-column>
+                <kendo-grid-command-column *ngIf="!hcpFeeId || isEditView"
+                    title="{{'App.Dashboard.DynamicFormBuilder.Components.Grid.ColumnAction' | translate }}" width="220">
+                    <ng-template kendoGridCellTemplate let-isNew="isNew">
+                        <button class="bgcolor-blue fntcolor-white"
+                            kendoGridEditCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Edit' |
+                            translate }}</button>
+                        <button class="bgcolor-red fntcolor-white"
+                            kendoGridRemoveCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Remove' |
+                            translate }}</button>
+                        <button class="bgcolor-blue fntcolor-white" kendoGridSaveCommand [disabled]="formGroup?.invalid">{{
+                            isNew ? ('App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Save' | translate) :
+                            ('App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Update' | translate) }}</button>
+                        <button class="bgcolor-grey2 fntcolor-white"
+                            kendoGridCancelCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Cancel' |
+                            translate }}</button>
+                    </ng-template>
+                </kendo-grid-command-column>
+            </kendo-grid>
+        </div>
+    
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label fxFlex="250px">{{'App.Dashboard.Settings.CDCPriceLists.ExitFee' | translate}}</mat-label>
+            <input matInput formControlName="exitFee" type="number">            
+            <mat-error
+                *ngIf="hcpFeeFormGroup.get('exitFee').touched && hcpFeeFormGroup.get('exitFee').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </mat-form-field>
+    </div>
+    <div fxFlex="50" fxFlex.xs="100">
+        <mat-form-field appearance="outline">
+            <mat-label fxFlex="250px">{{'App.Dashboard.Settings.CDCPriceLists.TerminationNoticePeriod' | translate}}</mat-label>
+            <input matInput formControlName="terminationNoticePeriod" type="number">
+            <mat-error
+                *ngIf="hcpFeeFormGroup.get('terminationNoticePeriod').touched && hcpFeeFormGroup.get('terminationNoticePeriod').invalid">
+                {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+        </mat-form-field>
+    </div>
+</div>
+

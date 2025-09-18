@@ -1,0 +1,21 @@
+﻿.expansion-panel-area > .mat-expansion-panel {
+    width: 100%;
+    margin-top: 5px;
+}
+
+@media screen and (max-width: 599px) {
+
+    .expansion-panel-area > .mat-expansion-panel {
+        width: 100%;
+    }
+}
+
+.expansion-panel-area{
+    display: unset !important;
+}
+
+mat-list-item{
+    width: 50%;
+    float: left;
+}
+

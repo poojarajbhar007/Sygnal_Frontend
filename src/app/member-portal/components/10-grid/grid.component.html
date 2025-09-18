@@ -1,0 +1,37 @@
+﻿<div fxFlex="100" class="new-component form-grid-comp p-b-15" [formGroup]="component" fxLayout="row wrap">
+    <h3 class="component-title" *ngIf="!isClientForm" fxFlex="100">{{component.value.displayOrder + " . " + component.value.displayName}}</h3>
+    <h3 class="component-title image-c-label" *ngIf="isClientForm" fxFlex="100">{{component.value.displayName}}</h3>
+    <kendo-grid class="grid-new-theme"
+        [data]="view"
+        [pageSize]="gridState.take" [skip]="gridState.skip" [sort]="gridState.sort"
+        [pageable]="true" [sortable]="true" [filterable]="false"
+        (dataStateChange)="onStateChange($event)"
+        (edit)="editHandler($event)" (cancel)="cancelHandler($event)"
+        (save)="saveHandler($event)" (remove)="removeHandler($event)"
+        (add)="addHandler($event)">
+        <ng-template *ngIf="!component.disabled" kendoGridToolbarTemplate>
+            <button class="btn-new-theme bg-color-blue-new-theme m-l-10" kendoGridAddCommand>{{'App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Add' | translate }}</button>
+        </ng-template>
+        <kendo-grid-column *ngFor="let item of columns" [field]="item.field" [title]="item.title" width="100">
+        </kendo-grid-column>
+        <kendo-grid-command-column *ngIf="!component.disabled" title="{{'App.Dashboard.DynamicFormBuilder.Components.Grid.ColumnAction' | translate }}" width="160">
+            <ng-template kendoGridCellTemplate let-isNew="isNew">
+                <button class="grid-icon" kendoGridEditCommand matTooltip="{{'App.Dashboard.DynamicFormBuilder.Components.Grid.TooltipEdit' | translate}}">
+                    <img src="../../../../../../../assets/images/grid-edit-icon.svg" alt="">
+                </button>
+                <button class="grid-icon" kendoGridRemoveCommand matTooltip="{{'App.Dashboard.DynamicFormBuilder.Components.Grid.TooltipRemove' | translate}}">
+                    <img src="../../../../../../../assets/images/grid-delete-icon.svg" alt="">
+                </button>
+                <button class="grid-icon" kendoGridSaveCommand [disabled]="formGroup?.invalid"
+                                [ngClass]="{'bgcolor-grey5':formGroup?.invalid,'fntcolor-grey2':formGroup?.invalid}"
+                                [matTooltip]="isNew ? 'Save' : ('App.Dashboard.DynamicFormBuilder.Components.Grid.Buttons.Update' | translate)">
+                                <img src="../../../../../../../assets/images/grid-save-icon.svg" alt="">
+                </button>
+                <button class="grid-icon" kendoGridCancelCommand matTooltip="{{'App.Dashboard.DynamicFormBuilder.Components.Grid.TooltipCancel' | translate}}">
+                    <img src="../../../../../../../assets/images/grid-cancel-icon.svg" alt="">
+                </button>
+            </ng-template>
+        </kendo-grid-command-column>
+    </kendo-grid>
+    <mat-error *ngIf="component.get([component.value.formHeaderSectionComponentId]).touched && component.get([component.value.formHeaderSectionComponentId]).hasError('required')">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+</div>

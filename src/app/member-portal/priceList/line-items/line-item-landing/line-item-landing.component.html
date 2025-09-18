@@ -1,0 +1,121 @@
+﻿<div class="landing-page-new-theme transactions-grid" fxLayout="column">
+    <div fxLayout="column">
+        <div class="header-panel">
+            <div>
+                <h2 fxFlex="100" class="m-b-0">{{clientTypeName}}</h2>
+            </div>
+        </div>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec">
+            <div class="search-filter search-filter-landing">
+                <span><mat-icon>search</mat-icon></span><input matInput (input)="searchFilter($event.target.value)" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+            </div>
+            <div class="header-area sticky-header" fxLayout="row wrap" *ngIf="isLineItemCreateAllowed">
+                <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn"
+                    (click)="openDialogLineItemCreate()" mat-flat-button name="account-info-add"
+                    type="button">{{'Create'}}</button>
+            </div>
+        </div>
+        <div class="m-r-0" fxFlex="100">
+            <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [resizable]="true"
+                [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filterable]="true" [filter]="state.filter"
+                [loading]="isLoading" [sortable]="true" [columnMenu]="{filter: false}" (dataStateChange)="dataStateChange($event)"
+                (cellClick)="onCellClick($event)" 
+                [pageable]="{ 
+                    buttonCount: paginationConfig.buttonCount,info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes
+                }">
+                <kendo-grid-column field="itemNumber" 
+                   title="{{'App.Dashboard.Settings.PriceList.ItemNumber' | translate }}" width="150">
+                   <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [matTooltip]="dataItem.itemNumber">{{dataItem.itemNumber}}</span>
+                </ng-template>
+                </kendo-grid-column>                
+                <kendo-grid-column field="itemNameAndNotes" 
+                    title="{{'App.Dashboard.Settings.PriceList.ItemNameNotes' | translate }}" width="190">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [matTooltip]="dataItem.itemNameAndNotes">{{dataItem.itemNameAndNotes}}</span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="supportCategory" 
+                    title="{{'App.Dashboard.Settings.PriceList.SupportCategory' | translate }}" width="130">
+                </kendo-grid-column>
+                <kendo-grid-column field="pricingType"
+                    title="{{'App.Dashboard.Settings.PriceList.PricingType' | translate }}" width="110">                    
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [matTooltip]="dataItem.pricingType">{{ dataItem.pricingType }}</span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="unitName" title="{{'App.Dashboard.Settings.PriceList.Unit' | translate }}"
+                    width="80">                    
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span>{{ dataItem.unitName }}</span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="shiftType"
+                    title="{{'App.Dashboard.Settings.PriceList.ShiftType' | translate}}" width="140">                    
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [matTooltip]="dataItem.shiftType">{{ dataItem.shiftType }}</span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="pricingType" title="{{'App.Dashboard.Settings.PriceList.PricingType' | translate }}"
+                    width="130">
+                    <ng-template kendoGridFilterCellTemplate let-filter>
+                        <custom-dropdown-filter [filter]="filter" [data]="pricingType" textField="name" valueField="pricingType">
+                        </custom-dropdown-filter>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span>
+                            {{
+                              dataItem.isAddTravel && !dataItem.isAddAccommodation
+                                ? 'Travel'
+                                : (!dataItem.isAddTravel && !dataItem.isAddAccommodation
+                                  ? 'Service'
+                                  : (!dataItem.isAddTravel && dataItem.isAddAccommodation
+                                    ? 'Accommodation'
+                                    : ''
+                                  )
+                                )
+                            }}
+                          </span>                          
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="isActiveForFuture"
+                    title="{{'App.Dashboard.Settings.PriceList.RetirementStatus' | translate }}" width="80">
+                    <ng-template kendoGridFilterCellTemplate let-filter>
+                        <custom-dropdown-filter [filter]="filter" [data]="reitreStatusType" textField="name"
+                            valueField="isActiveForFuture">
+                        </custom-dropdown-filter>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem let-filter>
+                        <span
+                        [ngClass]="{'textcolor-red': dataItem.isActiveForFuture == false,'textcolor-green': dataItem.isActiveForFuture == true }">
+                            {{ dataItem.isActiveForFuture | getDisplayValue: 3 }}
+                        </span>
+                    </ng-template>
+
+                </kendo-grid-column>
+                <kendo-grid-column field="retiredDateTime" [filterable]="false"
+                    title="{{'App.Dashboard.Settings.PriceList.RetiredDateTime' | translate }}" width="100">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{ dataItem.retiredDateTime ? (dataItem.retiredDateTime | dateTimeFormat) : 'N/A' }}
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column width="80" title="{{'Shared.Grid.Actions' | translate}}" field="Actions" [filterable]="false">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <button class="grid-icon" fxLayoutAlign="center center" *ngIf="dataItem.isActiveForFuture && isLineItemRetirementAllowed"
+                            matTooltip="Retire Line Item"
+                            (click)="retireLineItemConfirmation(dataItem)"><img src="../../../../../assets/images/grid-delete-icon.svg" alt="">
+                    </button>
+                    </ng-template>
+                </kendo-grid-column>
+                <ng-template kendoGridLoadingTemplate>
+                    <div class="loading-container">
+                        <mat-spinner [diameter]="50"></mat-spinner>
+                    </div>
+                </ng-template>
+            </kendo-grid>
+        </div>
+    </div>
+</div>

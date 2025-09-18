@@ -1,0 +1,110 @@
+﻿<div fxFlex="100" class="new-component m-b-15" [formGroup]="component" fxLayout="row wrap">
+    <h3 class="component-title" *ngIf="!isClientForm" fxFlex="100">{{component.value.displayOrder + " . " + component.value.displayName}}</h3>
+    <h3 class="component-title image-c-label" *ngIf="isClientForm" fxFlex="100">{{component.value.displayName}}</h3>
+    <div formArrayName="formHeaderAnswerItemDetails" *ngFor="let customField of component['controls'].formHeaderAnswerItemDetails['controls']; let j = index;" fxLayout="row wrap" fxFlex="100">
+        <ng-container [formGroupName]="j">
+            <div fxFlex="100">
+                <mat-label fxFlex="250px">{{'App.Dashboard.Employee.IssuedDate' | translate}}</mat-label>
+                <mat-form-field appearance="outline">                
+                    <input fxFlex="calc(100% - 250px)" fxFlex.xs="100" matInput [matDatepicker]="issuedDatePicker" formControlName="issuedDate"
+                        data-date-format='YYYY-MM-DD'>
+                    <mat-datepicker-toggle matSuffix [for]="issuedDatePicker"></mat-datepicker-toggle>
+                    <mat-datepicker #issuedDatePicker></mat-datepicker>
+                    <mat-error >{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="100">
+                <mat-label fxFlex="250px">{{'App.Dashboard.Employee.ExpirationDate' | translate}}</mat-label>
+                <mat-form-field appearance="outline">                
+                    <input fxFlex="calc(100% - 250px)" fxFlex.xs="100" matInput [matDatepicker]="expirationDatePicker" formControlName="expirationDate"
+                        data-date-format='YYYY-MM-DD'>
+                    <mat-datepicker-toggle matSuffix [for]="expirationDatePicker"></mat-datepicker-toggle>
+                    <mat-datepicker #expirationDatePicker></mat-datepicker>
+                    <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
+        </ng-container>
+    </div>
+    <div fxLayout="row wrap" fxFlex="100">
+        <div class="m-y-15" fxLayout="row wrap" *ngIf="!isCustomFieldsNotRequired" fxFlex="100">
+            <h4 fxFlex="100">{{'App.Dashboard.FormBuilder.CustomFields' | translate}}</h4>
+            <div fxFlex="100" fxLayout="row wrap" formArrayName="formHeaderAnswerItemCustomFieldDetails" *ngFor="let customField of component['controls'].formHeaderAnswerItemCustomFieldDetails['controls']; let i = index;">
+                <ng-container [formGroupName]="i">
+                    <mat-label fxFlex="250px">{{customField.controls.fieldName.value}}</mat-label>
+                    <mat-form-field fxFlex="calc(100% - 250px)" fxFlex.xs="100" *ngIf="customField.controls.customFieldTypeId.value == 1" appearance="outline">
+                        <input matInput maxlength="400" formControlName="itemCustomFieldTextValue">
+                        <mat-error>{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </mat-form-field>
+                    <div *ngIf="customField.controls.customFieldTypeId.value == 2" fxFlex="calc(100% - 250px)" fxLayout="row wrap" fxFlex.xs="100" appearance="outline">
+                        <div *ngFor="let customFieldOption of customField.controls.customFieldOptions.controls; let i = index;" fxFlex="150px" class="m-t-15 m-b-5" fxLayout="row" fxLayoutAlign="start center">
+                            <label class="k-label">{{customFieldOption.controls.optionName.value}}</label>
+                            <input type="radio" kendoRadioButton [value]="customFieldOption.controls.id.value" formControlName="itemCustomFieldOptionId" />
+                        </div>
+                        <mat-error class="m-l-5" *ngIf="customField.get('itemCustomFieldOptionId').touched && customField.get('itemCustomFieldOptionId').hasError('required')" fxFlex="100">{{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+        <div fxFlex="100" fxLayout="row wrap" *ngIf="!isUploadEvidenceNotRequired">
+            <h4 fxFlex="100">{{'App.Dashboard.FormBuilder.UploadEvidenceField' | translate}}</h4>
+            <attachments-directive fxFlex="100" [component]="component" [isComponentTitleVisible]="false"></attachments-directive>           
+        </div>
+        <div fxLayout="row wrap" fxFlex="100" *ngIf="!isSecondariesNotRequired">
+            <h4 fxFlex="100">
+                {{'App.Dashboard.FormBuilder.Secondaries&Tertiaries' | translate}}
+            </h4>
+            <div class="grid-area" fxFlex="100">
+                <kendo-grid class="grid-height1" [data]="component['controls'].formHeaderAnswerItemSecondaryDetails['controls']" [selectable]="true"
+                            [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter"
+                            [sortable]="false" [filterable]="false" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+                    <kendo-grid-column title="{{'App.Dashboard.DynamicFormBuilder.Components.Items.SecondaryName' | translate}}" width="90">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.controls.fieldName.value}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-command-column width="200">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            <button [disabled]="isViewMode" [ngClass]="{
+                                     'bgcolor-blue':!dataItem.controls.isSelected.value,
+                                    'fntcolor-white':!dataItem.controls.isSelected.value,
+                                    'bgcolor-white':dataItem.controls.isSelected.value,
+                                    'fntcolor-blue':dataItem.controls.isSelected.value}" (click)="selectItem(dataItem, false)"
+                                    [ngStyle]="{'width':'150px'}" mat-flat-button name="account-info-add" id="account-info-add"
+                                    type="button">
+                                {{dataItem.controls.isSelected.value ?  itemSelectedLabel : itemSelectionLabel}}
+                            </button>
+                        </ng-template>
+                    </kendo-grid-command-column>
+                    <ng-template kendoGridDetailTemplate let-dataItem>
+                        <section>
+                            <kendo-grid class="grid-height1" [data]="dataItem.controls.tertiaries.controls">
+                                <kendo-grid-column title="{{'App.Dashboard.DynamicFormBuilder.Components.Items.TertiaryName' | translate}}" width="90">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        {{dataItem.controls.fieldName.value}}
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-command-column width="200">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <button [disabled]="isViewMode" [ngClass]="{
+                                    'bgcolor-blue':!dataItem.controls.isSelected.value,
+                                    'fntcolor-white':!dataItem.controls.isSelected.value,
+                                    'bgcolor-white':dataItem.controls.isSelected.value,
+                                    'fntcolor-blue':dataItem.controls.isSelected.value}" (click)="selectItem(dataItem, true)"
+                                                [ngStyle]="{'width':'150px'}" mat-flat-button name="account-info-add" id="account-info-add"
+                                                type="button">
+                                            {{dataItem.controls.isSelected.value ?  itemSelectedLabel : itemSelectionLabel}}
+                                        </button>
+                                    </ng-template>
+                                </kendo-grid-command-column>
+                            </kendo-grid>
+                        </section>
+                    </ng-template>
+                </kendo-grid>
+            </div>
+        </div>
+    </div>
+</div>

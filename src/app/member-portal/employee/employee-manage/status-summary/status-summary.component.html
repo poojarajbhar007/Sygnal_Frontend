@@ -1,0 +1,207 @@
+﻿<div class="landing-page" fxLayout="row wrap">
+    <!--<div fxFlex="100" fxLayout="row wrap">
+        <p class="status-label submit">{{model.status}}</p>
+    </div> -->
+    <div class="dialog-sec-header" fxFlex="100" fxLayout="row wrap">
+        <h3 class="m-t-5">{{'App.Dashboard.Employee.StatusSummary.ItemGrid.Title' | translate}}</h3>
+    </div>
+
+    <div fxFlex="100" fxLayout="row wrap" class="m-b-15">
+        <kendo-grid class="grid-height1 summary-RFI-grid grid-new-theme" [data]="gridDataItem" [pageSize]="stateItem.take" [skip]="stateItem.skip" [sort]="stateItem.sort" [filter]="stateItem.filter" [sortable]="true" [columnMenu]="true"
+                    (dataStateChange)="dataStateChangeItem($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="itemTypeName" title="{{'App.Dashboard.Employee.StatusSummary.ItemGrid.ItemType' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="itemName" title="{{'App.Dashboard.Employee.StatusSummary.ItemGrid.ItemName' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="expirationDate" title="{{'App.Dashboard.Employee.StatusSummary.ItemGrid.ExpirationDate' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="itemStatus" title="{{'App.Dashboard.Employee.StatusSummary.ItemGrid.ItemStatus' | translate}}" width="90px">
+                <ng-template kendoGridCellTemplate let-dataItem>  
+                        <span [ngClass]="dataItem.itemStatus == 'Approved' ? 'textcolor-green' : 'textcolor-red'">
+                            {{dataItem.itemStatus}}
+                        </span>
+                </ng-template>
+            </kendo-grid-column>
+            <ng-template kendoGridDetailTemplate let-dataItem>
+                <kendo-grid class="grid-height1" [data]="dataItem.secondaryDetails">
+                    <kendo-grid-column field="fieldName" title="{{'App.Dashboard.Employee.StatusSummary.ItemGrid.SecondoryGrid.FieldName' | translate}}" width="200">
+                    </kendo-grid-column>
+
+                    <kendo-grid-column title="{{'App.Dashboard.Employee.StatusSummary.ItemGrid.SecondoryGrid.Status' | translate}}" width="150">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                                <span *ngIf="dataItem.isSelected" [ngClass]="{'textcolor-grey': !dataItem.isSelected, 'textcolor-green': dataItem.isSelected }">
+                                    {{'App.Dashboard.Placement.Create.ItemGrid.Selected' | translate}}
+                                </span>
+                                <span *ngIf="!dataItem.isSelected" [ngClass]="{'textcolor-grey': !dataItem.isSelected, 'textcolor-green': dataItem.isSelected }">
+                                    {{'App.Dashboard.Placement.Create.ItemGrid.NotSelected' | translate}}
+                                </span>
+                        </ng-template>
+                    </kendo-grid-column>
+
+                    <ng-template kendoGridDetailTemplate let-dataItem>
+
+                        <kendo-grid class="grid-height1" [data]="dataItem.tertiaries">
+                            <kendo-grid-column field="fieldName" title="{{'App.Dashboard.Employee.StatusSummary.ItemGrid.TeritoraryGrid.FieldName' | translate}}" width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column title="{{'App.Dashboard.Employee.StatusSummary.ItemGrid.TeritoraryGrid.Status' | translate}}" width="150">
+                                <ng-template kendoGridCellTemplate let-dataItem>            
+                                        <span *ngIf="dataItem.isSelected" [ngClass]="{'textcolor-grey': !dataItem.isSelected, 'textcolor-green': dataItem.isSelected }">
+                                            {{'App.Dashboard.Placement.Create.ItemGrid.Selected' | translate}}
+                                        </span>
+                                        <span *ngIf="!dataItem.isSelected" [ngClass]="{'textcolor-grey': !dataItem.isSelected, 'textcolor-green': dataItem.isSelected }">
+                                            {{'App.Dashboard.Placement.Create.ItemGrid.NotSelected' | translate}}
+                                        </span>
+                                </ng-template>
+                            </kendo-grid-column>
+
+                        </kendo-grid>
+
+                    </ng-template>
+                </kendo-grid>
+
+            </ng-template>
+        </kendo-grid>
+    </div>
+
+    <div fxFlex="100" fxLayout="row wrap">
+        <a class="link-option m-b-15" (click)="showItemOtional = !showItemOtional" [ngClass]="showItemOtional ? 'hide' : 'open' ">{{(showItemOtional ? 'App.Dashboard.Employee.StatusSummary.hideLinkOptionalItems' : 'App.Dashboard.Employee.StatusSummary.showLinkOptionalItems') | translate}}
+        </a>
+    </div>
+
+    <div class="additional-options" fxLayout="column" fxFlex="100" *ngIf="showItemOtional">
+    <div class="dialog-sec-header" fxFlex="100" fxLayout="row wrap">
+        <h3>{{'App.Dashboard.Employee.StatusSummary.ItemGridOptional.Title' | translate}}</h3>
+    </div>
+
+    <div fxFlex="100" fxLayout="row wrap" *ngIf="showItemOtional" class="m-b-15">
+        <kendo-grid class="grid-height1 summary-RFI-grid grid-new-theme" [data]="gridDataItemOptional" [pageSize]="stateItemOptional.take" [skip]="stateItemOptional.skip" [sort]="stateItemOptional.sort" [filter]="stateItemOptional.filter" [sortable]="true" [columnMenu]="true"
+                    (dataStateChange)="dataStateChangeItemOptional($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="itemTypeName" title="{{'App.Dashboard.Employee.StatusSummary.ItemGridOptional.ItemType' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="itemName" title="{{'App.Dashboard.Employee.StatusSummary.ItemGridOptional.ItemName' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="expirationDate" title="{{'App.Dashboard.Employee.StatusSummary.ItemGridOptional.ExpirationDate' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="itemStatus" title="{{'App.Dashboard.Employee.StatusSummary.ItemGridOptional.ItemStatus' | translate}}" width="90px">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [ngClass]="dataItem.itemStatus == 'Approved' ? 'textcolor-green' : 'textcolor-red'">
+                            {{dataItem.itemStatus}}
+                        </span>
+                </ng-template>
+            </kendo-grid-column>
+            <ng-template kendoGridDetailTemplate let-dataItem>
+                <kendo-grid class="grid-height1" [data]="dataItem.secondaryDetails">
+                    <kendo-grid-column field="fieldName" title="{{'App.Dashboard.Employee.StatusSummary.ItemGridOptional.SecondoryGrid.FieldName' | translate}}" width="200">
+                    </kendo-grid-column>
+                    <kendo-grid-column title="{{'App.Dashboard.Employee.StatusSummary.ItemGridOptional.SecondoryGrid.Status' | translate}}" width="150">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                                <span *ngIf="dataItem.isSelected" [ngClass]="{'textcolor-grey': !dataItem.isSelected, 'textcolor-green': dataItem.isSelected }">
+                                    {{'App.Dashboard.Placement.Create.ItemGrid.Selected' | translate}}
+                                </span>
+                                <span *ngIf="!dataItem.isSelected" [ngClass]="{'textcolor-grey': !dataItem.isSelected, 'textcolor-green': dataItem.isSelected }">
+                                    {{'App.Dashboard.Placement.Create.ItemGrid.NotSelected' | translate}}
+                                </span>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <ng-template kendoGridDetailTemplate let-dataItem>
+
+                        <kendo-grid class="grid-height1" [data]="dataItem.tertiaries">
+                            <kendo-grid-column field="fieldName" title="{{'App.Dashboard.Employee.StatusSummary.ItemGridOptional.TeritoraryGrid.FieldName' | translate}}" width="200">
+                            </kendo-grid-column>
+                            <kendo-grid-column title="{{'App.Dashboard.Employee.StatusSummary.ItemGridOptional.TeritoraryGrid.Status' | translate}}" width="150">
+                                <ng-template kendoGridCellTemplate let-dataItem>
+                                        <span *ngIf="dataItem.isSelected" [ngClass]="{'textcolor-grey': !dataItem.isSelected, 'textcolor-green': dataItem.isSelected }">
+                                            {{'App.Dashboard.Placement.Create.ItemGrid.Selected' | translate}}
+                                        </span>
+                                        <span *ngIf="!dataItem.isSelected" [ngClass]="{'textcolor-grey': !dataItem.isSelected, 'textcolor-green': dataItem.isSelected }">
+                                            {{'App.Dashboard.Placement.Create.ItemGrid.NotSelected' | translate}}
+                                        </span>
+                                </ng-template>
+                            </kendo-grid-column>
+                        </kendo-grid>
+
+                    </ng-template>
+                </kendo-grid>
+
+            </ng-template>
+        </kendo-grid>
+    </div>
+    </div>
+
+    <div class="dialog-sec-header" fxFlex="100" fxLayout="row wrap">
+        <h3>{{'App.Dashboard.Employee.StatusSummary.RFIGrid.Title' | translate}}</h3>
+    </div>
+
+    <div fxFlex="100" fxLayout="row wrap" class="m-b-15">
+        <kendo-grid #gridRFI class="grid-height1 summary-RFI-grid grid-new-theme" [data]="gridDataRFI" [pageSize]="stateRFI.take" [skip]="stateRFI.skip" [sort]="stateRFI.sort" [filter]="stateRFI.filter" [sortable]="true" [columnMenu]="true"
+                    (dataStateChange)="dataStateChangeRFI($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="formName" title="{{'App.Dashboard.Employee.StatusSummary.RFIGrid.FormName' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="completedBy" title="{{'App.Dashboard.Employee.StatusSummary.RFIGrid.CompletedBy' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="completedDate" title="{{'App.Dashboard.Employee.StatusSummary.RFIGrid.CompletedDate' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="issuedBy" title="{{'App.Dashboard.Employee.StatusSummary.RFIGrid.IssuedBy' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="issuedDate" title="{{'App.Dashboard.Employee.StatusSummary.RFIGrid.IssuedDate' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="status" title="{{'App.Dashboard.Employee.StatusSummary.RFIGrid.Status' | translate}}" width="90px">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [ngClass]="dataItem.status == 'Complete' ? 'textcolor-green' : 'textcolor-red'">
+                            {{dataItem.status}}
+                        </span>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+
+    <div fxFlex="100" fxLayout="row wrap">
+        <a class="link-option m-b-15" (click)="showRFIOtional = !showRFIOtional" [ngClass]="showRFIOtional ? 'hide' : 'open' ">{{ (showRFIOtional ? 'App.Dashboard.Employee.StatusSummary.hideLinkOptionalRFIForms' : 'App.Dashboard.Employee.StatusSummary.showLinkOptionalRFIForms') | translate}}
+        </a>
+    </div>
+
+    <div class="additional-options"  fxLayout="column" fxFlex="100" *ngIf="showRFIOtional">
+    <div class="dialog-sec-header" fxFlex="100" fxLayout="row wrap">
+        <h3>{{'App.Dashboard.Employee.StatusSummary.RFIGridOptional.Title' | translate}}</h3>
+    </div>
+
+    <div fxFlex="100" fxLayout="row wrap" *ngIf="showRFIOtional" class="m-b-15">
+        <kendo-grid #gridRFI class="grid-height1 summary-RFI-grid grid-new-theme" [data]="gridDataRFIOptional" [pageSize]="stateRFIOptional.take" [skip]="stateRFIOptional.skip" [sort]="stateRFIOptional.sort" [filter]="stateRFIOptional.filter" [sortable]="true" [columnMenu]="true"
+                    (dataStateChange)="dataStateChangeRFIOptional($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="formName" title="{{'App.Dashboard.Employee.StatusSummary.RFIGridOptional.FormName' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="completedBy" title="{{'App.Dashboard.Employee.StatusSummary.RFIGridOptional.CompletedBy' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="completedDate" title="{{'App.Dashboard.Employee.StatusSummary.RFIGridOptional.CompletedDate' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="issuedBy" title="{{'App.Dashboard.Employee.StatusSummary.RFIGridOptional.IssuedBy' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="issuedDate" title="{{'App.Dashboard.Employee.StatusSummary.RFIGridOptional.IssuedDate' | translate}}" width="90px">
+            </kendo-grid-column>
+            <kendo-grid-column field="status" title="{{'App.Dashboard.Employee.StatusSummary.RFIGridOptional.Status' | translate}}" width="90px">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                        <span class="fntcolor-white" [ngClass]="dataItem.status == 'Complete' ? 'textcolor-green' : 'textcolor-red'">
+                            {{dataItem.status}}
+                        </span>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>
+</div>

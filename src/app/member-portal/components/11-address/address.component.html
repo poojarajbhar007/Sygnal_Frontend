@@ -1,0 +1,45 @@
+
+<div fxFlex="100" class="address-c-outer new-component" [formGroup]="component" fxLayout="row wrap">
+    <div fxFlex="100" fxLayout="row">
+        <h3 *ngIf="!isClientForm" class="component-title">{{component.value.displayOrder + " . " + component.value.displayName}}</h3>
+        <h3 *ngIf="isClientForm" class="component-title">{{component.value.displayName}}</h3>
+        <button mat-icon-button [disabled]="isViewMode" class="bgcolor-blue fntcolor-white m-x-15 m-t-5" [ngClass]="{'bgcolor-grey2':isViewMode}" (click)="searchAddress()" type="button" [matTooltip]="'App.Dashboard.DynamicFormBuilder.Components.Address.SearchAddress' | translate"><mat-icon fxFlex>search</mat-icon></button>
+    </div>
+    <ng-container formArrayName="formHeaderAnswerAddress" *ngFor="let sectionForm of component['controls'].formHeaderAnswerAddress['controls']; let i = index;">
+        <ng-container [formGroupName]="i">
+            <div fxFlex="100" fxLayout="row wrap">
+                <div fxFlex="100" [ngClass]="isClientForm ? 'date-form-field-custom' : ''">
+                    <mat-label fxFlex="{{isClientForm ? 'auto' : '120px'}}">
+                        {{'App.Dashboard.DynamicFormBuilder.Components.Address.Address' | translate}}
+                    </mat-label>
+                    <mat-form-field fxFlex="calc(100% - 120px)" fxFlex.xs="100" appearance="outline">
+                        <input matInput formControlName="address">
+                    </mat-form-field>
+                </div>
+                <div fxFlex="50" [ngClass]="isClientForm ? 'date-form-field-custom' : ''">
+                    <mat-label fxFlex="{{isClientForm ? 'auto' : '120px'}}">{{'App.Dashboard.DynamicFormBuilder.Components.Address.PostalCode' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc(100% - 120px)" fxFlex.xs="100" appearance="outline">
+                        <input matInput formControlName="postalCode">
+                    </mat-form-field>
+                </div>
+                <div fxFlex="50" fxHide.xs></div>
+            <!-- </div>
+            <div fxFlex="100" fxLayout="row wrap"> -->
+                <div fxFlex="50" [ngClass]="isClientForm ? 'date-form-field-custom' : ''">
+                    <mat-label fxFlex="{{isClientForm ? 'auto' : '120px'}}">{{'App.Dashboard.DynamicFormBuilder.Components.Address.State' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc(100% - 120px)" fxFlex.xs="100" appearance="outline">
+                        <input matInput formControlName="state">
+                    </mat-form-field>
+                </div>
+                <div fxFlex="calc( 50% - 15px )" fxFlexOffset="15px" fxFlexOffset.xs="0" [ngClass]="isClientForm ? 'date-form-field-custom' : ''">
+                    <mat-label fxFlex="{{isClientForm ? 'auto' : '120px'}}">{{'App.Dashboard.DynamicFormBuilder.Components.Address.Suburb' | translate}}</mat-label>
+                    <mat-form-field fxFlex="calc(100% - 120px)" fxFlex.xs="100" appearance="outline">
+                        <input matInput formControlName="vicinity">
+                    </mat-form-field>
+                </div>
+            </div>
+            <mat-error class="address-mat-err" *ngIf="component['controls'].formHeaderAnswerAddress['controls'][0].touched && component['controls'].formHeaderAnswerAddress['controls'][0].hasError('invalidValue')">{{'Shared.CommonErrorMessage.Required' | translate
+                        }}</mat-error>
+        </ng-container>
+    </ng-container>
+</div>

@@ -1,0 +1,109 @@
+<div fxFlex="100" class="m-t-15">
+    <div class="transactions-grid landing-page-new-theme">
+        <div class="search-panel-sec">
+            <div class="grip-upper">
+                <div class="search-filter m-b-15">
+                    <span><mat-icon>search</mat-icon></span><input matInput formControlName="email"
+                        [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder"
+                        matTooltipPosition="right" (input)="onSearchText($event)">
+                </div>
+                <div class="search-section" *ngxPermissionsOnly="['ManageSelfDebtor']">
+                    <button class="btn-new-theme bg-color-blue-new-theme m-b-15 m-r-15"
+                        [disabled]="!clientData.clientStatus" (click)="openDialog()" mat-flat-button
+                        name="account-info-add" type="button"> {{'Shared.FormButtons.AddShared' | translate}}
+                    </button>
+                    <button *ngIf="clientType == 1" class="btn-new-theme bg-color-blue-new-theme m-b-15 m-r-15"
+                        [disabled]="!clientData.clientStatus" (click)="openDialogCreateDebtor(debtorType.Agency)"
+                        mat-flat-button name="account-info-add" type="button">
+                        {{'App.Dashboard.ClientManage.ClientDebtor.btnCreateAgencyDebtor' | translate }}
+                    </button>
+                    <button class="btn-new-theme bg-color-blue-new-theme m-b-15" [disabled]="!clientData.clientStatus"
+                        (click)="openDialogCreateDebtor(debtorType.SelfManaged)" mat-flat-button name="account-info-add"
+                        type="button">
+                        {{'App.Dashboard.ClientManage.ClientDebtor.Create' | translate }}
+                    </button>
+                </div>
+            </div>
+        </div>
+        <kendo-grid class="grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [columnMenu]="true" [sortable]="true"
+            [filterable]="false" (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                    info: paginationConfig.info,
+                    previousNext : paginationConfig.previousNext,
+                    type: paginationConfig.type,
+                    pageSizes: paginationConfig.pageSizes}" [resizable]="true">
+            <kendo-grid-column field="code" title="{{'App.Dashboard.ClientManage.ClientDebtor.Grid.Code' | translate}}"
+                width="100">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span>{{ dataItem.code || 'N/A'}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="name" title="{{'App.Dashboard.ClientManage.ClientDebtor.Grid.Name' | translate}}"
+                width="250">
+            </kendo-grid-column>
+            <kendo-grid-column field="debtorTypeId"
+                title="{{'App.Dashboard.ClientManage.ClientDebtor.Grid.Type' | translate}}" width="200">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter" [data]="debtorTypes" textField="name"
+                        valueField="debtorTypeId">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span>{{ dataItem.debtorTypeName}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="email"
+                title="{{'App.Dashboard.ClientManage.ClientDebtor.Grid.Email' | translate}}" width="230">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span [matTooltip]="dataItem.email">{{dataItem.email ? dataItem.email : 'N/A'}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="mobileNo"
+                title="{{'App.Dashboard.ClientManage.ClientDebtor.Grid.Mobile' | translate}}" width="120">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span>{{ dataItem.mobileNo || 'N/A'}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="isDefault"
+                title="{{'App.Dashboard.ClientManage.ClientDebtor.Grid.Default' | translate}}" width="100">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div fxFlex.md="50" fxFlex.sm="40">
+                        <mat-slide-toggle class="m-t-0 opaque" [disabled]="dataItem.isDefault || !dataItem.isActive"
+                            [checked]="dataItem.isDefault" (change)="toggleDefault($event,dataItem)"></mat-slide-toggle>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="isActive"
+                title="{{'App.Dashboard.ClientManage.ClientDebtor.Grid.Status' | translate}}" width="100">
+                <ng-template kendoGridFilterCellTemplate let-filter>
+                    <custom-dropdown-filter [filter]="filter" [data]="formStatus" textField="name"
+                        valueField="isActive">
+                    </custom-dropdown-filter>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span
+                        [ngClass]="{'textcolor-red': dataItem.isActive == false, 'textcolor-green': dataItem.isActive == true }">
+                        {{ dataItem.statusName}}
+                    </span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column *ngxPermissionsOnly="['ManageSelfDebtor']" width="100" field="actions"
+                title="{{'App.Dashboard.ClientManage.ClientDebtor.Grid.Actions' | translate}}">
+                <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <button class="grid-icon"
+                        *ngIf="dataItem.debtorTypeId == debtorType.Agency || dataItem.debtorTypeId == debtorType.SelfManaged"
+                        kendoGridEditCommand (click)="navigate(dataItem.debtorTypeId, dataItem.id,true)"
+                        [matTooltip]="'Shared.Grid.TooltipView' | translate">
+                        <img src="../../../../../../assets/images/grid-vieew-icon.svg" alt="">
+                    </button>
+                    <button [disabled]="!clientData.clientStatus" class="grid-icon"
+                        *ngIf="dataItem.debtorTypeId == debtorType.PlanManaged && dataItem.isActive == true"
+                        kendoGridEditCommand (click)="removeConfirmation(dataItem)"
+                        [matTooltip]="'App.Dashboard.ClientManage.ClientDebtor.Grid.TooltipRetire' | translate">
+                        <img src="../../../../../../assets/images/grid-delete-icon.svg" alt="">
+                    </button>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

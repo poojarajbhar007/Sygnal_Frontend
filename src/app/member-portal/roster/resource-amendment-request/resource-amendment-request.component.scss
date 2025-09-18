@@ -1,0 +1,234 @@
+.text-color-red span{
+    color: red;
+}
+
+.text-color-green span{
+    color: #02b002;
+}
+
+.location-check-status{
+    z-index: 1;
+    .tooltip {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 4;
+    }
+    
+    .tooltip {
+        position: relative;
+        display: flex;
+    }
+    
+    .tooltip .tooltip-text {
+        visibility: hidden;
+        width: 200px;
+        background-color: #555;
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 10px 0;
+        position: absolute;
+        z-index: 1;
+        top: 125%;
+        left: 50%;
+        margin-left: -111px;
+        font-family: 'Mulish', sans-serif !important;
+    }
+    
+    .tooltip .tooltip-text::after {
+        content: "";
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: transparent transparent #555 transparent;
+    }
+    
+    .tooltip:hover .tooltip-text {
+        visibility: visible;
+    }
+}
+
+.panel-head h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.view-mode-labels {
+    span {
+        font-size: 12px !important;
+        text-decoration: underline;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
+
+    mat-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
+}
+
+.label-field {
+    font-size: 14px;
+    font-weight: 400;
+    color: #6C757D;
+    margin-right: 5px;
+    font-family: 'Mulish', sans-serif !important;
+}
+
+.appr-text{
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.approval-client-name {
+    font-weight: 700;
+}
+
+.mat-panel-content-custom {
+    font-family: 'Mulish', sans-serif !important;
+    span {
+        font-size: 16px;
+        line-height: 25px;
+
+        @media screen and (max-width: 1360px) {
+            font-size: 14px;
+        }
+    }
+
+    .f-w-500 {
+        font-family: 'Mulish', sans-serif !important;
+        font-weight: 600;
+    }
+
+    .label-field {
+        font-size: 14px;
+        font-weight: 400;
+        color: #6C757D;
+        margin-right: 5px;
+        font-family: 'Mulish', sans-serif !important;
+    }
+
+    .mat-standard-chip {
+        border-radius: 3px;
+        color: #fff;
+
+        &.approve {
+            background-color: green;
+        }
+
+        &.pending {
+            background-color: #f5a800 !important;
+        }
+
+        &.reject {
+            background-color: red;
+        }
+    }
+
+    .lineitem-grid-actions {
+        span {
+            padding: 0 !important;
+            width: max-content !important;
+            height: max-content !important;
+            line-height: initial !important;
+        }
+    }
+
+    .numeric-text, .string-text {
+        font-family: 'Mulish', sans-serif !important;
+        font-size: 14px;
+    
+        @media screen and (max-width: 1360px) {
+            font-size: 12px;
+        }
+    }
+
+    .numeric-text {
+        font-weight: 700;
+        mat-form-field {
+            width: 68% !important;
+            &.meal-break-field {
+                width: 60% !important;
+            }
+        }
+    }
+}
+
+.failed-text{
+    color: #D00505;
+    font-weight: bold;
+}
+
+.action-col span {
+    cursor: pointer !important;
+}
+
+.reject-comment {
+    font-weight: 600;
+    font-size: 14px;
+    color: #eb4b3d;
+    span{
+        color: #000;
+    }
+}
+
+.amend-value-block {
+    position: relative;
+}
+
+.amendment-mat-error {
+    position: absolute;
+    max-width: 90%;
+}
+
+.updated-infor-review{
+    font-size: 14px;
+}
+
+.approved-text{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    img{
+        width: 15px;
+    }
+    p{
+      color: #92d050;
+      font-size: 16px;
+      margin: 0px 0px 0px 0px;
+      span{
+          font-weight: bold;
+      }
+    }  
+  }
+  
+  .save-last-edited-text{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0px;
+    img{
+        width: 15px;
+    }
+    p{
+      color: #3d559d;
+      font-size: 16px;
+      margin: 0px 0px 0px 0px;
+      span{
+          font-weight: bold;
+      }
+    } 
+}

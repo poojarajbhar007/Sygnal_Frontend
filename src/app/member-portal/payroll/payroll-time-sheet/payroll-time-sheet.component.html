@@ -1,0 +1,228 @@
+﻿<mat-card class="landing-page" fxLayout="row wrap">
+    <h2 fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.Title' | translate}}</h2>
+    <div fxFlex="100" fxLayoutAlign="space-between end" fxLayout="row wrap" class="m-b-20">
+        <button mat-flat-button (click)="onSliderEvent()" class="btn-blue-border filter-icon">
+            <i class="fa fa-filter" aria-hidden="true"></i>
+        </button>
+        <button class="bgcolor-blue fntcolor-white" (click)="download()" mat-flat-button type="button"
+        fxFlex="nogrow">
+        <i class="fa fa-download m-r-10" aria-hidden="true"></i>{{'Shared.FormButtons.Download' | translate}}
+        </button>
+    </div>
+    <mat-card *ngIf="isFilterHeaderPanelExpanded" fxLayout="column">
+        <div class="header-area p-b-0 payroll-header" fxLayout="row wrap" fxFlex="100" [formGroup]="formGroup">
+            <div fxFlex="calc(50% - 15px)" fxLayout="column" class="m-r-15">
+                <mat-label>{{'App.Dashboard.AgreementList.ClientType' | translate}}</mat-label>
+                <mat-form-field appearance="outline">
+                    <mat-select formControlName="clientTypeId" name="clientTypeId" id="clientTypeId"
+                        (selectionChange)="clientTypeChange($event)">
+                        <mat-option [value]="0"> {{'Shared.CommonFormFields.OptionSelectAll' | translate}}</mat-option>
+                        <mat-option *ngFor="let option of clientTypes" [value]="option.value  * 1">
+                            {{option.name}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="formGroup.get('clientTypeId').touched && formGroup.get('clientTypeId').invalid">
+                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div fxFlex="50"  fxLayout="row wrap" class="m-b-15">
+                <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.ShiftManager' | translate}}
+                </mat-label>
+                <kendo-multiselect formControlName="users" [data]="users" textField="userName" [valuePrimitive]="true"
+                    valueField="userId" [virtual]="{itemHeight: 40}">
+                    <ng-template kendoMultiSelectHeaderTemplate let-dataItem>
+                        <div class="form-group row col-sm-12 m-1 p-1">
+                            <input type="checkbox" kendoCheckBox (click)="toggleUserSelection($event)"
+                                [checked]="isUserAllSelected" /> Select All
+                        </div>
+                    </ng-template>
+    
+                    <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                        <input type="checkbox" class="k-checkbox" (click)="toggleUserSingleSelection($event)"
+                            [checked]="isUserSelected(dataItem.userId) || isUserAllSelected">
+                        <label class="k-checkbox-label option-text" title="{{ dataItem.userName }}">{{ dataItem.userName }}</label>
+                    </ng-template>
+                </kendo-multiselect>
+            </div>
+            <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 m-r-15">
+                <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.Subsidiary' | translate}}
+                </mat-label>
+                <kendo-multiselect formControlName="subsidiaries" [data]="subsidiaries"
+                    [valuePrimitive]="true" textField="name" valueField="value" [virtual]="{itemHeight: 40}">
+                    <ng-template kendoMultiSelectHeaderTemplate let-dataItem>
+                        <div class="form-group row col-sm-12 m-1 p-1">
+                            <input type="checkbox" kendoCheckBox [checked]="isSubsidiaryAllSelected"
+                                (click)="toggleSubsidiarySelection($event)" /> Select All
+                        </div>
+                    </ng-template>
+    
+                    <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                        <input type="checkbox" class="k-checkbox" (click)="toggleSubsidiarySingleSelection($event)"
+                            [checked]="isSubsidiarySelected(dataItem.value) || isSubsidiaryAllSelected">
+                        <label class="k-checkbox-label option-text" title="{{dataItem.name}}">{{ dataItem.name }}</label>
+                    </ng-template>
+                </kendo-multiselect>
+            </div>
+            <div fxFlex="50" fxLayout="row wrap" class="m-b-15">
+                <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.Resources' | translate}}
+                </mat-label>
+                <kendo-multiselect formControlName="employees" [data]="users" textField="userName" [valuePrimitive]="true"
+                    valueField="userId" [virtual]="{itemHeight: 40}">
+                    <ng-template kendoMultiSelectHeaderTemplate let-dataItem>
+                        <div class="form-group row col-sm-12 m-1 p-1">
+                            <input type="checkbox" kendoCheckBox (click)="toggleEmployeeSelection($event)"
+                                [checked]="isEmployeeAllSelected" /> Select All
+                        </div>
+                    </ng-template>
+    
+                    <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                        <input type="checkbox" class="k-checkbox" (click)="toggleEmployeeSingleSelection($event)"
+                            [checked]="isEmployeeSelected(dataItem.userId) || isEmployeeAllSelected">
+                        <label class="k-checkbox-label option-text" title="{{ dataItem.userName }}">{{ dataItem.userName }}</label>
+                    </ng-template>
+                </kendo-multiselect>
+            </div>
+            <div fxFlex="calc(50% - 15px)" fxLayout="row wrap" class="m-b-15 m-r-15">
+                <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.EmployedSubsidiary' | translate}}
+                </mat-label>
+                <kendo-multiselect formControlName="employedSubsidiaries" [data]="subsidiaries"
+                    [valuePrimitive]="true" textField="name" valueField="value" [virtual]="{itemHeight: 40}">
+                    <ng-template kendoMultiSelectHeaderTemplate let-dataItem>
+                        <div class="form-group row col-sm-12 m-1 p-1">
+                            <input type="checkbox" kendoCheckBox [checked]="isEmployedSubsidiaryAllSelected"
+                                (click)="toggleEmployedSubsidiarySelection($event)" /> Select All
+                        </div>
+                    </ng-template>
+    
+                    <ng-template kendoMultiSelectItemTemplate let-dataItem>
+                        <input type="checkbox" class="k-checkbox" (click)="toggleEmployedSubsidiarySingleSelection($event)"
+                            [checked]="isEmployedSubsidiarySelected(dataItem.value) || isEmployedSubsidiaryAllSelected">
+                        <label class="k-checkbox-label option-text" title="{{dataItem.name}}">{{ dataItem.name }}</label>
+                    </ng-template>
+                </kendo-multiselect>
+            </div>
+            <div class="m-b-15 roster-startdate m-r-15" fxFlex="calc(25% - 15px)">
+                <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.FromDate' | translate}}
+                </mat-label>
+                <kendo-datepicker class="datepicker-style" name="fromDate" formControlName="fromDate"
+                    [format]="'dd/MM/yyyy'" [max]="maxDate"
+                    placeholder="{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.FromDate' | translate }}" fxFlex="100"
+                    fxFlex.xs="100"></kendo-datepicker>
+                <mat-error fxFlex="100"
+                    *ngIf="formGroup.get('fromDate').touched && formGroup.get('fromDate').hasError('required')">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </div>
+            <div class="m-b-15 roster-enddate">
+                <mat-label fxFlex="100">{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.ToDate' | translate}}</mat-label>
+                <kendo-datepicker class="datepicker-style" name="toDate" formControlName="toDate"
+                    [format]="'dd/MM/yyyy'" [min]="minDate"
+                    placeholder="{{'App.Dashboard.PayRoll.TimeSheet.SearchCriteria.ToDate' | translate }}" fxFlex="100"
+                    fxFlex.xs="100"></kendo-datepicker>
+                <mat-error fxFlex="100"
+                    *ngIf="formGroup.get('toDate').touched && formGroup.get('toDate').hasError('required')">
+                    {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+            </div>
+        </div>
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="end end">
+            <button class="bgcolor-blue fntcolor-white" (click)="retrieve()" mat-flat-button type="button"
+            fxFlex="nogrow">
+            <i class="fa fa-search m-r-10"></i>{{'Shared.FormButtons.Search' | translate}}
+        </button>
+        </div>
+    </mat-card>
+    <div fxFlex="100" class="m-b-15">
+        <div fxLayoutAlign="flex-end">
+ 
+        </div>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true" [pageSize]="state.take"
+            [skip]="state.skip" [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+            (dataStateChange)="dataStateChange($event)" (pageChange)="pageChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="id" title="{{'App.Dashboard.PayRoll.TimeSheet.Grid.ShiftId' | translate}}"
+                width="200">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="userName"
+                title="{{'App.Dashboard.PayRoll.TimeSheet.Grid.ShiftManager' | translate}}" width="200">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="subsidiaryName"
+                title="{{'App.Dashboard.PayRoll.TimeSheet.Grid.Subsidiary' | translate}}" width="140">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="resourses"
+                title="{{'App.Dashboard.PayRoll.TimeSheet.Grid.Resources' | translate}}" width="200">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="startDate"
+                title="{{'App.Dashboard.PayRoll.TimeSheet.Grid.RosterStart' | translate}}" width="150">
+            </kendo-grid-column>
+
+            <kendo-grid-column field="endDate"
+                title="{{'App.Dashboard.PayRoll.TimeSheet.Grid.RosterFinish' | translate}}" width="150">
+            </kendo-grid-column>
+
+            <ng-template kendoGridDetailTemplate let-dataItem>
+                <kendo-grid class="grid-height1" [data]="dataItem.timeSheetResourses">
+
+                    <kendo-grid-column field="userName"
+                        title="{{'App.Dashboard.PayRoll.TimeSheet.GridResourse.ResourceName' | translate}}" width="200">
+                    </kendo-grid-column>
+
+                    <kendo-grid-column field="clockIn"
+                        title="{{'App.Dashboard.PayRoll.TimeSheet.GridResourse.ClockIn' | translate}}" width="200">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.clockIn | dateTimeFormat}}
+                        </ng-template>
+                    </kendo-grid-column>
+
+                    <kendo-grid-column field="clockOut"
+                        title="{{'App.Dashboard.PayRoll.TimeSheet.GridResourse.ClockOut' | translate}}" width="200">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.clockOut | dateTimeFormat}}
+                        </ng-template>
+                    </kendo-grid-column>
+
+                    <kendo-grid-column field="amendedStartDate"
+                        title="{{'App.Dashboard.PayRoll.TimeSheet.GridResourse.AmendedStartDate' | translate}}"
+                        width="200">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.amendedStartDate | dateFormat}}
+                        </ng-template>
+                    </kendo-grid-column>
+
+                    <kendo-grid-column field="amendedFinishDate"
+                        title="{{'App.Dashboard.PayRoll.TimeSheet.GridResourse.AmendedFinishDate' | translate}}"
+                        width="200">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.amendedFinishDate | dateFormat}}
+                        </ng-template>
+                    </kendo-grid-column>
+
+                    <kendo-grid-column field="actualStartDate"
+                        title="{{'App.Dashboard.PayRoll.TimeSheet.GridResourse.ActualStartDate' | translate}}"
+                        width="200">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.actualStartDate | dateFormat}}
+                        </ng-template>
+                    </kendo-grid-column>
+
+                    <kendo-grid-column field="actualFinishDate"
+                        title="{{'App.Dashboard.PayRoll.TimeSheet.GridResourse.ActualFinishDate' | translate}}"
+                        width="200">
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.actualFinishDate | dateFormat}}
+                        </ng-template>
+                    </kendo-grid-column>
+
+                </kendo-grid>
+            </ng-template>
+        </kendo-grid>
+    </div>
+</mat-card>

@@ -1,0 +1,90 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0"> {{'App.Dashboard.Employee.EditEmployee' | translate }}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <div class="create-client-forms edit-member-form" fxFlex="100" fxLayout="column">
+        <div fxFlex="100" fxLayout="row wrap">
+            <div fxFlex="calc(50% - 15px)" class="m-r-15" fxLayout="column">
+                <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Employee.EmployeeFirstName' | translate}}</mat-label>
+                    <input matInput placeholder="" value="">
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 0px)" class="m-r-0" fxLayout="column">
+                <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Employee.EmployeeLastName' | translate}}</mat-label>
+                    <input matInput placeholder="" value="">
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 15px)" class="m-r-15" fxLayout="column">
+                <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Employee.PreferredName' | translate}}</mat-label>
+                    <input matInput placeholder="" value="">
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 0px)" class="m-r-0" fxLayout="column">
+                <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Employee.Email' | translate}}</mat-label>
+                    <input matInput placeholder="" value="">
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 15px)" class="m-r-15" fxLayout="column">
+                <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Employee.ExternalId' | translate}}</mat-label>
+                    <input matInput placeholder="" value="">
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(50% - 0px)" fxLayoutAlign="flex-start center" class="m-b-20 m-r-0">
+                <mat-label class="m-r-5">{{'App.Dashboard.Employee.DoNotRoster' | translate}}</mat-label>
+                <mat-checkbox formControlName="doNotRoster" class="example-margin"></mat-checkbox>
+            </div>
+            <div fxFlex="100" class="m-r-0" fxLayout="column">
+                <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>{{'App.Dashboard.Employee.Subsidiaries' | translate}}</mat-label>
+                    <input matInput placeholder="" value="">
+                </mat-form-field>
+            </div>
+            <div fxFlex="calc(25% - 0px)" fxLayoutAlign="start center" class="m-b-20 m-r-0">
+                <mat-label class="m-r-5">{{'App.Dashboard.Employee.IsAussieCitizen' | translate}}</mat-label>
+                <mat-slide-toggle formControlName="isAussieCitizen"></mat-slide-toggle>
+            </div>
+            <div fxLayout="row" fxFlex="100" fxFlex.xs="100" class="k-form-field" fxLayoutAlign="center center">
+                <span fxFlex="25" fxLayoutAlign="left center">
+                    {{'App.Dashboard.Employee.LocationAddress' | translate}}
+                    <button mat-icon-button class="bgcolor-blue fntcolor-white m-x-15 m-t-5"
+                        (click)="openDialogSearchAddress()" type="button"
+                        [matTooltip]="'App.Dashboard.Employee.SearchAddress' | translate">
+                        <mat-icon fxFlex>search</mat-icon>
+                    </button>
+                </span>
+                <div fxFlex="75" style="padding-top: 20px; padding-left: 10px;">
+                    <mat-form-field appearance="outline" style="width: 100%;">
+                        <mat-label>{{'App.Dashboard.Employee.LocationAddress' | translate}}</mat-label>
+                        <input [disabled]="true" matInput maxlength="15" formControlName="locationAddress">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div fxFlex="100" class="upload-image-wrapper m-b-20" fxLayout="column" >
+                <div class="upload-line" fxLayout="row" fxLayoutAlign="center flex-end">
+                    <img class="m-r-15 doc-icon" src="../../../../../../assets/images/icon-open-document.svg" />
+                    Click on <span class="upload-btn m-x-5" (click)="fileInput.click()">Upload</span> to upload files</div>
+                <input #fileInput type="file" (change)="uploadFile($event)" accept="{{imageRestrictions}}"
+                            style="display:none;" />
+                <div class="restrictions-line m-t-10">{{'App.Dashboard.ClientManage.AcceptanceCriteria' | translate}}</div>
+            </div>
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <div>
+                <button mat-flat-button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn">
+                    {{'Shared.FormButtons.Clear' | translate}}
+                </button>
+            </div>
+            <div>
+                <button class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" mat-flat-button type="button">
+                    {{'Shared.FormButtons.Save' | translate }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

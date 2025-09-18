@@ -1,0 +1,139 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{'App.Dashboard.UserManage.User' | translate }}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div class="hcc-page-wrapper">
+            <div fxFlex="100" class="hcc-form hcc-form-custom1 modal-forms" [formGroup]="userForm" fxLayout="column">
+                <div fxFlex="100">
+                    <div fxFlex="50" fxLayout="column">
+                        <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                            <mat-form-field appearance="outline" class="w-100pcnt">
+                                <mat-label>{{'App.Dashboard.UserManage.Email' | translate }}</mat-label>
+                                <input matInput formControlName="email">
+                                <mat-error
+                                    *ngIf="(userForm.get('email').touched && userForm.get('email').invalid)">{{'Shared.CommonErrorMessage.Required'
+                                    | translate }}</mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap">
+                    <div fxFlex="calc(50% - 15px)" class="m-b-4 m-r-15">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label>{{'App.Dashboard.UserManage.FirstName' | translate }}</mat-label>
+                            <input matInput formControlName="firstName">
+                            <mat-error
+                                *ngIf="userForm.get('firstName')?.errors?.required">{{'Shared.CommonErrorMessage.Required'
+                                | translate }}</mat-error>
+                            <mat-error *ngIf="userForm.get('firstName')?.errors?.maxlength">
+                                {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="calc(50% - 0px)" class="m-b-4 m-r-0">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label class="m-t-0">{{'App.Dashboard.UserManage.LastName' | translate }}</mat-label>
+                            <input matInput formControlName="lastName">
+                            <mat-error
+                                *ngIf="userForm.get('lastName')?.errors?.required">{{'Shared.CommonErrorMessage.Required'
+                                | translate }}</mat-error>
+                            <mat-error *ngIf="userForm.get('lastName')?.errors?.maxlength">
+                                {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="m-r-15 date-form-field-custom multiselect" fxFlex="calc(50% - 15px)"
+                        fxLayout="row wrap">
+                        <mat-label>{{'App.Dashboard.UserManage.Roles' | translate }}</mat-label>
+                        <custom-multi-select fxFlex="100" fxLayout="column" [parentFormControl]="userForm.get('assingedRoles')" [textName]="'name'" [valueName]="'value'" [data] = "assingedRoles"></custom-multi-select>
+                        <mat-error fxFlexOffset="250px" fxFlex="calc( 100% - 250px )"
+                            *ngIf="(userForm.get('assingedRoles').touched && userForm.get('assingedRoles').invalid)">{{'Shared.CommonErrorMessage.Required'
+                            | translate }}</mat-error>
+                    </div>
+
+                    <div fxFlex="calc(50% - 0px)" fxLayout="row wrap" class="date-form-field-custom multiselect m-r-0">
+                        <mat-label>{{'App.Dashboard.UserManage.Subsidiaries' | translate }}</mat-label>
+                        
+                        <kendo-dropdownlist  *ngIf="userTypeId === userTypes.Clients" formControlName="assignedSubsidiary"
+                            [data]="subsidariesList" [textField]="'name'" 
+                            [valueField]="'value'" isRequired="true" [valuePrimitive]="true"
+                            [defaultItem]="defaultSubsidiary">
+                            <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                <div class="custom-label-wrapper">
+                                    <label class="k-custom-label">{{dataItem.name}}</label>
+                                </div>
+                            </ng-template>
+                        </kendo-dropdownlist>
+                        <mat-error fxFlexOffset="250px" fxFlexOffset.xs="0" fxFlex="calc(100% - 250px)" fxFlex.xs="100"
+                            *ngIf="(userForm.get('assignedSubsidiary').touched && userForm.get('assignedSubsidiary').invalid) && userTypeId === userTypes.Clients">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+
+                        <custom-multi-select *ngIf="userTypeId !== userTypes.Clients" fxFlex="100" fxLayout="column" [parentFormControl]="userForm.get('assignedSubsidiaries')" [textName]="'name'" [valueName]="'value'" [data] = "subsidariesList" [isEnableSelectAll]="true"></custom-multi-select>
+                        <mat-error fxFlexOffset="250px" fxFlexOffset.xs="0" fxFlex="calc(100% - 250px)" fxFlex.xs="100"
+                            *ngIf="(userForm.get('assignedSubsidiaries').touched && userForm.get('assignedSubsidiaries').invalid) && userTypeId !== userTypes.Clients">
+                            {{'Shared.CommonErrorMessage.Required'| translate }}
+                        </mat-error>
+                    </div>
+                    <div *ngIf="localUserUniqueId != null && isUpdated" fxFlex="100" fxLayout="row wrap" class="settopmargin">
+                        <div fxFlex="calc(50% - 15px)" class="m-b-4 m-r-15">
+                            <mat-form-field appearance="outline" class="w-100pcnt">
+                                <mat-label>{{'App.Dashboard.UserManage.UpdatedBy' | translate }}</mat-label>
+                                <input matInput formControlName="updatedBy">
+                            </mat-form-field>
+                        </div>
+
+                        <div fxFlex="calc(50% - 0px)" fxLayout="row wrap" class="date-form-field-custom multiselect m-r-0">
+                            <mat-label >{{'App.Dashboard.UserManage.UpdatedDate' | translate }}</mat-label>
+                            <kendo-datepicker formControlName="updatedDate" format="dd/MM/yyyy hh:mm a"></kendo-datepicker>
+                        </div>
+                    </div>
+                    <div fxFlex="50" *ngIf="isLoginEnabled" class="m-b-10">
+                        <mat-label class="m-r-10">{{'App.Dashboard.UserManage.AuthenticationCode' | translate }}</mat-label>
+                        <mat-slide-toggle formControlName="isOtpenabled"></mat-slide-toggle>
+                    </div>
+
+                    <div fxFlex="50" *ngIf="isMfaConfigEnabled && isLoginEnabled">
+                        <mat-label class="m-r-20 alert-label">{{'App.Dashboard.User.MfaLoginEnabledOrDisabled' |
+                            translate }}
+                            <mat-icon class="fntcolor-blue m-l-0 alert alert-icon-mfa"  matTooltip="{{'App.Dashboard.User.2FAWebUser' | translate}}"> error</mat-icon>
+                        </mat-label>
+                        <mat-slide-toggle formControlName="is2FaEnabled" class="m-l-10"></mat-slide-toggle>
+                    </div>
+                    
+                    <div fxFlex="50">
+                        <mat-label class="m-r-10">{{'App.Dashboard.UserManage.Status' | translate }}</mat-label>
+                        <mat-slide-toggle formControlName="isActive"></mat-slide-toggle>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxLayoutGap="15px" fxFlex="100">
+            <div>
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                    mat-dialog-close>
+                    {{'Shared.FormButtons.Cancel' |
+                    translate}}
+                </button>
+            </div>
+            <div fxLayout="row wrap">
+                <div *ngxPermissionsOnly="['UserEdit']">
+                    <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                        (click)="setViewMode(false)" *ngIf="isView" mat-flat-button type="button">
+                        {{'Shared.FormButtons.Edit' | translate }}
+                    </button>
+                </div>
+                <button class="bgcolor-blue fntcolor-white dialog-btn btn-bdr-radius new-theme-btn"
+                    (click)="showConfirmationDialog()" *ngIf="!isView" mat-flat-button type="button">
+                    {{'Shared.FormButtons.Save' | translate }}
+                </button>
+            </div>
+        </div>
+    </mat-dialog-actions>
+</div>

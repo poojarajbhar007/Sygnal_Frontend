@@ -1,0 +1,38 @@
+<div class="auth-box auth-stepper-main" style="height: auto;">
+  <div fxFlex="100" fxLayout="column" class="c-dialog-wrapper">
+    <div fxLayout="row" fxLayoutAlign="center center" class="setup-container">
+      <mat-dialog-content fxLayout="row" fxLayoutAlign="center center" fxFlex class="dialog-content-wrapper">
+        <mat-horizontal-stepper #stepper (selectionChange)="tabClick($event)" [linear]="true">
+          <mat-step [editable]="tabIndex < 1" [completed]="tabIndex > 0">
+            <ng-template matStepLabel>
+              <span>{{ 'App.Auth.MFA.Intro' | translate }}</span>
+            </ng-template>
+            <app-mfa-intro (moveNext)="moveToNextStep()"
+              [isUserProfile]="isUserProfile"></app-mfa-intro>
+          </mat-step>
+          <mat-step [editable]="tabIndex < 2" [completed]="tabIndex > 1">
+            <ng-template matStepLabel>
+              <span>{{ 'App.Auth.MFA.ChooseApp' | translate }}</span>
+            </ng-template>
+            <app-mfa-auth (moveNext)="moveToNextStep()"></app-mfa-auth>
+          </mat-step>
+          <mat-step [editable]="tabIndex < 3" [completed]="tabIndex > 2">
+            <ng-template matStepLabel>
+              <span>{{ 'App.Auth.MFA.SetUp' | translate }}</span>
+            </ng-template>
+            <app-mfa-auth-app-set-up (moveNext)="moveToNextStep()"
+              [isBackupNeedToshow]="isBackupNeedToshow"></app-mfa-auth-app-set-up>
+          </mat-step>
+          <ng-container *ngIf="isBackupNeedToshow">
+            <mat-step [editable]="false">
+              <ng-template matStepLabel>
+                <span>{{ 'App.Auth.MFA.AddBackup' | translate }}</span>
+              </ng-template>
+              <app-mfa-backup [isUserProfile]="isUserProfile"></app-mfa-backup>
+            </mat-step>
+          </ng-container>
+        </mat-horizontal-stepper>
+      </mat-dialog-content>
+    </div>
+  </div>
+</div>

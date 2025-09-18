@@ -1,0 +1,31 @@
+:host {
+    @media screen and ( max-width: 1279px ) {
+        .hcc-page-wrapper .hcc-summary-box {
+            position: relative !important;
+        }
+    }
+}
+
+.document-list-options{
+    .mat-list-item{
+        margin-bottom: 10px;
+        border-radius: 4px;
+        height: fit-content;
+        padding: 10px 0px;
+        div{
+            font-size: 14px;
+            line-height: 18px;
+            display: flex;
+            i{
+                margin-top: 2px;
+            }
+        }
+    }
+}
+
+.custom-mat-field.suburb{
+    height: 55px !important;
+    kendo-dropdownlist{
+        height: 55px !important;   
+    }
+}

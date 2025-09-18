@@ -1,0 +1,148 @@
+﻿#eventForm {
+    max-width: 600px;
+}
+
+#eventForm .k-datetime-picker-wrapper .k-widget {
+    display: inline-block;
+    width: 150px;
+    margin-right: 15px;
+}
+
+#eventForm .k-edit-label {
+    width: 17%;
+}
+
+#eventForm .k-edit-field {
+    width: 77%;
+}
+
+body {
+    font-family: "RobotoRegular",Helvetica,Arial,sans-serif;
+    font-size: 14px;
+    margin: 0;
+}
+
+my-app {
+    display: block;
+    box-sizing: border-box;
+    padding: 30px;
+}
+
+my-app > .k-icon.k-i-loading {
+    font-size: 64px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.example-wrapper {
+    min-height: 280px;
+    align-content: flex-start;
+}
+
+.example-wrapper p, .example-col p {
+    margin: 0 0 10px;
+}
+
+.example-wrapper p:first-child, .example-col p:first-child {
+    margin-top: 0;
+}
+
+.example-col {
+    display: inline-block;
+    vertical-align: top;
+    padding-right: 20px;
+    padding-bottom: 20px;
+}
+
+.example-config {
+    margin: 0 0 20px;
+    padding: 20px;
+    background-color: rgba(0,0,0,.03);
+    border: 1px solid rgba(0,0,0,.08);
+}
+
+.event-log {
+    margin: 0;
+    padding: 0;
+    max-height: 100px;
+    overflow-y: auto;
+    list-style-type: none;
+    border: 1px solid rgba(0,0,0,.08);
+    background-color: #fff;
+}
+
+.event-log li {
+    margin: 0;
+    padding: .3em;
+    line-height: 1.2em;
+    border-bottom: 1px solid rgba(0,0,0,.08);
+}
+
+.event-log li:last-child {
+    margin-bottom: -1px;
+}
+
+.legend-shift-approval-status{
+    li{
+        list-style-type: none;
+        float: left;
+        padding-left: 20px;
+        font-size: 14px;
+        span{
+            content: '';
+            width: 25px;
+            height: 8px;
+            display: inline-block;
+            margin-right: 10px;
+            &.yellow{
+                background-color: #FFC700;
+            }
+            &.red{
+                background-color: #F61C1C;
+            }
+            &.green{
+                background-color: #248c00;
+            }
+        }
+    }
+}
+
+.legend-shift-status{
+    li{
+        list-style-type: none;
+        float: left;
+        padding-left: 35px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 14px;
+        span{
+            content: '';
+            width: 15px;
+            height: 15px;
+            display: inline-block;
+            margin-right: 10px;
+            &.yellow{
+                background-color: #F8E5A4;
+            }
+            &.red{
+                background-color: #FFB7B7;
+            }
+            &.green{
+                background-color: #C3FFAE;
+            }
+            &.blue{
+                background-color: #d2e2e6;
+            }
+            &.dark-green{
+                background-color: #8de26f;
+            }
+        }
+    }
+}
+
+.legend-panel{
+    margin-top: -12px;
+}

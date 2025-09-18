@@ -1,0 +1,72 @@
+﻿<div class="hcc-page-wrapper">
+    <mat-card>
+        <div class="p-b-15 header-area" fxLayout="row wrap" fxLayoutAlign="end center" fxLayoutGap="15px">
+            <button class="back-btn bgcolor-white fntcolor-grey3 p-l-15"
+                    (click)="navigateToBack()" mat-flat-button type="button">
+                <mat-icon>chevron_left</mat-icon>{{'Shared.FormButtons.Back' | translate }}
+            </button>
+            <span fxFlex></span>
+            <button class="bgcolor-blue fntcolor-white" (click)="save()" mat-flat-button type="button">
+                <mat-icon class="m-r-10">save</mat-icon> {{'Shared.FormButtons.Save' | translate }}
+            </button>
+        </div>
+        <div fxLayout="row wrap" class="signature-wizard m-b-15">
+            <mat-card class="m-r-30" fxFlex="15" *ngFor="let user of signUsers"
+                      [ngClass]="getClass(user.enableStatus)">
+                <div class="wizard-heder" fxFlex="100">
+                    <div fxLayout="column">
+                        <div fxFlex="100">
+                            <span class="icon">
+                                <i class="fa fa-check-circle m-r-15" aria-hidden="true"></i>{{user.enableStatus}}
+                            </span>
+                        </div>
+                        <div fxFlex="100">
+                            <h4>{{user.userName}}</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="connector"></div>
+            </mat-card>
+        </div>
+        <div fxLayout="row wrap" fxLayoutAlign="start center" [formGroup]="formBuilderForm" *ngIf="formBuilderForm.value.isCreatedAllowed">
+            <h3 fxFlex="100">{{formBuilderForm.value.formName}} {{inputParams['versionDisplay']}}</h3>
+        </div>
+        <div class="hcc-form hcc-form-custom1" [formGroup]="formBuilderForm" fxLayout="row wrap">
+            <mat-accordion class="m-y-5" fxFlex="100">
+                <div formArrayName="formHeaderSection" *ngFor="let sectionForm of formBuilderForm['controls'].formHeaderSection['controls']; let i = index; first as isFirst;">
+                    <mat-expansion-panel [formGroupName]="i" [expanded]="sectionForm.value.isExpanded" *ngIf="sectionForm.value.isVisible">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                {{sectionForm.value.sectionName}} <mat-icon class="section-error fntcolor-red m-l-5" *ngIf="!sectionForm.valid && sectionForm.touched && !sectionForm.disabled && (formSubmitted)">error</mat-icon><span fxFlex></span>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <div fxFlex="100" fxLayout="row" formArrayName="formHeaderViewSectionComponent">
+                            <div fxFlex="100" fxLayout="row wrap">
+                                <div fxFlex="100" *ngFor="let component of sectionForm['controls'].formHeaderViewSectionComponent['controls']; let j=index">
+                                    <div fxFlex="100" [formGroupName]="j" *ngIf="component.value.isVisible" fxLayout="row wrap">
+                                        <text-directive fxFlex="100" *ngIf="component.value.formComponentId == 1" [component]="component"></text-directive>
+                                        <text-area-directive fxFlex="100" *ngIf="component.value.formComponentId == 2" [component]="component"></text-area-directive>
+                                        <date-picker-directive fxFlex="100" *ngIf="component.value.formComponentId == 3" [component]="component"></date-picker-directive>
+                                        <signature-pad-form-directive *ngIf="component.value.formComponentId == 4" fxFlex="nogrow" [value]="component" [inputParams]="inputParams"></signature-pad-form-directive>
+                                        <choice-single-selection-directive fxFlex="100" *ngIf="component.value.formComponentId == 5" [component]="component"></choice-single-selection-directive>
+                                        <choice-multiple-selection-directive fxFlex="100" *ngIf="component.value.formComponentId == 6" [component]="component"></choice-multiple-selection-directive>
+                                        <app-agreement-price-list fxFlex="100" *ngIf="component.value.formComponentId == 7" [formGroup]="formBuilderForm" [inputParams]="{isOneOffPriceList : false}"></app-agreement-price-list>
+                                        <app-agreement-general fxFlex="100" *ngIf="component.value.formComponentId == 8" [formGroup]="formBuilderForm"></app-agreement-general>
+                                        <statement-directive fxFlex="100" *ngIf="component.value.formComponentId == 9" [component]="component"></statement-directive>
+                                        <grid-directive fxFlex="100" *ngIf="component.value.formComponentId == 10" [component]="component"></grid-directive>
+                                        <address-directive fxFlex="100" *ngIf="component.value.formComponentId == 11" [component]="component" [inputParams]="inputParams"></address-directive>
+                                        <attachments-directive fxFlex="100" *ngIf="component.value.formComponentId == 12" [component]="component"></attachments-directive>
+                                        <item-directive fxFlex="100" *ngIf="component.value.formComponentId == 13" [component]="component" [inputParams]="inputParams"></item-directive>
+                                        <app-agreement-summary-table fxFlex="100" *ngIf="component.value.formComponentId == 14" [formGroup]="formBuilderForm"></app-agreement-summary-table>
+                                        <image-directive fxFlex="100" *ngIf="component.value.formComponentId == 15" [component]="component"></image-directive>
+                                        <app-agreement-price-list fxFlex="100" *ngIf="component.value.formComponentId == 16" [formGroup]="formBuilderForm" [inputParams]="{isOneOffPriceList : true}"></app-agreement-price-list>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </div>
+            </mat-accordion>
+        </div>
+    </mat-card>
+</div>

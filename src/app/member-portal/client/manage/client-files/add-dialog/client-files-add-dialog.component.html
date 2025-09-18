@@ -1,0 +1,56 @@
+﻿<div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+    <h2 mat-dialog-title class="m-b-0">{{ clientFileForm.get("id").value > 0 ? ('App.Dashboard.ClientManage.ClientFileUpload.Dialog.EditTitle'| translate):('App.Dashboard.ClientManage.ClientFileUpload.Dialog.AddTitle'| translate) }}</h2>
+    <a [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+</div>
+<mat-dialog-content>
+    <div class="hcc-form create-client-forms" [formGroup]="clientFileForm" fxLayout="row wrap">
+
+        <div fxFlex="100" fxLayout="row wrap">
+            <div fxFlex="50">
+                <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                    <mat-form-field appearance="outline" class="w-100pcnt">
+                        <mat-label>{{'App.Dashboard.ClientManage.ClientFileUpload.Dialog.FileName' | translate}}</mat-label>
+                        <input matInput maxlength="100" type="text" formControlName="fileName" maxlength="50">
+                        <mat-error
+                            *ngIf="(clientFileForm.get('fileName').touched && clientFileForm.get('fileName').invalid)">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+        <div fxFlex="100" class="m-b-30 m-t-15" fxLayout="row wrap" fxLayoutAlign="left center">
+            <div class="upload-image-wrapper" fxLayout="row wrap" fxFlex="100">
+                <div *ngIf="imageUrl" fxFlex="calc(30% - 30px)" class="m-r-20 m-l-10 preview-view"><img src="{{imageUrl}}"></div>
+                <div fxLayout="column" fxFlex="calc(70% - 0px)" class="m-r-0">
+                    <div fxLayout="row wrap" class="upload-line">
+                        <img class="m-r-15 doc-icon" src="../../../../assets/images/icon-open-document.svg" />
+                        Click on <span class="upload-btn m-x-5" (click)="fileInput.click()">Upload</span> to
+                        upload files
+                    </div>
+                    <input #fileInput type="file" (change)="uploadFile($event)" style="display:none;" />
+                    <div class="restrictions-line m-t-10">
+                        {{'App.Dashboard.ClientManage.ClientFileUpload.Dialog.UploadFileTypes' |
+                        translate }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div fxFlex="100" fxLayoutAlign="left center">
+            <mat-label fxFlex="120px">{{'App.Dashboard.ClientManage.ClientFileUpload.Dialog.ViewbyWorker' | translate
+                }}</mat-label>
+            <mat-slide-toggle formControlName="isViewable"></mat-slide-toggle>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <div fxFlex="100" fxLayoutAlign="space-between center" fxLayout="row wrap">
+        <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+            mat-dialog-close>
+            {{'Shared.FormButtons.Cancel' |
+            translate}}
+        </button>
+        <button mat-flat-button class="bgcolor-blue btn-bdr-radius fntcolor-white"
+            (click)="invokeEvent()">{{ clientFileForm.get("id").value > 0 ? ('Shared.FormButtons.Update' | translate) :  ('Shared.FormButtons.AddLabel' | translate) }}</button>
+    </div>
+</mat-dialog-actions>

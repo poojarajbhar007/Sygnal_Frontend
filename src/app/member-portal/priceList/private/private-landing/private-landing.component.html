@@ -1,0 +1,115 @@
+<div class="landing-page-new-theme transactions-grid" fxLayout="row wrap">
+    <div fxLayout="column">
+        <div class="header-panel m-b-15">
+            <div>
+                <h2 fxFlex="100" class="m-b-0">{{clientTypeName}}</h2>
+            </div>
+        </div>
+        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center" class="search-panel-sec m-b-20">
+            <div class="search-filter search-filter-landing">
+                <span><mat-icon>search</mat-icon></span><input matInput (input)="searchFilter($event.target.value)" [placeholder]="globalSearchPlaceholder" [matTooltip]="globalSearchPlaceholder" matTooltipPosition="right">
+            </div>
+            <div>
+                <button *ngxPermissionsOnly="['ManagePrivatePriceList']"
+                    class="bgcolor-blue fntcolor-white new-theme-btn btn-bdr-radius"
+                    (click)="openDialogPrivateCreate()" mat-flat-button name="account-info-add" type="button">
+                    {{'Create'}}
+                </button>
+            </div>
+        </div>
+        <div fxFlex="100"
+            *ngxPermissionsOnly="['ViewPrivatePriceList','ManagePrivatePriceList','RetirePrivatePriceList']">
+            <kendo-grid class="grid-height2 grid-new-theme" [data]="gridData" [selectable]="true"
+                [pageSize]="state.take" [skip]="state.skip" [sort]="state.sort" [filter]="state.filter"
+                [loading]="isLoading" [sortable]="true" [filterable]="true" [columnMenu]="{filter: true}" (dataStateChange)="dataStateChange($event)"
+                (cellClick)="onCellClick($event)"
+                [pageable]="{ buttonCount: paginationConfig.buttonCount,info: paginationConfig.info,
+                            previousNext : paginationConfig.previousNext,
+                            type: paginationConfig.type,
+                            pageSizes: paginationConfig.pageSizes}">
+                <kendo-grid-column field="name"
+                    title="{{'App.Dashboard.PriceList.Private.Landing.Grid.Name' | translate}}" width="180">
+                </kendo-grid-column>
+
+                <kendo-grid-column field="weekTypeName"
+                    title="{{'App.Dashboard.PriceList.Private.Landing.Grid.ShiftType' | translate}}" width="130">                    
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span>{{ dataItem.weekTypeName }}</span>
+                    </ng-template>
+                </kendo-grid-column>
+
+                <kendo-grid-column field="unitName"
+                    title="{{'App.Dashboard.PriceList.Private.Landing.Grid.Unit' | translate}}" width="80">                    
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span>{{ dataItem.unitName }}</span>
+                    </ng-template>
+                </kendo-grid-column>
+
+                <kendo-grid-column field="amount" format="{0:c}" class="text-right"
+                    title="{{'App.Dashboard.PriceList.Private.Landing.Grid.Rate' | translate}}" width="100">
+                </kendo-grid-column>
+
+                <kendo-grid-column field="startTime" format="{hh:mm a}" [filterable]="false"
+                    title="{{'App.Dashboard.PriceList.Private.Landing.Grid.StartTime' | translate}}" width="100">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.startTime | time}}
+                    </ng-template>
+                </kendo-grid-column>
+
+                <kendo-grid-column field="endTime" format="{hh:mm a}" [filterable]="false"
+                    title="{{'App.Dashboard.PriceList.Private.Landing.Grid.EndTime' | translate}}" width="100">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{dataItem.endTime | time}}
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="pricingType" title="{{'App.Dashboard.Settings.PriceList.PricingType' | translate }}"
+                    width="130">
+                    <ng-template kendoGridFilterCellTemplate let-filter>
+                        <custom-dropdown-filter [filter]="filter" [data]="pricingType" textField="name" valueField="pricingType">
+                        </custom-dropdown-filter>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span>
+                            {{
+                            dataItem.isAddTravel && !dataItem.isAddAccommodation
+                            ? 'Travel'
+                            : (!dataItem.isAddTravel && !dataItem.isAddAccommodation
+                            ? 'Service'
+                            : (!dataItem.isAddTravel && dataItem.isAddAccommodation
+                            ? 'Accommodation'
+                            : ''
+                            )
+                            )
+                            }}
+                        </span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column field="isActive" title="Retirement Status" width="100">
+                    <ng-template kendoGridFilterCellTemplate let-filter>
+                        <custom-dropdown-filter [filter]="filter" [data]="reireStatusType" textField="name" 
+                            valueField="isActive">
+                        </custom-dropdown-filter>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <span [ngClass]="{'textcolor-red': dataItem.isActive == false,'textcolor-green': dataItem.isActive == true }">{{ dataItem.isActive | getDisplayValue: 3 }}</span>
+                    </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column width="60" title="{{'Shared.Grid.Actions' | translate}}" field="Actions" [filterable]="false">
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        <ng-template [ngxPermissionsOnly]="['RetirePrivatePriceList']">
+                            <button class="grid-icon" *ngIf="dataItem.isActive" fxLayoutAlign="center center"
+                                (click)="retireLineItemConfirmation(dataItem)" matTooltip="Retire Line Item">
+                                <img src="../../../../../assets/images/grid-delete-icon.svg" alt="">
+                        </button>
+                        </ng-template>
+                    </ng-template>
+                </kendo-grid-column>
+                <ng-template kendoGridLoadingTemplate>
+                    <div class="loading-container">
+                        <mat-spinner [diameter]="50"></mat-spinner>
+                    </div>
+                </ng-template>
+            </kendo-grid>
+        </div>
+    </div>
+</div>

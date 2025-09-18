@@ -1,0 +1,149 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 class="m-t-0 m-b-0">{{title | translate }}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content>
+        <div class="hcc-page-wrapper create-client-forms">
+            <div fxLayout="column" [formGroup]="billingTemplateForm" >
+                <div fxFlex="100" fxLayout="row wrap" class="m-b-10">
+                    <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                        <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label class="m-t-0">
+                                {{'App.Dashboard.Settings.CompanyConfiguration.CustomBillingTemplateName' | translate
+                            }}
+                            </mat-label>
+                            <input matInput formControlName="billingTemplateName" placeholder="Billing Template">
+                            <mat-error  *ngIf="billingTemplateForm?.controls?.billingTemplateName?.errors?.maxlength" class="error-msg">
+                                {{'Shared.CommonErrorMessage.InvalidLength50' | translate }}
+                            </mat-error>
+                            <mat-error *ngIf="billingTemplateForm?.controls?.billingTemplateName?.errors?.required" class="error-msg">
+                                {{'Shared.CommonErrorMessage.Required' | translate  }}
+                            </mat-error>                   
+                        </mat-form-field>
+                    </div>
+                    <div fxFlex="calc(50% - 0px)" class="m-r-0">
+                            <mat-form-field appearance="outline" class="w-100pcnt">
+                            <mat-label> {{'App.Dashboard.Settings.CompanyConfiguration.ClientType' | translate }}
+                            </mat-label>
+                            <mat-select formControlName="clientTypeId" name="clientTypeId" id="clientTypeId" required>
+                                <mat-option [value]="''">
+                                    {{'Shared.CommonFormFields.OptionSelect' | translate}}
+                                </mat-option>
+                                <mat-option *ngFor="let clientType of clientTypeList" [value]="clientType.value * 1">
+                                    {{clientType.name}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error
+                                *ngIf="(billingTemplateForm.get('clientTypeId').touched && billingTemplateForm.get('clientTypeId').invalid)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div fxFlex="100" fxLayout="row wrap" class="m-b-10">
+                    <div fxFlex="calc(50% - 15px)" class="m-r-15">
+                            <mat-form-field appearance="outline" class="w-100pcnt">
+                                <mat-label> {{'App.Dashboard.Settings.CompanyConfiguration.CustomBillingTemplateDescription' | translate }}
+                                </mat-label>
+                                <input matInput formControlName="description" placeholder="Description">
+                              </mat-form-field>
+                              <mat-error  *ngIf="billingTemplateForm?.controls?.description?.errors?.maxlength" class="error-msg">
+                                {{'Shared.CommonErrorMessage.InvalidLength70' | translate }}
+                            </mat-error>
+                    </div>
+                    <div fxFlex="calc(50% - 0px)" class="m-r-0 date-form-field-custom multiselect" fxLayout="row wrap">  
+                        
+                        <mat-label>{{'App.Dashboard.Settings.CompanyConfiguration.CustomBillingSubsidiaries' | translate }}</mat-label>
+                        <custom-multi-select  fxFlex="100" fxLayout="column" [parentFormControl]="billingTemplateForm.get('assignedSubsidiaries')" [textName]="'name'" [valueName]="'value'" [data] = "subsidiaryList" 
+                        [isEnableSelectAll]="true"></custom-multi-select>
+                
+                         <mat-error fxFlexOffset="250px" fxFlexOffset.xs="0" fxFlex="calc(100% - 250px)" fxFlex.xs="100"
+                            *ngIf="billingTemplateForm.get('assignedSubsidiaries').touched && billingTemplateForm.get('assignedSubsidiaries').invalid">{{'Shared.CommonErrorMessage.Required'
+                            | translate }}</mat-error>  
+                    </div>                   
+                </div>
+                <h3 class="m-b-10 m-t-5">{{'App.Dashboard.Settings.CompanyConfiguration.ShiftTypeName' | translate }}</h3>
+                <div fxFlex="100" fxLayout="column">
+                    <kendo-grid #shiftTypeGrid class="grid-new-theme" [sortable]="true"
+                    [data]="shiftTypeGridData" [columnMenu]="true" (edit)="editHandlerShiftType($event)"
+                    (cancel)="cancelHandlerShiftType($event)" (save)="saveHandlerShiftType($event)"
+                    (remove)="removeHandlerShiftType($event)" (add)="addHandlerShiftType($event)">
+                    <ng-template
+                                kendoGridToolbarTemplate>
+                                <button 
+                                    class="btn-new-theme bg-color-blue-new-theme p-sub-btn" kendoGridAddCommand *ngIf="!id&&isCustom">
+                                    {{'App.Dashboard.PriceList.AgedCare.Create.PricingGrid.Add' |translate}}
+                                </button>
+                            </ng-template>
+                        <kendo-grid-column field="Shift Breakdown" title="{{'App.Dashboard.Settings.CompanyConfiguration.ShiftTypeName' | translate }}">                    
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                {{dataItem.shiftTypeName}}
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column field="Start Time" title="{{'App.Dashboard.Settings.CompanyConfiguration.StartTime' | translate}}">                       
+                        <ng-template kendoGridCellTemplate let-dataItem>
+                            {{dataItem.startTime  | date:'hh:mm a' }}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem="dataItem"
+                            let-formGroup="shiftTypeForm" let-column="column">
+                            <kendo-timepicker [formControl]="shiftTypeForm.get('startTime')" [readOnlyInput]="true" [format]="'hh:mm a'"
+                            placeholder="Start Time">
+                            </kendo-timepicker>
+                        </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column field="End Time" title="{{'App.Dashboard.Settings.CompanyConfiguration.EndTime' | translate }}">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                {{dataItem.endTime  | date:'hh:mm a' }}
+                            </ng-template>
+                            <ng-template kendoGridEditTemplate let-dataItem="dataItem"
+                                let-formGroup="shiftTypeForm" let-column="column">
+                                <kendo-timepicker  [formControl]="shiftTypeForm.get('endTime')" [readOnlyInput]="true" [format]="'hh:mm a'"
+                                placeholder="End Time">
+                                </kendo-timepicker>
+                            </ng-template>
+                        </kendo-grid-column>
+                        <kendo-grid-column *ngIf="!id&&isCustom" field="Actions" title="{{'App.Dashboard.Settings.CompanyConfiguration.Actions' | translate  }}">
+                            <ng-template kendoGridCellTemplate let-isNew="isNew" let-dataItem>
+                                <button class="grid-icon" *ngIf="!isSave" kendoGridEditCommand
+                                    matTooltip="edit">
+                                    <img src="../../../../../../assets/images/grid-edit-icon.svg" alt="">
+                                </button>
+                                <button class="grid-icon" *ngIf="isSave" kendoGridRemoveCommand
+                                    matTooltip="remove">
+                                    <img src="../../../../../../assets/images/grid-delete-icon.svg" alt="">
+                                </button>
+                                <button class="grid-icon" kendoGridSaveCommand
+                                    [ngClass]="{'bgcolor-grey5':shiftTypeForm?.invalid,'fntcolor-grey2':shiftTypeForm?.invalid}"
+                                    matTooltip="save">
+                                    <img src="../../../../../../assets/images/grid-save-icon.svg" alt="">
+                                </button>
+                                <button class="grid-icon" kendoGridCancelCommand matTooltip="cancel">
+                                    <img src="../../../../../../assets/images/grid-cancel-icon.svg" alt="">
+                                </button>
+                            </ng-template>
+                        </kendo-grid-column>
+                    </kendo-grid>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions class="bg-custom-dialog-actions">
+        <div class="w-100pcnt" fxLayoutAlign="space-between center">
+            <div>
+                <button class="bg-color-secondary dialog-btn btn-bdr-radius new-theme-btn" mat-flat-button type="button"
+                    mat-dialog-close>Cancel                
+                </button>
+            </div>
+            <div>           
+                <button 
+                    class="bgcolor-blue fntcolor-white btn-bdr-radius new-theme-btn" (click)="save()" mat-flat-button
+                    name="account-info-add" id="account-info-add" type="button" fxFlex="nogrow">
+                    {{(id > 0 ? 'Shared.FormButtons.Update' : 'Shared.FormButtons.Save') | translate}}
+                </button>
+
+            </div>
+        </div>
+
+    </mat-dialog-actions>
+</div>

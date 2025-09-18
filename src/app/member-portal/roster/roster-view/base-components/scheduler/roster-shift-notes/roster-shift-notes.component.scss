@@ -1,0 +1,118 @@
+.shift-notes-search {
+    width: 40% !important;
+}
+
+.shift-note-eventid, .shift-note-category {
+    padding: 7px 12px;
+    background-color: #BF9BFB;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.shift-note-category {
+    background-color: #65A5FF !important;
+}
+
+.shift-note-author {
+    font-weight: 700;
+}
+
+.shift-note-date-time {
+    color: #6C757D;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.shift-note-actions div span, .note-view-more {
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    color: #3D559D;
+}
+
+.note-view-more {
+    margin-left: 3px;
+}
+
+.shift-note-text p {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.shift-note-slider {
+    display: flex;
+    align-items: center;
+    .slider-label {
+        font-family: 'Mulish', sans-serif !important;
+        font-size: 14px;
+    }
+}
+
+.grow-wrap {
+    display: grid;
+
+    textarea {
+        width: 100% !important;
+        font-family: 'Mulish', sans-serif !important;
+        color: #969696;
+        padding-left: 16px !important;
+    }
+}
+
+.grow-wrap > textarea {
+    resize: none;
+    overflow: hidden;
+    min-height: 80px;
+}
+
+.grow-wrap > textarea {
+    border: 1px solid #ddd !important;
+    border-bottom: none !important;
+    padding: 0.5rem;
+    font: inherit;  
+    grid-area: 1 / 1 / 2 / 2;
+    margin-bottom: 20px;
+}
+
+.attachments{
+    width: 100%;
+    padding: 5px 15px 1px 15px;
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+textarea{
+    border-bottom: none !important;
+    border-bottom-right-radius: 0px !important;
+    border-bottom-left-radius: 0px !important;
+}
+
+input#inputTag{
+    display: none;
+  }
+
+  label{
+    cursor: pointer;
+}
+
+
+.slider {
+    display: flex;
+
+    .slider-label {
+        width: max-content;
+        padding: 0 0.5rem;
+        font-family: 'Mulish', sans-serif;
+    }
+}
+
+.grow-wrap.edit-mode-textarea{
+    word-break: break-all;
+}
+
+.shift-note-selection{
+    border-right: 1px solid #ddd;
+    padding-right:20px;
+}

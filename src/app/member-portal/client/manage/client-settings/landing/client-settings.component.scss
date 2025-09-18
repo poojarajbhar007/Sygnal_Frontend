@@ -1,0 +1,38 @@
+.widget{
+    padding: 15px 20px;
+    border-radius: 4px;   
+    line-height: 22px;
+    margin-bottom: 20px;
+    p{
+        font-family: 'Mulish', sans-serif !important;
+        margin-bottom: 0px;
+        margin-top: 0px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #000;
+    }
+    h2{
+        font-size: 22px !important;
+        color: #000 !important;
+        margin-bottom: 0px !important;
+    }
+    &.widget-1{
+        background-color: #F4F9E0;
+    }
+    &.widget-2{
+        background-color: #ECFFF5;
+    }
+    &.widget-3{
+        background-color: #FDF1FF;
+    }
+}
+
+.k-textbox {
+    width: 100%;
+}
+
+.staff-image{
+    width: 36px;
+    height: 36px;
+    border-radius: 100%;
+}

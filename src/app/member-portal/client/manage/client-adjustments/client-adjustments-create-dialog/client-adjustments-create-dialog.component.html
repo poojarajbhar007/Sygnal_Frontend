@@ -1,0 +1,764 @@
+<div fxFlex="100" fxLayout="column">
+    <div fxLayout="row wrap" fxLayoutAlign="space-between center" class="mat-dialog-header">
+        <h2 mat-dialog-title class="m-b-0">{{ dialogData.title | translate }}</h2>
+        <a class="dialog-close" [mat-dialog-close]="true"><mat-icon>close</mat-icon></a>
+    </div>
+    <mat-dialog-content class="client-create-dialog" fxLayout="column">
+        <mat-tab-group  (click)="onTabClick(tabIndex)" class="client-type-tab client-internal-tab" [(selectedIndex)]="tabIndex">
+            <mat-tab>
+                <ng-template mat-tab-label>
+                    <span>{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.ShiftAdjustment' |
+                        translate}}</span>
+                </ng-template>
+                <div fxFlex="100" fxLayout="row wrap" class="create-client-forms m-t-20">
+                    <div fxFlex="100" fxLayout="column">
+                        <h3 class="m-t-0">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.ShiftAdjustment' |
+                            translate}}
+                        </h3>
+                    </div>
+                    <div fxFlex="100" fxLayout="row" class="m-b-30" fxLayoutAlign="space-between center"
+                        [formGroup]="shiftAdjustmentForm">
+                        <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15"
+                            appearance="outline">
+                            <mat-label>{{'App.Dashboard.ClientManage.Adjustments.ShiftDate' | translate}}</mat-label>
+                            <kendo-datepicker class="w-100pcnt h-50" name="shiftDate" format="dd/MM/yyyy"
+                                formControlName="shiftDate" (valueChange)="onShiftDateChange($event)">
+                            </kendo-datepicker>
+                        </div>
+                        <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15 date-form-field-custom" appearance="outline">
+                            <mat-label>{{'App.Dashboard.ClientManage.Adjustments.ShiftID' | translate}}</mat-label>
+                            <kendo-dropdownlist class="p-r-0 billing-dropdown" [data]="approvedShifts"
+                                [textField]="'id'" [valuePrimitive]="true" [valueField]="'id'" formControlName="shiftId"
+                                (valueChange)="onShiftSelected($event)" placeholder="">
+                            </kendo-dropdownlist>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="space-between center"
+                        class="client-details-adjustments">
+                        <div class="p-x-15 m-b-10" fxFlex="calc(50% - 30px)">
+                            <h4>{{clientDetails.firstName+' '+ clientDetails.lastName}}</h4>
+                            <span>{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.ClientName' |
+                                translate}}</span>
+                        </div>
+                        <div class="p-x-15 m-b-10" fxFlex="calc(50% - 30px)">
+                            <h4 *ngIf="selectedShift">{{selectedShift.actualEventScheduleStart | dateTimeFormat}}</h4>
+                            <span>{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.ShiftStartDate' |
+                                translate}}</span>
+                        </div>
+                        <div class="p-x-15" fxFlex="calc(50% - 30px)">
+                            <h4 *ngIf="selectedShift">{{selectedShift.actualEventScheduleEnd | dateTimeFormat}}</h4>
+                            <span>{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.ShiftEndDate' |
+                                translate}}</span>
+                        </div>
+                        <div class="p-x-15" fxFlex="calc(50% - 30px)">
+                            <h4 *ngIf="selectedShift">{{resourceName}}</h4>
+                            <span>{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Resource' |
+                                translate}}</span>
+                        </div>
+                    </div>
+                    <div fxFlex="100" class="m-y-25">
+                        <mat-radio-group fxFlex="60" fxLayout="row wrap" fxLayoutAlign="space-between center"
+                            aria-label="Shift Options" (change)="toggleRadioBtns($event)">
+                            <mat-radio-button *ngIf="!isDeleteConfirmed" [checked]="!isDeleteChecked"
+                                value="dpp">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Duration/PricePoint'
+                                | translate}}</mat-radio-button>
+                            <mat-radio-button [checked]="isDeleteChecked"
+                                value="del">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Delete' |
+                                translate}}</mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div fxFlex="100" class="m-b-30">
+                        <div fxFlex="50" class="shift-dropdown date-form-field-custom" [formGroup]="shiftAdjustmentForm">
+                            <mat-label>{{'App.Dashboard.Roster.ClientBillingTemplateLabel' |
+                                translate}}</mat-label>
+                            <kendo-dropdownlist class="p-r-0 billing-dropdown" [data]="clientBillingTemplates" [textField]="'name'"
+                                [valueField]="'value'" [valuePrimitive]="true" formControlName="clientBillingtemplateId"
+                                (valueChange)="onBillingTemplateChange($event)" [disabled]="isDeleteChecked || isSplitShiftsAvailable">
+                            </kendo-dropdownlist>
+                        </div>
+                    </div>
+                    <kendo-grid class="grid-height2 grid-new-theme adjustment-f-grid" [data]="gridData" [sort]="state.sort"
+                        [filter]="state.filter" [sortable]="true" (edit)="editHandler($event)"
+                        (save)="saveHandler($event, gridData)" (cancel)="cancelHandler($event)">
+                        <kendo-grid-column field="shiftTypeName"
+                            title="{{'App.Dashboard.Roster.ClientAmendmentRequest.ShiftType' | translate}}" width="100"
+                            field="shiftTypeName">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="rosterStart"
+                            title="{{'App.Dashboard.Roster.ClientAmendmentRequest.RosterStart' | translate}}"
+                            width="120">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <span class="kendo-grid-input">
+
+                                    {{ dataItem.rosterStart | date:dateTimeConstantsFormat: 'UTC' }}
+                                </span>
+                            </ng-template>
+                            <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup">
+                                <kendo-datetimepicker [formControl]="formGroup.get('rosterStart')"
+                                    [format]="'dd/MM/yyyy hh:mm a'"></kendo-datetimepicker>
+                            </ng-template>
+                        </kendo-grid-column>
+
+
+                        <kendo-grid-column field="rosterFinish"
+                            title="{{'App.Dashboard.Roster.ClientAmendmentRequest.RosterFinish' | translate}}"
+                            width="120">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <span class="kendo-grid-input">
+                                    {{dataItem.rosterFinish | date:dateTimeConstantsFormat: 'UTC'}}
+                                </span>
+                            </ng-template>
+                            <ng-template kendoGridEditTemplate let-dataItem="dataItem" let-formGroup="formGroup">
+                                <kendo-datetimepicker [formControl]="formGroup.get('rosterFinish')"
+                                    [format]="'dd/MM/yyyy hh:mm a'"></kendo-datetimepicker>
+                            </ng-template>
+                        </kendo-grid-column>
+
+
+                        <kendo-grid-column field="quantity"
+                            title="{{'App.Dashboard.Roster.ClientAmendmentRequest.Qty' | translate}}" width="70">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <div class="kendo-grid-input">
+                                    {{dataItem.shiftTypeId === shiftTypes.travel ? dataItem.travelDistance : dataItem.quantity | number : '1.2-2'}}
+                                </div> 
+                            </ng-template>
+                        </kendo-grid-column>
+
+                        <kendo-grid-column field="billingAmount"
+                            title="{{'App.Dashboard.Roster.ClientAmendmentRequest.NDISBilling' | translate}}"
+                            width="100">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                {{dataItem?.splitShiftDetails?.length > 0 ? '' : dataItem.billingAmount | kendoNumber:'c'}}
+                            </ng-template>
+                        </kendo-grid-column>
+
+                        <kendo-grid-column field="itemNumber"
+                            title="{{'App.Dashboard.Roster.ClientAmendmentRequest.LineItemNo' | translate}}"
+                            width="100">
+
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                {{dataItem.itemNumber ? dataItem.itemNumber : dataItem.itemName}}
+                            </ng-template>
+                        </kendo-grid-column>
+
+                        <kendo-grid-column title="{{'App.Dashboard.Roster.EventCreateFormLabels.Action' | translate}}" width="90" *ngIf="!isDeleteChecked">
+                            <ng-template kendoGridCellTemplate let-dataItem let-isNew="isNew">
+                                <div class="lineitem-grid-actions" fxLayout="row wrap" fxLayoutAlign="start baseline">
+                                    <span *ngIf="!isSplitShiftsAvailable" kendoGridEditCommand [primary]="true" class="grid-icon"
+                                        [matTooltip]="'App.Dashboard.Roster.ShiftDetailsEditLabel' | translate"
+                                        ><img src="../../../../../assets/images/grid-edit-icon.svg" alt="">
+                                    </span>
+                                    <span kendoGridSaveCommand class="grid-icon"
+                                        [matTooltip]="'App.Dashboard.Roster.GridRowDataSaveLabel' | translate">
+                                        <img src="../../../../../assets/images/grid-save-icon.svg" alt="">
+                                    </span>
+                                    <span (click)="addPricingGuide(dataItem)" class="grid-icon"
+                                        *ngIf="!(dataItem?.splitShiftDetails && dataItem?.splitShiftDetails?.length > 0)"
+                                        [matTooltip]="'App.Dashboard.Roster.ClientAmendmentRequest.LineItemChangeLabel' | translate">
+                                        <img src="../../../../../assets/images/grid-line-item-change.svg" alt="">
+                                    </span>
+                                    <span *ngIf="isDeleteChecked" class="grid-icon"
+                                        [matTooltip]="'App.Dashboard.Roster.ClientAmendmentRequest.LineItemChangeLabel' | translate">
+                                        <img src="../../../../../assets/images/grid-delete-icon.svg" alt="">
+                                    </span>
+                                    <span kendoGridCancelCommand [primary]="true"
+                                        [matTooltip]="'App.Dashboard.Roster.EventCreateFormLabels.Cancel' | translate">
+                                        <img src="../../../../../assets/images/grid-cancel-icon.svg" alt="">
+                                    </span>
+                                </div>
+                            </ng-template>
+                        </kendo-grid-column>
+                        <ng-template kendoGridDetailTemplate let-dataItem [kendoGridDetailTemplateShowIf]="conditionalSplitShiftTemplateDisplay">
+                            <kendo-grid class="grid-height2 grid-new-theme shift-grid shift-grid-custom shift-detail-grid"
+                                [data]="dataItem.splitShiftDetails"
+                                *ngIf="dataItem.splitShiftDetails != undefined && dataItem.splitShiftDetails != null && dataItem.splitShiftDetails.length > 0"
+                                (edit)="editHandler($event)" (cancel)="cancelHandler($event)">
+                                <kendo-grid-column field="rosterStart" title="{{'App.Dashboard.Roster.EventCreateFormLabels.RosterStart' | translate}}"
+                                    width="120">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        {{ dataItem.rosterStart |
+                                        date:dateTimeConstantsFormat: 'UTC'}}
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="rosterFinish" title="{{'App.Dashboard.Roster.EventCreateFormLabels.RosterEnd' | translate}}"
+                                    width="120">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        {{ dataItem.rosterFinish |
+                                        date:dateTimeConstantsFormat: 'UTC'}}
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="itemNumber" title="{{'App.Dashboard.Roster.EventCreateFormLabels.ItemNo' | translate}}"
+                                    width="80">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <span>{{dataItem?.splitShiftDetails?.length
+                                            > 0 ? '' : (dataItem.itemNumber ?
+                                            dataItem.itemNumber :
+                                            (dataItem.lineItemId &&
+                                            dataItem.lineItemId > 0 ?
+                                            dataItem.lineItemId : 'N/A'))}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="itemDescription"
+                                    title="{{'App.Dashboard.Roster.EventCreateFormLabels.ItemDescription' | translate}}" width="100">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <span>{{dataItem?.splitShiftDetails?.length
+                                            > 0 ? '' : (dataItem.itemDescription ?
+                                            dataItem.itemDescription :
+                                            (dataItem.itemName ?
+                                            dataItem.itemName : 'N/A'))}}</span>
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="baseRate" title="{{'App.Dashboard.Roster.EventCreateFormLabels.Rate' | translate}}" width="100"
+                                    class="text-right">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        {{dataItem?.splitShiftDetails?.length > 0 ?
+                                        '' : (dataItem.baseRate ? (dataItem.baseRate
+                                        | currency) : (dataItem.baseRate === 0 ?
+                                        (dataItem.baseRate | currency) : ''))}}
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-column field="baseRate" title="{{'App.Dashboard.Roster.EventCreateFormLabels.Total' | translate}}"
+                                    width="100" class="text-right">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        {{dataItem?.splitShiftDetails?.length > 0 ?
+                                        '' : (dataItem.unitId !== units.Hour ?
+                                        (dataItem.baseRate ? (dataItem.baseRate |
+                                        currency) : (dataItem.baseRate === 0 ?
+                                        (dataItem.baseRate |currency ) : '')) :
+                                        (dataItem.baseRate ? ((dataItem.baseRate *
+                                        dataItem.quantity) | currency) :
+                                        (dataItem.baseRate === 0 ?
+                                        (dataItem.baseRate | currency) : '')))}}
+                                    </ng-template>
+                                </kendo-grid-column>
+                                <kendo-grid-command-column title="{{'App.Dashboard.Roster.EventCreateFormLabels.Action' | translate}}" width="100">
+                                    <ng-template kendoGridCellTemplate let-dataItem>
+                                        <div class="lineitem-grid-actions" fxLayout="row wrap" fxLayoutAlign="start center">
+                                            <span (click)="addPricingGuide(dataItem)" class="grid-icon"
+                                                *ngIf="!(dataItem?.splitShiftDetails && dataItem?.splitShiftDetails?.length > 0)"
+                                                [matTooltip]="'App.Dashboard.Roster.ClientAmendmentRequest.LineItemChangeLabel' | translate">
+                                                <img src="../../../../../assets/images/grid-line-item-change.svg" alt="">
+                                            </span>
+                                        </div>
+                                    </ng-template>
+                                </kendo-grid-command-column>
+                            </kendo-grid>
+                        </ng-template>
+                    </kendo-grid>
+                    <div class="duration hcc-form hcc-form-custom1" fxFlex="100" fxLayout="row">
+                        <div class="impacted-amount m-t-20" fxFlex="40" fxLayoutAlign="flex-start">
+                            <div fxFlex="100" fxLayoutAlign="flex-start">
+                                <h2
+                                    [ngClass]="shiftImpactedAmount > 0 ? (isCredit ? 'textcolor-green' : 'textcolor-red'):'textcolor-black' ">
+                                    <span *ngIf="shiftImpactedAmount>0">{{isCredit ?
+                                        '+':'-'}}</span>{{shiftImpactedAmount | kendoNumber:'c'}}<span
+                                        class="impact-amount-title">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.ImpactedAmount'
+                                        | translate}}</span>
+                                </h2>
+                            </div>
+                        </div>
+                        <div class="reason m-t-20" fxFlex="60" fxLayout="row wrap" fxLayoutAlign="flex-start">
+
+                            <!-- <div fxFlex="100"  fxLayout="column">
+                                <mat-label>{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Reason' |
+                                    translate}}</mat-label>
+                            </div> -->
+
+                            <div fxFlex="100" fxLayout="column" [formGroup]="shiftAdjustmentForm">
+                                <mat-form-field fxFlex="100" fxFlex.xs="100" class="p-r-0 m-t-15">
+                                    <textarea matInput type="text" formControlName="reason" cdkTextareaAutosize
+                                        placeholder="{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Reason' | translate}}"
+                                        cdkAutosizeMinRows="2" cdkAutosizeMaxRows="5" maxlength="100"
+                                        required></textarea>
+                                    <mat-error *ngIf="shiftAdjustmentForm?.controls?.reason?.errors?.required">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+
+                                </mat-form-field>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center" class="m-t-30 check">
+                        <button class="bg-color-secondary dialog-btn" type="button" fxFlex="nogrow"
+                            (click)="resetShiftAdjustmentForm()">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Clear'
+                            | translate}}</button>
+                        <button class="bg-color-primary dialog-btn" type="button" fxFlex="nogrow"
+                            (click)="onShiftAdjustmentSubmit()">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Submit'
+                            | translate}}</button>
+                    </div>
+                </div>
+            </mat-tab>
+                <mat-tab>
+                    <ng-template mat-tab-label>
+                        <span>{{'App.Dashboard.ClientManage.Adjustments.ClientBillingAdjustment' | translate}}</span>
+                    </ng-template>
+                    <div fxFlex="100" fxLayout="row wrap" class="create-client-forms m-t-20"
+                        [formGroup]="clientBillingForm">
+                        <div fxFlex="100" fxLayout="column">
+                            <h3>{{'App.Dashboard.ClientManage.Adjustments.ClientBillingAdjustment' | translate}}</h3>
+                        </div>
+                        <ng-container *ngIf="clientTypeId === clientTypes.cdc">
+                        <div fxFlex="100" fxLayout="column">
+                            <div fxFlex="100" fxLayout="row" class="m-b-20" fxLayoutAlign="space-between start">
+                                <mat-form-field fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="m-r-15"
+                                    appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.ManagementFee' | translate}}</mat-label>
+                                    <input matInput type="number"
+                                        placeholder="{{'App.Dashboard.ClientManage.ManagementFee' | translate}}"
+                                        formControlName="managementFee" (keypress)="numberOnly($event)"
+                                        (change)="onAnyItemChange($event, adjustmentSubType.ManagementFee, 0)" max="100"  min="0" step=".01">
+                                    <mat-error *ngIf="clientBillingForm?.controls?.managementFee?.errors?.required">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="clientBillingForm?.controls?.managementFee?.errors?.max">
+                                        {{'Shared.CommonErrorMessage.PercentageExceed' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="clientBillingForm?.controls?.managementFee?.errors?.pattern">
+                                        {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                                <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom"
+                                    appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemEffectiveDate' | translate}}</mat-label>
+                                    <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" class="w-100pcnt h-50" name="managementFeeEffectiveDate"
+                                        format="dd/MM/yyyy" formControlName="managementFeeEffectiveDate"
+                                        (valueChange)="onAnyItemChange($event, adjustmentSubType.ManagementFee, 0, 'managementFeeEffectiveDate')">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(clientBillingForm?.controls?.managementFeeEffectiveDate?.value && clientBillingForm?.controls?.managementFeeEffectiveDate?.touched && clientBillingForm?.controls?.managementFeeEffectiveDate?.errors?.minError)">
+                                        {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-20" fxLayoutAlign="space-between start">
+                                <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Adjustments.ClientLevel' | translate}}</mat-label>
+                                    <ng-container *ngIf="dialogData?.referenceDataList?.homeCareSubsidyRatesLevel[0]">
+                                        <kendo-dropdownlist
+                                            [data]="dialogData.referenceDataList.homeCareSubsidyRatesLevel"
+                                            formControlName="clientLevel" [textField]="'name'" [valueField]="'value'"
+                                            isRequired="true" [valuePrimitive]="true"
+                                            [defaultItem]="subsidyLevelDefault"
+                                            (valueChange)="onAnyItemChange($event, adjustmentSubType.HomeCareSubsidyLevel, supplementGroupCode.HomeCareSubsidyRatesLevel)">
+                                            <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                                <div class="custom-label-wrapper">
+                                                    <label class="k-custom-label">{{ dataItem.name }}</label>
+                                                </div>
+                                            </ng-template>
+                                        </kendo-dropdownlist>
+                                    </ng-container>
+                                </div>
+                                <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom"
+                                    appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemEffectiveDate' | translate}}</mat-label>
+                                    <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" class="w-100pcnt h-50" name="clientLevelEffectiveDate"
+                                        format="dd/MM/yyyy" formControlName="clientLevelEffectiveDate"
+                                        (valueChange)="onAnyItemChange($event, adjustmentSubType.HomeCareSubsidyLevel, supplementGroupCode.HomeCareSubsidyRatesLevel, 'clientLevelEffectiveDate')">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(clientBillingForm?.controls?.clientLevelEffectiveDate?.value && clientBillingForm?.controls?.clientLevelEffectiveDate?.touched && clientBillingForm?.controls?.clientLevelEffectiveDate?.errors?.minError)">
+                                        {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="100" fxLayout="column">
+                                <h3>{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.HomeCareSupplements' |
+                                    translate}}</h3>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-15">
+                                {{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.HomeCareSupplementLevel'
+                                | translate}}
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-15 client-form-subheading">
+                                <mat-checkbox [checked]="isDCVSupplementChecked"
+                                    (change)="dcvToggle($event, adjustmentSubType.DementiaAndCognition, supplementGroupCode.DementiaCognitionAndVeteransSupplement)"
+                                    [disabled]="dacvDisabled">{{'App.Dashboard.ClientManage.DementiaCognitionVeteransSupplement'
+                                    | translate}}</mat-checkbox>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-15" fxLayoutAlign="space-between start">
+                                <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemEffectiveDate' | translate}}</mat-label>
+                                    <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" [disabled]="dacvDisabled" class="w-100pcnt h-50"
+                                        name="dcvSupplementEffectiveDate" format="dd/MM/yyyy"
+                                        formControlName="dcvSupplementEffectiveDate"
+                                        (valueChange)="onAnyItemChange($event, adjustmentSubType.DementiaAndCognition, supplementGroupCode.DementiaCognitionAndVeteransSupplement, 'dcvSupplementEffectiveDate')">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(clientBillingForm?.controls?.dcvSupplementEffectiveDate?.value && clientBillingForm?.controls?.dcvSupplementEffectiveDate?.touched && clientBillingForm?.controls?.dcvSupplementEffectiveDate?.errors?.minError)">
+                                        {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                    </mat-error>
+                                </div>
+                                <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemRefundEffectiveDate' | translate}}</mat-label>
+                                    <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" [disabled]="dacvDisabled" class="w-100pcnt h-50"
+                                        name="dcvSupplementRefundEffectiveDate" format="dd/MM/yyyy"
+                                        formControlName="dcvSupplementRefundEffectiveDate"
+                                        (valueChange)="onAnyItemChange($event, adjustmentSubType.DementiaAndCognition, supplementGroupCode.DementiaCognitionAndVeteransSupplement, 'dcvSupplementRefundEffectiveDate')">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(clientBillingForm?.controls?.dcvSupplementRefundEffectiveDate?.value && clientBillingForm?.controls?.dcvSupplementRefundEffectiveDate?.touched && clientBillingForm?.controls?.dcvSupplementRefundEffectiveDate?.errors?.minError)">
+                                        {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="client-form-subheading m-t-15">
+                                {{'App.Dashboard.ClientManage.EACHDTopUpSupplement' | translate}}
+                            </div>
+                            <div class="m-b-15 sub-text">{{'App.Dashboard.ClientManage.EACHDSubText' | translate}}</div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-15">
+                                <mat-checkbox [checked]="isEACHDSupplementChecked" [disabled]="eachdDisabled"
+                                    (change)="eachdToggle($event, adjustmentSubType.EACHD, supplementGroupCode.EACHDTopUpSupplement)">{{'App.Dashboard.ClientManage.EACHD'
+                                    | translate}}</mat-checkbox>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start"
+                                class="m-b-30">
+                                <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemEffectiveDate' | translate}}</mat-label>
+                                    <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" [disabled]="eachdDisabled" class="w-100pcnt h-50"
+                                        name="eachadEffectiveDate" format="dd/MM/yyyy"
+                                        formControlName="eachadEffectiveDate"
+                                        (valueChange)="onAnyItemChange($event, adjustmentSubType.EACHD, supplementGroupCode.EACHDTopUpSupplement, 'eachadEffectiveDate')">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(clientBillingForm?.controls?.eachadEffectiveDate?.value && clientBillingForm?.controls?.eachadEffectiveDate?.touched && clientBillingForm?.controls?.eachadEffectiveDate?.errors?.minError)">
+                                        {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                    </mat-error>
+                                </div>
+                                <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom"
+                                    appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemRefundEffectiveDate' | translate}}</mat-label>
+                                    <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" [disabled]="eachdDisabled" class="w-100pcnt h-50"
+                                        name="eachadRefundEffectiveDate" format="dd/MM/yyyy"
+                                        formControlName="eachadRefundEffectiveDate"
+                                        (valueChange)="onAnyItemChange($event, adjustmentSubType.EACHD, supplementGroupCode.EACHDTopUpSupplement, 'eachadRefundEffectiveDate')">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(clientBillingForm?.controls?.eachadRefundEffectiveDate?.value && clientBillingForm?.controls?.eachadRefundEffectiveDate?.touched && clientBillingForm?.controls?.eachadRefundEffectiveDate?.errors?.minError)">
+                                        {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="client-form-subheading m-b-15">
+                                {{'App.Dashboard.ClientManage.OxygenAndEnternalFeedingSupplements' | translate}}
+                            </div>
+                            <div fxFlex="100" fxLayout="row wrap" class="m-b-20">
+                                <mat-checkbox [checked]="isOxygenSupplementChecked" fxFlex="50" fxFlex.sm="100"
+                                    (change)="oxygenSupplementToggle($event, adjustmentSubType.OxygenAndEnteral, supplementGroupCode.OxygenAndEnternalFeedingSupplements)"
+                                    [disabled]="oefsDisabled">{{'App.Dashboard.ClientManage.OxygenSupplement' |
+                                    translate}}</mat-checkbox>
+                                <mat-checkbox [checked]="isEnternalFeedingBolusSupplementChecked" fxFlex="50"
+                                    (change)="enternalFeedingBolusToggle($event, adjustmentSubType.OxygenAndEnteral, supplementGroupCode.OxygenAndEnternalFeedingSupplements)"
+                                    [disabled]="oefsDisabled"
+                                    fxFlex.sm="100">{{'App.Dashboard.ClientManage.EnternalFeedingSupplement-Bolus' |
+                                    translate}}</mat-checkbox>
+                                <mat-checkbox [checked]="isEnternalFeedingNonBolusSupplementChecked" fxFlex="50"
+                                    fxFlex.sm="100"
+                                    (change)="enternalFeedingNonBolusToggle($event, adjustmentSubType.OxygenAndEnteral, supplementGroupCode.OxygenAndEnternalFeedingSupplements)"
+                                    [disabled]="oefsDisabled"
+                                    class="m-t-15">{{'App.Dashboard.ClientManage.EnternalFeedingSupplement-Non-Bolus' |
+                                    translate}}</mat-checkbox>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="m-b-10" fxLayoutAlign="space-between start"
+                                class="m-b-30">
+                                <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15" appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemEffectiveDate' | translate}}</mat-label>
+                                    <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" [disabled]="oefsDisabled" class="w-100pcnt h-50"
+                                        name="oaefSupplementsEffectiveDate" format="dd/MM/yyyy"
+                                        formControlName="oaefSupplementsEffectiveDate"
+                                        (valueChange)="onAnyItemChange($event, adjustmentSubType.OxygenAndEnteral, supplementGroupCode.OxygenAndEnternalFeedingSupplements, 'oaefSupplementsEffectiveDate')">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(clientBillingForm?.controls?.oaefSupplementsEffectiveDate?.value && clientBillingForm?.controls?.oaefSupplementsEffectiveDate?.touched && clientBillingForm?.controls?.oaefSupplementsEffectiveDate?.errors?.minError)">
+                                        {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                    </mat-error>
+                                </div>
+                                <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom"
+                                    appearance="outline">
+                                    <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemRefundEffectiveDate' | translate}}</mat-label>
+                                    <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" [disabled]="oefsDisabled" class="w-100pcnt h-50"
+                                        name="oaefSupplementsRefundEffectiveDate" format="dd/MM/yyyy"
+                                        formControlName="oaefSupplementsRefundEffectiveDate"
+                                        (valueChange)="onAnyItemChange($event, adjustmentSubType.OxygenAndEnteral, supplementGroupCode.OxygenAndEnternalFeedingSupplements, 'oaefSupplementsRefundEffectiveDate')">
+                                    </kendo-datepicker>
+                                    <mat-error *ngIf="(clientBillingForm?.controls?.oaefSupplementsRefundEffectiveDate?.value && clientBillingForm?.controls?.oaefSupplementsRefundEffectiveDate?.touched && clientBillingForm?.controls?.oaefSupplementsRefundEffectiveDate?.errors?.minError)">
+                                        {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                    </mat-error>
+                                </div>
+                            </div>
+                            <div fxFlex="100" fxLayout="row" class="client-form-subheading m-b-15">
+                                {{'App.Dashboard.ClientManage.HomeCareViabilitySupplements' | translate}}
+                            </div>
+                            <div fxFlex="100" fxLayout="column">
+                                <div fxFlex="100" fxLayout="row" class="m-b-30" fxLayoutAlign="space-between start">
+                                    <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15" appearance="outline">
+                                        <mat-label>{{'App.Dashboard.ClientManage.Adjustments.MMMClassification' | translate}}</mat-label>
+                                        <ng-container
+                                            *ngIf="dialogData?.referenceDataList?.homeCareViabilitySupplement[0]">
+                                            <kendo-dropdownlist
+                                                [data]="dialogData.referenceDataList.homeCareViabilitySupplement"
+                                                formControlName="mmmClassification" [textField]="'name'"
+                                                [valueField]="'value'" isRequired="true" [valuePrimitive]="true"
+                                                [defaultItem]="mmmClassificationDefault"
+                                                (valueChange)="onhcvSupplementddlChange($event, adjustmentSubType.HomeCareViability, supplementGroupCode.HomeCareViabilitySupplement)">
+                                                <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                                    <div class="custom-label-wrapper">
+                                                        <label class="k-custom-label">{{ dataItem.name }}</label>
+                                                    </div>
+                                                </ng-template>
+                                            </kendo-dropdownlist>
+                                        </ng-container>
+                                    </div>
+                                    <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom"
+                                        appearance="outline">
+                                        <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemEffectiveDate' | translate}}</mat-label>
+                                        <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" class="w-100pcnt h-50" name="hcvSupplementsEffectiveDate"
+                                            format="dd/MM/yyyy" formControlName="hcvSupplementsEffectiveDate"
+                                            (valueChange)="onAnyItemChange($event, adjustmentSubType.HomeCareViability, supplementGroupCode.HomeCareViabilitySupplement, 'hcvSupplementsEffectiveDate')">
+                                        </kendo-datepicker>
+                                        <mat-error *ngIf="(clientBillingForm?.controls?.hcvSupplementsEffectiveDate?.value && clientBillingForm?.controls?.hcvSupplementsEffectiveDate?.touched && clientBillingForm?.controls?.hcvSupplementsEffectiveDate?.errors?.minError)">
+                                            {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                        </mat-error>
+                                    </div>
+                                </div>
+                                <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between start" class="m-b-10">
+                                    <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom m-r-15" appearance="outline">
+                                        <mat-label>{{'App.Dashboard.ClientManage.Adjustments.ARIARates' | translate}}</mat-label>
+                                        <ng-container *ngIf="dialogData?.referenceDataList?.ariaRates[0]">
+                                            <kendo-dropdownlist [data]="dialogData.referenceDataList.ariaRates"
+                                                formControlName="ariaRates" [textField]="'name'" [valueField]="'value'"
+                                                isRequired="true" [valuePrimitive]="true"
+                                                [defaultItem]="ariaRatesDefault"
+                                                (valueChange)="onariaSupplementddlChange($event, adjustmentSubType.Aria, supplementGroupCode.ARIARates)">
+                                                <ng-template kendoDropDownListItemTemplate let-dataItem>
+                                                    <div class="custom-label-wrapper">
+                                                        <label class="k-custom-label">{{ dataItem.name }}</label>
+                                                    </div>
+                                                </ng-template>
+                                            </kendo-dropdownlist>
+                                        </ng-container>
+                                    </div>
+                                    <div fxFlex="calc(50% - 15px)" fxFlex.sm="100" class="date-form-field-custom"
+                                        appearance="outline">
+                                        <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemEffectiveDate' | translate}}</mat-label>
+                                        <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" class="w-100pcnt h-50" name="ariaScoreEffectiveDate"
+                                            format="dd/MM/yyyy" formControlName="ariaScoreEffectiveDate"
+                                            (valueChange)="onAnyItemChange($event, adjustmentSubType.Aria, supplementGroupCode.ARIARates, 'ariaScoreEffectiveDate')">
+                                        </kendo-datepicker>
+                                        <mat-error *ngIf="(clientBillingForm?.controls?.ariaScoreEffectiveDate?.value && clientBillingForm?.controls?.ariaScoreEffectiveDate?.touched && clientBillingForm?.controls?.ariaScoreEffectiveDate?.errors?.minError)">
+                                            {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                        </mat-error>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                        
+                        <div fxFlex="100" fxLayout="column">
+                            <h3>{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.ClientCurrentFunds' |
+                                translate}}</h3>
+                        </div>
+                        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="flex-start center" class="m-b-20">
+                            <div class="impacted-amount" fxFlex="70" fxLayoutAlign="flex-start" fxLayout="row wrap">
+                                <div fxFlex="50" fxLayoutAlign="flex-start">
+                                    <h2>${{this.clientDetails.governmentFunds | number:'1.2-2'}}<span
+                                            class="impact-amount-title">
+                                            {{(clientTypeId !== 2 ? 'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Govt' :
+                                            'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Fund')
+                                            | translate}}</span></h2>
+                                </div>
+                                <div class="w-100pcnt" fxLayoutAlign="flex-start" *ngIf="clientTypeId === clientTypes.cdc">
+                                    <h2>${{this.clientDetails.providerFunds | number:'1.2-2'}}<span
+                                            class="impact-amount-title">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Provider'
+                                            | translate}}</span></h2>
+                                </div>
+                            </div>
+                            <div fxFlex="10" class="m-l-30">
+                                <button class="link-btn" (click)="toggleDisplayDiv()"><mat-icon
+                                        class="m-r-10">control_point</mat-icon>{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.AddFund'
+                                    | translate}}</button>
+                            </div>
+                        </div>
+                        <div [hidden]="!isShowDiv" fxFlex="100" fxLayout="row wrap">
+                            <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">
+                                <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" class="m-r-15"
+                                    appearance="outline">
+                                    <mat-label>{{(clientTypeId !== 2  ? 'App.Dashboard.ClientManage.GovernmentFunds' : 
+                                     'App.Dashboard.ClientManage.Fund' )| translate}}</mat-label>
+                                    <input matInput type="number"
+                                        placeholder="{{(clientTypeId !== 2 ? 'App.Dashboard.ClientManage.GovernmentFunds' :
+                                        'App.Dashboard.ClientManage.Fund' )| translate}}"
+                                        formControlName="governmentFunds" 
+                                        (change)="onGovtFundChange($event.target.value, adjustmentSubType.GovtFund)" step=".01">
+                                    <mat-error *ngIf="clientBillingForm?.controls?.governmentFunds?.errors?.pattern">
+                                        {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                                        </mat-error>
+                                    <mat-error *ngIf="clientBillingForm?.controls?.governmentFunds?.errors?.required">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="clientBillingForm?.controls?.governmentFunds?.errors?.max">
+                                        {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                                    </mat-error>
+                                    <mat-error *ngIf="clientBillingForm?.controls?.governmentFunds?.errors?.min">
+                                        {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                                    </mat-error>
+                                </mat-form-field>
+                                <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" appearance="outline" *ngIf="clientTypeId === clientTypes.cdc">
+                                    <mat-label>{{'App.Dashboard.ClientManage.ProviderFunds' | translate}}</mat-label>
+                                    <input matInput type="number"
+                                        placeholder="{{'App.Dashboard.ClientManage.ProviderFunds' | translate}}"
+                                        formControlName="providerFunds" 
+                                        (change)="onProviderFundChange($event.target.value, adjustmentSubType.ProviderFund)" step=".01">
+                                    <mat-error *ngIf="clientBillingForm?.controls?.providerFunds?.errors?.required">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="clientBillingForm?.controls?.providerFunds?.errors?.max">
+                                        {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                                    </mat-error>
+                                    <mat-error *ngIf="clientBillingForm?.controls?.providerFunds?.errors?.min">
+                                        {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                                    </mat-error>
+                                    <mat-error *ngIf="clientBillingForm?.controls?.providerFunds?.errors?.pattern">
+                                        {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <ng-container *ngIf="clientTypeId === clientTypes.cdc">
+                        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between flex-start"
+                            fxLayoutAlign.xs="center center" class=" m-t-20">
+                            <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" fxLayoutAlign.xs="center center" class="m-r-15" appearance="outline">
+                                <mat-label>{{'App.Dashboard.ClientManage.ITFDeductions' | translate}}</mat-label>
+                                <input matInput type="number"
+                                    placeholder="{{'App.Dashboard.ClientManage.ITFDeductions' | translate}}"
+                                    formControlName="itfDeductions" (keypress)="numberOnly($event)"
+                                    (change)="onAnyItemChange($event, adjustmentSubType.ITFDeductions, null)" step=".01">
+                                <mat-error *ngIf="clientBillingForm?.controls?.itfDeductions?.errors?.required">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                                <mat-error *ngIf="clientBillingForm?.controls?.itfDeductions?.errors?.max">
+                                    {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '9') }}
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="clientBillingForm?.controls?.itfDeductions?.errors?.greaterThanMaxValue">
+                                    ITF can't be greater than subsidy amount '{{
+                                    clientBillingForm?.controls?.itfDeductions?.errors?.greaterThanMaxValue }}'.
+                                </mat-error>
+                                <mat-error *ngIf="clientBillingForm?.controls?.itfDeductions?.errors?.pattern">
+                                    {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                            <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" fxLayoutAlign.xs="center center" class="date-form-field-custom"
+                                appearance="outline">
+                                <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemEffectiveDate' | translate}}</mat-label>
+                                <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" class="w-100pcnt h-50" name="itfDeductionsEffectiveDate"
+                                    format="dd/MM/yyyy" formControlName="itfDeductionsEffectiveDate"
+                                    (valueChange)="onAnyItemChange($event, adjustmentSubType.ITFDeductions, null, 'itfDeductionsEffectiveDate')">
+                                </kendo-datepicker>
+                                <mat-error *ngIf="(clientBillingForm?.controls?.itfDeductionsEffectiveDate?.value && clientBillingForm?.controls?.itfDeductionsEffectiveDate?.touched && clientBillingForm?.controls?.itfDeductionsEffectiveDate?.errors?.minError)">
+                                    {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                </mat-error>
+                            </div>
+                        </div>
+                        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between flex-start"
+                            fxLayoutAlign.xs="center center" class="m-t-20">
+                            <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" fxLayoutAlign.xs="center center" class="m-r-15" appearance="outline">
+                                <mat-label>{{'App.Dashboard.ClientManage.SubsidyReduction' | translate}}</mat-label>
+                                <input matInput type="number"
+                                    placeholder="{{'App.Dashboard.ClientManage.SubsidyReduction' | translate}}"
+                                    formControlName="subsidyReduction" (keypress)="numberOnly($event)"
+                                    (change)="onAnyItemChange($event, adjustmentSubType.SubsidyReduction, null)" step=".01">
+                                <mat-error *ngIf="clientBillingForm?.controls?.subsidyReduction?.errors?.required">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                                <mat-error *ngIf="clientBillingForm?.controls?.subsidyReduction?.errors?.max">
+                                    {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '5') }}
+                                </mat-error>
+                                <mat-error *ngIf="clientBillingForm?.controls?.subsidyReduction?.errors?.pattern">
+                                    {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                            <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" fxLayoutAlign.xs="center center" class="date-form-field-custom"
+                                appearance="outline">
+                                <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemEffectiveDate' | translate}}</mat-label>
+                                <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" class="w-100pcnt h-50" name="subsidyReductionEffectiveDate"
+                                    format="dd/MM/yyyy" formControlName="subsidyReductionEffectiveDate"
+                                    (valueChange)="onAnyItemChange($event, adjustmentSubType.SubsidyReduction, null, 'subsidyReductionEffectiveDate')">
+                                </kendo-datepicker>
+                                <mat-error
+                                *ngIf="(clientBillingForm?.controls?.subsidyReduction?.value >= 0 && clientBillingForm?.controls?.subsidyReductionEffectiveDate?.touched && clientBillingForm?.controls?.subsidyReductionEffectiveDate?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                                <mat-error *ngIf="(clientBillingForm?.controls?.subsidyReduction?.value && clientBillingForm?.controls?.subsidyReductionEffectiveDate?.touched && clientBillingForm?.controls?.subsidyReductionEffectiveDate?.errors?.minError)">
+                                    {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                </mat-error>
+                            </div>
+                        </div>
+                        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between flex-start"
+                        fxLayoutAlign.xs="center center" class="m-t-20">
+                            <mat-form-field fxFlex="calc( 50% - 15px)" fxFlex.sm="100" fxLayoutAlign.xs="center center" class="m-r-15" appearance="outline">
+                                <mat-label>{{'App.Dashboard.ClientManage.ITFReduction' | translate}}</mat-label>
+                                <input matInput type="number"
+                                    placeholder="{{'App.Dashboard.ClientManage.ITFReduction' | translate}}"
+                                    formControlName="itfReduction" (keypress)="numberOnly($event)"
+                                    (change)="onAnyItemChange($event, adjustmentSubType.ITFReduction, null)" step=".01">
+                                <mat-error *ngIf="clientBillingForm?.controls?.itfReduction?.errors?.required">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                                <mat-error *ngIf="clientBillingForm?.controls?.itfReduction?.errors?.max">
+                                    {{('Shared.CommonErrorMessage.DigitsExceed' | translate).replace('{0}', '5') }}
+                                </mat-error>
+                                <mat-error *ngIf="clientBillingForm?.controls?.itfReduction?.errors?.pattern">
+                                    {{'Shared.CommonErrorMessage.MaxDecimalPoints' | translate }}
+                                </mat-error>
+                            </mat-form-field>
+                            <div fxFlex="calc( 50% - 15px)" fxFlex.sm="100" fxLayoutAlign.xs="center center" class="date-form-field-custom"
+                                appearance="outline">
+                                <mat-label>{{'App.Dashboard.ClientManage.Adjustments.SystemEffectiveDate' | translate}}</mat-label>
+                                <kendo-datepicker [appDynamicMaxDate]="maxDate" [appDynamicMinDate]="minDate" class="w-100pcnt h-50" name="itfReductionEffectiveDate"
+                                    format="dd/MM/yyyy" formControlName="itfReductionEffectiveDate"
+                                    (valueChange)="onAnyItemChange($event, adjustmentSubType.ITFReduction, null, 'itfReductionEffectiveDate')">
+                                </kendo-datepicker>
+                                <mat-error
+                                *ngIf="(clientBillingForm?.controls?.itfReduction?.value >= 0 && clientBillingForm?.controls?.itfReductionEffectiveDate?.touched && clientBillingForm?.controls?.itfReductionEffectiveDate?.errors?.required)">
+                                {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                                <mat-error *ngIf="(clientBillingForm?.controls?.itfReduction?.value && clientBillingForm?.controls?.itfReductionEffectiveDate?.touched && clientBillingForm?.controls?.itfReductionEffectiveDate?.errors?.minError)">
+                                {{'Shared.CommonErrorMessage.MoreThanPastThirtyDaysNotAllowed' | translate }}
+                                </mat-error>
+                            </div>
+                        </div>
+                        <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="flex-start center" class="m-b-20 m-t-20">
+                            <div class="impacted-amount" fxFlex="35" fxLayoutAlign="space-between center"
+                                fxLayout="row wrap">
+                                <div fxFlex="100" fxLayoutAlign="flex-start">
+                                    <h2
+                                        [ngClass]="this.billingAdjustmentImapactedAmount >= 0 ? 'textcolor-green' : 'textcolor-red'">
+                                        {{this.billingAdjustmentImapactedAmount > 0 ? '+' :
+                                        ''}}{{this.billingAdjustmentImapactedAmount | kendoNumber:'c'}}<span
+                                            class="impact-amount-title">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.ImpactedAmount'
+                                            | translate}}</span></h2>
+                                </div>
+                            </div>
+                            <div fxFlex="5"></div>
+                            <div fxFlex="60" fxLayout="column" [formGroup]="clientBillingForm">
+                                <mat-form-field fxFlex="100" fxFlex.xs="100" class="p-r-0 m-t-15">
+                                    <textarea matInput type="text" formControlName="reason" cdkTextareaAutosize
+                                        placeholder="{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Reason' | translate}}"
+                                        cdkAutosizeMinRows="2" cdkAutosizeMaxRows="5" maxlength="100"
+                                        required></textarea>
+                                    <mat-error *ngIf="clientBillingForm?.controls?.reason?.errors?.required">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </ng-container>
+                        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center" class="m-t-30">
+                            <button class="bg-color-secondary dialog-btn" type="button" fxFlex="nogrow"
+                                (click)="resetClientBillingForm()">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Clear'
+                                | translate}}</button>
+                            <button class="bg-color-primary dialog-btn" type="button" fxFlex="nogrow"
+                                (click)="saveBillingAdjustment()"
+                                [disabled]="isSaveDisabled">{{'App.Dashboard.ClientManage.Adjustments.CreateAdjustments.Submit'
+                                | translate}}</button>
+                        </div>
+                    </div>
+                </mat-tab>
+        </mat-tab-group>
+    </mat-dialog-content>
+</div>

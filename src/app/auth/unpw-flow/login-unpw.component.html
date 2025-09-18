@@ -1,0 +1,62 @@
+<div fxFlex="100" fxLayout="row wrap" class="login-bg" fxLayoutAlign="space-between center" fxLayout.sm="column">
+    <div fxFlex="65" fxFlex.md="50" fxFlex.sm="100" fxFlex.xs="100">
+        <app-common-auth></app-common-auth>
+    </div>
+    <div class="login-content" fxFlex="35" fxFlex.md="50" fxFlex.sm="100" fxFlex.xs="100">
+        <div id="page-content" class="hcc-form" fxLayout="row wrap" [formGroup]="parentForm" (keydown.enter)="signin()">
+            <div class="login-form hcc-page-wrapper">
+                <h3 class="m-b-30">Login</h3>
+                <div class="inactivity-msg fntcolor-red txt-center m-b-15" *ngIf="isForceFulUpdate">
+                    {{'App.Auth.Login.ForcedLoutOut' | translate }}
+                </div>
+                <div>
+                    <mat-form-field appearance="outline" fxFlex="100" class="m-b-20">
+                        <mat-label>{{'App.Auth.Login.Username' | translate }}</mat-label>
+                        <input matInput id="userName" name="userName" formControlName="username"
+                            placeholder="{{'App.Auth.Login.Username' | translate}}" maxlength="250" autofocus autocomplete>
+                        <div class="icon"><img src="../../../assets/images/username-icon.svg"></div>
+                        <mat-error
+                            *ngIf="parentForm.controls.username.errors?.required && !parentForm.controls.username.errors?.pattern">
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+                        <mat-error
+                            *ngIf="!parentForm.controls.username.errors?.required && parentForm.controls.username.errors?.pattern">
+                            {{'App.Auth.Login.InvalidUserNameFormat' | translate}}
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <mat-form-field appearance="outline" fxFlex="100" class="m-b-20">
+                        <mat-label>{{'App.Auth.Login.Password' | translate }}</mat-label>
+                        <input matInput [type]="hide ? 'password' : 'text'" id="password" name="password"
+                            formControlName="password" placeholder="{{'App.Auth.Login.Password' | translate}}"
+                            maxlength="250">
+                        <div class="icon"> <img src="../../../assets/images/password-icon.svg"></div>
+                        <div class="show-hide-pswd">
+                            <img *ngIf="!hide" src="../../../assets/images/password-show.svg" (click)="hide=true">
+                            <img *ngIf="hide" src="../../../assets/images/password-hide2.svg" (click)="hide=false">
+                        </div>
+                        <mat-error>
+                            {{'Shared.CommonErrorMessage.Required' | translate }}
+                        </mat-error>
+
+                    </mat-form-field>
+                </div>
+                <div class="btn-link-click">
+                    <a routerLink="../resetPassword" class="fntcolor-blue m-b-0" fxLayoutAlign="flex-end">Forgot
+                        password?</a>
+
+                </div>
+                <div class="p-b-15" fxLayout="row" fxLayoutAlign="space-between center">
+                </div>
+                <div class="p-t-0 p-b-0" fxLayout="row">
+                    <button id="btn_login"
+                        class="bgcolor-blue fntcolor-white m-b-15 m-t-0 dialog-btn btn-bdr-radius new-theme-btn"
+                        type="submit" mat-flat-button (click)="signin()" fxFlex="100">{{'App.Auth.Login.LoginButton' |
+                        translate
+                        }}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

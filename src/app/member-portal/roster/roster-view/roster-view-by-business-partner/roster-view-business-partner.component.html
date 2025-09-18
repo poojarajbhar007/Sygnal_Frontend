@@ -1,0 +1,36 @@
+﻿<div class="hcc-page-wrapper roster-view">
+    <mat-card fxLayout="row wrap">
+        <h2 fxFlex="100">{{'App.Dashboard.Roster.RosterBusinessPartnerViewTitle' | translate}}</h2>
+        <div class="hcc-form hcc-form-custom1 p-t-15" [formGroup]="rosterViewFormGroup" fxLayout="row wrap" fxFlex="100">
+            <div class="hcc-form hcc-form-custom1 p-t-15" [formGroup]="rosterViewFormGroup" fxLayout="row wrap" fxFlex="100">
+                <div fxFlex="100" fxLayout="row">
+                    <div fxFlex="33.3" fxLayout="column">
+                        <mat-label>{{'App.Dashboard.Roster.BusinessPartnerSelectionLabel' | translate}}</mat-label>
+                        <kendo-multiselect class="p-r-0" [data]="businessPartnerList"
+                                           textField="userName"
+                                           valueField="userId"
+                                           formControlName="resourceId"
+                                           [valuePrimitive]="true"
+                                           [virtual]="{itemHeight: 40}">
+                                           
+                        </kendo-multiselect>
+                    </div>
+                </div>
+
+                <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="end center" fxLayoutGap="15px" class="m-t-15">
+                    <button mat-flat-button (click)="resetFiltrationParams()" class="bgcolor-grey2 fntcolor-white m-b-15">
+                        <i class="fa fa-eraser m-r-10" aria-hidden="true"></i>
+                        {{'Shared.FormButtons.Clear' | translate}}
+                    </button>
+                    <button mat-flat-button (click)="getFilteredEvents()" class="bgcolor-blue fntcolor-white m-b-15"><i class="fa fa-search m-r-10" aria-hidden="true"></i>{{'Shared.FormButtons.Search' | translate}}</button>
+                </div>
+            </div>
+        </div>
+        <scheduler-base-view fxFlex="100" (referenceDetailsRetrievalEvent)="referenceDetailsRetrievalEvent($event)"
+                             [rosterViewTypeTrackingProperty]="3"
+                             [isEditMode]="false"
+                             [groupingId]="filterCriterionExposedData"
+                             [totalNoOfRecords]="totalNoOfRecords">
+        </scheduler-base-view>
+    </mat-card>
+</div>

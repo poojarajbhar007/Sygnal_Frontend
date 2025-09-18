@@ -1,0 +1,39 @@
+.side-view{
+    background-color:#01b4cc1e;
+    padding: 15px;
+    margin-right: 15px;
+    border-radius: 4px;
+    mat-label{
+        margin-bottom: 15px;
+        .number-of-day{
+            width: 104px;
+            display: inline-block;
+        }
+    }
+}
+
+.price-list{
+    mat-label{
+        font-size: 14px;
+        .count{
+            font-weight: bold;
+            margin-left: 15px;
+            color: #3b3b3b;
+        }
+    
+    }
+}
+
+.debtor-dropdown{
+    position: relative;
+    margin-top: 4px;
+}
+
+.kendo-title{
+    position: absolute;
+    z-index: 1;
+    font-size: 10px;
+    left: 10px;
+    top: -10px;
+    background-color: #fff;
+}

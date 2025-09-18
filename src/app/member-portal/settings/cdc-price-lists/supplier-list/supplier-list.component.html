@@ -1,0 +1,48 @@
+<div class="landing-page" fxLayout="row wrap" *ngIf="!showSupplierManageView && !showServicesView">
+    <div class="grid-header" fxLayout="row wrap" fxFlex="100">
+        <div class="p-y-15" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="15px" fxFlex="100">
+            <h3 class="m-y-0" fxFlex="auto">{{'App.Dashboard.Settings.CDCPriceLists.Suppliers' | translate }}</h3>
+            <button class="bgcolor-blue fntcolor-white" (click)="navigateToLink(0)" mat-flat-button
+                name="account-info-add" type="button">
+                {{'App.Dashboard.Settings.CDCPriceLists.CreateRecord' |
+                translate }}
+            </button>
+        </div>
+    </div>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid [data]="gridData" [selectable]="true" [pageSize]="state.take" [skip]="state.skip"
+            [sort]="state.sort" [filter]="state.filter" [sortable]="true" [filterable]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount, 
+                        info: paginationConfig.info, 
+                        previousNext : paginationConfig.previousNext, 
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="name" title="{{'App.Dashboard.Settings.CDCPriceLists.Name' | translate}}"
+                width="200">
+            </kendo-grid-column>
+            <kendo-grid-column field="createdDate"
+                title="{{'App.Dashboard.Settings.CDCPriceLists.CreatedDate' | translate}}" filter="date" width="100"
+                format="{0:dd/MM/yyyy}">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{dataItem.createdDate | dateFormat}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-command-column width="200">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button kendoGridEditCommand class="k-primary" (click)="navigateToLink(dataItem.id)"
+                        matTooltip="{{'App.Dashboard.Settings.CDCPriceLists.ViewSupplier' | translate}}">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                    <button kendoGridEditCommand class="k-primary" (click)="navigateToServices(dataItem.id)"
+                        matTooltip="{{'App.Dashboard.Settings.CDCPriceLists.ViewServices' | translate}}">
+                        <mat-icon>settings_suggest</mat-icon>
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+</div>
+<app-supplier-manage *ngIf="showSupplierManageView" (showSupplierManageView)="onSupplierBackAction($event)"
+    [supplierId]="currentSupplierId"></app-supplier-manage>
+<app-service-list *ngIf="showServicesView" (showServicesView)="onServicesBackAction($event)"
+    [supplierId]="currentSupplierId"></app-service-list>

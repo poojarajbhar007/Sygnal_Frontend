@@ -1,0 +1,52 @@
+<div fxFlex="100" fxLayout="row wrap" class="m-b-60">
+    <div fxFlex="100" fxLayout="row wrap">
+        <div fxFlex="70">
+            <h3 class="sub-sec-heading m-t-10">{{'App.Dashboard.ClientManage.Settings.StaffRestrictions' | translate}}</h3>
+        </div>
+        <div fxFlex="30">
+            <div class="m-b-15" fxFlex="100" fxLayout="row" fxLayoutAlign="end center" *ngxPermissionsOnly="['ManageRestrictedStaff']">
+                <button mat-flat-button class="btn-new-theme bg-color-blue-new-theme" (click)="openDialogAddStaff()" [disabled]="!clientData.clientStatus">{{'App.Dashboard.ClientManage.Settings.Add' | translate}}</button>
+            </div>
+        </div>
+    </div>
+    <div fxFlex="100" fxLayout="row wrap">
+        <kendo-grid class="grid-height2 grid-new-theme client-settings-grid" [data]="gridData" [pageSize]="state.take" [skip]="state.skip"
+            [filter]="state.filter" [filterable]="false" [columnMenu]="true" [resizable]="true" [sortable]="true" [columnMenu]="true"
+            (dataStateChange)="dataStateChange($event)" [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}" [sort]="state.sort">
+            <kendo-grid-column field="name" title="{{'App.Dashboard.ClientManage.Settings.StaffName' | translate}}"
+                width="180">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <div fxLayout="row" fxLayoutAlign="flex-start center">
+                        <div class="profile-img m-r-15">
+                            <img src="{{dataItem.imageUrl ? dataItem.imageUrl : defaultStaffImage}}" alt="Staff" class="staff-image">
+                        </div>
+                        <span>{{dataItem.name}}</span>
+                    </div>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="email" title="{{'App.Dashboard.ClientManage.Settings.Email' | translate}}"
+                width="150">
+            </kendo-grid-column>
+            <kendo-grid-column field="contact" title="{{'App.Dashboard.ClientManage.Settings.Contact' | translate}}"
+                width="100">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <span>{{dataItem.contact || 'N/A'}}</span>
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="Actions" [filterable]="false" [sortable]="false" title="{{'App.Dashboard.ClientManage.Settings.Actions' | translate}}"
+                width="50" *ngxPermissionsOnly="['ManageRestrictedStaff']">
+                <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div class="action-icons">
+                    <button class="grid-icon m-l-0" [matTooltip]="'App.Dashboard.ClientManage.Settings.Delete' | translate" (click)="deleteStaffRecord(dataItem.id)" [disabled]="!clientData.clientStatus">
+                        <img src="../../../../../../assets/images/grid-delete-icon.svg">
+                    </button>
+                </div>
+                </ng-template>
+            </kendo-grid-column>
+        </kendo-grid>
+    </div>
+</div>

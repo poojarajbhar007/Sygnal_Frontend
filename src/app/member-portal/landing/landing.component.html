@@ -1,0 +1,59 @@
+<div *ngIf="hasHRDashboardPermission || hasExecutiveDashboardPermission || hasFranchiseDashboardPermission"
+    fxLayout="column" fxFlex="100" class="landing-page-new-theme transactions-grid">
+    <div class="p-t-0 p-b-0 m-b-15 header-section-block p-l-15 p-r-15" fxFlex="100" fxLayout="row wrap">
+        <div fxLayout="row" fxFlex="40" fxFlex.sm="100" fxFlex.xs="100" fxLayoutAlign="start">
+            <h3>
+                <strong>{{ getDashBoardTitle() | translate }}</strong>
+            </h3>
+        </div>
+        <div *ngIf="hasFranchiseDashboardPermission || hasExecutiveDashboardPermission" class="mat-slim-dropdown"
+            fxLayout="row" fxFlex="60" fxFlex.sm="100" fxFlex.xs="100" fxLayoutAlign="end">
+            <p class="p-b-5 p-r-15">{{'App.Dashboard.Widgets.Landing.DashboardType' | translate}}</p>
+            <mat-form-field appearance="outline">
+                <mat-select class="mat-slim-dropdown" [(ngModel)]="selectedDashBoardType">
+                    <mat-option [value]="defaultDashboardType">
+                        {{'App.Dashboard.Widgets.Landing.HR' | translate}}
+                    </mat-option>
+                    <mat-option *ngIf="hasFranchiseDashboardPermission" [value]="franchiseeDashboardType">
+                        {{'App.Dashboard.Widgets.Landing.Franchisee' | translate}}
+                    </mat-option>
+                    <mat-option *ngIf="hasExecutiveDashboardPermission" [value]="executiveDashboardType">
+                        {{'App.Dashboard.Widgets.Landing.Executive' | translate}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <p class="p-b-5 p-r-15 p-l-15" *ngIf="selectedDashBoardType == franchiseeDashboardType">
+                Subsidiary
+            </p>
+            <mat-form-field appearance="outline" *ngIf="selectedDashBoardType == franchiseeDashboardType">
+                <mat-select class="mat-slim-dropdown" [(ngModel)]="selectedSubsidiaryType">
+                    <mat-option *ngFor="let subsidiary of subsidiaryList" [value]="subsidiary.value">
+                        {{subsidiary.name}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+    </div>
+
+    <app-default-dashboard *ngIf="selectedDashBoardType == defaultDashboardType" fxFlex="100"></app-default-dashboard>
+    <app-franchisee-dashboard
+        *ngIf="selectedDashBoardType == franchiseeDashboardType && hasFranchiseDashboardPermission" fxFlex="100"
+        [subsidiary]="selectedSubsidiaryType"></app-franchisee-dashboard>
+    <app-executive-dashboard *ngIf="selectedDashBoardType == executiveDashboardType && hasExecutiveDashboardPermission"
+        fxFlex="100"></app-executive-dashboard>
+</div>
+
+<div *ngIf="!hasHRDashboardPermission && !hasExecutiveDashboardPermission && !hasFranchiseDashboardPermission"
+    class="default-dashboard" fxLayout="row" fxFlex="60" fxFlex.sm="100" fxLayoutAlign="end">
+    <div fxLayout="row wrap" class="default-dashboard-container">
+        <div fxLayout="column" class="user-company-infor">
+            <div fxLayout="column">
+                <h1>Hello&#44; <span>{{userName}}</span></h1>
+                <h3>Welcome to {{companyName}}!</h3>
+                <p>Sygnal places your organizations processes onto a single platform. Allowing for a unified and
+                    automated operations lifecycle.</p>
+            </div>
+        </div>
+    </div>
+</div>

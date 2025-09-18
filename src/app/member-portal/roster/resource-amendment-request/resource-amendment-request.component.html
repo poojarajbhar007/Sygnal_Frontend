@@ -1,0 +1,743 @@
+﻿<mat-expansion-panel fxLayout="row wrap" [expanded]="index === 0 ? true : false">
+    <mat-expansion-panel-header fxFlex="100">
+        <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+            <div class="approval-client-name">
+                <div>{{resourceAmendment.resource}}</div>
+            </div>
+            <div class="resource-status-details" fxLayout="column">
+                <div class="m-r-15" fxLayoutAlign="flex-end flex-end">
+                    <div fxLayout="row wrap">
+                        <div class="appr-text mat-panel-content-custom create-client-forms m-r-0">
+                            <span class="label-field">{{'App.Dashboard.Roster.ResourceAmendmentRequest.ApprovalStatus' | translate }}:</span>
+                            <mat-chip-set><mat-chip [ngClass]="{ 
+                    'bgcolor-green2': ( resourceAmendment.resourceStatusId == 9 ||  resourceAmendment.resourceStatusId == 15 ) ,       
+                    'bgcolor-red': ( resourceAmendment.resourceStatusId == 6) ,                               
+                    'bgcolor-orange': ( resourceAmendment.resourceStatusId != 9 && resourceAmendment.resourceStatusId != 15 && resourceAmendment.resourceStatusId != 6  )
+                }">{{resourceAmendment.resourceStatusName}}</mat-chip></mat-chip-set>
+                        </div>
+                        <!--Approve button-->
+                        <button mat-flat-button
+                            *ngIf="(isShiftCancelled || resourceAmendment.isApprovable || resourceAmendment.isAllowSave) && !resourceAmendment.isManualClockOut && isShiftApprovalAllowed && resourceAmendment.resourceStatusId != 9 && eventScheduleStatusId !== 49"
+                            class="btn-new-theme bg-color-green-new-theme m-l-10"
+                            (click)="showResourceAmendmentConfirmationDialog();$event.stopPropagation()">
+                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.ApproveBtnLabel' | translate }}
+                        </button>
+
+                        <!--Override Button-->
+                        <button mat-flat-button
+                            *ngIf="isShiftCancelled || (resourceAmendment.isAllowAmendment && !resourceAmendment.isAllowSave && isShiftApprovalAllowed && isFutureDate() && eventScheduleStatusId !== 49)"
+                            class="btn-new-theme bg-color-green-new-theme m-l-10"
+                            (click)="showResourceAmendmentConfirmationDialog();$event.stopPropagation()">
+                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.OverrideBtnLabel' | translate }}
+                        </button>
+
+                        <!--SAVE Button-->
+                        <button mat-flat-button
+                            *ngIf=" resourceAmendment.isAllowAmendment && resourceAmendment.isAllowSave"
+                            class="btn-new-theme bg-color-blue-new-theme m-l-10"
+                            (click)="onResourceAmendmentSave(resourceAmendment);$event.stopPropagation()">
+                            {{'Shared.FormButtons.Save' | translate}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </mat-expansion-panel-header>
+    <div fxLayout="column" fxLayoutGap="15px">
+        <div fxFlex="100" fxLayout="column">
+            <div fxLayout="row wrap" fxLayoutAlign="flex-end center" fxFlex="100">
+                <div class="approved-text"
+                    *ngIf="( resourceAmendment.resourceStatusId == 9 || resourceAmendment.resourceStatusId == 15 )">
+                    <img src="../../../../assets/images/approved-shift.svg" alt="" class="m-r-5"><p><span>{{resourceAmendment?.payrollApprovedOrCancelledBy}}</span> on
+                        <span>{{payrollApprovedOrCancelledDateTime | date:"dd/MM/yyyy hh:mm a"}}</span>
+                    </p>
+                </div>
+                <div class="save-last-edited-text" *ngIf="resourceAmendment.resourceStatusId == 14 && resourceAmendment?.payrollApprovedOrCancelledBy">
+                    <img src="../../../../../assets/images/edit-grey-icon.svg" alt="" class="m-r-5"><p><span>{{resourceAmendment?.payrollApprovedOrCancelledBy}}</span> on
+                        <span>{{payrollApprovedOrCancelledDateTime | date:"dd/MM/yyyy hh:mm a"}}</span>
+                    </p>
+                </div>
+            </div>
+            <div class="m-t-15 mat-panel-content-custom create-client-forms approval-view-main" fxLayout="row wrap"
+                fxFlex="100">
+                <div fxLayout="row wrap">
+                    <div class="reject-comment" *ngIf="resourceAmendment.resourceStatusId == 6">
+                        <span>{{'App.Dashboard.Roster.ResourceAmendmentRequest.RejectComment' | translate}} :
+                        </span>{{resourceAmendment.rejectedComment == '' ? 'N/A' : resourceAmendment.rejectedComment}}
+                    </div>
+                </div>
+                <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100">
+                    <div fxLayout="row wrap" fxLayout.sm="column" fxLayout.md="column">
+                        <div fxLayout="row wrap">
+                            <span class="label-field string-text">{{'App.Dashboard.Roster.ResourceAmendmentRequest.ClockIn' | translate}}:</span>
+                            <span class="f-w-500 numeric-text"
+                                *ngIf="resourceAmendment.clockInDate">{{resourceAmendment.clockInDate |
+                                dateTimeFormat}}</span>
+                            <span class="f-w-500 numeric-text" *ngIf="!resourceAmendment.clockInDate">N/A</span>
+                        </div>
+                        <div class="m-l-30 clock-out" fxLayout="row wrap">
+                            <span class="label-field string-text">{{'App.Dashboard.Roster.ResourceAmendmentRequest.ClockOut' | translate}}:</span>
+                            <span class="f-w-500 numeric-text" *ngIf="resourceAmendment.clockOutDate">{{
+                                resourceAmendment.clockOutDate |
+                                dateTimeFormat}}</span>
+                            <span class="f-w-500 numeric-text" *ngIf="!resourceAmendment.clockOutDate">N/A</span>
+                        </div>
+                    </div>
+                    <div fxLayout="row wrap" fxLayout.sm="column" fxLayout.md="column" class="location-check-status">
+                        <div class="m-l-30 clock-out tooltip" fxLayout="row wrap">
+                            <div class="tooltip-text" *ngIf="resourceAmendment.isGeoRadiusValid != null">
+                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.ClockIn' | translate}} :
+                                {{resourceAmendment.clockInGeoDistance ? resourceAmendment.clockInGeoDistance : 'N/A'}}
+                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.KmAway' | translate}} <br>
+                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.ClockOut' | translate}} :
+                                {{resourceAmendment.clockOutGeoDistance ? resourceAmendment.clockOutGeoDistance :
+                                'N/A'}} {{'App.Dashboard.Roster.ResourceAmendmentRequest.KmAway' | translate}}
+                            </div>
+                            <span class="label-field string-text">{{'App.Dashboard.Roster.ResourceAmendmentRequest.LocationCheck' | translate}}:</span>
+                            <div fxLayout="row wrap" fxLayoutAlign="center"
+                                *ngIf="resourceAmendment.isGeoRadiusValid == true"><img
+                                    src="../../../../../assets/images/success-icon.svg"><span
+                                    class="m-l-5 success-text">Success</span></div>
+                            <div fxLayout="row wrap" fxLayoutAlign="center"
+                                *ngIf="resourceAmendment.isGeoRadiusValid == null">
+                                <span class="m-l-5" style="color:#FFA500">N/A</span>
+                            </div>
+                            <div fxLayout="row wrap" fxLayoutAlign="center" class="failed-text"
+                                *ngIf="resourceAmendment.isGeoRadiusValid != null && resourceAmendment.isGeoRadiusValid == false">
+                                <img src="../../../../../assets/images/location-check-fail.svg"> <span class="m-l-5"
+                                    style="color:#FF0000">Failed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div fxLayout="row wrap" fxLayoutAlign="space-between center" fxFlex="100"
+                    [formGroup]="amendmentRequestformGroup">
+                    <div fxFlex="100" class="panel-head">
+                        <h3>{{'App.Dashboard.Roster.ResourceAmendmentRequest.PayrollAmendment' | translate}}</h3>
+                    </div>
+                    <div fxFlex="100">
+
+                        <div *ngIf="resourceAmendment.amendedStartDate && resourceAmendment.amendedFinishDate"
+                            fxFlex="100" fxLayout="row" class="m-b-10 m-t-10" fxLayoutAlign="space-between start">
+                            <div fxFlex="calc( 33.3% - 30px)" fxFlex.sm="100" class="date-form-field-custom m-r-30"
+                                appearance="outline">
+                                <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.AmendedStartDate' |
+                                    translate}}</mat-label>
+
+                                <kendo-datetimepicker [disabled]="true" formControlName="amendedStartDate"
+                                    [format]="'dd/MM/yyyy hh:mm a'">
+                                </kendo-datetimepicker>
+                            </div>
+                            <div fxFlex="calc( 33.3% - 30px)" fxFlex.sm="100" class="date-form-field-custom m-r-30"
+                                appearance="outline">
+                                <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.AmendedFinishDate' |
+                                    translate}}</mat-label>
+                                <kendo-datetimepicker [disabled]="true" formControlName="amendedFinishDate"
+                                    [format]="'dd/MM/yyyy hh:mm a'">
+                                </kendo-datetimepicker>
+                            </div>
+                            <mat-form-field fxFlex="calc( 33.3% - 30px)" fxFlex.sm="100" appearance="outline">
+                                <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.Duration' |translate}}</mat-label>
+                                <input matInput type="text" formControlName="amendmentduration"
+                                    placeholder="{{'App.Dashboard.Roster.ReviewApprovalView.Duration' | translate}}">
+                            </mat-form-field>
+                        </div>
+
+
+                    </div>
+
+                    <div fxFlex="100" fxLayout="row wrap" class="m-b-15">
+                        <span class="string-text">{{'App.Dashboard.Roster.ClientAmendmentRequest.AmendmentComment' |
+                            translate}}</span>
+                        <span class="numeric-text m-l-5">: {{resourceAmendment.amendmentComment || 'N/A'}}</span>
+
+                    </div>
+
+                    <div fxFlex="100">
+
+                        <div fxFlex="100" fxLayout="row" class="m-b-10 m-t-10" fxLayoutAlign="space-between start">
+                            <div fxFlex="calc( 33.3% - 30px)" fxFlex.sm="100" class="date-form-field-custom m-r-30"
+                                appearance="outline">
+                                <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.ActualStartDate' |
+                                    translate}}</mat-label>
+
+                                <kendo-datetimepicker formControlName="actualStartDate"
+                                    [format]="'dd/MM/yyyy hh:mm a'" (valueChange)="onChange($event, 1)">
+                                </kendo-datetimepicker>
+                                <mat-error
+                                    *ngIf="amendmentRequestformGroup?.controls?.actualStartDate.touched && amendmentRequestformGroup?.controls?.actualStartDate?.errors?.required">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+
+                            </div>
+                            <div fxFlex="calc( 33.3% - 30px)" fxFlex.sm="100" class="date-form-field-custom m-r-30"
+                                appearance="outline">
+                                <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.ActualFinishDate' |
+                                    translate}}</mat-label>
+                                <kendo-datetimepicker formControlName="actualFinishDate"
+                                    [format]="'dd/MM/yyyy hh:mm a'" (valueChange)="onChange($event, 2)">
+                                </kendo-datetimepicker>
+                                <mat-error
+                                    *ngIf="amendmentRequestformGroup?.controls?.actualFinishDate.touched && amendmentRequestformGroup?.controls?.actualFinishDate?.errors?.required">
+                                    {{'Shared.CommonErrorMessage.Required' | translate }}
+                                </mat-error>
+                            </div>
+                            <mat-form-field fxFlex="calc( 33.3% - 30px)" fxFlex.sm="100" appearance="outline">
+                                <mat-label>{{'App.Dashboard.Roster.ReviewApprovalView.Duration' |translate}}</mat-label>
+                                <input matInput type="text" formControlName="duration"
+                                    placeholder="{{'App.Dashboard.Roster.ReviewApprovalView.Duration' | translate}}"
+                                    readonly>
+                            </mat-form-field>
+                        </div>
+
+
+                    </div>
+
+                    <div class="panel-content-bottom" fxLayout="row wrap" fxLayoutAlign="space-between baseline"
+                        fxFlex="100">
+                        <div>
+                            <span class="string-text">{{'App.Dashboard.Roster.ResourceAmendmentRequest.KMBudget' |translate}}:</span>
+                            <span class="numeric-text m-l-5">{{resourceAmendment.originalTravelDistance ||
+                                'N/A'}}</span>
+
+                        </div>
+                        <div>
+                            <span class="string-text">{{'App.Dashboard.Roster.ResourceAmendmentRequest.RequestedKM' |translate}}:</span>
+                            <span class="numeric-text m-l-5">{{resourceAmendment.amendedTravelDistance || 'N/A'}}</span>
+                        </div>
+                        <div>
+                            <span class="string-text">{{'App.Dashboard.Roster.ResourceAmendmentRequest.ApprovedKM' |translate}}:</span>
+                            <span class="numeric-text m-l-5">
+                                <mat-form-field appearance="outline">
+                                    <input matInput (keypress)="numberOnly($event)" [readonly]="!isEnabled"
+                                        type="number" formControlName="actualTravelDistance" min="0">
+                                    <mat-error
+                                        *ngIf="amendmentRequestformGroup?.controls?.actualTravelDistance.touched && amendmentRequestformGroup?.controls?.actualTravelDistance?.errors?.required">
+                                        {{'Shared.CommonErrorMessage.Required' | translate }}
+                                    </mat-error>
+                                    <mat-error
+                                        *ngIf="amendmentRequestformGroup?.controls?.actualTravelDistance.touched && isBudgetExceeded()">
+                                        {{'App.Dashboard.Roster.ResourceAmendmentRequest.ShiftKmBudgetExceedWarning' |
+                                        translate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </span>
+                        </div>
+                    </div>
+                    <div fxFlex="100" fxLayout="row wrap" class="m-b-15">
+                        <span class="string-text">{{'App.Dashboard.Roster.ClientAmendmentRequest.TravelAmendmentComment' |
+                            translate}}</span>
+                        <span class="numeric-text m-l-5">: {{resourceAmendment.travelAmendmentComment || 'N/A'}}</span>
+                    </div>
+                    <div class="panel-content-bottom m-t-10" fxLayout="row wrap" fxLayoutAlign="space-between baseline"
+                        fxFlex="50">
+                        <div>
+                            <span class="string-text">
+                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.IsMealBreak' |
+                                translate }}</span>
+                            <span class="numeric-text m-l-5">
+                                <mat-slide-toggle class="m-r-30" formControlName="isMealBreak">
+                                </mat-slide-toggle>
+                            </span>
+                        </div>
+
+                        <div *ngIf="amendmentRequestformGroup?.controls?.isMealBreak?.value">
+                            <span class="string-text">{{'App.Dashboard.Roster.ResourceAmendmentRequest.MealBreak'
+                                | translate}}</span>
+                            <span class="numeric-text m-l-5">
+                                <mat-form-field class="meal-break-field" appearance="outline"><input matInput
+                                        [readonly]="!isEnabled" min="0" type="number"
+                                        formControlName="mealBreakDuration"
+                                        [value]="resourceAmendment.mealBreakDuration">
+                                </mat-form-field>
+                            </span>
+                        </div>
+                    </div>             
+                    <div class="panel-head" fxFlex="100" fxLayoutAlign="space-between center">
+                        <div>
+                            <h3>{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.Title' |
+                                translate}}</h3>
+                        </div>
+                        <div>
+                            <button *ngIf="isEnabled" class="btn-new-theme bg-color-blue-new-theme" mat-flat-button
+                                (click)="addExpenses()">{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.AddButton'
+                                | translate }}</button>
+                        </div>
+
+                    </div>
+                    <ng-container
+                        *ngIf="amendmentRequestformGroup['controls']?.expenses['controls']?.length > 0; else noExpenseTemplate">
+                        <!--New Expence Form-->
+                        <div fxFlex="100" fxLayout="column" formArrayName="expenses" class="border-box m-b-15"
+                            *ngFor="let expenseForm of amendmentRequestformGroup['controls'].expenses['controls']; let i = index;">
+
+                            <mat-card [formGroupName]="i">
+                                <div fxLayout="row wrap" fxFlex="100">
+                                    <div fxFlex="70"
+                                        fxLayout="row wrap" fxLayoutAlign="start center" class="expense-title">
+
+                                        <div fxLayout="row wrap" fxLayoutAlign="start start" fxFlex="100">
+                                            <div fxFlex="calc(30% - 15px)" class="m-r-15">
+                                                <div class="view-mode-labels" *ngIf="expenseForm.get('id').value > 0; else elseBlock">
+                                                    <span>{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.AmendedDescription' |
+                                                        translate}}</span>
+                                                    <h3 class="m-b-5 m-t-0 m-r-10">{{expenseForm.get('description').value}}</h3>
+                                                </div>
+                                                <ng-template #elseBlock>
+                                                    <mat-form-field appearance="outline" class="w-100pcnt">
+                                                        <mat-label>
+                                                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.AmendedDescription'
+                                                            |
+                                                            translate}}</mat-label>
+                                                        <input matInput formControlName="description"
+                                                            placeholder="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.Description' | translate}}">
+                                                    </mat-form-field>
+                                                    <mat-error *ngIf="expenseForm.get('description').touched && expenseForm.get('description').invalid">
+                                                        {{'Shared.CommonErrorMessage.Required' | translate }}</mat-error>
+                                                </ng-template>
+                                            </div>
+                                            <div fxFlex="calc(65% - 15px)" fxLayout="row wrap" fxLayoutAlign="start center" class="m-r-15">
+                                                <div *ngIf="(expenseForm.get('isMobileExpenseRequest').value); else amendValueBlock" fxFlex="calc(30% - 15px)" class="m-r-15">
+                                                    <div class="view-mode-labels" *ngIf="(expenseForm.get('isMobileExpenseRequest').value && expenseForm.get('isEdit').value === false) ; else elseBlockValue">
+                                                        <span>{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.RequestedExpenseAmount' |
+                                                            translate}} {{currencySymbol}}</span>
+                                                        <h3 class="m-b-5 m-t-0 m-r-10">{{expenseForm.get('value').value | currency}}</h3>
+                                                    </div>
+                                                    <ng-template #elseBlockValue>
+                                                        <mat-form-field appearance="outline" class="w-100pcnt">
+                                                            <mat-label>{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.RequestedExpenseAmount' |
+                                                                translate}} {{currencySymbol}}</mat-label>
+                                                            <input matInput formControlName="value" (keypress)="numberOnly($event)" min="0"
+                                                                placeholder="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.RequestedExpenseAmount' | translate}}"
+                                                                type="number">
+                                                        </mat-form-field>
+                                                    </ng-template>
+                                                </div>
+                                                <ng-template #amendValueBlock>
+                                                    <div fxFlex="calc(30% - 15px)" class="m-r-15">
+                                                        <mat-form-field appearance="outline" class="w-100pcnt">
+                                                            <mat-label>{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.AmendedValue' |
+                                                                translate}} {{currencySymbol}}</mat-label>
+                                                            <input matInput formControlName="value" (keypress)="numberOnly($event)" min="0"
+                                                                placeholder="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.Value' | translate}}" type="number">
+                                                        </mat-form-field>
+                                                        <mat-error *ngIf="expenseForm.get('value').touched && expenseForm.get('value')?.errors?.required">
+                                                            {{'Shared.CommonErrorMessage.Required' | translate}}
+                                                        </mat-error>
+                                                        <mat-error class="grid-mat-error"
+                                                            [matTooltip]="(('Shared.CommonErrorMessage.DigitsExceedWithDecimal' | translate).replace('{0}', '9')).replace('{1}', '2')"
+                                                            *ngIf="expenseForm.get('value')?.errors?.pattern">
+                                                            {{(('Shared.CommonErrorMessage.DigitsExceedWithDecimal' | translate).replace('{0}', '9')).replace('{1}',
+                                                            '2')}}
+                                                        </mat-error>
+                                                    </div>
+                                                </ng-template>
+                                                <div fxFlex="calc(30% - 15px)" class="m-r-15 amend-value-block" *ngIf="(expenseForm.get('isMobileExpenseRequest').value)">
+                                                    <div class="view-mode-labels" *ngIf="(expenseForm.get('isEdit').value === false) ; else approvedAmountBlock">
+                                                        <span>{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.ApprovedExpenseAmount' |
+                                                            translate}} {{currencySymbol}}</span>
+                                                        <h3 class="m-b-5 m-t-0 m-r-10">{{expenseForm.get('amendmentValue')?.value ? (expenseForm.get('amendmentValue').value | currency) : 0}}</h3>
+                                                    </div>
+                                                    <ng-template #approvedAmountBlock>
+                                                        <mat-form-field appearance="outline" class="w-100pcnt view-mode-labels approved-label">
+                                                            <mat-label>{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.ApprovedExpenseAmount' |
+                                                                translate}} {{currencySymbol}}</mat-label>
+                                                            <input matInput formControlName="amendmentValue" (keypress)="numberOnly($event)" min="0"
+                                                                placeholder="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.ApprovedExpenseAmount' | translate}}"
+                                                                type="number">
+                                                        </mat-form-field>
+                                                        <mat-error [ngStyle]="{position: 'absolute', maxWidth: '90%'}" *ngIf="expenseForm.get('amendmentValue').touched && expenseForm.get('amendmentValue')?.errors?.required">
+                                                            {{'Shared.CommonErrorMessage.Required' | translate}}
+                                                        </mat-error>
+                                                        <mat-error class="grid-mat-error amendment-mat-error"
+                                                            [matTooltip]="(('Shared.CommonErrorMessage.DigitsExceedWithDecimal' | translate).replace('{0}', '9')).replace('{1}', '2')"
+                                                            *ngIf="expenseForm.get('amendmentValue')?.errors?.pattern">
+                                                            {{(('Shared.CommonErrorMessage.DigitsExceedWithDecimal' | translate).replace('{0}', '9')).replace('{1}',
+                                                            '2')}}
+                                                        </mat-error>
+                                                    </ng-template>
+                                                </div>
+                                                <div fxFlex="calc(25% - 15px)">
+                                                    <mat-chip-set>
+                                                        <mat-chip 
+                                                            [ngClass]="{ 'pending' : expenseForm.get('hccTStatusId').value  === shiftExpensesStatus.Pending || isPendingApprovalStatus, 
+                                                            'approve': expenseForm.get('hccTStatusId').value === shiftExpensesStatus.Approve && !isPendingApprovalStatus,
+                                                            'reject': expenseForm.get('hccTStatusId').value === shiftExpensesStatus.Reject }"
+                                                            class="mat-chip mat-primary mat-standard-chip">
+                                                            {{expenseForm.get('status').value}}
+                                                        </mat-chip>
+                                                    </mat-chip-set>
+                                            
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="travel m-r-20" fxLayoutAlign="flex-start center"
+                                        fxFlex="calc(15% - 20px)">
+                                        <mat-checkbox matInput class="example-margin"
+                                            formControlName="isTravelAdded">{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Title'
+                                            | translate}}</mat-checkbox>
+                                    </div>
+
+                                    <!--Action Column-->
+                                    <div *ngIf="eventScheduleStatusId !== 49" class="action-col" fxLayout="row wrap"
+                                        fxFlex="15" fxLayoutAlign="end center">
+                                        <!--Add Attachment-->
+                                        <span class="m-r-10" (click)="attachemntDialog(expenseForm , true)"
+                                            title="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.AddAttachment' | translate}}"
+                                            *ngIf="expenseForm.get('id').value === 0">
+                                            <img src="../../../../../assets/images/grid-attachment-icon.svg" alt="dsd">
+                                        </span>
+                                        <!--View Attachment-->
+                                        <span class="m-r-10" (click)="attachemntDialog(expenseForm , false)"
+                                            *ngIf="expenseForm.get('id').value === 0 && getAttachments(expenseForm).length > 0"><img
+                                                src="../../../../../assets/images/grid-vieew-icon.svg" alt=""></span>
+                                        <!--Download Attachment-->
+                                        <span class="m-r-10" (click)="download(expenseForm.get('blobUrl').value)"
+                                            title="{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.DownloadAttachment' | translate}}"
+                                            *ngIf="expenseForm.get('id').value > 0 && expenseForm.get('blobUrl').value !== undefined && expenseForm.get('blobUrl').value !== null"><img
+                                                src="../../../../../assets/images/grid-download-icon.svg" alt=""></span>
+    
+                                        <span fxFlex="row" fxLayoutAlign="start center"
+                                            *ngIf="expenseForm.get('hccTStatusId').value  === shiftExpensesStatus.Pending">
+                                            <!--Approve-->
+                                            <span class="m-r-10"
+                                                (click)="changeExpenseStatus(expenseForm ,shiftExpensesStatus.Approve)"
+                                                title="Approve"><img
+                                                    src="../../../../../assets/images/grid-approve-icon.svg" alt="">
+                                            </span>
+                                            <!--Edit-->
+                                            <span class="m-r-10" *ngIf="expenseForm.get('id').value > 0"
+                                                (click)="enableEditFormGroup(expenseForm)" title="Edit"><img
+                                                    src="../../../../../assets/images/grid-edit-icon.svg" alt="">
+                                            </span>
+                                            <!--Reject-->
+                                            <span class="m-r-10" *ngIf="expenseForm.get('id').value > 0"
+                                                (click)="changeExpenseStatus(expenseForm ,shiftExpensesStatus.Reject)"
+                                                title="Reject"><img
+                                                    src="../../../../../assets/images/grid-delete-icon.svg"
+                                                    alt="">
+                                            </span>
+                                        </span>
+                                        <!--Remove-->
+                                        <span (click)="removeExpenseConfirmation(i)" title="Remove"
+                                            *ngIf="expenseForm.get('id').value === 0" class="expenses-btn"><img
+                                                src="../../../../../assets/images/grid-delete-icon.svg" alt=""></span>
+
+                                    </div>
+
+
+                                    <div fxFlex="100" fxLayout="row wrap" fxLayoutAlign="flex-start center"
+                                        class="travel-details" *ngIf="expenseForm.get('isTravelAdded').value == true">
+
+                                        <div fxFlex="100" fxLayout="row wrap" class="m-t-15"
+                                            *ngIf="clientTypeId == clientTypes.ndis &&  expenseForm.get('isTravelAdded').value  === true">
+                                            <div fxLayout="row wrap" fxLayoutAlign="flex-start center" fxFlex="100"
+                                                formArrayName="eventScheduleResourceAllocationAmendmentTravelExpense"
+                                                *ngFor="let travelExpense of expenseForm['controls'].eventScheduleResourceAllocationAmendmentTravelExpense['controls'];let j=index">
+
+                                                <div [formGroupName]="j" fxFlex="100" fxLayout="row wrap">
+                                                    <div fxFlex="calc(30% - 15px)" class="m-r-15">
+
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="km-custom-form-field m-b-0">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Client'
+                                                                | translate}}</mat-label>
+                                                            <mat-select formControlName="hccTEventScheduleClientsId">
+                                                                <mat-option *ngFor="let option of shiftClients"
+                                                                    [value]="option.value">
+                                                                    {{option.name}}
+                                                                </mat-option>
+                                                            </mat-select>
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate
+                                                                }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(25% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="km-custom-form-field m-b-0">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Item'
+                                                                | translate}}</mat-label>
+                                                            <mat-select
+                                                                formControlName="hccTPriceListHeaderTravelDetailsId">
+                                                                <mat-option *ngFor="let option of priceListItems"
+                                                                    [value]="option.itemId">
+                                                                    {{option.displayName}}
+                                                                </mat-option>
+                                                            </mat-select>
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate
+                                                                }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(15% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="km-custom-form-field m-b-0 w-100pcnt">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Quantity'
+                                                                | translate}}</mat-label>
+                                                            <input matInput type="number" min="0"
+                                                                formControlName="quantity" class="p-l-5"
+                                                                (keypress)="numberOnly($event)">
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(10% - 0px)" class="m-r-15">
+                                                        <p class="m-t-10 m-b-0">
+                                                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Rate'
+                                                            | translate}}:
+                                                            <strong>{{travelExpense.get('unitPrice').value |
+                                                                currency}}</strong>
+                                                        </p>
+                                                    </div>
+                                                    <div fxFlex="calc(15% - 0px)" class="m-r-0">
+                                                        <p class="m-t-10 m-b-0">
+                                                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Total'
+                                                            | translate}}:
+                                                            <strong>{{ travelExpense.get('total').value |
+                                                                currency}}</strong>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div fxFlex="100" fxLayout="row wrap" class="m-t-15"
+                                            *ngIf="clientTypeId == clientTypes.cdc &&  expenseForm.get('isTravelAdded').value  === true">
+                                            <div fxLayout="row wrap" fxLayoutAlign="flex-start center" fxFlex="100"
+                                                formArrayName="eventScheduleResourceAllocationAmendmentAgedCareTravelExpense"
+                                                *ngFor="let travelExpense of expenseForm['controls'].eventScheduleResourceAllocationAmendmentAgedCareTravelExpense['controls'];let j=index">
+
+                                                <div [formGroupName]="j" fxFlex="100" fxLayout="row wrap">
+                                                    <div fxFlex="calc(30% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="m-b-0">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Client'
+                                                                | translate}}</mat-label>
+                                                            <mat-select formControlName="hccTEventScheduleClientsId">
+                                                                <mat-option *ngFor="let option of shiftClients"
+                                                                    [value]="option.value">
+                                                                    {{option.name}}
+                                                                </mat-option>
+                                                            </mat-select>
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(25% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="m-b-0">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Item'
+                                                                | translate}}</mat-label>
+                                                            <mat-select
+                                                                formControlName="hccTPriceListHeaderAgedCareTravelDetailId">
+                                                                <mat-option *ngFor="let option of priceListItems"
+                                                                    [value]="option.itemId">
+                                                                    {{option.itemName}}
+                                                                </mat-option>
+                                                            </mat-select>
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(15% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="m-b-0 w-100pcnt">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Quantity'
+                                                                | translate}}</mat-label>
+                                                            <input matInput type="number" min="0"
+                                                                formControlName="quantity" class="p-l-5"
+                                                                (keypress)="numberOnly($event)">
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(10% - 0px)" class="m-r-15">
+                                                        <p class="m-t-10 m-b-0">
+                                                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Rate'
+                                                            | translate}}:
+                                                            <strong>{{travelExpense.get('unitPrice').value |
+                                                                currency}}</strong>
+                                                        </p>
+                                                    </div>
+                                                    <div fxFlex="calc(15% - 0px)" class="m-r-0">
+                                                        <p class="m-t-10 m-b-0">
+                                                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Total'
+                                                            | translate}}:
+                                                            <strong>{{ travelExpense.get('total').value |
+                                                                currency}}</strong>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div fxFlex="100" fxLayout="row wrap" class="m-t-15"
+                                            *ngIf="clientTypeId == clientTypes.private &&  expenseForm.get('isTravelAdded').value  === true">
+                                            <div fxLayout="row wrap" fxLayoutAlign="flex-start center" fxFlex="100"
+                                                formArrayName="eventScheduleResourceAllocationAmendmentPrivateTravelExpense"
+                                                *ngFor="let travelExpense of expenseForm['controls'].eventScheduleResourceAllocationAmendmentPrivateTravelExpense['controls'];let j=index">
+
+                                                <div [formGroupName]="j" fxFlex="100" fxLayout="row wrap">
+                                                    <div fxFlex="calc(30% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="m-b-0">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Client'
+                                                                | translate}}</mat-label>
+                                                            <mat-select formControlName="hccTEventScheduleClientsId">
+                                                                <mat-option *ngFor="let option of shiftClients"
+                                                                    [value]="option.value">
+                                                                    {{option.name}}
+                                                                </mat-option>
+                                                            </mat-select>
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(25% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="m-b-0">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Item'
+                                                                | translate}}</mat-label>
+                                                            <mat-select
+                                                                formControlName="hccTPriceListHeaderPrivateTravelDetailId">
+                                                                <mat-option *ngFor="let option of priceListItems"
+                                                                    [value]="option.itemId">
+                                                                    {{option.itemName}}
+                                                                </mat-option>
+                                                            </mat-select>
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(15% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="m-b-0 w-100pcnt">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Quantity'
+                                                                | translate}}</mat-label>
+                                                            <input matInput type="number" min="0"
+                                                                formControlName="quantity" class="p-l-5"
+                                                                (keypress)="numberOnly($event)">
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(10% - 0px)" class="m-r-15">
+                                                        <p class="m-t-10 m-b-0">
+                                                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Rate'
+                                                            | translate}}:
+                                                            <strong>{{travelExpense.get('unitPrice').value |
+                                                                currency}}</strong>
+                                                        </p>
+                                                    </div>
+                                                    <div fxFlex="calc(15% - 0px)" class="m-r-0">
+                                                        <p class="m-t-10 m-b-0">
+                                                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Total'
+                                                            | translate}}:
+                                                            <strong>{{ travelExpense.get('total').value |
+                                                                currency}}</strong>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div fxFlex="100" fxLayout="row wrap" class="m-t-15"
+                                            *ngIf="clientTypeId == clientTypes.icare &&  expenseForm.get('isTravelAdded').value  === true">
+                                            <div fxLayout="row wrap" fxLayoutAlign="flex-start center" fxFlex="100"
+                                                formArrayName="eventScheduleResourceAllocationAmendmentICareTravelExpense"
+                                                *ngFor="let travelExpense of expenseForm['controls'].eventScheduleResourceAllocationAmendmentICareTravelExpense['controls'];let j=index">
+
+                                                <div [formGroupName]="j" fxFlex="100" fxLayout="row wrap">
+                                                    <div fxFlex="calc(30% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="m-b-0">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Client'
+                                                                | translate}}</mat-label>
+                                                            <mat-select formControlName="hccTEventScheduleClientsId">
+                                                                <mat-option *ngFor="let option of shiftClients"
+                                                                    [value]="option.value">
+                                                                    {{option.name}}
+                                                                </mat-option>
+                                                            </mat-select>
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(25% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="m-b-0">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Item'
+                                                                | translate}}</mat-label>
+                                                            <mat-select
+                                                                formControlName="hccTPriceListHeaderICareTravelDetailId">
+                                                                <mat-option *ngFor="let option of priceListItems"
+                                                                    [value]="option.itemId">
+                                                                    {{option.itemName}}
+                                                                </mat-option>
+                                                            </mat-select>
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(15% - 15px)" class="m-r-15">
+                                                        <mat-form-field fxFlex="auto" appearance="outline"
+                                                            class="m-b-0 w-100pcnt">
+                                                            <mat-label>
+                                                                {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Quantity'
+                                                                | translate}}</mat-label>
+                                                            <input matInput type="number" min="0"
+                                                                formControlName="quantity" class="p-l-5"
+                                                                (keypress)="numberOnly($event)">
+                                                            <mat-error>{{'Shared.CommonErrorMessage.Required' |
+                                                                translate }}</mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div fxFlex="calc(10% - 0px)" class="m-r-15">
+                                                        <p class="m-t-10 m-b-0">
+                                                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Rate'
+                                                            | translate}}:
+                                                            <strong>{{travelExpense.get('unitPrice').value |
+                                                                currency}}</strong>
+                                                        </p>
+                                                    </div>
+                                                    <div fxFlex="calc(15% - 0px)" class="m-r-0">
+                                                        <p class="m-t-10 m-b-0">
+                                                            {{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.TravelExpense.Total'
+                                                            | translate}}:
+                                                            <strong>{{ travelExpense.get('total').value |
+                                                                currency}}</strong>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </mat-card>
+                        </div>
+                    </ng-container>
+                    <ng-template #noExpenseTemplate>
+                        <span>{{'App.Dashboard.Roster.ResourceAmendmentRequest.Expenses.NoExpenseRecords' | translate
+                            }}</span></ng-template>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</mat-expansion-panel>

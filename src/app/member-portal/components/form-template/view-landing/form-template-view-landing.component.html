@@ -1,0 +1,31 @@
+﻿<mat-card class="landing-page" fxLayout="row wrap">
+    <h2 fxFlex="100">{{'App.Dashboard.DynamicFormBuilder.Landing.Title' | translate}}</h2>
+    <div class="grid-area" fxFlex="100">
+        <kendo-grid class="grid-height2"
+                    [data]="gridData"
+                    [selectable]="true"
+                    [pageSize]="state.take"
+                    [skip]="state.skip"
+                    [sort]="state.sort"
+                    [filter]="state.filter"
+                    [sortable]="true"
+                    [filterable]="true"
+                    (dataStateChange)="dataStateChange($event)"
+                    [pageable]="{ buttonCount: paginationConfig.buttonCount,
+                        info: paginationConfig.info,
+                        previousNext : paginationConfig.previousNext,
+                        type: paginationConfig.type,
+                        pageSizes: paginationConfig.pageSizes}">
+            <kendo-grid-column field="templateName" title="{{'App.Dashboard.DynamicFormBuilder.FormTemplate.Landing.Grid.TemplateName' | translate}}" width="200">
+            </kendo-grid-column>
+
+            <kendo-grid-command-column width="200">
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    <button kendoGridEditCommand class="k-primary" (click)="navigate(dataItem.id,false)" [matTooltip]="'Shared.Grid.TooltipView' | translate">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+    </div>
+</mat-card>
